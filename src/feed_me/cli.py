@@ -1,0 +1,419 @@
+"""The ``feed-me`` command line."""
+
+import json
+import logging
+import logging.handlers
+import os
+import signal
+import socket
+import sys
+import time
+import uuid
+from pathlib import Path
+
+import click
+
+from . import catalog, config, jobs, pwa, sync
+from .store import Store, StoreError, now_iso
+
+log = logging.getLogger("feed_me")
+LEVELS = ["debug", "info", "warning", "error", "critical"]
+
+
+def setup_logging(level: str, sink: str) -> None:
+    root = logging.getLogger()
+    for h in list(root.handlers):
+        root.removeHandler(h)
+    if sink in ("stderr", "-"):
+        handler = logging.StreamHandler(sys.stderr)
+    elif sink == "stdout":
+        handler = logging.StreamHandler(sys.stdout)
+    elif sink == "syslog":
+        handler = logging.handlers.SysLogHandler(address="/dev/log")
+    else:
+        Path(sink).expanduser().parent.mkdir(parents=True, exist_ok=True)
+        handler = logging.FileHandler(Path(sink).expanduser())
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)-5s %(name)s: %(message)s", "%H:%M:%S"))
+    root.addHandler(handler)
+    root.setLevel(getattr(logging, level.upper()))
+    # werkzeug's own per-request lines duplicate ours
+    logging.getLogger("werkzeug").setLevel(logging.WARNING)
+
+
+class Ctx:
+    def __init__(self, cfg, level, sink):
+        self.cfg, self.level, self.sink = cfg, level, sink
+        self._store = None
+
+    @property
+    def store(self) -> Store:
+        if self._store is None:
+            self._store = Store(self.cfg.db_path)
+        return self._store
+
+
+@click.group(context_settings={"help_option_names": ["-h", "--help"]})
+@click.option("-c", "--config", "cfgfile", type=click.Path(dir_okay=False), default=None,
+              help="Config file (default: config.toml in the XDG config dir).")
+@click.option("-l", "--log-level", type=click.Choice(LEVELS, case_sensitive=False), default="info",
+              show_default=True, help="Python logging level.")
+@click.option("-L", "--log-sink", default="stderr", show_default=True,
+              help="Where logs go: stderr, stdout, syslog, or a file path.")
+@click.pass_context
+def main(ctx, cfgfile, log_level, log_sink):
+    """feed-me: recipes, shopping lists and meal prep, with an optional sharing backend."""
+    try:
+        cfg = config.load(cfgfile)
+    except (FileNotFoundError, ValueError) as exc:
+        raise click.ClickException(str(exc))
+    setup_logging(log_level, log_sink)
+    ctx.obj = Ctx(cfg, log_level, log_sink)
+
+
+# -- serve ---------------------------------------------------------------------------
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def _read_pid(path: Path) -> int | None:
+    try:
+        return int(path.read_text().strip())
+    except (OSError, ValueError):
+        return None
+
+
+def _daemonize(cfg) -> None:
+    """Classic double fork; the caller's process becomes the daemon."""
+    if os.fork() > 0:
+        os._exit(0)
+    os.setsid()
+    if os.fork() > 0:
+        os._exit(0)
+    os.chdir("/")
+    devnull = os.open(os.devnull, os.O_RDWR)
+    for fd in (0, 1, 2):
+        os.dup2(devnull, fd)
+
+
+@main.command()
+@click.option("-d", "--detach", is_flag=True, help="Run as a background daemon.")
+@click.option("-k", "--kill", is_flag=True, help="Stop a running daemon and exit.")
+@click.option("--host", default=None, help="Bind address (default from config).")
+@click.option("--port", type=int, default=None, help="Port (default from config).")
+@click.pass_obj
+def serve(obj, detach, kill, host, port):
+    """Serve the PWA and its API."""
+    cfg = obj.cfg
+    pidfile = cfg.pid_path
+    pid = _read_pid(pidfile)
+    if kill:
+        if pid is None or not _pid_alive(pid):
+            pidfile.unlink(missing_ok=True)
+            raise click.ClickException("no running feed-me server found")
+        os.kill(pid, signal.SIGTERM)
+        for _ in range(100):
+            if not _pid_alive(pid):
+                break
+            time.sleep(0.1)
+        else:
+            raise click.ClickException(f"pid {pid} did not exit after SIGTERM")
+        pidfile.unlink(missing_ok=True)
+        click.echo(f"stopped feed-me server (pid {pid})")
+        return
+    if pid is not None and _pid_alive(pid):
+        raise click.ClickException(f"already running as pid {pid} (use -k to stop it)")
+    host, port = host or cfg.host, port or cfg.port
+    scheme = "https" if cfg.tls_cert else "http"
+    # fail early, in the foreground, if the port is unusable
+    with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET) as s:
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            s.bind((host, port))
+        except OSError as exc:
+            raise click.ClickException(f"cannot bind {host}:{port}: {exc}")
+    cfg.state_dir.mkdir(parents=True, exist_ok=True)
+    if detach:
+        sink = obj.sink
+        if sink in ("stderr", "stdout", "-"):
+            sink = str(cfg.log_path)
+        click.echo(f"feed-me serving at {scheme}://{host}:{port}/  (log: {sink})")
+        sys.stdout.flush()
+        _daemonize(cfg)
+        setup_logging(obj.level, sink)
+    from werkzeug.serving import make_server
+
+    from .api import create_app
+
+    app = create_app(cfg, obj.store)
+    ssl_ctx = (cfg.tls_cert, cfg.tls_key) if cfg.tls_cert and cfg.tls_key else None
+    server = make_server(host, port, app, threaded=True, ssl_context=ssl_ctx)
+    pidfile.write_text(str(os.getpid()))
+    worker = jobs.Worker(obj.store, cfg)
+    worker.start()
+    info = app.pwa.info()
+    log.info("serving PWA v%s build %s (%s) at %s://%s:%d/  db=%s", info["version"], info["build"], info["built"],
+             scheme, host, port, cfg.db_path)
+    log.info("queue auto-processing: %s", "on" if jobs.auto_enabled(obj.store, cfg.queue_auto) else "off")
+
+    def stop(signum, _frame):
+        log.info("signal %d: shutting down", signum)
+        import threading
+
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    try:
+        server.serve_forever()
+    finally:
+        worker.stop()
+        pidfile.unlink(missing_ok=True)
+        log.info("server stopped")
+
+
+# -- queue -------------------------------------------------------------------------------
+@main.group()
+def queue():
+    """Manage the recipe-import conversion queue."""
+
+
+@queue.command("show")
+@click.option("-a", "--all", "show_all", is_flag=True, help="Include finished items.")
+@click.option("-u", "--user", default=None)
+@click.pass_obj
+def queue_show(obj, show_all, user):
+    """List queued requests."""
+    auto = jobs.auto_enabled(obj.store, obj.cfg.queue_auto)
+    click.echo(f"auto-processing: {'on' if auto else 'off'}")
+    items = obj.store.queue_items(user=user)
+    if not show_all:
+        items = [i for i in items if i["status"] in ("pending", "running", "failed")]
+    if not items:
+        click.echo("(queue is empty)")
+    for i in reversed(items):
+        what = i["payload"].get("url") or i["payload"].get("sha") or (i["payload"].get("text") or "")[:70]
+        line = f"#{i['id']:<4} {i['status']:<8} {i['kind']:<6} {i['user']:<10} {i['created'][:19]}  {what}"
+        if i["error"]:
+            line += f"\n      error: {i['error']}"
+        if i["result"]:
+            line += f"\n      -> {i['result'].get('name')} ({i['result'].get('via')})"
+            if i["result"].get("summary"):
+                line += f"\n      {i['result']['summary'][:300]}"
+        click.echo(line)
+
+
+@queue.command("run")
+@click.option("-n", "--count", type=int, default=None, help="Process at most this many items.")
+@click.pass_obj
+def queue_run(obj, count):
+    """Process pending items now, until the queue is drained."""
+    done = jobs.run_pending(obj.store, obj.cfg.llm_model, limit=count, cfg=obj.cfg)
+    ok = sum(1 for d in done if d["status"] == "done")
+    click.echo(f"processed {len(done)} item(s): {ok} ok, {len(done) - ok} failed")
+
+
+@queue.command("start")
+@click.pass_obj
+def queue_start(obj):
+    """Turn on automatic processing in a running server."""
+    obj.store.set_setting("queue_auto", True)
+    click.echo("auto-processing on")
+
+
+@queue.command("stop")
+@click.pass_obj
+def queue_stop(obj):
+    """Turn off automatic processing in a running server."""
+    obj.store.set_setting("queue_auto", False)
+    click.echo("auto-processing off")
+
+
+@queue.command("add")
+@click.argument("user")
+@click.argument("kind", type=click.Choice(["url", "text", "directive"]))
+@click.argument("value")
+@click.pass_obj
+def queue_add(obj, user, kind, value):
+    """Push a request on behalf of USER (mostly for testing)."""
+    if not obj.store.user_exists(user):
+        raise click.ClickException(f"no such user: {user}")
+    qid = obj.store.enqueue(user, kind, {"text" if kind == "directive" else kind: value})
+    log.info("queue push #%d %s from %s", qid, kind, user)
+    click.echo(f"queued #{qid}")
+
+
+@queue.command("retry")
+@click.argument("qid", type=int, required=False)
+@click.pass_obj
+def queue_retry(obj, qid):
+    """Put failed (or stuck running) items back to pending."""
+    click.echo(f"{obj.store.retry(qid)} item(s) requeued")
+
+
+@queue.command("clear")
+@click.pass_obj
+def queue_clear(obj):
+    """Delete finished and failed items."""
+    click.echo(f"{obj.store.clear_queue()} item(s) removed")
+
+
+# -- users ---------------------------------------------------------------------------------
+@main.group()
+def user():
+    """Manage users and their devices."""
+
+
+@user.command("add")
+@click.argument("name")
+@click.option("--admin", is_flag=True)
+@click.pass_obj
+def user_add(obj, name, admin):
+    """Create a user and print an invite code for their first device."""
+    try:
+        obj.store.add_user(name.lower(), admin)
+        code = obj.store.make_invite(name.lower(), obj.cfg.invite_ttl_hours)
+    except StoreError as exc:
+        raise click.ClickException(str(exc))
+    click.echo(f"created {name.lower()}\ninvite code: {code}")
+
+
+@user.command("invite")
+@click.argument("name")
+@click.pass_obj
+def user_invite(obj, name):
+    """Print a fresh invite code (eg for an additional device)."""
+    try:
+        click.echo(f"invite code: {obj.store.make_invite(name.lower(), obj.cfg.invite_ttl_hours)}")
+    except StoreError as exc:
+        raise click.ClickException(str(exc))
+
+
+@user.command("list")
+@click.pass_obj
+def user_list(obj):
+    """List users with entity counts."""
+    for u in obj.store.users():
+        n = sum(obj.store.counts(u["name"]).values())
+        click.echo(f"{u['name']:<20} {n:>5} entities  {len(obj.store.devices(u['name']))} device(s)")
+
+
+@user.command("devices")
+@click.argument("name", required=False)
+@click.pass_obj
+def user_devices(obj, name):
+    """List devices."""
+    for d in obj.store.devices(name):
+        flag = " REVOKED" if d["revoked"] else ""
+        click.echo(f"#{d['id']:<4} {d['user']:<14} {d['label'] or '-':<24} last seen {d['last_seen']}{flag}")
+
+
+@user.command("revoke")
+@click.argument("device_id", type=int)
+@click.pass_obj
+def user_revoke(obj, device_id):
+    """Revoke a device token."""
+    if not obj.store.revoke_device(device_id):
+        raise click.ClickException("no such device")
+    click.echo("revoked")
+
+
+@user.command("rm")
+@click.argument("name")
+@click.confirmation_option(prompt="Remove the user and their devices, grants and queue items (entities stay)?")
+@click.pass_obj
+def user_rm(obj, name):
+    """Remove a user account."""
+    obj.store.remove_user(name.lower())
+    click.echo("removed")
+
+
+# -- export / import -------------------------------------------------------------------------
+@main.command("export")
+@click.argument("name")
+@click.option("-o", "--output", type=click.Path(dir_okay=False), default="-", help="Output file (default stdout).")
+@click.option("-t", "--type", "types", multiple=True, help="Only these entity types (repeatable).")
+@click.option("--deleted", is_flag=True, help="Include deleted entities.")
+@click.pass_obj
+def export_(obj, name, output, types, deleted):
+    """Dump (a portion of) a user's entities to JSON."""
+    if not obj.store.user_exists(name):
+        raise click.ClickException(f"no such user: {name}")
+    ents = [sync._public(e) for e in obj.store.entities_of(name, types or None) if deleted or not e.get("deleted")]
+    doc = json.dumps({"user": name, "exported": now_iso(), "entities": ents}, indent=1)
+    if output == "-":
+        click.echo(doc)
+    else:
+        Path(output).write_text(doc)
+        click.echo(f"wrote {len(ents)} entities to {output}", err=True)
+
+
+@main.command("import")
+@click.argument("name")
+@click.argument("file", type=click.Path(exists=True, dir_okay=False))
+@click.pass_obj
+def import_(obj, name, file):
+    """Load entities from JSON (an export, or a list of entities) into a user's data.
+
+    Entities without an id get one.  Existing ids owned by the user are updated.
+    """
+    if not obj.store.user_exists(name):
+        raise click.ClickException(f"no such user: {name}")
+    doc = json.loads(Path(file).read_text())
+    ents = doc["entities"] if isinstance(doc, dict) else doc
+    ok, bad = 0, 0
+    for e in ents:
+        e.setdefault("id", str(uuid.uuid4()))
+        e.setdefault("updated", now_iso())
+        have = obj.store.get_entity(e["id"])
+        try:
+            sync.push_entity(obj.store, name, dict(e, base=have["rev"] if have else 0))
+            ok += 1
+        except sync.Rejected as exc:
+            bad += 1
+            click.echo(f"skipped {e.get('id')}: {exc}", err=True)
+    click.echo(f"imported {ok} entities, skipped {bad}")
+
+
+# -- misc -----------------------------------------------------------------------------------------
+@main.group("catalog")
+def catalog_():
+    """Inspect the built-in recipe catalog."""
+
+
+@catalog_.command("check")
+def catalog_check():
+    """Validate the catalog and print its contents."""
+    try:
+        cat = catalog.load()
+    except (ValueError, KeyError, OSError) as exc:
+        raise click.ClickException(f"catalog is invalid: {exc}")
+    idx = catalog.index(cat)
+    click.echo(f"catalog revision {idx['revision']}: " + ", ".join(f"{n} {k}s" for k, n in idx["counts"].items()))
+
+
+@catalog_.command("list")
+def catalog_list():
+    """List catalog recipes."""
+    for r in catalog.index(catalog.load())["items"]:
+        if r["type"] == "recipe":
+            click.echo(f"{r['id']:<44} {r['diet']:<12} {','.join(r['ethnicity'] or []):<22} {r['course']}")
+
+
+@main.command("config")
+@click.pass_obj
+def show_config(obj):
+    """Show the effective configuration."""
+    c = obj.cfg
+    click.echo(f"config file : {c.source or '(none; defaults)'}")
+    click.echo(f"listen      : {c.host}:{c.port}  tls={'yes' if c.tls_cert else 'no'}")
+    click.echo(f"database    : {c.db_path}")
+    click.echo(f"pid / log   : {c.pid_path}  {c.log_path}")
+    click.echo(f"PWA dir     : {c.pwa_dir or pwa.PACKAGED}")
+    click.echo(f"registration: {c.registration}")
+    click.echo(f"llm model   : {c.llm_model or '(llm default)'}")

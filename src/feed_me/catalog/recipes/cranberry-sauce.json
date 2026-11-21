@@ -1,0 +1,23 @@
+{
+"name": "Fresh cranberry sauce",
+"description": "Bright, tart sauce that needs only one pot and keeps for days.",
+"ethnicity": ["american"],
+"course": "side",
+"style": ["holiday", "make-ahead", "vegan"],
+"portions": 6,
+"difficulty": 1,
+"equipment": ["saucepan", "grater"],
+"ingredients": [
+  ["cranberries", 1, "bag"],
+  ["sugar", 0.75, "cup"],
+  ["water", 0.5, "cup"],
+  ["lemon", 1, "each", "zest only"],
+  ["cinnamon", 0.25, "tsp"]
+],
+"steps": [
+  ["Combine cranberries, sugar, water, lemon zest and cinnamon in a saucepan and bring to a boil.", 3, 5],
+  ["Simmer 10-12 minutes until the berries pop and the sauce thickens.", 1, 12],
+  ["Cool, then chill; it thickens further as it sets.", 0, 120, {"ahead": 72}]
+],
+"art": {"vessel": "dip", "items": ["cat:ingredient:cranberries"], "fill": "#b0243a", "steam": false}
+}

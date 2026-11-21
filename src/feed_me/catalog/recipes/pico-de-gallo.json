@@ -1,0 +1,22 @@
+{
+"name": "Pico de gallo",
+"description": "Fresh tomato salsa.",
+"ethnicity": ["mexican"],
+"course": "snack",
+"style": ["dip", "quick", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["chef-knife", "mixing-bowl"],
+"ingredients": [
+  ["tomato", 4, "each", "diced"],
+  ["red-onion", 0.5, "each", "minced"],
+  ["jalapeno", 1, "each", "minced"],
+  ["cilantro", 0.25, "cup", "chopped"],
+  ["lime", 1, "each", "juiced"],
+  ["salt", 0.5, "tsp"]
+],
+"steps": [
+  ["Combine everything and let it sit 15 minutes before serving.", 10, 15, {"ahead": 6}]
+],
+"art": {"vessel": "dip", "items": ["cat:ingredient:tomato", "cat:ingredient:red-onion", "cat:ingredient:jalapeno"], "fill": "#d9452f", "steam": false}
+}

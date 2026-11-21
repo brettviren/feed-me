@@ -1,0 +1,26 @@
+{
+"name": "Garlic mashed potatoes",
+"description": "Creamy mash with warm garlic butter and a touch of nutmeg.",
+"ethnicity": ["american"],
+"course": "side",
+"style": ["holiday", "comfort", "vegetarian"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["dutch-oven", "potato-masher", "colander", "saucepan"],
+"ingredients": [
+  ["potato", 4, "each", "peeled, cut in chunks"],
+  ["butter", 4, "tbsp"],
+  ["milk", 0.5, "cup"],
+  ["garlic", 3, "clove"],
+  ["salt", 1, "tsp"],
+  ["pepper", 0.25, "tsp"],
+  ["nutmeg", 1, "pinch"]
+],
+"steps": [
+  ["Peel and cut the potatoes into even chunks.", 8, 0],
+  ["Cover with cold salted water, bring to a boil, and simmer 20 minutes until tender.", 3, 22],
+  ["Meanwhile warm the milk, butter and smashed garlic together.", 2, 5, {"after": [1]}],
+  ["Drain the potatoes, mash, and beat in the warm garlic milk, pepper and nutmeg.", 5, 0, {"after": [2, 3]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:potato", "cat:ingredient:butter", "cat:ingredient:garlic"], "fill": "#f4e8c0", "steam": true}
+}

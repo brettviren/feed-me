@@ -1,0 +1,34 @@
+{
+"name": "Wild-rice stuffed acorn squash",
+"description": "Roasted squash halves filled with wild rice, pecans and sage; a plant-forward holiday centerpiece.",
+"ethnicity": ["american"],
+"course": "main",
+"style": ["holiday", "vegan", "centerpiece"],
+"portions": 4,
+"difficulty": 3,
+"equipment": ["oven", "sheet-pan", "saucepan", "skillet", "chef-knife"],
+"ingredients": [
+  ["acorn-squash", 2, "each", "halved and seeded"],
+  ["olive-oil", 3, "tbsp"],
+  ["salt", 1.5, "tsp"],
+  ["pepper", 0.5, "tsp"],
+  ["rice-wild", 1, "cup"],
+  ["vegetable-stock", 2, "cup"],
+  ["onion", 1, "each", "diced"],
+  ["garlic", 2, "clove", "minced"],
+  ["sage", 1, "tsp"],
+  ["thyme", 0.5, "tsp"],
+  ["pecans", 0.5, "cup", "chopped"],
+  ["raisins", 0.25, "cup"],
+  ["maple-syrup", 1, "tbsp"]
+],
+"steps": [
+  ["Heat the oven to 200 C / 400 F.", 1, 15, {"eq": ["oven"]}],
+  ["Halve the squash and scoop out the seeds.", 8, 0, {"after": []}],
+  ["Rub with oil, salt and pepper and roast cut-side down for 40 minutes.", 3, 40, {"after": [1, 2], "eq": ["oven"]}],
+  ["Rinse the wild rice and simmer covered in the stock for 40-45 minutes until the grains split.", 3, 45, {"after": []}],
+  ["Saute the onion and garlic in oil for 6 minutes; add the sage, thyme and pecans and toast 2 minutes.", 10, 0, {"after": []}],
+  ["Fold the rice, raisins and onion mixture together, fill the squash, drizzle with maple syrup and roast 15 minutes more.", 5, 15, {"after": [3, 4, 5], "eq": ["oven"]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:acorn-squash", "cat:ingredient:rice-wild", "cat:ingredient:pecans"], "fill": "#d98a3a", "steam": false}
+}

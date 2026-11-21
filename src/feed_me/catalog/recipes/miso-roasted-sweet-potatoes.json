@@ -1,0 +1,27 @@
+{
+"name": "Miso-maple roasted sweet potatoes",
+"description": "Roasted sweet potato halves brushed with a miso-maple-butter glaze; a Japanese-American holiday side.",
+"ethnicity": ["fusion"],
+"course": "side",
+"style": ["holiday", "oven", "vegetarian", "japanese-american"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["oven", "sheet-pan", "whisk"],
+"ingredients": [
+  ["sweet-potato", 4, "each", "halved lengthwise"],
+  ["olive-oil", 1, "tbsp"],
+  ["miso", 2, "tbsp"],
+  ["maple-syrup", 1, "tbsp"],
+  ["butter", 2, "tbsp", "melted"],
+  ["sesame-seeds", 1, "tbsp"],
+  ["scallion", 2, "each", "sliced"]
+],
+"steps": [
+  ["Heat the oven to 200 C / 400 F.", 1, 15, {"eq": ["oven"]}],
+  ["Halve the sweet potatoes, rub with oil, and roast cut-side down for 30 minutes.", 4, 30, {"after": [1], "eq": ["oven"]}],
+  ["Whisk the miso, maple syrup and butter.", 2, 0, {"after": []}],
+  ["Flip the potatoes, brush with the glaze and roast 12 more minutes.", 3, 12, {"after": [2, 3], "eq": ["oven"]}],
+  ["Sprinkle with sesame seeds and scallion.", 2, 0]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:sweet-potato", "cat:ingredient:miso", "cat:ingredient:scallion"], "fill": "#d98a3a", "steam": false}
+}

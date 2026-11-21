@@ -1,0 +1,100 @@
+# Design notes
+
+Decisions made while building the first vertical slice, and what is left.
+
+## Decisions
+
+* **PWA**: vanilla ES modules, no build step, data in IndexedDB. `feed-me serve` renders
+  `sw.js` from a template containing a hash of every PWA file, so editing any file yields a new
+  worker. The page shows version and build time, checks for updates on load/focus and on
+  demand, and applies a waiting worker only when asked (or when auto-apply is on).
+  The IndexedDB schema is disposable for now: bump `SCHEMA` in `js/db.js` and the stores are
+  recreated (the UI says so). Schema evolution comes later.
+* **Entities** are JSON with `id` (UUID), `type`, `owner`, `rev` (server-incremented),
+  `updated`, `tags`, plus type-specific fields. Types: equipment, ingredient, recipe, meal,
+  batch (the "week" set; a *batch* of food prepared ahead), shopping_list, prep_timeline,
+  constraint, tag (tags can carry tags), note, rating (per user, with provenance), instance
+  (a *run*: shopping, prep, cooking, meal; holds checkbox state and actual times), inventory
+  (equipment owned, ingredients on hand, barcodes), settings.
+* **Class vs instance**: a shopping list / prep timeline is the template; checking items makes
+  an `instance` that records times. Actual step durations feed the next timeline.
+* **Sync**: `POST /api/sync` pushes dirty entities with their base rev and pulls everything newer.
+  Conflicts: last-writer-wins per entity on the client `updated` stamp, except shopping lists
+  and instances which merge per item/check so two shoppers can tick one list. Every revision is
+  kept server side.
+* **Auth**: per-device bearer tokens (stored hashed) obtained by claiming a one-time invite code.
+  Registration can be left open in config.
+* **Sharing**: grants of `read`/`write`/`none` from owner to user (or everyone) on a selector:
+  everything, a type, a tag (transitively through tags of tags), or one entity (which carries its
+  members and ingredient/equipment dependencies). The most specific selector wins, so "share
+  everything except this" works. Ratings and notes do not inherit from what they describe.
+  Edits to shared items create notices for the owner and everyone else with access.
+* **Catalog**: 47 recipes, 108 ingredients with nutrition per 100 g, 24 pieces of equipment, six
+  meals/batches, across Japanese, American, Mediterranean, Greek, Indian, Mexican and fusion,
+  vegan through beef. Served from `/api/catalog`; the PWA copies the chosen subset locally.
+  Editing a catalog recipe forks it; unchecking a cuisine/diet asks whether to keep recipes you
+  prepared, rated or built meals from.
+* **Timelines**: backward list scheduling from the ready time (or forward from a start),
+  honouring dependencies, the number of cooks and single-use equipment (one oven, one air
+  fryer…). Steps flagged make-ahead move to the evening before when that is in the future.
+* **Constraint finder**: hard clauses over recipe metrics, then a seeded randomised search over
+  slot assignments that favours ratings, ease, ingredients on hand, novelty, variety of cuisine
+  and shared ingredients.
+
+## Pictures
+
+* Every ingredient, equipment item and recipe has an SVG drawing, generated in the browser by
+  `js/art.js` from a tiny `art` spec stored on the entity (`{k: 'ball', c: '#e0402f', …}` for an
+  ingredient, `{vessel, fill, items}` for a recipe). Recipes without a spec (anything you write or an
+  LLM creates) get one worked out from their ingredients and course, so everything has a picture.
+  A meal or batch is drawn from its recipes' drawings (up to nine, main dishes first).
+* Specs may come from other users or an LLM, so `sanitizeSpec` allows only hex colours, short
+  lowercase words and finite numbers before anything reaches the markup.
+* A user photo replaces a drawing via a *cover*: a `note` with `cover: true` and a photo targeting the
+  item. It works for catalog items and shared items too, syncs like any note, and "Use the drawing"
+  removes it. Icons appear wherever an item is listed (cards, pickers, shopping lists, timelines…).
+
+## Directives (natural-language requests)
+
+`queue` kind `directive` runs `agent.process_directive`: the `llm` package's tool loop with
+`Toolbox` (web_search, read_web_page, find_recipes, get_recipe, get_my_kitchen, create_recipe,
+create_meal, create_batch, add_tags, add_note). Safety lives in the tools: writes only to the
+requester's own data, nothing deleted or overwritten, budgets on calls/searches/page reads/created
+items, public-hosts-only fetching with redirect checks, and page text marked untrusted. The result
+(summary plus links to what was created) shows in the PWA's queue list; the items arrive on the
+next sync. Search uses DuckDuckGo's HTML endpoint by default or a SearxNG instance.
+
+## My food, tags, friends
+
+* **My food** is a user-defined tree of `folder` entities (`parent`, `order`, `entries`). An entry is a
+  recipe/meal/batch reference, a saved search (the Recipes search syntax) or a constraint set. Entries
+  live inside their folder and merge per entry on conflict, so two devices can file things at once.
+  A folder lists what it points at in `members`, and a sub-folder counts as contained in its parent,
+  so sharing a folder shares its contents. The ☆ My food button is on recipe and meal pages.
+* **Tags** page: cloud (size = number of things carrying the tag), hierarchy and A–Z views, and a tag page
+  that shows parents, sub-tags, items (including those reached through sub-tags) and tags that often
+  occur alongside, so you can hop from tag to items to tag. Tags on any entity page link there.
+* **Sharing** defaults to the item you came from (built-in recipes offer "make a copy and share it").
+  Friends are remembered in your settings plus anyone you already share with, offered as chips and
+  as completions; several people can be chosen at once.
+
+## LLM backends
+
+`[queue] backend = "claude-code"` shells out to `claude -p` (model from `claude_model`) with built-in
+tools limited to WebSearch (or none, for plain imports), `--strict-mcp-config`, `dontAsk` permissions and an
+allow-list of exactly the feed-me tools, served by `python -m feed_me.mcp_tools` bound to one user and
+one queue item. The server process must run as a user logged in to Claude Code.
+
+## Known gaps / next
+
+* Nutrition values are typical figures typed from memory; treat them as estimates and audit them.
+* Ingredient cost, price capture and an Open Food Facts lookup for scanned barcodes.
+  Barcode scanning uses `BarcodeDetector` (Chromium, not Firefox); elsewhere codes are typed.
+* The LLM paths are tested with a scripted stand-in and a fake tool-calling `llm` model, not a real provider; try them with one. DuckDuckGo's HTML endpoint may rate-limit or change, so a SearxNG instance is more dependable.
+* The fetch guard checks the resolved address before connecting, which does not fully stop DNS rebinding.
+* Directives cannot yet build shopping lists or timelines (that logic lives in the PWA).
+* Sharing changes are applied immediately; routing them through the queue (for moderation or
+  email) is not done. Notices show *that* something changed and which fields, not a diff view.
+* Sharing UI lists grants to you by selector id rather than by name for tag/entity grants.
+* No push notifications, no per-user rate limits beyond invite-code guessing, no TLS helper.
+* More catalog content, recipe photos, and schema evolution for the local database.

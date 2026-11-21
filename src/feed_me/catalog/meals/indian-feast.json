@@ -1,0 +1,3 @@
+{"name": "Indian vegetarian dinner", "description": "Two curries, rice, raita and kheer.",
+ "occasion": "dinner", "meal_type": "dinner", "portions": 4, "ethnicity": ["indian"],
+ "recipes": ["chana-masala", "palak-paneer", "basmati-rice", "raita", "kheer"]}

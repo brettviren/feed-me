@@ -1,0 +1,25 @@
+{
+"name": "Candied sweet potato (daigaku imo)",
+"description": "Crisp wedges of sweet potato glazed in a shiny caramel and sprinkled with sesame.",
+"ethnicity": ["japanese"],
+"course": "dessert",
+"style": ["street-food", "vegan", "air-fryer"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["air-fryer", "skillet", "chef-knife"],
+"ingredients": [
+  ["sweet-potato", 3, "each", "cut in wedges"],
+  ["neutral-oil", 1, "tbsp"],
+  ["sugar", 4, "tbsp"],
+  ["soy-sauce", 1, "tsp"],
+  ["water", 2, "tbsp"],
+  ["sesame-seeds", 1, "tbsp"]
+],
+"steps": [
+  ["Cut the sweet potatoes into rough 3 cm wedges, soak 10 minutes in water, then pat dry.", 8, 10],
+  ["Toss with the oil and air-fry at 180 C / 350 F for 15-18 minutes, shaking once, until tender.", 3, 18, {"eq": ["air-fryer"]}],
+  ["In a skillet boil the sugar, water and soy sauce until syrupy with large bubbles.", 3, 4, {"after": [1]}],
+  ["Toss the hot potatoes in the caramel off the heat, sprinkle with sesame and let cool on parchment.", 4, 5, {"after": [2, 3]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:sweet-potato", "cat:ingredient:sesame-seeds"], "fill": "#c9783a", "steam": false}
+}

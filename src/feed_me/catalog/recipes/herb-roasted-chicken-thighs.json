@@ -1,0 +1,27 @@
+{
+"name": "Lemon-herb roasted chicken thighs",
+"description": "Simple sheet-pan chicken thighs with garlic, lemon and thyme.",
+"ethnicity": ["american"],
+"course": "main",
+"style": ["weeknight", "oven"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["oven", "sheet-pan", "mixing-bowl"],
+"ingredients": [
+  ["chicken-thigh", 800, "g"],
+  ["olive-oil", 2, "tbsp"],
+  ["thyme", 1, "tsp"],
+  ["paprika", 1, "tsp"],
+  ["garlic", 3, "clove", "minced"],
+  ["lemon", 1, "each", "zest and juice"],
+  ["salt", 1, "tsp"],
+  ["pepper", 0.5, "tsp"]
+],
+"steps": [
+  ["Toss the chicken with oil, thyme, paprika, garlic, lemon zest and juice, salt and pepper. Marinate 30 minutes or overnight.", 5, 30, {"ahead": 24}],
+  ["Heat the oven to 220 C / 425 F.", 1, 15, {"after": [], "eq": ["oven"]}],
+  ["Roast on a sheet pan for 22-25 minutes until 74 C / 165 F inside.", 2, 25, {"after": [1, 2], "eq": ["oven"]}],
+  ["Rest 5 minutes before serving.", 0, 5]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:chicken-thigh", "cat:ingredient:lemon", "cat:ingredient:garlic"], "fill": "#d9a060", "steam": false}
+}

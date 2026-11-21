@@ -1,0 +1,30 @@
+{
+"name": "Oyakodon (chicken and egg rice bowl)",
+"description": "Tender chicken and softly set egg simmered in sweet-savory broth over rice.",
+"ethnicity": ["japanese"],
+"course": "main",
+"style": ["home", "comfort", "quick"],
+"portions": 2,
+"difficulty": 2,
+"equipment": ["skillet", "rice-cooker", "chef-knife"],
+"ingredients": [
+  ["rice-short", 1, "cup"],
+  ["chicken-thigh", 250, "g", "bite-size pieces"],
+  ["onion", 0.5, "each", "thinly sliced"],
+  ["eggs", 3, "each", "lightly beaten"],
+  ["water", 150, "ml"],
+  ["soy-sauce", 2, "tbsp"],
+  ["mirin", 2, "tbsp"],
+  ["sake", 1, "tbsp"],
+  ["sugar", 2, "tsp"],
+  ["scallion", 1, "each"]
+],
+"steps": [
+  ["Rinse the rice and cook it (rice cooker or pot).", 5, 30],
+  ["Slice the onion and cut the chicken into bite-size pieces. Beat the eggs lightly.", 8, 0, {"after": []}],
+  ["Simmer water, soy sauce, mirin, sake and sugar in a skillet. Add the onion for 3 minutes, then the chicken for 5 minutes until cooked through.", 3, 8, {"after": [2]}],
+  ["Pour in the egg in two additions, cover, and cook about 1 minute until just set.", 3, 2],
+  ["Slide over bowls of hot rice and top with scallion.", 2, 0, {"after": [1, 4]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:rice-short", "cat:ingredient:chicken-thigh", "cat:ingredient:eggs"], "fill": "#f0c850", "steam": true}
+}

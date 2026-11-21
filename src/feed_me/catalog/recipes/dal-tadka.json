@@ -1,0 +1,32 @@
+{
+"name": "Dal tadka",
+"description": "Red lentils cooked soft and finished with a sizzling spiced oil (tadka).",
+"ethnicity": ["indian"],
+"course": "main",
+"style": ["home", "vegan", "comfort"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["dutch-oven", "skillet", "chef-knife"],
+"ingredients": [
+  ["lentils-red", 1.5, "cup", "rinsed"],
+  ["water", 4, "cup"],
+  ["turmeric", 0.5, "tsp"],
+  ["salt", 1, "tsp"],
+  ["neutral-oil", 2, "tbsp"],
+  ["mustard-seeds", 1, "tsp"],
+  ["cumin", 1, "tsp"],
+  ["garlic", 4, "clove", "sliced"],
+  ["onion", 1, "each", "diced"],
+  ["tomato", 1, "each", "diced"],
+  ["cayenne", 0.25, "tsp"],
+  ["cilantro", 0.25, "cup"],
+  ["lemon", 0.5, "each", "juiced"]
+],
+"steps": [
+  ["Simmer the lentils with the water, turmeric and salt for 20-25 minutes until soft.", 3, 25],
+  ["Meanwhile dice the onion and tomato and slice the garlic.", 8, 0, {"after": []}],
+  ["Heat the oil, pop the mustard seeds, add cumin, garlic and onion and cook until golden; add tomato and cayenne for 3 minutes.", 4, 9, {"after": [2]}],
+  ["Stir the tadka into the dal, finish with lemon juice and cilantro.", 2, 0, {"after": [1, 3]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:lentils-red", "cat:ingredient:tomato", "cat:ingredient:cilantro"], "fill": "#e8b030", "steam": true}
+}

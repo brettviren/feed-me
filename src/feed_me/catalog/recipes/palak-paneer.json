@@ -1,0 +1,33 @@
+{
+"name": "Palak paneer",
+"description": "Cubes of paneer in a creamy, spiced spinach puree.",
+"ethnicity": ["indian"],
+"course": "main",
+"style": ["home", "vegetarian"],
+"portions": 4,
+"difficulty": 3,
+"equipment": ["skillet", "blender", "dutch-oven", "colander"],
+"ingredients": [
+  ["spinach", 500, "g"],
+  ["paneer", 250, "g", "cubed"],
+  ["onion", 1, "each", "chopped"],
+  ["garlic", 4, "clove"],
+  ["ginger", 1, "tbsp", "grated"],
+  ["tomato", 1, "each", "chopped"],
+  ["jalapeno", 1, "each"],
+  ["cumin", 1, "tsp"],
+  ["coriander", 1, "tsp"],
+  ["garam-masala", 1, "tsp"],
+  ["turmeric", 0.5, "tsp"],
+  ["cream", 0.25, "cup"],
+  ["neutral-oil", 3, "tbsp"],
+  ["salt", 1, "tsp"]
+],
+"steps": [
+  ["Blanch the spinach for 1 minute, plunge into cold water, then blend with the jalapeno until smooth.", 8, 0],
+  ["Pan-fry the paneer cubes in 1 tbsp oil until golden on all sides; set aside.", 8, 0, {"after": []}],
+  ["Cook the onion in the remaining oil for 8 minutes; add garlic, ginger, spices and tomato and cook 6 minutes.", 4, 14, {"after": []}],
+  ["Add the spinach puree and salt and simmer 8 minutes. Stir in the cream and paneer and warm through.", 3, 10, {"after": [1, 2, 3]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:spinach", "cat:ingredient:paneer"], "fill": "#4a8a3a", "steam": true}
+}

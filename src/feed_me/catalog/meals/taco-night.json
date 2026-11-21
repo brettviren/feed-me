@@ -1,0 +1,3 @@
+{"name": "Taco night", "description": "Vegetarian tacos with guacamole, salsa, rice and a sweet finish.",
+ "occasion": "dinner", "meal_type": "dinner", "portions": 4, "ethnicity": ["mexican"],
+ "recipes": ["pico-de-gallo", "guacamole", "black-bean-sweet-potato-tacos", "arroz-rojo", "arroz-con-leche"]}

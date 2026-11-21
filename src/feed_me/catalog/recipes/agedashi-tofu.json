@@ -1,0 +1,29 @@
+{
+"name": "Agedashi tofu",
+"description": "Crisp-coated tofu in a warm kombu-soy broth. Shallow-fried here; an air fryer gives a lighter version.",
+"ethnicity": ["japanese"],
+"course": "appetizer",
+"style": ["restaurant", "vegan"],
+"portions": 2,
+"difficulty": 2,
+"equipment": ["skillet", "saucepan", "cutting-board", "chef-knife", "grater"],
+"ingredients": [
+  ["tofu-firm", 1, "block"],
+  ["cornstarch", 4, "tbsp"],
+  ["neutral-oil", 3, "tbsp", "for shallow frying (most is left in the pan)"],
+  ["water", 200, "ml"],
+  ["kombu", 5, "g"],
+  ["soy-sauce", 2, "tbsp"],
+  ["mirin", 2, "tbsp"],
+  ["ginger", 1, "tbsp", "finely grated"],
+  ["scallion", 2, "each", "sliced"]
+],
+"steps": [
+  ["Wrap the tofu in kitchen towels, set a plate on top, and let it drain for 15 minutes.", 2, 15],
+  ["Simmer the water with kombu for 5 minutes, remove the kombu, then add soy sauce and mirin. Keep warm.", 5, 0, {"after": []}],
+  ["Cut the tofu into 8 cubes and dredge in cornstarch.", 5, 0, {"after": [1]}],
+  ["Shallow-fry in hot oil, turning, until golden and crisp on all sides, about 8 minutes. Drain on a rack.", 8, 0, {"after": [3]}],
+  ["Put tofu in bowls, pour the hot broth around it, and top with grated ginger and scallion. Serve immediately.", 3, 0, {"after": [2, 4]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:tofu-firm", "cat:ingredient:scallion", "cat:ingredient:ginger"], "fill": "#d9a05a", "steam": true}
+}

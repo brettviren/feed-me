@@ -1,0 +1,21 @@
+{
+"name": "Basmati rice",
+"description": "Fluffy separate grains.",
+"ethnicity": ["indian"],
+"course": "side",
+"style": ["staple", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["saucepan"],
+"ingredients": [
+  ["rice-basmati", 1.5, "cup"],
+  ["water", 2.25, "cup"],
+  ["salt", 0.5, "tsp"]
+],
+"steps": [
+  ["Rinse the rice until the water runs clear and soak for 20 minutes; drain.", 3, 20],
+  ["Bring rice, water and salt to a boil, cover, and cook on lowest heat for 12 minutes.", 2, 12],
+  ["Rest covered for 5 minutes, then fluff.", 1, 5]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:rice-basmati"], "fill": "#f8f3e0", "steam": true}
+}

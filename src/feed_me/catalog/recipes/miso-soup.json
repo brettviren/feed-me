@@ -1,0 +1,26 @@
+{
+"name": "Miso soup with tofu and wakame",
+"description": "The everyday Japanese soup, made with a vegan kombu dashi so it works for everyone.",
+"ethnicity": ["japanese"],
+"course": "soup",
+"style": ["home", "quick", "vegan"],
+"portions": 2,
+"difficulty": 1,
+"equipment": ["saucepan", "cutting-board", "chef-knife", "whisk"],
+"ingredients": [
+  ["kombu", 10, "g"],
+  ["water", 600, "ml"],
+  ["tofu-firm", 0.5, "block", "cubed"],
+  ["wakame", 1, "tbsp", "dried"],
+  ["scallion", 1, "each", "thinly sliced"],
+  ["miso", 2, "tbsp"]
+],
+"steps": [
+  ["Soak the kombu in the water in a saucepan; longer soaking gives more umami.", 2, 30, {"ahead": 12}],
+  ["Heat over medium until tiny bubbles form at the edge (about 8 minutes), then remove and discard the kombu. Do not let it boil.", 2, 8],
+  ["Meanwhile rehydrate the wakame in a bowl of cold water for 5 minutes and drain. Cube the tofu and slice the scallion.", 6, 0, {"after": [1]}],
+  ["Lower the heat and add the tofu and wakame; warm for 2 minutes.", 2, 0, {"after": [2, 3]}],
+  ["Ladle some hot broth into a small bowl, whisk in the miso until smooth, and stir it back into the pot. Do not boil. Serve topped with scallion.", 3, 0]
+],
+"art": {"vessel": "soup", "items": ["cat:ingredient:tofu-firm", "cat:ingredient:scallion", "cat:ingredient:wakame"], "fill": "#d9a15a", "steam": true}
+}

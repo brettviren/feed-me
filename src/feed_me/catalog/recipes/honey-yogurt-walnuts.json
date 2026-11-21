@@ -1,0 +1,20 @@
+{
+"name": "Honey yogurt with walnuts",
+"description": "Five-minute Greek dessert.",
+"ethnicity": ["greek"],
+"course": "dessert",
+"style": ["quick", "vegetarian"],
+"portions": 2,
+"difficulty": 1,
+"equipment": [],
+"ingredients": [
+  ["yogurt", 1, "cup"],
+  ["honey", 2, "tbsp"],
+  ["walnuts", 0.25, "cup", "chopped"],
+  ["cinnamon", 1, "pinch"]
+],
+"steps": [
+  ["Spoon the yogurt into bowls, drizzle with honey and top with walnuts and cinnamon.", 3, 0]
+],
+"art": {"vessel": "cup", "items": ["cat:ingredient:yogurt", "cat:ingredient:honey", "cat:ingredient:walnuts"], "fill": "#f6f1e4", "steam": false}
+}

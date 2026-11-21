@@ -1,0 +1,26 @@
+{
+"name": "Classic hummus",
+"description": "Silky chickpea and tahini dip.",
+"ethnicity": ["mediterranean"],
+"course": "snack",
+"style": ["dip", "make-ahead", "vegan"],
+"portions": 6,
+"difficulty": 1,
+"equipment": ["food-processor"],
+"ingredients": [
+  ["chickpeas", 1, "can"],
+  ["tahini", 0.25, "cup"],
+  ["lemon", 1.5, "each", "juiced"],
+  ["garlic", 1, "clove"],
+  ["olive-oil", 3, "tbsp"],
+  ["cumin", 0.5, "tsp"],
+  ["salt", 0.75, "tsp"],
+  ["water", 3, "tbsp", "ice cold"]
+],
+"steps": [
+  ["Blend tahini and lemon juice in the food processor for 1 minute; add garlic, oil, cumin and salt and blend again.", 3, 0],
+  ["Add chickpeas and process 3 minutes, adding the cold water until very smooth.", 4, 0],
+  ["Spoon into a bowl, swirl and drizzle with olive oil.", 2, 0, {"ahead": 72}]
+],
+"art": {"vessel": "dip", "items": ["cat:ingredient:chickpeas", "cat:ingredient:olive-oil", "cat:ingredient:lemon"], "fill": "#e6c88a", "steam": false}
+}

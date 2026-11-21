@@ -1,0 +1,28 @@
+{
+"name": "Maple-spiced roasted nuts",
+"description": "A big batch of sweet-hot nuts for nibbling before the meal.",
+"ethnicity": ["american"],
+"course": "snack",
+"style": ["holiday", "make-ahead", "vegan"],
+"portions": 8,
+"difficulty": 1,
+"equipment": ["oven", "sheet-pan", "mixing-bowl"],
+"ingredients": [
+  ["pecans", 1, "cup"],
+  ["walnuts", 1, "cup"],
+  ["almonds", 1, "cup"],
+  ["maple-syrup", 2, "tbsp"],
+  ["olive-oil", 1, "tbsp"],
+  ["cinnamon", 1, "tsp"],
+  ["paprika", 1, "tsp"],
+  ["cayenne", 0.25, "tsp"],
+  ["salt", 0.75, "tsp"]
+],
+"steps": [
+  ["Heat the oven to 165 C / 325 F.", 1, 15, {"eq": ["oven"]}],
+  ["Toss the nuts with the syrup, oil, spices and salt.", 4, 0, {"after": []}],
+  ["Roast on a parchment-lined sheet pan for 20 minutes, stirring once.", 2, 20, {"after": [1, 2], "eq": ["oven"]}],
+  ["Cool completely; they crisp as they cool. Store airtight up to a week.", 0, 30, {"ahead": 72}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:pecans", "cat:ingredient:walnuts", "cat:ingredient:almonds"], "fill": "#b88a55", "steam": false}
+}

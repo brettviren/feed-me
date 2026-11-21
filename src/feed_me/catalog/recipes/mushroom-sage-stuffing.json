@@ -1,0 +1,33 @@
+{
+"name": "Mushroom and sage stuffing",
+"description": "Savory bread stuffing with mushrooms, celery and sage, no meat needed.",
+"ethnicity": ["american"],
+"course": "side",
+"style": ["holiday", "make-ahead", "vegetarian"],
+"portions": 6,
+"difficulty": 2,
+"equipment": ["oven", "sheet-pan", "skillet", "baking-dish", "chef-knife"],
+"ingredients": [
+  ["bread", 8, "slice", "cut in 2 cm cubes"],
+  ["butter", 4, "tbsp"],
+  ["onion", 1, "each", "diced"],
+  ["celery", 2, "each", "diced"],
+  ["mushroom", 300, "g", "sliced"],
+  ["garlic", 3, "clove", "minced"],
+  ["sage", 1, "tsp"],
+  ["thyme", 1, "tsp"],
+  ["vegetable-stock", 1, "cup"],
+  ["eggs", 1, "each", "beaten"],
+  ["parsley", 0.25, "cup", "chopped"],
+  ["salt", 1, "tsp"],
+  ["pepper", 0.5, "tsp"]
+],
+"steps": [
+  ["Spread the bread cubes on a sheet pan and dry them in a 150 C / 300 F oven for 20 minutes.", 4, 20, {"ahead": 48, "eq": ["oven"]}],
+  ["Dice the onion and celery, slice the mushrooms and mince the garlic.", 12, 0, {"after": []}],
+  ["Saute the vegetables in the butter until golden, about 10 minutes; add garlic, sage, thyme, salt and pepper.", 10, 0, {"after": [2]}],
+  ["Whisk the stock with the egg, then toss everything with the bread and parsley in a buttered baking dish.", 5, 0, {"after": [1, 3]}],
+  ["Bake covered at 190 C / 375 F for 25 minutes, then uncovered for 15 until golden.", 3, 40, {"eq": ["oven"]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:bread", "cat:ingredient:mushroom", "cat:ingredient:celery"], "fill": "#d9b068", "steam": true}
+}

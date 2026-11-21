@@ -1,0 +1,27 @@
+{
+"name": "Mexican red rice (arroz rojo)",
+"description": "Rice toasted in oil and simmered in a blended tomato-garlic broth.",
+"ethnicity": ["mexican"],
+"course": "side",
+"style": ["staple", "vegan"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["blender", "saucepan"],
+"ingredients": [
+  ["rice-long", 1.5, "cup"],
+  ["neutral-oil", 2, "tbsp"],
+  ["tomato", 2, "each"],
+  ["onion", 0.5, "each"],
+  ["garlic", 2, "clove"],
+  ["vegetable-stock", 2, "cup"],
+  ["salt", 1, "tsp"],
+  ["cumin", 0.5, "tsp"]
+],
+"steps": [
+  ["Blend the tomatoes, onion and garlic with a little stock until smooth.", 4, 0],
+  ["Toast the rinsed, drained rice in the oil until golden, about 5 minutes.", 5, 0, {"after": []}],
+  ["Add the tomato puree and cook 2 minutes, then the stock, salt and cumin. Bring to a boil, cover, and simmer on low for 18 minutes.", 3, 20, {"after": [1, 2]}],
+  ["Rest 5 minutes and fluff.", 1, 5]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:rice-long", "cat:ingredient:tomato"], "fill": "#d9573a", "steam": true}
+}

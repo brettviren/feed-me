@@ -1,0 +1,25 @@
+{
+"name": "Sesame-almond green beans",
+"description": "Blistered green beans in a garlicky soy-sesame glaze with toasted almonds.",
+"ethnicity": ["fusion"],
+"course": "side",
+"style": ["quick", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["skillet"],
+"ingredients": [
+  ["green-beans", 500, "g", "trimmed"],
+  ["sesame-oil", 1, "tbsp"],
+  ["neutral-oil", 1, "tbsp"],
+  ["soy-sauce", 1, "tbsp"],
+  ["garlic", 2, "clove", "minced"],
+  ["almonds", 0.25, "cup", "sliced"]
+],
+"steps": [
+  ["Trim the beans.", 5, 0],
+  ["Toast the almonds in a dry skillet 2 minutes; set aside.", 3, 0, {"after": []}],
+  ["Cook the beans in the oil over high heat 6 minutes until blistered; add garlic for 30 seconds.", 7, 0, {"after": [1, 2]}],
+  ["Toss with soy sauce and sesame oil and top with almonds.", 2, 0]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:green-beans", "cat:ingredient:almonds", "cat:ingredient:sesame-seeds"], "fill": "#6fae4a", "steam": false}
+}

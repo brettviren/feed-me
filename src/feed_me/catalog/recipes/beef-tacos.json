@@ -1,0 +1,33 @@
+{
+"name": "Weeknight beef tacos",
+"description": "Seasoned ground beef in corn tortillas.",
+"ethnicity": ["mexican"],
+"course": "main",
+"style": ["weeknight", "quick"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["skillet"],
+"ingredients": [
+  ["beef-ground", 500, "g"],
+  ["onion", 0.5, "each", "diced"],
+  ["garlic", 2, "clove", "minced"],
+  ["chili-powder", 2, "tbsp"],
+  ["cumin", 1, "tsp"],
+  ["paprika", 1, "tsp"],
+  ["salt", 1, "tsp"],
+  ["tomato-paste", 1, "tbsp"],
+  ["water", 0.25, "cup"],
+  ["tortilla-corn", 8, "each"],
+  ["cheese-melting", 1, "cup", "shredded"],
+  ["cabbage", 1, "cup", "shredded"],
+  ["tomato", 1, "each", "diced"],
+  ["lime", 1, "each"],
+  ["sour-cream", 0.25, "cup"]
+],
+"steps": [
+  ["Brown the beef with the onion for 8 minutes; drain off excess fat.", 8, 0],
+  ["Add garlic, spices, tomato paste and water and simmer 5 minutes.", 2, 5],
+  ["Warm the tortillas and fill with the beef and toppings.", 8, 0]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:tortilla-corn", "cat:ingredient:beef-ground", "cat:ingredient:cheese-melting"], "fill": "#c98b45", "steam": false}
+}

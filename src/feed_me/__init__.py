@@ -1,2 +1,7 @@
+"""feed-me: recipes, meal prep and sharing."""
+
+
 def main() -> None:
-    print("Hello from feed-me!")
+    from .cli import main as cli_main
+
+    cli_main()

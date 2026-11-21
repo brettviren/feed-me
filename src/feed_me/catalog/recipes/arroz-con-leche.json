@@ -1,0 +1,26 @@
+{
+"name": "Arroz con leche",
+"description": "Creamy cinnamon rice pudding.",
+"ethnicity": ["mexican"],
+"course": "dessert",
+"style": ["comfort", "make-ahead", "vegetarian"],
+"portions": 6,
+"difficulty": 1,
+"equipment": ["saucepan"],
+"ingredients": [
+  ["rice-long", 0.75, "cup"],
+  ["water", 1.5, "cup"],
+  ["cinnamon", 1, "tsp"],
+  ["milk", 3, "cup"],
+  ["sugar", 0.5, "cup"],
+  ["vanilla", 1, "tsp"],
+  ["raisins", 0.25, "cup"],
+  ["salt", 1, "pinch"]
+],
+"steps": [
+  ["Simmer the rice with the water, cinnamon and salt, covered, for 15 minutes.", 2, 15],
+  ["Add milk and sugar; cook uncovered over low heat, stirring often, for 25 minutes until creamy.", 12, 25],
+  ["Stir in vanilla and raisins; serve warm or chilled.", 2, 0, {"ahead": 48}]
+],
+"art": {"vessel": "cup", "items": ["cat:ingredient:rice-long", "cat:ingredient:cinnamon"], "fill": "#f3e6cc", "steam": false}
+}

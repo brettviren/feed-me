@@ -1,0 +1,29 @@
+{
+"name": "Gyudon (beef rice bowl)",
+"description": "Thinly sliced beef and onion simmered in sweet soy broth over rice.",
+"ethnicity": ["japanese"],
+"course": "main",
+"style": ["home", "comfort", "quick"],
+"portions": 2,
+"difficulty": 1,
+"equipment": ["skillet", "rice-cooker"],
+"ingredients": [
+  ["rice-short", 1, "cup"],
+  ["beef-sliced", 250, "g"],
+  ["onion", 1, "each", "sliced"],
+  ["water", 150, "ml"],
+  ["soy-sauce", 3, "tbsp"],
+  ["mirin", 3, "tbsp"],
+  ["sake", 2, "tbsp"],
+  ["sugar", 1, "tbsp"],
+  ["ginger", 1, "tsp", "grated"],
+  ["scallion", 1, "each"]
+],
+"steps": [
+  ["Rinse the rice and cook it.", 5, 30],
+  ["Slice the onion. Simmer water, soy sauce, mirin, sake, sugar and ginger in a skillet and add the onion for 5 minutes.", 6, 5, {"after": []}],
+  ["Add the beef, separating the slices, and simmer 4 minutes, skimming any foam.", 3, 4],
+  ["Spoon over hot rice with some of the sauce and top with scallion.", 2, 0, {"after": [1, 3]}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:beef-sliced", "cat:ingredient:onion", "cat:ingredient:rice-short"], "fill": "#c98b45", "steam": true}
+}

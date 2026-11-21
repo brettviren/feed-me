@@ -1,0 +1,30 @@
+{
+"name": "Ratatouille",
+"description": "Slow-simmered summer vegetables with olive oil and herbs.",
+"ethnicity": ["mediterranean"],
+"course": "main",
+"style": ["make-ahead", "vegan", "one-pot"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["dutch-oven", "chef-knife", "cutting-board"],
+"ingredients": [
+  ["eggplant", 1, "each", "cubed"],
+  ["zucchini", 2, "each", "sliced"],
+  ["bell-pepper", 2, "each", "chopped"],
+  ["tomato", 4, "each", "chopped"],
+  ["onion", 1, "each", "diced"],
+  ["garlic", 4, "clove", "minced"],
+  ["olive-oil", 4, "tbsp"],
+  ["thyme", 1, "tsp"],
+  ["parsley", 0.25, "cup", "chopped"],
+  ["salt", 1.5, "tsp"],
+  ["pepper", 0.5, "tsp"]
+],
+"steps": [
+  ["Chop all the vegetables.", 20, 0],
+  ["Saute the eggplant in half the oil until golden; set aside. Then saute the onion, peppers and zucchini.", 15, 0],
+  ["Add garlic, tomatoes, thyme, salt and pepper and return the eggplant. Simmer covered 30 minutes.", 3, 30],
+  ["Stir in parsley. Serve warm or at room temperature.", 1, 0, {"ahead": 48}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:eggplant", "cat:ingredient:zucchini", "cat:ingredient:tomato"], "fill": "#c0452a", "steam": true}
+}

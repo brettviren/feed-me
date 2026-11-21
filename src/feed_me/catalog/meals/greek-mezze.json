@@ -1,0 +1,3 @@
+{"name": "Greek mezze night", "description": "Dips, salad, falafel and potatoes for a casual spread.",
+ "occasion": "dinner", "meal_type": "dinner", "portions": 4, "ethnicity": ["greek", "mediterranean"],
+ "recipes": ["hummus", "tzatziki", "greek-salad", "baked-falafel", "lemon-potatoes", "honey-yogurt-walnuts"]}

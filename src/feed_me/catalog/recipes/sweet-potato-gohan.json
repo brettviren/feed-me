@@ -1,0 +1,28 @@
+{
+"name": "Sweet potato rice (satsumaimo gohan)",
+"description": "Rice steamed with chunks of sweet potato and toasted sesame; an autumn staple.",
+"ethnicity": ["japanese"],
+"course": "side",
+"style": ["home", "autumn", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["rice-cooker", "chef-knife", "colander"],
+"ingredients": [
+  ["rice-short", 2, "cup"],
+  ["water", 520, "ml"],
+  ["sweet-potato", 1.5, "each", "cut in 1.5 cm cubes"],
+  ["soy-sauce", 1, "tbsp"],
+  ["sake", 1, "tbsp"],
+  ["salt", 0.5, "tsp"],
+  ["kombu", 5, "g"],
+  ["sesame-seeds", 1, "tbsp", "toasted"]
+],
+"steps": [
+  ["Rinse the rice in several changes of water until nearly clear. Drain and soak for 30 minutes.", 5, 30],
+  ["Cut the sweet potato into 1.5 cm cubes and soak in water for 5 minutes, then drain.", 8, 0, {"after": []}],
+  ["Put the rice, water, soy sauce, sake, salt and kombu in the rice cooker or a heavy pot. Scatter the sweet potato on top without stirring.", 3, 0, {"after": [1, 2]}],
+  ["Cook on the normal rice cycle (or in a pot: boil, then 12 minutes on the lowest heat, covered).", 2, 40],
+  ["Rest covered for 10 minutes, remove the kombu, fold gently and sprinkle with sesame.", 2, 10]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:rice-short", "cat:ingredient:sweet-potato", "cat:ingredient:sesame-seeds"], "fill": "#f2e6c8", "steam": true}
+}

@@ -1,0 +1,34 @@
+{
+"name": "Aloo gobi",
+"description": "Dry-style potato and cauliflower curry.",
+"ethnicity": ["indian"],
+"course": "main",
+"style": ["home", "vegan"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["skillet", "chef-knife"],
+"ingredients": [
+  ["potato", 3, "each", "cut in 2 cm cubes"],
+  ["cauliflower", 0.75, "each", "in small florets"],
+  ["onion", 1, "each", "chopped"],
+  ["tomato", 2, "each", "chopped"],
+  ["ginger", 1, "tbsp", "grated"],
+  ["garlic", 3, "clove", "minced"],
+  ["neutral-oil", 3, "tbsp"],
+  ["cumin", 1, "tsp"],
+  ["turmeric", 1, "tsp"],
+  ["coriander", 1, "tsp"],
+  ["garam-masala", 1, "tsp"],
+  ["cayenne", 0.25, "tsp"],
+  ["salt", 1.5, "tsp"],
+  ["cilantro", 0.25, "cup"],
+  ["lemon", 0.5, "each", "juiced"]
+],
+"steps": [
+  ["Cut the potatoes and cauliflower.", 12, 0],
+  ["Cook onion in the oil for 6 minutes; add ginger, garlic and spices for 1 minute.", 3, 7, {"after": []}],
+  ["Add tomato and cook 4 minutes, then the potato and 0.25 cup water; cover and cook 10 minutes.", 3, 14, {"after": [1, 2]}],
+  ["Add the cauliflower, cover and cook 12-15 minutes more until tender. Finish with cilantro, lemon and garam masala.", 3, 15]
+],
+"art": {"vessel": "pan", "items": ["cat:ingredient:potato", "cat:ingredient:cauliflower", "cat:ingredient:tomato"], "fill": "#e3a22a", "steam": true}
+}

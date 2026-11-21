@@ -1,0 +1,32 @@
+{
+"name": "Beef and bean chili",
+"description": "Classic weeknight chili that is better the next day.",
+"ethnicity": ["american"],
+"course": "main",
+"style": ["comfort", "make-ahead", "one-pot"],
+"portions": 6,
+"difficulty": 2,
+"equipment": ["dutch-oven", "chef-knife"],
+"ingredients": [
+  ["beef-ground", 700, "g"],
+  ["onion", 1, "each", "diced"],
+  ["bell-pepper", 1, "each", "diced"],
+  ["garlic", 4, "clove", "minced"],
+  ["chili-powder", 3, "tbsp"],
+  ["cumin", 2, "tsp"],
+  ["paprika", 1, "tsp"],
+  ["tomatoes-canned", 2, "can"],
+  ["tomato-paste", 2, "tbsp"],
+  ["kidney-beans", 2, "can"],
+  ["water", 1, "cup"],
+  ["salt", 1.5, "tsp"],
+  ["cayenne", 1, "pinch"]
+],
+"steps": [
+  ["Dice the onion and pepper, mince the garlic.", 10, 0],
+  ["Brown the beef in a Dutch oven, breaking it up, about 8 minutes; drain excess fat.", 8, 0, {"after": []}],
+  ["Add the onion, pepper and garlic and cook 5 minutes; stir in spices and tomato paste for 1 minute.", 6, 0, {"after": [1, 2]}],
+  ["Add tomatoes, beans, water and salt. Simmer partly covered for 45 minutes.", 3, 45, {"ahead": 48}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:beef-ground", "cat:ingredient:kidney-beans", "cat:ingredient:tomatoes-canned"], "fill": "#a8321f", "steam": true}
+}

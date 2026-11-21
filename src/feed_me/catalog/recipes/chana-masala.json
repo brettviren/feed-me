@@ -1,0 +1,36 @@
+{
+"name": "Chana masala",
+"description": "Chickpeas simmered in a tangy, spiced tomato-onion gravy.",
+"ethnicity": ["indian"],
+"course": "main",
+"style": ["home", "vegan", "make-ahead"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["dutch-oven", "chef-knife", "grater"],
+"ingredients": [
+  ["chickpeas", 2, "can"],
+  ["onion", 2, "each", "finely chopped"],
+  ["garlic", 4, "clove", "minced"],
+  ["ginger", 1, "tbsp", "grated"],
+  ["tomatoes-canned", 1, "can"],
+  ["tomato-paste", 1, "tbsp"],
+  ["neutral-oil", 3, "tbsp"],
+  ["cumin", 2, "tsp"],
+  ["coriander", 2, "tsp"],
+  ["turmeric", 0.5, "tsp"],
+  ["garam-masala", 1.5, "tsp"],
+  ["cayenne", 0.5, "tsp"],
+  ["salt", 1.5, "tsp"],
+  ["water", 1, "cup"],
+  ["lemon", 0.5, "each", "juiced"],
+  ["cilantro", 0.25, "cup", "chopped"]
+],
+"steps": [
+  ["Chop the onions and mince the garlic and ginger.", 10, 0],
+  ["Cook the onions in the oil until deep golden, about 10 minutes; add garlic and ginger for 1 minute.", 3, 11],
+  ["Stir in cumin, coriander, turmeric, cayenne and tomato paste for 1 minute, then add tomatoes and cook 5 minutes.", 3, 5],
+  ["Add chickpeas, water and salt; simmer 20 minutes, mashing a few chickpeas to thicken.", 3, 20, {"ahead": 48}],
+  ["Finish with garam masala, lemon juice and cilantro.", 2, 0]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:chickpeas", "cat:ingredient:tomato", "cat:ingredient:cilantro"], "fill": "#d9822a", "steam": true}
+}

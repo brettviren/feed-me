@@ -1,0 +1,20 @@
+{
+"name": "Salted edamame",
+"description": "The simplest snack: boiled pods tossed with coarse salt.",
+"ethnicity": ["japanese"],
+"course": "snack",
+"style": ["quick", "vegan", "bar-snack"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["saucepan", "colander"],
+"ingredients": [
+  ["edamame", 400, "g"],
+  ["salt", 1, "tsp", "for the water, plus extra"],
+  ["water", 1.5, "l"]
+],
+"steps": [
+  ["Boil the salted water and cook the frozen pods for 5 minutes.", 2, 7],
+  ["Drain, toss with a pinch more salt and serve warm.", 1, 0]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:edamame", "cat:ingredient:salt"], "fill": "#7bb04a", "steam": false}
+}

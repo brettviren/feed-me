@@ -1,0 +1,28 @@
+{
+"name": "Ginger pork (shogayaki)",
+"description": "Thin pork slices in a ginger-soy glaze, served with shredded cabbage.",
+"ethnicity": ["japanese"],
+"course": "main",
+"style": ["home", "quick"],
+"portions": 2,
+"difficulty": 1,
+"equipment": ["skillet", "grater", "chef-knife"],
+"ingredients": [
+  ["pork-loin", 300, "g", "thinly sliced"],
+  ["onion", 1, "each", "sliced"],
+  ["ginger", 1, "tbsp", "grated"],
+  ["soy-sauce", 2, "tbsp"],
+  ["mirin", 2, "tbsp"],
+  ["sake", 1, "tbsp"],
+  ["sugar", 1, "tsp"],
+  ["neutral-oil", 1, "tbsp"],
+  ["cabbage", 2, "cup", "finely shredded"]
+],
+"steps": [
+  ["Mix ginger, soy sauce, mirin, sake and sugar; marinate the pork for 10 minutes.", 3, 10, {"ahead": 12}],
+  ["Shred the cabbage and arrange on plates.", 6, 0, {"after": []}],
+  ["Saute the onion in the oil for 2 minutes, then add the pork in a single layer and cook 2 minutes per side.", 8, 0, {"after": [1]}],
+  ["Pour in the remaining marinade and let it glaze for 1 minute. Serve over the cabbage.", 2, 0, {"after": [2, 3]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:pork-loin", "cat:ingredient:cabbage", "cat:ingredient:onion"], "fill": "#c98b55", "steam": false}
+}

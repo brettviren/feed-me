@@ -1,0 +1,4 @@
+{"name": "Work-week lunches: Indian", "kind": "batch",
+ "description": "Cook once on the weekend, eat Monday to Friday: two curries, dal and rice that reheat well.",
+ "period_days": 5, "portions": 5, "ethnicity": ["indian"],
+ "recipes": ["chana-masala", "aloo-gobi", "dal-tadka", "basmati-rice"]}

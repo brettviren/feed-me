@@ -1,0 +1,34 @@
+{
+"name": "Oven carnitas",
+"description": "Pork shoulder braised until it falls apart, then crisped under the broiler.",
+"ethnicity": ["mexican"],
+"course": "main",
+"style": ["make-ahead", "braise"],
+"portions": 6,
+"difficulty": 2,
+"equipment": ["oven", "dutch-oven", "sheet-pan", "skillet"],
+"ingredients": [
+  ["pork-shoulder", 1.4, "kg", "cut in 5 cm chunks"],
+  ["onion", 1, "each", "quartered"],
+  ["garlic", 6, "clove"],
+  ["cumin", 2, "tsp"],
+  ["oregano", 2, "tsp"],
+  ["chili-powder", 1, "tbsp"],
+  ["salt", 2, "tsp"],
+  ["pepper", 1, "tsp"],
+  ["lime", 2, "each", "juiced"],
+  ["water", 0.5, "cup"],
+  ["tortilla-corn", 12, "each"],
+  ["cabbage", 1, "cup", "shredded"],
+  ["red-onion", 0.25, "each"],
+  ["cilantro", 0.25, "cup"]
+],
+"steps": [
+  ["Rub the pork with the salt, pepper, cumin, oregano and chili powder; refrigerate 2 hours or overnight.", 12, 120, {"ahead": 24}],
+  ["Heat the oven to 150 C / 300 F.", 1, 15, {"after": [], "eq": ["oven"]}],
+  ["Put pork, onion, garlic, lime juice and water in a Dutch oven, cover and braise 3 hours until tender.", 3, 180, {"after": [1, 2], "eq": ["oven"]}],
+  ["Shred the meat, spread on a sheet pan with some juices and broil 6-8 minutes until crisp at the edges.", 8, 8, {"eq": ["oven"]}],
+  ["Serve in warm tortillas with cabbage, red onion and cilantro.", 8, 0]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:pork-shoulder", "cat:ingredient:tortilla-corn", "cat:ingredient:lime"], "fill": "#c9834a", "steam": false}
+}

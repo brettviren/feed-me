@@ -1,0 +1,23 @@
+{
+"name": "Guacamole",
+"description": "Chunky avocado dip with lime, onion and jalapeno.",
+"ethnicity": ["mexican"],
+"course": "snack",
+"style": ["dip", "quick", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["mixing-bowl", "chef-knife"],
+"ingredients": [
+  ["avocado", 3, "each"],
+  ["lime", 2, "each", "juiced"],
+  ["red-onion", 0.25, "each", "minced"],
+  ["jalapeno", 1, "each", "minced"],
+  ["cilantro", 0.25, "cup", "chopped"],
+  ["salt", 0.75, "tsp"]
+],
+"steps": [
+  ["Mash the avocados with the lime juice and salt, leaving some chunks.", 4, 0],
+  ["Fold in the onion, jalapeno and cilantro. Serve right away (or press plastic onto the surface).", 4, 0]
+],
+"art": {"vessel": "dip", "items": ["cat:ingredient:avocado", "cat:ingredient:lime", "cat:ingredient:jalapeno"], "fill": "#8fb04a", "steam": false}
+}

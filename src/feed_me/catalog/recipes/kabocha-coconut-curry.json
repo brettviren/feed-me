@@ -1,0 +1,33 @@
+{
+"name": "Kabocha coconut curry",
+"description": "Kabocha and chickpeas in a mild coconut curry with Indian spices and a splash of soy.",
+"ethnicity": ["fusion"],
+"course": "main",
+"style": ["autumn", "vegan", "one-pot"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["dutch-oven", "chef-knife"],
+"ingredients": [
+  ["kabocha", 0.5, "each", "cut in 3 cm chunks"],
+  ["onion", 1, "each", "diced"],
+  ["garlic", 3, "clove", "minced"],
+  ["ginger", 1, "tbsp", "grated"],
+  ["neutral-oil", 2, "tbsp"],
+  ["cumin", 1, "tsp"],
+  ["turmeric", 0.5, "tsp"],
+  ["garam-masala", 1.5, "tsp"],
+  ["coconut-milk", 1, "can"],
+  ["water", 1, "cup"],
+  ["soy-sauce", 1, "tbsp"],
+  ["chickpeas", 1, "can"],
+  ["spinach", 2, "cup"],
+  ["salt", 0.5, "tsp"]
+],
+"steps": [
+  ["Cut the kabocha into chunks (leave the skin on) and dice the onion.", 12, 0],
+  ["Cook the onion in oil for 6 minutes; add garlic, ginger and spices for 1 minute.", 3, 7, {"after": [1]}],
+  ["Add kabocha, coconut milk, water and soy sauce; simmer covered for 15 minutes.", 2, 15],
+  ["Add chickpeas, spinach and salt and cook 5 minutes until the spinach wilts.", 2, 5]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:kabocha", "cat:ingredient:coconut-milk", "cat:ingredient:chickpeas"], "fill": "#e0912a", "steam": true}
+}

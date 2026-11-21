@@ -1,0 +1,30 @@
+{
+"name": "Apple crisp",
+"description": "Warm cinnamon apples under a buttery oat crumble. Swap the butter for oil to make it vegan.",
+"ethnicity": ["american"],
+"course": "dessert",
+"style": ["holiday", "comfort", "vegetarian"],
+"portions": 6,
+"difficulty": 1,
+"equipment": ["oven", "baking-dish", "mixing-bowl", "chef-knife", "peeler"],
+"ingredients": [
+  ["apple", 6, "each", "peeled, cored and sliced"],
+  ["lemon", 0.5, "each", "juiced"],
+  ["sugar", 2, "tbsp"],
+  ["cinnamon", 1, "tsp"],
+  ["nutmeg", 0.25, "tsp"],
+  ["oats", 1, "cup"],
+  ["flour", 0.5, "cup"],
+  ["brown-sugar", 0.5, "cup"],
+  ["butter", 6, "tbsp", "cold, cubed"],
+  ["salt", 0.25, "tsp"]
+],
+"steps": [
+  ["Heat the oven to 175 C / 350 F.", 1, 15, {"eq": ["oven"]}],
+  ["Peel, core and slice the apples; toss in the baking dish with lemon, sugar, cinnamon and nutmeg.", 15, 0, {"after": []}],
+  ["Rub the butter into the oats, flour, brown sugar and salt until crumbly.", 6, 0, {"after": []}],
+  ["Scatter the topping over the apples and bake 40-45 minutes until bubbling and golden.", 2, 45, {"after": [1, 2, 3], "eq": ["oven"]}],
+  ["Let cool 15 minutes before serving.", 0, 15]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:apple", "cat:ingredient:oats"], "fill": "#c98b45", "steam": false}
+}

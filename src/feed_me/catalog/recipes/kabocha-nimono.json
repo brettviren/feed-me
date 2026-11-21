@@ -1,0 +1,26 @@
+{
+"name": "Simmered kabocha (nimono)",
+"description": "Soft, sweet kabocha simmered in a light soy-mirin broth; tastes even better the next day.",
+"ethnicity": ["japanese"],
+"course": "side",
+"style": ["home", "make-ahead", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["saucepan", "chef-knife", "cutting-board"],
+"ingredients": [
+  ["kabocha", 0.5, "each", "seeded, cut in 4 cm chunks"],
+  ["water", 300, "ml"],
+  ["kombu", 5, "g"],
+  ["soy-sauce", 2, "tbsp"],
+  ["mirin", 2, "tbsp"],
+  ["sake", 1, "tbsp"],
+  ["sugar", 1, "tbsp"]
+],
+"steps": [
+  ["Scoop out the seeds, pare away parts of the skin in stripes, and cut into 4 cm chunks.", 10, 0],
+  ["Arrange skin-side down in a single layer in a saucepan. Add water, kombu, sake, mirin and sugar and bring to a boil.", 3, 5],
+  ["Cover with a drop-lid (foil or parchment with a hole) and simmer on low for 12 minutes.", 2, 12],
+  ["Add the soy sauce and simmer 5 more minutes until a skewer slides in easily. Turn off the heat and let it rest in the liquid to absorb flavor.", 2, 15, {"ahead": 24}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:kabocha"], "fill": "#e08a2a", "steam": true}
+}

@@ -1,0 +1,24 @@
+{
+"name": "Spinach ohitashi",
+"description": "Blanched spinach chilled in a soy-dashi dressing.",
+"ethnicity": ["japanese"],
+"course": "side",
+"style": ["home", "make-ahead", "vegan", "quick"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["dutch-oven", "colander", "chef-knife"],
+"ingredients": [
+  ["spinach", 400, "g"],
+  ["soy-sauce", 2, "tbsp"],
+  ["mirin", 1, "tbsp"],
+  ["water", 100, "ml"],
+  ["sesame-seeds", 1, "tbsp", "toasted"]
+],
+"steps": [
+  ["Blanch the spinach in a big pot of boiling water for 40 seconds, then plunge into ice water. Squeeze out the water firmly.", 8, 0],
+  ["Stir together the soy sauce, mirin and water.", 1, 0, {"after": []}],
+  ["Cut spinach into 4 cm lengths and squeeze again. Arrange in a small mound, pour over the sauce and sprinkle with sesame.", 5, 0, {"after": [1, 2]}],
+  ["Chill for 10 minutes before serving (or keep chilled up to a day).", 0, 10, {"ahead": 8}]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:spinach", "cat:ingredient:sesame-seeds"], "fill": "#5a9a44", "steam": false}
+}

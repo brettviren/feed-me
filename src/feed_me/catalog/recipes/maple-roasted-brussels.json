@@ -1,0 +1,25 @@
+{
+"name": "Maple-roasted Brussels sprouts",
+"description": "Caramelized sprouts with a glaze of maple syrup.",
+"ethnicity": ["american"],
+"course": "side",
+"style": ["holiday", "vegan", "oven"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["oven", "sheet-pan", "chef-knife"],
+"ingredients": [
+  ["brussels-sprouts", 500, "g", "trimmed and halved"],
+  ["olive-oil", 2, "tbsp"],
+  ["maple-syrup", 1.5, "tbsp"],
+  ["salt", 0.5, "tsp"],
+  ["pepper", 0.25, "tsp"],
+  ["pecans", 0.25, "cup", "chopped (optional)"]
+],
+"steps": [
+  ["Heat the oven to 220 C / 425 F.", 1, 15, {"eq": ["oven"]}],
+  ["Trim and halve the sprouts.", 8, 0, {"after": []}],
+  ["Toss with oil, salt and pepper and roast cut-side down on a sheet pan for 20 minutes.", 3, 22, {"after": [1, 2], "eq": ["oven"]}],
+  ["Drizzle with the maple syrup, add the pecans and roast 5 more minutes.", 2, 5, {"eq": ["oven"]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:brussels-sprouts", "cat:ingredient:maple-syrup", "cat:ingredient:pecans"], "fill": "#7fa04a", "steam": false}
+}

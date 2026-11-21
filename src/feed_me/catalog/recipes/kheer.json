@@ -1,0 +1,24 @@
+{
+"name": "Kheer (cardamom rice pudding)",
+"description": "Basmati rice slowly simmered in milk with cardamom.",
+"ethnicity": ["indian"],
+"course": "dessert",
+"style": ["make-ahead", "vegetarian"],
+"portions": 6,
+"difficulty": 2,
+"equipment": ["saucepan"],
+"ingredients": [
+  ["rice-basmati", 0.5, "cup"],
+  ["milk", 4, "cup"],
+  ["sugar", 0.5, "cup"],
+  ["cardamom", 0.5, "tsp"],
+  ["raisins", 2, "tbsp"],
+  ["almonds", 2, "tbsp", "sliced"]
+],
+"steps": [
+  ["Rinse the rice and soak 20 minutes.", 2, 20],
+  ["Simmer the rice in the milk over low heat, stirring often, for 40 minutes until creamy.", 15, 40],
+  ["Stir in the sugar, cardamom and raisins and simmer 5 more minutes; top with almonds. Serve warm or chilled.", 3, 5, {"ahead": 48}]
+],
+"art": {"vessel": "cup", "items": ["cat:ingredient:rice-basmati", "cat:ingredient:almonds", "cat:ingredient:cardamom"], "fill": "#f6ecd2", "steam": false}
+}

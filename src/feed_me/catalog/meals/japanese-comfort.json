@@ -1,0 +1,3 @@
+{"name": "Japanese home dinner", "description": "Soup, salmon, two vegetable sides and rice.",
+ "occasion": "dinner", "meal_type": "dinner", "portions": 2, "ethnicity": ["japanese"],
+ "recipes": ["miso-soup", "salmon-teriyaki", "spinach-ohitashi", "kabocha-nimono", "sweet-potato-gohan"]}

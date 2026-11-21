@@ -1,0 +1,26 @@
+{
+"name": "Greek lemon potatoes",
+"description": "Roasted potato wedges soaked in lemon, garlic and oregano.",
+"ethnicity": ["greek"],
+"course": "side",
+"style": ["oven", "vegan"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["oven", "baking-dish", "chef-knife"],
+"ingredients": [
+  ["potato", 5, "each", "cut in wedges"],
+  ["olive-oil", 4, "tbsp"],
+  ["lemon", 2, "each", "juiced"],
+  ["garlic", 4, "clove", "minced"],
+  ["oregano", 2, "tsp"],
+  ["vegetable-stock", 1, "cup"],
+  ["salt", 1, "tsp"],
+  ["pepper", 0.5, "tsp"]
+],
+"steps": [
+  ["Heat the oven to 220 C / 425 F.", 1, 15, {"eq": ["oven"]}],
+  ["Cut the potatoes into wedges and toss in a baking dish with oil, lemon juice, garlic, oregano, salt and pepper; pour in the stock.", 12, 0, {"after": []}],
+  ["Roast for 50 minutes, turning once, until golden and the liquid has been absorbed.", 3, 50, {"after": [1, 2], "eq": ["oven"]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:potato", "cat:ingredient:lemon", "cat:ingredient:garlic"], "fill": "#e8c56a", "steam": false}
+}

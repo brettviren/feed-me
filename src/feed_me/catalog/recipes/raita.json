@@ -1,0 +1,21 @@
+{
+"name": "Cucumber raita",
+"description": "Cooling yogurt condiment.",
+"ethnicity": ["indian"],
+"course": "side",
+"style": ["quick", "vegetarian"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["grater"],
+"ingredients": [
+  ["yogurt", 1.5, "cup"],
+  ["cucumber", 0.5, "each", "grated"],
+  ["cumin", 0.5, "tsp"],
+  ["salt", 0.25, "tsp"],
+  ["cilantro", 2, "tbsp"]
+],
+"steps": [
+  ["Stir everything together and chill until needed.", 5, 0, {"ahead": 24}]
+],
+"art": {"vessel": "dip", "items": ["cat:ingredient:yogurt", "cat:ingredient:cucumber"], "fill": "#f4f1e4", "steam": false}
+}

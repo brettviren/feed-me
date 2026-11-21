@@ -1,0 +1,32 @@
+{
+"name": "Sweet potato and black bean tacos",
+"description": "Chili-roasted sweet potato and black beans in warm corn tortillas with lime and avocado.",
+"ethnicity": ["mexican"],
+"course": "main",
+"style": ["weeknight", "vegetarian", "oven"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["oven", "sheet-pan", "skillet", "chef-knife"],
+"ingredients": [
+  ["sweet-potato", 3, "each", "cut in 1.5 cm cubes"],
+  ["olive-oil", 2, "tbsp"],
+  ["chili-powder", 2, "tsp"],
+  ["cumin", 1, "tsp"],
+  ["salt", 0.75, "tsp"],
+  ["black-beans", 1, "can"],
+  ["tortilla-corn", 12, "each"],
+  ["avocado", 1, "each", "sliced"],
+  ["lime", 1, "each"],
+  ["cabbage", 1, "cup", "shredded"],
+  ["queso-fresco", 0.5, "cup", "crumbled"],
+  ["cilantro", 0.25, "cup"]
+],
+"steps": [
+  ["Heat the oven to 220 C / 425 F.", 1, 15, {"eq": ["oven"]}],
+  ["Cube the sweet potato; toss with oil, chili powder, cumin and salt.", 10, 0, {"after": []}],
+  ["Roast 25 minutes, adding the drained beans for the last 5.", 2, 25, {"after": [1, 2], "eq": ["oven"]}],
+  ["Shred the cabbage, slice the avocado, chop the cilantro.", 8, 0, {"after": []}],
+  ["Warm the tortillas in a dry skillet, fill with the roasted mix and toppings and squeeze lime over.", 6, 0, {"after": [3, 4]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:tortilla-corn", "cat:ingredient:sweet-potato", "cat:ingredient:black-beans"], "fill": "#d98a3a", "steam": false}
+}

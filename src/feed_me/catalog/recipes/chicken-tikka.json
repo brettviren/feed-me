@@ -1,0 +1,28 @@
+{
+"name": "Air-fryer chicken tikka",
+"description": "Yogurt-marinated chicken pieces crisped in the air fryer.",
+"ethnicity": ["indian"],
+"course": "main",
+"style": ["air-fryer", "marinade"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["air-fryer", "mixing-bowl", "grater"],
+"ingredients": [
+  ["chicken-breast", 700, "g", "cut in 3 cm pieces"],
+  ["yogurt", 0.5, "cup"],
+  ["garlic", 4, "clove", "minced"],
+  ["ginger", 1, "tbsp", "grated"],
+  ["garam-masala", 2, "tsp"],
+  ["paprika", 2, "tsp"],
+  ["cumin", 1, "tsp"],
+  ["turmeric", 0.5, "tsp"],
+  ["lemon", 1, "each", "juiced"],
+  ["salt", 1, "tsp"],
+  ["neutral-oil", 1, "tbsp"]
+],
+"steps": [
+  ["Mix the yogurt, garlic, ginger, spices, lemon juice, salt and oil; coat the chicken and marinate at least 2 hours.", 10, 120, {"ahead": 24}],
+  ["Air-fry at 200 C / 390 F for 12-14 minutes in batches, turning once, until 74 C / 165 F inside.", 4, 14, {"eq": ["air-fryer"]}]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:chicken-breast", "cat:ingredient:lemon", "cat:ingredient:yogurt"], "fill": "#e08a4a", "steam": false}
+}

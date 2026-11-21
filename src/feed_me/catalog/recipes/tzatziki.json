@@ -1,0 +1,25 @@
+{
+"name": "Tzatziki",
+"description": "Garlicky cucumber-yogurt dip.",
+"ethnicity": ["greek"],
+"course": "snack",
+"style": ["dip", "make-ahead", "vegetarian"],
+"portions": 6,
+"difficulty": 1,
+"equipment": ["grater", "mixing-bowl"],
+"ingredients": [
+  ["yogurt", 2, "cup"],
+  ["cucumber", 1, "each", "grated"],
+  ["garlic", 1, "clove", "minced"],
+  ["olive-oil", 1, "tbsp"],
+  ["dill", 2, "tbsp", "chopped"],
+  ["lemon", 0.5, "each", "juiced"],
+  ["salt", 0.5, "tsp"]
+],
+"steps": [
+  ["Grate the cucumber, toss with a pinch of salt and drain 15 minutes; squeeze dry.", 5, 15],
+  ["Stir everything together.", 3, 0],
+  ["Chill at least 30 minutes so the flavors meld.", 0, 30, {"ahead": 48}]
+],
+"art": {"vessel": "dip", "items": ["cat:ingredient:yogurt", "cat:ingredient:cucumber", "cat:ingredient:dill"], "fill": "#f4f1e4", "steam": false}
+}

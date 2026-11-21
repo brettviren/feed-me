@@ -1,0 +1,28 @@
+{
+"name": "Chicken souvlaki",
+"description": "Lemon-oregano marinated chicken pieces in pita.",
+"ethnicity": ["greek"],
+"course": "main",
+"style": ["grill", "marinade"],
+"portions": 4,
+"difficulty": 2,
+"equipment": ["skillet", "air-fryer", "mixing-bowl"],
+"ingredients": [
+  ["chicken-thigh", 700, "g", "cut in 3 cm pieces"],
+  ["olive-oil", 3, "tbsp"],
+  ["lemon", 2, "each", "juiced"],
+  ["garlic", 4, "clove", "minced"],
+  ["oregano", 2, "tsp"],
+  ["salt", 1, "tsp"],
+  ["pepper", 0.5, "tsp"],
+  ["pita", 4, "each"],
+  ["tomato", 2, "each", "sliced"],
+  ["red-onion", 0.5, "each", "sliced"]
+],
+"steps": [
+  ["Marinate the chicken in oil, lemon juice, garlic, oregano, salt and pepper for at least 2 hours.", 8, 120, {"ahead": 24}],
+  ["Cook in a hot skillet in two batches, 8 minutes each, or air-fry at 200 C / 400 F for 12 minutes.", 4, 16, {"eq": ["air-fryer"]}],
+  ["Warm the pita and serve the chicken with tomato, onion and tzatziki.", 5, 0]
+],
+"art": {"vessel": "plate", "items": ["cat:ingredient:chicken-thigh", "cat:ingredient:pita", "cat:ingredient:tomato"], "fill": "#e8b080", "steam": false}
+}

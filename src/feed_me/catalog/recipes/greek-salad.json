@@ -1,0 +1,27 @@
+{
+"name": "Greek salad (horiatiki)",
+"description": "Chunky tomato, cucumber, olives and feta with oregano.",
+"ethnicity": ["greek"],
+"course": "salad",
+"style": ["quick", "vegetarian"],
+"portions": 4,
+"difficulty": 1,
+"equipment": ["chef-knife", "cutting-board", "mixing-bowl", "whisk"],
+"ingredients": [
+  ["tomato", 3, "each", "cut in wedges"],
+  ["cucumber", 1, "each", "chunked"],
+  ["red-onion", 0.5, "each", "sliced"],
+  ["bell-pepper", 1, "each", "sliced"],
+  ["olives", 0.5, "cup"],
+  ["feta", 150, "g"],
+  ["olive-oil", 3, "tbsp"],
+  ["lemon", 0.5, "each", "juiced"],
+  ["oregano", 1, "tsp"],
+  ["salt", 0.25, "tsp"]
+],
+"steps": [
+  ["Cut the tomatoes, cucumber, onion and pepper into large pieces and combine in a bowl with the olives.", 12, 0],
+  ["Whisk oil, lemon juice, oregano and salt; pour over, top with the feta slab and serve.", 3, 0]
+],
+"art": {"vessel": "bowl", "items": ["cat:ingredient:tomato", "cat:ingredient:cucumber", "cat:ingredient:feta"], "fill": "#8fbf5a", "steam": false}
+}
