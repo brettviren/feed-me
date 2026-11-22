@@ -368,3 +368,117 @@ def test_folders_merge_per_entry_and_share_with_their_contents(store, make_clien
     # sharing the root folder shares its recipes and its sub-folder with theirs
     share(ann, "bob", "entity", "f-root")
     assert ids(bob.sync()) == {"f-root", "f-sub", "r1", "r2"}
+
+
+# -- several addresses, reverse proxies ---------------------------------------------------------------------
+def test_parse_bind():
+    from feed_me.config import parse_bind
+
+    assert parse_bind("10.0.0.2:9000", 8765) == ("10.0.0.2", 9000)
+    assert parse_bind("10.0.0.2", 8765) == ("10.0.0.2", 8765)
+    assert parse_bind(":9000", 8765) == ("0.0.0.0", 9000)
+    assert parse_bind("[::1]:9000", 8765) == ("::1", 9000)
+    assert parse_bind("[::1]", 8765) == ("::1", 8765)
+    for bad in ("::1", "host:notaport", "host:99999", "[::1]x"):
+        with pytest.raises(ValueError):
+            parse_bind(bad, 8765)
+
+
+def test_config_bind_list_and_proxy_keys(tmp_path):
+    from feed_me import config
+
+    f = tmp_path / "c.toml"
+    f.write_text('[server]\nport = 7000\nbind = ["127.0.0.1", "[::1]:7001"]\nproxy_hops = 1\nbase_path = "feed-me/"\n')
+    c = config.load(f)
+    assert c.binds == [("127.0.0.1", 7000), ("::1", 7001)]
+    assert (c.proxy_hops, c.base_path) == (1, "/feed-me")
+    f.write_text('[server]\nbind = "nonsense:x"\n')
+    with pytest.raises(ValueError):
+        config.load(f)
+    assert config.Config().binds == [("127.0.0.1", 8765)]
+
+
+def test_serve_listens_on_every_bind_address(cfg, tmp_path):
+    import socket
+    import subprocess
+    import sys
+    import time
+    import urllib.request
+
+    def free():
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            return s.getsockname()[1]
+
+    p1, p2 = free(), free()
+    cfgfile = tmp_path / "serve.toml"
+    cfgfile.write_text(f'[paths]\ndata="{cfg.data_dir}"\nstate="{cfg.state_dir}"\n')
+    proc = subprocess.Popen([sys.executable, "-c", "from feed_me import main; main()", "-c", str(cfgfile), "serve",
+                             "-b", f"127.0.0.1:{p1}", "-b", f"127.0.0.1:{p2}"],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    try:
+        for port in (p1, p2):
+            for _ in range(100):
+                try:
+                    got = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/ping"))
+                    break
+                except OSError:
+                    time.sleep(0.1)
+            else:
+                raise AssertionError(f"nothing answered on {port}")
+            assert got["name"] == "feed-me"
+    finally:
+        proc.terminate()
+        out = proc.communicate(timeout=10)[0].decode()
+    assert proc.returncode == 0, out
+
+
+def test_api_allows_cross_origin_calls_with_a_bearer_token(app):
+    c = app.test_client()
+    r = c.options("/api/sync", headers={"Origin": "http://elsewhere", "Access-Control-Request-Method": "POST",
+                                        "Access-Control-Request-Headers": "authorization,content-type",
+                                        "Access-Control-Request-Private-Network": "true"})
+    assert r.status_code == 200
+    assert r.headers["Access-Control-Allow-Origin"] == "*"
+    assert "Authorization" in r.headers["Access-Control-Allow-Headers"]
+    assert r.headers["Access-Control-Allow-Private-Network"] == "true"
+    assert c.get("/api/ping", headers={"Origin": "http://elsewhere"}).headers["Access-Control-Allow-Origin"] == "*"
+    # errors too, or the PWA could not read why it was refused
+    assert c.post("/api/claim", json={}).headers["Access-Control-Allow-Origin"] == "*"
+    assert "Access-Control-Allow-Origin" not in c.get("/").headers
+
+
+def test_base_path_prefix_is_optional_and_tolerated(cfg, store):
+    from feed_me.api import create_app
+
+    cfg.base_path = "/feed-me"
+    c = create_app(cfg, store).test_client()
+    for path in ("/api/ping", "/feed-me/api/ping"):
+        assert c.get(path).json["name"] == "feed-me"
+    assert c.get("/feed-me/").data == b"<html>hi</html>"
+    assert c.get("/feed-me").data == b"<html>hi</html>"
+    assert c.get("/feed-me/app.js").data == b"console.log(1)"
+    assert c.get("/feed-me/sw.js").status_code == 200
+    assert c.get("/feed-me/build.json").json["build"]
+    assert c.get("/feed-me/api/nope").status_code == 404
+
+
+def test_proxy_headers_give_the_real_client_for_rate_limiting(cfg, store):
+    from feed_me.api import create_app
+
+    store.add_user("rita")
+
+    def hammer(app, ip):
+        c = app.test_client()
+        return [c.post("/api/claim", json={"name": "rita", "code": "x"}, environ_overrides={"REMOTE_ADDR": "10.0.0.1"},
+                       headers={"X-Forwarded-For": ip}).status_code for _ in range(9)]
+
+    # not trusted: every request looks like it came from the proxy, so spoofing the header buys nothing
+    assert hammer(create_app(cfg, store), "1.1.1.1")[-1] == 429
+    cfg.proxy_hops = 1
+    app = create_app(cfg, store)
+    # trusted: clients are told apart, so one guesser does not lock out the rest
+    assert hammer(app, "2.2.2.2")[-1] == 429
+    assert app.test_client().post("/api/claim", json={"name": "rita", "code": "x"},
+                                  environ_overrides={"REMOTE_ADDR": "10.0.0.1"},
+                                  headers={"X-Forwarded-For": "3.3.3.3"}).status_code == 403

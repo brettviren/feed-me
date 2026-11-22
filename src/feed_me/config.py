@@ -26,6 +26,12 @@ DEFAULT_TOML = """\
 [server]
 host = "127.0.0.1"
 port = 8765
+# Listen on several addresses at once (replaces host/port), eg the LAN and a tailscale address.
+# IPv6 needs brackets.  Without ":PORT" the port above is used.
+# bind = ["192.168.1.10:8765", "100.64.1.2:8765", "[::1]:8765"]
+# Behind a reverse proxy (Apache ProxyPass, nginx, `tailscale serve`):
+# proxy_hops = 1        # how many proxies set X-Forwarded-For/-Proto/-Host/-Prefix; 0 = trust none
+# base_path = "/feed-me"  # only if the proxy does NOT strip its path prefix before forwarding
 # tls_cert = "/path/to/fullchain.pem"   # PWAs need https (or localhost)
 # tls_key  = "/path/to/privkey.pem"
 
@@ -69,6 +75,9 @@ allow_private_fetch = false      # let the server fetch localhost/LAN addresses 
 class Config:
     host: str = "127.0.0.1"
     port: int = 8765
+    bind: list[str] | None = None
+    proxy_hops: int = 0
+    base_path: str = ""
     tls_cert: str | None = None
     tls_key: str | None = None
     data_dir: Path = field(default_factory=lambda: _xdg("XDG_DATA_HOME", ".local/share") / APP)
@@ -95,12 +104,47 @@ class Config:
         return self.data_dir / "feed-me.sqlite"
 
     @property
+    def binds(self) -> list[tuple[str, int]]:
+        """Every (host, port) to listen on."""
+        if not self.bind:
+            return [(self.host, self.port)]
+        return [parse_bind(b, self.port) for b in self.bind]
+
+    @property
     def pid_path(self) -> Path:
         return self.state_dir / "serve.pid"
 
     @property
     def log_path(self) -> Path:
         return self.state_dir / "serve.log"
+
+
+def parse_bind(spec: str, default_port: int) -> tuple[str, int]:
+    """``HOST``, ``HOST:PORT``, ``:PORT`` or ``[V6]:PORT`` -> (host, port)."""
+    spec = spec.strip()
+    host, port = spec, str(default_port)
+    if spec.startswith("["):
+        host, _, rest = spec[1:].partition("]")
+        if rest.startswith(":"):
+            port = rest[1:]
+        elif rest:
+            raise ValueError(f"bad bind address {spec!r}")
+    elif spec.count(":") == 1:
+        host, port = spec.split(":")
+    elif spec.count(":") > 1:
+        raise ValueError(f"bad bind address {spec!r}: put IPv6 addresses in [brackets]")
+    try:
+        n = int(port)
+    except ValueError:
+        raise ValueError(f"bad port in bind address {spec!r}") from None
+    if not 0 <= n < 65536:
+        raise ValueError(f"bad port in bind address {spec!r}")
+    return (host or "0.0.0.0", n)
+
+
+def clean_base_path(path: str) -> str:
+    """'' for the root, else '/a/b' with no trailing slash."""
+    return "/" + path.strip().strip("/") if path.strip().strip("/") else ""
 
 
 def load(path: str | os.PathLike | None = None) -> Config:
@@ -118,6 +162,12 @@ def load(path: str | os.PathLike | None = None) -> Config:
     srv = raw.get("server", {})
     cfg.host = srv.get("host", cfg.host)
     cfg.port = int(srv.get("port", cfg.port))
+    if "bind" in srv:
+        b = srv["bind"]
+        cfg.bind = [b] if isinstance(b, str) else [str(x) for x in b]
+        cfg.binds  # validate now
+    cfg.proxy_hops = int(srv.get("proxy_hops", cfg.proxy_hops))
+    cfg.base_path = clean_base_path(str(srv.get("base_path", cfg.base_path)))
     cfg.tls_cert = srv.get("tls_cert")
     cfg.tls_key = srv.get("tls_key")
     paths = raw.get("paths", {})

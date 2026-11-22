@@ -54,7 +54,7 @@ def page(browser):
 def load_catalog(page, server):
     page.goto(server.url)
     page.click("text=Load all starter recipes")
-    page.wait_for_selector("text=Loaded 47 recipes")
+    page.wait_for_selector("text=Loaded 48 recipes")
 
 
 def test_version_stamp_and_catalog_load(page, server):
@@ -65,14 +65,14 @@ def test_version_stamp_and_catalog_load(page, server):
     load_catalog(page, server)
     page.goto(server.url + "#/recipes")
     page.wait_for_selector(".recipe-card")
-    assert page.locator(".recipe-card").count() == 47
+    assert page.locator(".recipe-card").count() == 48
 
 
 def test_search_and_portions(page, server):
     load_catalog(page, server)
     page.goto(server.url + "#/recipes")
     page.fill("input[type=search]", "chickpea diet:vegan")
-    page.wait_for_function("document.querySelectorAll('.recipe-card').length < 47")
+    page.wait_for_function("document.querySelectorAll('.recipe-card').length < 48")
     names = page.locator(".recipe-card h3").all_inner_texts()
     assert any("Chana" in n for n in names) and not any("tikka" in n for n in names)
     page.goto(server.url + "#/recipe/cat:recipe:chana-masala")
@@ -148,13 +148,13 @@ def test_finder_constrains_on_nutrition_per_portion(page, server):
     page.click("text=Find ideas")
     page.wait_for_selector("text=satisfy the restrictions")
     absolute = int(page.inner_text(".meta:has-text('satisfy the restrictions')").split(" of ")[0])
-    assert 0 < absolute < 47
+    assert 0 < absolute < 48
     # as a share of the daily value it is a looser limit, so at least as many recipes pass
     page.select_option(".card .row select >> nth=0", "dv_chol")
     page.fill(".card .row input[type=number]", "10")
     page.press(".card .row input[type=number]", "Tab")
     page.click("text=Find ideas")
-    page.wait_for_function("(n) => !document.body.innerText.includes(n + ' of 47 recipes satisfy')", arg=str(absolute))
+    page.wait_for_function("(n) => !document.body.innerText.includes(n + ' of 48 recipes satisfy')", arg=str(absolute))
     relaxed = int(page.inner_text(".meta:has-text('satisfy the restrictions')").split(" of ")[0])
     assert relaxed >= absolute
 
@@ -485,7 +485,7 @@ def test_my_food_tree_folders_items_searches_and_move(page, server):
     page.click(".tree-leaf:has-text('Quick vegan') .tree-name")
     page.wait_for_selector("input[type=search]")
     assert page.input_value("input[type=search]") == "diet:vegan time:<30"
-    assert page.locator(".recipe-card").count() < 47
+    assert page.locator(".recipe-card").count() < 48
 
 
 def test_tags_cloud_navigation_and_links(page, server):
@@ -672,3 +672,122 @@ def test_suggest_checkbox_is_hidden_without_a_server(page, server):
     page.goto(server.url + "#/recipe/new")
     page.wait_for_selector("input[required]")
     assert page.locator("text=Suggest for the feed-me catalog").count() == 0
+
+
+# -- one backend, several URLs; behind a reverse proxy --------------------------------------------------------
+def free_port():
+    import socket
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def test_link_and_sync_fail_over_between_backend_urls(browser, server):
+    # the same backend on two addresses (think LAN and tailnet); the first in the list is dead at first
+    app = create_app(server.cfg, server.store)
+    a = make_server("127.0.0.1", 0, app, threaded=True)
+    b = make_server("127.0.0.1", 0, app, threaded=True)
+    for s in (a, b):
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+    url_a, url_b = (f"http://127.0.0.1:{s.server_port}" for s in (a, b))
+    dead = f"http://127.0.0.1:{free_port()}"
+    server.store.add_user("bv")
+    pg = browser.new_context().new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.goto(url_a + "/#/settings")
+    pg.fill("textarea", f"{dead}\n{url_a}\n{url_b}")
+    pg.fill("input[placeholder=username]", "bv")
+    pg.fill("input[placeholder^='invite code']", server.store.make_invite("bv"))
+    pg.click("button:has-text('Link this device')")
+    pg.wait_for_selector("text=Linked to")
+    pg.wait_for_selector("#syncdot:has-text('synced')")
+    assert url_a in pg.inner_text("body").split("Linked to")[1]  # skipped the dead URL and linked through the live one
+    # the live one goes away: the page, served from it and kept in its service worker, carries on via the other
+    a.shutdown()
+    a.server_close()
+    pg.evaluate("location.hash = '#/recipe/new'")
+    pg.fill("input[required]", "Made while away")
+    pg.fill("textarea[aria-label='step text']", "Eat.")
+    pg.click("button:has-text('Save recipe')")
+    pg.wait_for_selector("h1:has-text('Made while away')")
+    for _ in range(100):
+        if [e["name"] for e in server.store.entities_of("bv")] == ["Made while away"]:
+            break
+        pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelector('#syncdot').click()")
+    assert [e["name"] for e in server.store.entities_of("bv")] == ["Made while away"]
+    pg.evaluate("location.hash = '#/settings'")
+    pg.wait_for_selector("text=Linked to")
+    assert url_b in pg.inner_text("body").split("Linked to")[1].split("as")[0]
+    assert not errs, errs
+    b.shutdown()
+
+
+def test_works_behind_a_path_stripping_reverse_proxy(browser, server):
+    import urllib.error
+    import urllib.request
+
+    server.cfg.proxy_hops = 1
+    backend = make_server("127.0.0.1", 0, create_app(server.cfg, server.store), threaded=True)
+    threading.Thread(target=backend.serve_forever, daemon=True).start()
+    upstream = f"http://127.0.0.1:{backend.server_port}"
+    PREFIX = "/kitchen/feed-me"
+
+    def proxy(environ, start_response):  # what `ProxyPass /kitchen/feed-me/ http://127.0.0.1:N/` does
+        path = environ["PATH_INFO"]
+        if path == PREFIX:
+            path += "/"
+        if not path.startswith(PREFIX + "/"):
+            start_response("404 Not Found", [("Content-Type", "text/plain")])
+            return [b"not proxied"]
+        req = urllib.request.Request(upstream + path[len(PREFIX):] + ("?" + environ["QUERY_STRING"] if environ["QUERY_STRING"] else ""),
+                                     data=environ["wsgi.input"].read(int(environ.get("CONTENT_LENGTH") or 0)) or None,
+                                     method=environ["REQUEST_METHOD"])
+        for k, v in environ.items():
+            if k.startswith("HTTP_") and k not in ("HTTP_HOST", "HTTP_CONNECTION"):
+                req.add_header(k[5:].replace("_", "-").title(), v)
+        if environ.get("CONTENT_TYPE"):
+            req.add_header("Content-Type", environ["CONTENT_TYPE"])
+        req.add_header("X-Forwarded-For", "203.0.113.9")
+        try:
+            r = urllib.request.urlopen(req)
+        except urllib.error.HTTPError as r_err:
+            r = r_err
+        body = r.read()
+        keep = [(k, v) for k, v in r.headers.items() if k.lower() not in ("transfer-encoding", "connection", "server", "date")]
+        start_response(f"{r.status} {r.reason}", keep)
+        return [body]
+
+    front = make_server("127.0.0.1", 0, proxy, threaded=True)
+    threading.Thread(target=front.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{front.server_port}{PREFIX}"
+    server.store.add_user("bv")
+    ctx = browser.new_context()
+    pg = ctx.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+    pg.goto(base)  # no trailing slash
+    pg.wait_for_selector("#home-version")
+    assert pg.url.startswith(base + "/")
+    errs.clear()  # the browser's preloader fetched css/js relative to the slash-less URL before the redirect ran
+    pg.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
+    # the catalog is fetched through the prefix, not from the origin's root
+    pg.click("text=Load all starter recipes")
+    pg.wait_for_selector("text=Loaded 48 recipes")
+    pg.evaluate("location.hash = '#/settings'")
+    assert pg.input_value("textarea") == base
+    pg.fill("input[placeholder=username]", "bv")
+    pg.fill("input[placeholder^='invite code']", server.store.make_invite("bv"))
+    pg.click("button:has-text('Link this device')")
+    pg.wait_for_selector("text=Linked to")
+    pg.wait_for_selector("#syncdot:has-text('synced')")
+    assert server.store.devices("bv")
+    ctx.set_offline(True)  # the worker's scope is the prefix, and it cached the app there
+    pg.goto(base + "/#/recipes")
+    pg.wait_for_selector("h1:has-text('Recipes')")
+    assert not errs, errs
+    front.shutdown()
+    backend.shutdown()

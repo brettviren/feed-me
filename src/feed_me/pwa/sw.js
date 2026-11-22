@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return; // data is never cached here
+  if (url.pathname.startsWith(new URL('api/', self.registration.scope).pathname)) return; // data is never cached here (the app may sit under a path prefix)
   if (url.pathname.endsWith('/build.json') && url.search) return; // explicit update checks go to the network
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {

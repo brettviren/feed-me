@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Behind a reverse proxy the app may live at /some/prefix; every URL here is relative, so it must be opened
+    // as /some/prefix/ and not /some/prefix.
+    if (!location.pathname.endsWith('/') && !/\.\w+$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>feed-me</title>
   <meta name="theme-color" content="#c2410c">

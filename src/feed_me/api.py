@@ -42,6 +42,23 @@ class RateLimit:
         self.hits.setdefault(key, []).append(time.time())
 
 
+class BasePath:
+    """Serve under a URL prefix that the front-end proxy did not strip (ProxyPass /feed-me/ http://host:port/feed-me/).
+
+    Paths without the prefix still work, so the same server can also be reached directly.
+    """
+
+    def __init__(self, app, prefix: str):
+        self.app, self.prefix = app, prefix
+
+    def __call__(self, environ, start_response):
+        path = environ.get("PATH_INFO", "")
+        if path == self.prefix or path.startswith(self.prefix + "/"):
+            environ["SCRIPT_NAME"] = environ.get("SCRIPT_NAME", "") + self.prefix
+            environ["PATH_INFO"] = path[len(self.prefix):] or "/"
+        return self.app(environ, start_response)
+
+
 def create_app(cfg: Config, store: Store | None = None) -> Flask:
     app = Flask(__name__, static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = MAX_BLOB + 1024 * 1024
@@ -49,6 +66,15 @@ def create_app(cfg: Config, store: Store | None = None) -> Flask:
     app.store, app.cfg = store, cfg
     app.pwa = pwa.PwaDir(cfg.pwa_dir)
     limiter = RateLimit()
+    if cfg.base_path:
+        app.wsgi_app = BasePath(app.wsgi_app, cfg.base_path)
+    if cfg.proxy_hops:
+        # client address, scheme, host and path prefix as seen by the outermost proxy (the address
+        # matters: the invite-code rate limit is per client)
+        from werkzeug.middleware.proxy_fix import ProxyFix
+
+        n = cfg.proxy_hops
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=n, x_proto=n, x_host=n, x_prefix=n)
 
     # -- plumbing -----------------------------------------------------------
     def auth(fn):
@@ -100,6 +126,15 @@ def create_app(cfg: Config, store: Store | None = None) -> Flask:
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
         if request.path.startswith("/api/"):
             resp.headers["Cache-Control"] = "no-store"
+            # A device may reach this backend by several URLs (LAN, tailnet, a proxy), so the PWA loaded
+            # from one of them calls the others cross-origin.  Auth is a bearer token, never a cookie,
+            # so allowing any origin exposes nothing a page could not already get by holding the token.
+            resp.headers["Access-Control-Allow-Origin"] = "*"
+            resp.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
+            resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE"
+            resp.headers["Access-Control-Max-Age"] = "600"
+            if request.headers.get("Access-Control-Request-Private-Network"):
+                resp.headers["Access-Control-Allow-Private-Network"] = "true"
         return resp
 
     def body() -> dict:

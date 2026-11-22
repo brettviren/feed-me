@@ -10,7 +10,7 @@ import * as T from '../../src/feed_me/pwa/js/timeline.js';
 import * as C from '../../src/feed_me/pwa/js/constraints.js';
 import * as Q from '../../src/feed_me/pwa/js/search.js';
 import * as O from '../../src/feed_me/pwa/js/sorting.js';
-import { slug } from '../../src/feed_me/pwa/js/util.js';
+import { normServer, parseServerList, slug } from '../../src/feed_me/pwa/js/util.js';
 
 // Load the real catalog through the Python loader so the tests use real data.
 const cat = JSON.parse(execFileSync('uv', ['run', 'python', '-c',
@@ -77,6 +77,7 @@ test('every catalog ingredient line converts to grams', () => {
   for (const e of Object.values(cat)) {
     if (e.type !== 'recipe') continue;
     for (const l of e.ingredients) {
+      if (!l.ref) continue; // free text, eg "ground flaxseed": nothing to convert
       const ing = lookup(l.ref);
       if (!ing.free && U.toGrams(ing, l.qty, l.unit) == null) bad.push(`${e.id}: ${l.qty} ${l.unit} ${l.ref}`);
     }
@@ -489,4 +490,12 @@ test('my-food entries: members, locating and counts', () => {
   assert.deepEqual(TR.locate('r2', [f]), []);
   const tree = TR.buildTree([f, { id: 'g', type: 'folder', name: 'G', parent: 'f', entries: [{ id: '9', kind: 'entity', ref: 'r3' }] }]);
   assert.equal(TR.countItems(tree[0]), 4);
+});
+
+test('backend URL lists', () => {
+  assert.equal(normServer(' https://a.example/feed-me/ '), 'https://a.example/feed-me');
+  assert.deepEqual(parseServerList('http://192.168.1.2:8765/\nhttps://x.ts.net, http://192.168.1.2:8765\n\n'),
+    ['http://192.168.1.2:8765', 'https://x.ts.net']);
+  assert.deepEqual(parseServerList(''), []);
+  assert.throws(() => parseServerList('feed-me.local'), /not an http/);
 });

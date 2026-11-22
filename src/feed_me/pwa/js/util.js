@@ -107,3 +107,19 @@ export function clear(el) {
   while (el.firstChild) el.removeChild(el.firstChild);
   return el;
 }
+
+// --- backend URLs ------------------------------------------------------------------------------
+/** One backend URL without a trailing slash; a path prefix (a reverse proxy mount point) is kept. */
+export const normServer = (u) => String(u || '').trim().replace(/[?#].*$/, '').replace(/\/+$/, '');
+
+/** A list of backend URLs typed one per line (or separated by commas/spaces): http(s) only, no duplicates. */
+export function parseServerList(text) {
+  const out = [];
+  for (const part of String(text || '').split(/[\s,]+/)) {
+    const u = normServer(part);
+    if (!u) continue;
+    if (!/^https?:\/\/[^/\s]+/i.test(u)) throw new Error(`“${part}” is not an http(s) URL`);
+    if (!out.includes(u)) out.push(u);
+  }
+  return out;
+}

@@ -7,6 +7,7 @@ import os
 import signal
 import socket
 import sys
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -71,6 +72,11 @@ def main(ctx, cfgfile, log_level, log_sink):
 
 
 # -- serve ---------------------------------------------------------------------------
+def _url(scheme: str, host: str, port: int, base_path: str = "") -> str:
+    shown = f"[{host}]" if ":" in host else host
+    return f"{scheme}://{shown}:{port}{base_path}/"
+
+
 def _pid_alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -106,10 +112,21 @@ def _daemonize(cfg) -> None:
 @click.option("-k", "--kill", is_flag=True, help="Stop a running daemon and exit.")
 @click.option("--host", default=None, help="Bind address (default from config).")
 @click.option("--port", type=int, default=None, help="Port (default from config).")
+@click.option("-b", "--bind", "binds", multiple=True, metavar="HOST[:PORT]",
+              help="Listen here (repeatable, eg the LAN and a tailscale address); IPv6 as [::1]:8765. "
+                   "Replaces --host/--port and the config.")
+@click.option("--proxy-hops", type=int, default=None,
+              help="Number of reverse proxies in front (trust their X-Forwarded-* headers). Default from config.")
+@click.option("--base-path", default=None,
+              help="URL path prefix the proxy leaves on forwarded requests, eg /feed-me. Default from config.")
 @click.pass_obj
-def serve(obj, detach, kill, host, port):
+def serve(obj, detach, kill, host, port, binds, proxy_hops, base_path):
     """Serve the PWA and its API."""
     cfg = obj.cfg
+    if proxy_hops is not None:
+        cfg.proxy_hops = proxy_hops
+    if base_path is not None:
+        cfg.base_path = config.clean_base_path(base_path)
     pidfile = cfg.pid_path
     pid = _read_pid(pidfile)
     if kill:
@@ -128,21 +145,31 @@ def serve(obj, detach, kill, host, port):
         return
     if pid is not None and _pid_alive(pid):
         raise click.ClickException(f"already running as pid {pid} (use -k to stop it)")
-    host, port = host or cfg.host, port or cfg.port
+    try:
+        if binds:
+            addrs = [config.parse_bind(b, port or cfg.port) for b in binds]
+        elif host or port:
+            addrs = [(host or cfg.host, port or cfg.port)]
+        else:
+            addrs = cfg.binds
+    except ValueError as exc:
+        raise click.ClickException(str(exc))
     scheme = "https" if cfg.tls_cert else "http"
-    # fail early, in the foreground, if the port is unusable
-    with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET) as s:
-        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        try:
-            s.bind((host, port))
-        except OSError as exc:
-            raise click.ClickException(f"cannot bind {host}:{port}: {exc}")
+    # fail early, in the foreground, if a port is unusable
+    for h, p in addrs:
+        with socket.socket(socket.AF_INET6 if ":" in h else socket.AF_INET) as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                s.bind((h, p))
+            except OSError as exc:
+                raise click.ClickException(f"cannot bind {h}:{p}: {exc}")
+    urls = [_url(scheme, h, p, cfg.base_path) for h, p in addrs]
     cfg.state_dir.mkdir(parents=True, exist_ok=True)
     if detach:
         sink = obj.sink
         if sink in ("stderr", "stdout", "-"):
             sink = str(cfg.log_path)
-        click.echo(f"feed-me serving at {scheme}://{host}:{port}/  (log: {sink})")
+        click.echo(f"feed-me serving at {'  '.join(urls)}  (log: {sink})")
         sys.stdout.flush()
         _daemonize(cfg)
         setup_logging(obj.level, sink)
@@ -152,26 +179,33 @@ def serve(obj, detach, kill, host, port):
 
     app = create_app(cfg, obj.store)
     ssl_ctx = (cfg.tls_cert, cfg.tls_key) if cfg.tls_cert and cfg.tls_key else None
-    server = make_server(host, port, app, threaded=True, ssl_context=ssl_ctx)
+    servers = [make_server(h, p, app, threaded=True, ssl_context=ssl_ctx) for h, p in addrs]
     pidfile.write_text(str(os.getpid()))
     worker = jobs.Worker(obj.store, cfg)
     worker.start()
     info = app.pwa.info()
-    log.info("serving PWA v%s build %s (%s) at %s://%s:%d/  db=%s", info["version"], info["build"], info["built"],
-             scheme, host, port, cfg.db_path)
+    log.info("serving PWA v%s build %s (%s) at %s  db=%s", info["version"], info["build"], info["built"],
+             ", ".join(urls), cfg.db_path)
+    if cfg.proxy_hops or cfg.base_path:
+        log.info("behind a proxy: trusting %d hop(s) of X-Forwarded-*, base path %r", cfg.proxy_hops, cfg.base_path or "/")
     log.info("queue auto-processing: %s", "on" if jobs.auto_enabled(obj.store, cfg.queue_auto) else "off")
 
     def stop(signum, _frame):
         log.info("signal %d: shutting down", signum)
-        import threading
-
-        threading.Thread(target=server.shutdown, daemon=True).start()
+        for srv in servers:
+            threading.Thread(target=srv.shutdown, daemon=True).start()
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
+    # the first listener runs here; the others each get a thread, all sharing the one app
+    others = [threading.Thread(target=srv.serve_forever, daemon=True) for srv in servers[1:]]
+    for t in others:
+        t.start()
     try:
-        server.serve_forever()
+        servers[0].serve_forever()
     finally:
+        for srv in servers[1:]:
+            srv.shutdown()
         worker.stop()
         pidfile.unlink(missing_ok=True)
         log.info("server stopped")
@@ -513,7 +547,8 @@ def show_config(obj):
     """Show the effective configuration."""
     c = obj.cfg
     click.echo(f"config file : {c.source or '(none; defaults)'}")
-    click.echo(f"listen      : {c.host}:{c.port}  tls={'yes' if c.tls_cert else 'no'}")
+    click.echo(f"listen      : {', '.join(f'{h}:{p}' for h, p in c.binds)}  tls={'yes' if c.tls_cert else 'no'}")
+    click.echo(f"proxy       : {c.proxy_hops} hop(s) trusted, base path {c.base_path or '/'}")
     click.echo(f"database    : {c.db_path}")
     click.echo(f"pid / log   : {c.pid_path}  {c.log_path}")
     click.echo(f"PWA dir     : {c.pwa_dir or pwa.PACKAGED}")

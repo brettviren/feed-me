@@ -23,6 +23,10 @@ Decisions made while building the first vertical slice, and what is left.
   and instances which merge per item/check so two shoppers can tick one list. Every revision is
   kept server side.
 * **Auth**: per-device bearer tokens (stored hashed) obtained by claiming a one-time invite code.
+* **Reaching the backend**: the PWA keeps an ordered list of URLs for the one backend (`meta:servers`) and the one in use
+  (`meta:server`); `sync.api` retries once on another URL when a call fails to connect, times out or gets a proxy's 502/503/504,
+  choosing the first that answers `/api/ping` and accepts the token at `/api/me`. The API allows any origin (CORS) for that.
+  `serve` can bind several addresses, honours `X-Forwarded-*` (`proxy_hops`) and an unstripped path prefix (`base_path`).
   Registration can be left open in config.
 * **Sharing**: grants of `read`/`write`/`none` from owner to user (or everyone) on a selector:
   everything, a type, a tag (transitively through tags of tags), or one entity (which carries its

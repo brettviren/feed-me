@@ -22,11 +22,30 @@ To use the backend features open **Settings → Backend account** and link the
 device with the username and invite code (the PWA then holds the token and applies it
 transparently). More devices: *Add another device* shows a new code.
 
+### Several addresses, several URLs, reverse proxies
+
+* **Listen on more than one address** (say the LAN and the tailnet): `feed-me serve -b 192.168.1.10:8765 -b 100.64.1.2:8765`,
+  or `bind = [...]` under `[server]` in the config. `-b` may be repeated; IPv6 is `[::1]:8765`. (`0.0.0.0` already covers every
+  address.) TLS settings apply to all of them, so a certificate only fits the names it was issued for.
+* **Give the PWA every URL**: in *Settings → Backend account* put one URL per line. Linking tries them in order and uses the first
+  that answers and accepts the invite code; afterwards, when the URL in use stops answering (the device moved from the LAN to the
+  tailnet) the app switches to the first other one that answers and accepts its token, and carries on. The API sends CORS headers
+  (bearer tokens, no cookies) so a page loaded from one URL can use another. A page served over `https:` cannot call an `http:`
+  URL (mixed content), so give every URL the same scheme as the one you load the app from.
+* **Behind a reverse proxy** (Apache `ProxyPass`, nginx, `tailscale serve`) the app works under any host, port and path prefix
+  because it only uses relative URLs. Set `proxy_hops = 1` (or `--proxy-hops 1`) so the real client address from `X-Forwarded-For`
+  is used (the invite-code rate limit is per client; without this every user looks like the proxy). If the proxy keeps its prefix
+  when forwarding (`ProxyPass /feed-me/ http://127.0.0.1:8765/feed-me/`) set `base_path = "/feed-me"`; if it strips it
+  (`ProxyPass /feed-me/ http://127.0.0.1:8765/`) leave it alone. Opening `/feed-me` without the slash redirects to `/feed-me/`.
+  `base_path` also accepts requests that arrive without the prefix, so when unsure whether a proxy (eg `tailscale serve`
+  with a path) strips it, set it.
+  Only set `proxy_hops` when every request really comes through your proxy: otherwise a client can forge the header.
+
 ## CLI
 
 ```
 feed-me [-c CONFIG] [-l LEVEL] [-L SINK] COMMAND
-  serve [-d|--detach] [-k|--kill] [--host H] [--port P]
+  serve [-d|--detach] [-k|--kill] [-b HOST[:PORT]]... [--host H] [--port P] [--proxy-hops N] [--base-path /P]
   queue show|run|start|stop|add|retry|clear
   user  add|invite|list|devices|revoke|rm
   export USER [-o FILE] [-t TYPE]...      import USER FILE

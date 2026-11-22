@@ -4,7 +4,7 @@ import * as sync from '../sync.js';
 import * as update from '../update.js';
 import * as catalog from '../catalog.js';
 import * as db from '../db.js';
-import { h, clear, fmtDateTime, timeAgo, toLocalInput, uid } from '../util.js';
+import { h, clear, fmtDateTime, parseServerList, timeAgo, toLocalInput, uid } from '../util.js';
 import { COURSES, DIET_LABEL, ETHNICITIES, SPECTRUM, TYPE_LABEL, entityName } from '../model.js';
 import { icon } from './icon.js';
 import { badge, btn, chips, confirmDialog, dialog, empty, field, link, navigate, pageHeader, photoInput, promptDialog, section, select, tagChips, toast } from './common.js';
@@ -193,7 +193,8 @@ async function catalogSection(s, redraw) {
 // --- account / backend -------------------------------------------------------------------------------------------------
 function accountSection(linked, redraw) {
   const box = h('div');
-  const serverIn = h('input', { type: 'url', class: 'wide', value: store.meta('server', '') || location.origin, placeholder: 'https://feed-me.example.org' });
+  const serverIn = h('textarea', { class: 'wide', rows: Math.max(2, sync.servers().length), spellcheck: false, value: sync.servers().join('\n'), placeholder: 'https://feed-me.example.org\nhttp://192.168.1.10:8765' });
+  const urls = () => parseServerList(serverIn.value);
   const nameIn = h('input', { type: 'text', placeholder: 'username', autocomplete: 'username' });
   const codeIn = h('input', { type: 'text', placeholder: 'invite code, eg 1a2b-3c4d-5e6f', autocomplete: 'one-time-code' });
   const label = `${navigator.userAgentData?.platform || navigator.platform || 'browser'} ${new Date().toISOString().slice(0, 10)}`;
@@ -201,13 +202,16 @@ function accountSection(linked, redraw) {
   if (!linked) {
     box.append(
       h('p', { class: 'muted' }, 'Optional. Link this device to a feed-me server to back up your data, share with other people and import recipes. Ask the server’s admin for a username and invite code (`feed-me user add NAME`).'),
-      field('Server', serverIn), field('Username', nameIn), field('Invite code', codeIn),
-      h('div', { class: 'row' }, btn('Link this device', () => run(() => sync.claim(serverIn.value.trim(), nameIn.value.trim().toLowerCase(), codeIn.value.trim(), label), 'Linked and synced'), 'primary'),
-        btn('Register (if the server allows)', () => run(() => sync.register(serverIn.value.trim(), nameIn.value.trim().toLowerCase(), label), 'Registered and synced'))));
+      field('Server URLs (one per line; the first that answers is used)', serverIn), field('Username', nameIn), field('Invite code', codeIn),
+      h('div', { class: 'row' }, btn('Link this device', () => run(() => sync.claim(urls(), nameIn.value.trim().toLowerCase(), codeIn.value.trim(), label), 'Linked and synced'), 'primary'),
+        btn('Register (if the server allows)', () => run(() => sync.register(urls(), nameIn.value.trim().toLowerCase(), label), 'Registered and synced'))));
   } else {
     const st = sync.status;
     box.append(
-      h('p', {}, 'Linked to ', h('b', store.meta('server') || location.origin), ' as ', h('b', store.state.user)),
+      h('p', {}, 'Linked to ', h('b', store.meta('server') || sync.servers()[0]), ' as ', h('b', store.state.user)),
+      h('details', { class: 'muted' }, h('summary', sync.servers().length > 1 ? `${sync.servers().length} backend URLs known` : 'Backend URL'),
+        h('p', 'Give every address this backend answers on (home network, tailnet, a proxy). When the one in use stops answering, the app tries the others in order.'),
+        serverIn, h('div', { class: 'row' }, btn('Save URLs', () => run(() => sync.setServers(urls()), 'Saved')))),
       h('p', { class: 'meta' }, st.last ? `Last sync ${fmtDateTime(new Date(st.last))}` : 'Not synced yet', st.error ? ` · ${st.error}` : '', ` · ${store.dirtyCount()} changes waiting`),
       h('div', { class: 'row' }, btn('Sync now', () => run(() => sync.syncNow(), 'Synced'), 'primary'),
         btn('Add another device…', async () => { try { const r = await sync.newInvite(); await dialog({ title: 'Invite code', body: [h('p', 'On the other device open feed-me, go to Settings and link with:'), h('p', h('b', store.state.user), ' / ', h('code', { style: { fontSize: '1.3rem' } }, r.code)), h('p', { class: 'muted' }, `Valid for ${r.hours} hours, one use.`)], actions: [{ label: 'Done', value: true, cls: 'primary' }] }); } catch (e) { toast(e.message, 'error'); } }),

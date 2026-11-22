@@ -206,7 +206,7 @@ def bundle(cat: dict, ethnicity=None, diet=None, courses=None) -> list[dict]:
     needed = set()
     for e in list(out.values()):
         if e["type"] == "recipe":
-            needed |= {i["ref"] for i in e["ingredients"]}
+            needed |= {i["ref"] for i in e["ingredients"] if i.get("ref")}  # free-text ones have none
             needed |= {q["ref"] for q in e["equipment"]}
             for st in e["steps"]:
                 needed |= set(st.get("equipment", []))
