@@ -33,7 +33,7 @@ export function parseQuery(q) {
 
 function haystacks(r, ctx) {
   const ing = (r.ingredients || []).map((l) => normalizeIngredientName((l.ref && ctx.lookup(l.ref)?.name) || l.name));
-  const tags = (r.tags || []).map((t) => (ctx.tagName?.(t) || '').toLowerCase());
+  const tags = (ctx.tagsOf ? ctx.tagsOf(r) : r.tags || []).map((t) => (ctx.tagName?.(t) || '').toLowerCase());
   return {
     name: String(r.name || '').toLowerCase(),
     ing,

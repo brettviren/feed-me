@@ -8,12 +8,12 @@ import { icon } from './icon.js';
 const ROUTE = { recipe: 'recipe', meal: 'set', batch: 'set', shopping_list: 'list', prep_timeline: 'prep', ingredient: 'ingredient', tag: 'tag', constraint: null, equipment: null, folder: null };
 export const routeFor = (e) => ROUTE[e.type];
 
-const tagged = () => store.allIncludingDeleted().filter((e) => !e.deleted && e.tags?.length && !['note', 'rating', 'instance', 'settings', 'inventory'].includes(e.type));
+const tagged = () => store.allIncludingDeleted().filter((e) => !e.deleted && !['note', 'rating', 'instance', 'settings', 'inventory', 'tagging'].includes(e.type) && store.tagsOf(e).length);
 
 /** id -> number of things the tag is applied to (tags may be applied to tags too). */
 export function tagCounts() {
   const n = new Map();
-  for (const e of tagged()) for (const t of e.tags) n.set(t, (n.get(t) || 0) + 1);
+  for (const e of tagged()) for (const t of store.tagsOf(e)) n.set(t, (n.get(t) || 0) + 1);
   return n;
 }
 
@@ -70,16 +70,16 @@ export async function tagView(ctx, id) {
   if (!t || t.type !== 'tag') return empty('Tag not found.', link('/tags', 'All tags'));
   ctx.live();
   const allTags = store.all('tag');
-  const parents = (t.tags || []).map((p) => store.get(p)).filter(Boolean);
-  const children = allTags.filter((x) => x.tags?.includes(id)).sort((a, b) => a.name.localeCompare(b.name));
+  const parents = store.tagsOf(t).map((p) => store.get(p)).filter(Boolean);
+  const children = allTags.filter((x) => store.tagsOf(x).includes(id)).sort((a, b) => a.name.localeCompare(b.name));
   const counts = tagCounts();
 
-  const direct = tagged().filter((e) => e.type !== 'tag' && e.tags.includes(id));
+  const direct = tagged().filter((e) => e.type !== 'tag' && store.tagsOf(e).includes(id));
   const via = new Map();
   const walk = (tid, seen) => {
-    for (const c of allTags.filter((x) => x.tags?.includes(tid) && !seen.has(x.id))) {
+    for (const c of allTags.filter((x) => store.tagsOf(x).includes(tid) && !seen.has(x.id))) {
       seen.add(c.id);
-      for (const e of tagged().filter((e2) => e2.type !== 'tag' && e2.tags.includes(c.id))) if (!direct.includes(e)) via.set(e.id, { e, through: c });
+      for (const e of tagged().filter((e2) => e2.type !== 'tag' && store.tagsOf(e2).includes(c.id))) if (!direct.includes(e)) via.set(e.id, { e, through: c });
       walk(c.id, seen);
     }
   };
@@ -88,7 +88,7 @@ export async function tagView(ctx, id) {
 
   // other tags that appear together with this one: a way to hop sideways through the items
   const related = new Map();
-  for (const { e } of items) for (const x of e.tags || []) if (x !== id && store.get(x)) related.set(x, (related.get(x) || 0) + 1);
+  for (const { e } of items) for (const x of store.tagsOf(e)) if (x !== id && store.get(x)) related.set(x, (related.get(x) || 0) + 1);
   const relTags = [...related].filter(([x]) => !children.some((c) => c.id === x) && !parents.some((p) => p.id === x)).sort((a, b) => b[1] - a[1]).slice(0, 14);
 
   let typeFilter = [];
@@ -107,7 +107,7 @@ export async function tagView(ctx, id) {
   return h('div', h('p', link('/tags', '← All tags')),
     pageHeader(`#${t.name}`, btn('Rename', async () => { const n = await promptDialog('Tag name', t.name); if (n) await store.save({ ...store.get(id), name: n.replace(/^#/, '') }); }),
       btn('Share…', () => navigate(`/share?entity=${id}`)),
-      btn('Delete', async () => { if (await confirmDialog(`Delete tag #${t.name}? Items keep their other tags.`, { ok: 'Delete', danger: true })) { for (const e of store.allIncludingDeleted().filter((x) => x.tags?.includes(id))) await store.save({ ...e, tags: e.tags.filter((x) => x !== id) }); await store.remove(id); navigate('/tags'); } }, 'danger')),
+      btn('Delete', async () => { if (await confirmDialog(`Delete tag #${t.name}? Items keep their other tags.`, { ok: 'Delete', danger: true })) { for (const e of store.allIncludingDeleted().filter((x) => !x.catalog && x.tags?.includes(id))) await store.save({ ...e, tags: e.tags.filter((x) => x !== id) }); for (const g of store.all('tagging').filter((x) => x.applied?.includes(id))) await store.setOverlayTags(g.target, g.applied.filter((x) => x !== id)); await store.remove(id); navigate('/tags'); } }, 'danger')),
     parents.length ? h('p', { class: 'meta' }, 'Part of: ', parents.map((p, i) => [i ? ', ' : '', link(`/tag/${p.id}`, `#${p.name}`)])) : null,
     section('Tag this tag', tagChips(t, { editable: true, onChange: (tags) => store.save({ ...store.get(id), tags }) })),
     children.length ? section(`Sub-tags (${children.length})`, cloud(children, counts)) : null,

@@ -13,7 +13,7 @@ Decisions made while building the first vertical slice, and what is left.
 * **Entities** are JSON with `id` (UUID), `type`, `owner`, `rev` (server-incremented),
   `updated`, `tags`, plus type-specific fields. Types: equipment, ingredient, recipe, meal,
   batch (the "week" set; a *batch* of food prepared ahead), shopping_list, prep_timeline,
-  constraint, tag (tags can carry tags), note, rating (per user, with provenance), instance
+  constraint, tag (tags can carry tags), tagging (your own tags on something you cannot edit), note, rating (per user, with provenance), instance
   (a *run*: shopping, prep, cooking, meal; holds checkbox state and actual times), inventory
   (equipment owned, ingredients on hand, barcodes), settings.
 * **Class vs instance**: a shopping list / prep timeline is the template; checking items makes
@@ -27,7 +27,7 @@ Decisions made while building the first vertical slice, and what is left.
 * **Sharing**: grants of `read`/`write`/`none` from owner to user (or everyone) on a selector:
   everything, a type, a tag (transitively through tags of tags), or one entity (which carries its
   members and ingredient/equipment dependencies). The most specific selector wins, so "share
-  everything except this" works. Ratings and notes do not inherit from what they describe.
+  everything except this" works. Ratings, notes and taggings do not inherit from what they describe.
   Edits to shared items create notices for the owner and everyone else with access.
 * **Catalog**: 47 recipes, 108 ingredients with nutrition per 100 g, 24 pieces of equipment, six
   meals/batches, across Japanese, American, Mediterranean, Greek, Indian, Mexican and fusion,
@@ -39,7 +39,14 @@ Decisions made while building the first vertical slice, and what is left.
   fryer…). Steps flagged make-ahead move to the evening before when that is in the future.
 * **Constraint finder**: hard clauses over recipe metrics, then a seeded randomised search over
   slot assignments that favours ratings, ease, ingredients on hand, novelty, variety of cuisine
-  and shared ingredients.
+  and shared ingredients. Clauses cover nutrition per portion, both absolute (`n_chol` ≤ 0 mg: no
+  cholesterol) and as a percent of the daily value (`dv_chol`); unknown values (too little nutrition
+  data, no prices) pass rather than fail. Recipe cost is estimated from per-kg ingredient prices you
+  enter on an ingredient's page (kept in the inventory as `prices`), only when over half of the
+  recipe's ingredients are priced.
+* **Recipe sorting** (`sorting.js`): name, time since last made, times made, rating, cost,
+  calories and each nutrient per portion. Each has a natural direction and a reverse button;
+  recipes without a value always sort last. The sort value is shown on each card.
 
 ## Pictures
 
@@ -74,6 +81,10 @@ next sync. Search uses DuckDuckGo's HTML endpoint by default or a SearxNG instan
 * **Tags** page: cloud (size = number of things carrying the tag), hierarchy and A–Z views, and a tag page
   that shows parents, sub-tags, items (including those reached through sub-tags) and tags that often
   occur alongside, so you can hop from tag to items to tag. Tags on any entity page link there.
+  Things you cannot edit (catalog recipes, ingredients, other people's recipes and meals) take your
+  tags through a separate `tagging` entity `{target, applied: [tag ids]}`, the way notes work, so no
+  copy is needed. Effective tags (`store.tagsOf`) are the entity's own plus yours, and that is what the
+  tag pages, search and constraints see. A copy starts with the tags you could see on the original.
 * **Sharing** defaults to the item you came from (built-in recipes offer "make a copy and share it").
   Friends are remembered in your settings plus anyone you already share with, offered as chips and
   as completions; several people can be chosen at once.
@@ -88,7 +99,8 @@ one queue item. The server process must run as a user logged in to Claude Code.
 ## Known gaps / next
 
 * Nutrition values are typical figures typed from memory; treat them as estimates and audit them.
-* Ingredient cost, price capture and an Open Food Facts lookup for scanned barcodes.
+* Ingredient prices are typed in per ingredient (no catalog prices, and scanned-barcode prices do not feed
+  cost estimates); an Open Food Facts lookup for scanned barcodes.
   Barcode scanning uses `BarcodeDetector` (Chromium, not Firefox); elsewhere codes are typed.
 * The LLM paths are tested with a scripted stand-in and a fake tool-calling `llm` model, not a real provider; try them with one. DuckDuckGo's HTML endpoint may rate-limit or change, so a SearxNG instance is more dependable.
 * The fetch guard checks the resolved address before connecting, which does not fully stop DNS rebinding.

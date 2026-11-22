@@ -9,6 +9,7 @@ import * as S from '../../src/feed_me/pwa/js/shopping.js';
 import * as T from '../../src/feed_me/pwa/js/timeline.js';
 import * as C from '../../src/feed_me/pwa/js/constraints.js';
 import * as Q from '../../src/feed_me/pwa/js/search.js';
+import * as O from '../../src/feed_me/pwa/js/sorting.js';
 
 // Load the real catalog through the Python loader so the tests use real data.
 const cat = JSON.parse(execFileSync('uv', ['run', 'python', '-c',
@@ -223,6 +224,87 @@ test('recently prepared recipes are filtered by days_since', () => {
   const inst = [{ kind: 'prep', finished: new Date(Date.now() - 2 * 86400000).toISOString(), recipes: ['cat:recipe:miso-soup'] }];
   const got = C.filterRecipes([{ field: 'days_since', op: 'gte', value: 14 }], recipes, ctxFor({ instances: inst }));
   assert.ok(!got.some((r) => r.id === 'cat:recipe:miso-soup') && got.length === recipes.length - 1);
+});
+
+test('nutrition constraints work per portion, absolute or as a percent of the daily value', () => {
+  const ctx = ctxFor();
+  const chol = (r) => M.nutritionOf(r, lookup, r.portions).per.chol;
+  // "zero cholesterol": nothing animal-derived survives, and what does is truly free of it
+  const none = C.filterRecipes([{ field: 'n_chol', op: 'lte', value: 0 }], recipes, ctx);
+  assert.ok(none.length > 5 && none.length < recipes.length);
+  for (const r of none) assert.ok(chol(r) <= 0, r.id);
+  assert.ok(none.every((r) => r.diet !== 'beef' && r.diet !== 'pork'));
+  // %DV is the absolute amount over the daily value (300 mg for cholesterol)
+  const m = C.metricsOf(recipe('beef-chili'), ctx);
+  assert.ok(m.n_chol > 0);
+  assert.ok(Math.abs(m.dv_chol - (m.n_chol / 300) * 100) < 1e-9);
+  const lowDv = C.filterRecipes([{ field: 'dv_chol', op: 'lte', value: 10 }], recipes, ctx);
+  assert.ok(lowDv.length >= none.length && lowDv.every((r) => chol(r) / 300 * 100 <= 10 + 1e-9));
+  assert.ok(!lowDv.some((r) => r.id === 'cat:recipe:beef-chili') || m.dv_chol <= 10);
+  // the other direction, and calories as a percent of the daily value
+  const rich = C.filterRecipes([{ field: 'n_protein', op: 'gte', value: 25 }], recipes, ctx);
+  assert.ok(rich.length && rich.every((r) => M.nutritionOf(r, lookup, r.portions).per.protein >= 25 || M.nutritionOf(r, lookup, r.portions).coverage <= 0.5));
+  assert.ok(Math.abs(C.metricsOf(recipe('beef-chili'), ctx).dv_kcal - (C.metricsOf(recipe('beef-chili'), ctx).kcal / 2000) * 100) < 1e-9);
+  // every nutrient is offered, in both forms, and only calories skip the absolute form (they have `kcal`)
+  for (const [k] of M.NUTRIENTS) assert.ok(C.FIELDS[`dv_${k}`], k);
+  for (const [k] of M.NUTRIENTS.filter(([k]) => k !== 'kcal')) assert.ok(C.FIELDS[`n_${k}`], k);
+});
+
+test('recipe cost is estimated from the ingredient prices you give', () => {
+  const r = recipe('miso-soup');
+  assert.equal(C.metricsOf(r, ctxFor()).cost, null); // no prices: unknown, so it never fails a constraint
+  assert.equal(C.evalClause({ field: 'cost', op: 'lte', value: 1 }, C.metricsOf(r, ctxFor())), true);
+  const prices = Object.fromEntries(Object.keys(cat).filter((k) => k.startsWith('cat:ingredient:')).map((k) => [k, 10])); // 10 per kg
+  const c = M.costOf(r, lookup, prices);
+  assert.ok(c.coverage > 0.5 && c.per > 0);
+  const doubled = M.costOf(r, lookup, Object.fromEntries(Object.entries(prices).map(([k, v]) => [k, v * 2])));
+  assert.ok(Math.abs(doubled.per - 2 * c.per) < 1e-9);
+  const m = C.metricsOf(r, ctxFor({ prices }));
+  assert.ok(Math.abs(m.cost - c.per) < 1e-9);
+  assert.equal(C.evalClause({ field: 'cost', op: 'lte', value: c.per / 2 }, m), false);
+});
+
+test('recipe listings sort by any measure and every sort reverses', () => {
+  const day = 86400000;
+  const finished = (id, ago) => ({ kind: 'prep', finished: new Date(Date.now() - ago * day).toISOString(), recipes: [id] });
+  const [a, b, c, d] = ['miso-soup', 'edamame', 'apple-crisp', 'beef-chili'].map(recipe);
+  const instances = [finished(a.id, 3), finished(a.id, 9), finished(a.id, 20), finished(b.id, 1), finished(c.id, 40)];
+  const ratings = [{ target: a.id, owner: 'x', scores: { enjoyment: 2 } }, { target: b.id, owner: 'x', scores: { enjoyment: 5 } }, { target: c.id, owner: 'x', scores: { enjoyment: 4 } }];
+  const ctx = ctxFor({ instances, ratings });
+  const order = (key, opts = {}) => O.sortRecipes([a, b, c, d], key, { ctx, ...opts }).map((x) => x.r.id);
+  const ids = (...rs) => rs.map((r) => r.id);
+
+  // time since last made: longest ago (and never) first by default; never-made has no date
+  assert.deepEqual(order('days_since'), ids(d, c, a, b));
+  assert.deepEqual(order('days_since', { reverse: true }), ids(b, a, c, d));
+  // times made: most first
+  assert.equal(order('times_made')[0], a.id);
+  assert.equal(order('times_made', { reverse: true })[0], d.id);
+  // rating: best first, and unrated recipes stay last even when reversed
+  assert.deepEqual(order('rating').slice(0, 3), ids(b, c, a));
+  assert.deepEqual(order('rating', { reverse: true }).slice(0, 3), ids(a, c, b));
+  assert.equal(order('rating')[3], d.id);
+  assert.equal(order('rating', { reverse: true })[3], d.id);
+  // calories and a nutrient: low to high, then reversed
+  const kcal = (r) => C.metricsOf(r, ctx).kcal;
+  const asc = order('kcal');
+  assert.deepEqual(asc.map((i) => kcal(cat[i])), [...asc.map((i) => kcal(cat[i]))].sort((x, y) => x - y));
+  assert.deepEqual(order('kcal', { reverse: true }), [...asc].reverse());
+  const chol = order('n_chol');
+  assert.equal(chol[chol.length - 1], d.id); // chili has by far the most cholesterol
+  assert.equal(order('n_chol', { reverse: true })[0], d.id);
+  // cost: needs prices, and recipes without a known cost go last
+  const prices = { 'cat:ingredient:miso': 20 };
+  const priced = O.sortRecipes([a, b, c, d], 'cost', { ctx: ctxFor({ prices: Object.fromEntries(Object.keys(cat).filter((k) => k.startsWith('cat:ingredient:')).map((k) => [k, k === 'cat:ingredient:miso' ? 20 : 5])) }) });
+  assert.ok(priced[0].note.includes('per portion'));
+  assert.equal(O.sortRecipes([a, b], 'cost', { ctx: ctxFor({ prices }) })[0].note, '');
+  // name, notes for the card, and unknown keys leave the order alone
+  assert.deepEqual(order('name'), ids(c, b, d, a).sort((x, y) => cat[x].name.localeCompare(cat[y].name)));
+  assert.match(O.sortRecipes([a], 'days_since', { ctx })[0].note, /made 3 days ago/);
+  assert.equal(O.sortRecipes([d], 'days_since', { ctx })[0].note, 'never made');
+  assert.deepEqual(order('nonsense'), ids(a, b, c, d));
+  // every offered key sorts without error
+  for (const key of Object.keys(O.SORTS)) assert.equal(order(key).length, 4, key);
 });
 
 test('solver fills slots with distinct recipes that satisfy the constraints', () => {

@@ -10,7 +10,7 @@ import { btn, dialog, field, navigate, photoInput, promptDialog, select, stars, 
 export function constraintCtx() {
   return {
     lookup: store.lookup, haveRefs: store.haveRefs(), equipOwned: store.equipmentOwned(),
-    ratings: store.all('rating'), instances: store.all('instance'), now: Date.now(), tagName: store.tagName,
+    ratings: store.all('rating'), instances: store.all('instance'), now: Date.now(), tagName: store.tagName, tagsOf: store.tagsOf, prices: store.inventory().prices || {},
   };
 }
 

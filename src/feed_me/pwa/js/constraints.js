@@ -4,7 +4,7 @@
 // Clauses are hard filters over recipe metrics; solve() then picks, for each
 // slot, recipes that score well together (ratings, ease, what's on hand,
 // novelty, ethnic variety, shared ingredients).
-import { SPECTRUM, dietLevel, equipmentRefs, nutritionOf, ratingSummary, recipeTimes, allergensOf } from './model.js';
+import { NUTRIENTS, SPECTRUM, costOf, dietLevel, equipmentRefs, nutritionOf, ratingSummary, recipeTimes, allergensOf } from './model.js';
 import { rng } from './util.js';
 
 export const FIELDS = {
@@ -23,7 +23,16 @@ export const FIELDS = {
   allergen: { label: 'Allergens', kind: 'list', ops: ['hasnot', 'has'] },
   ingredient: { label: 'Ingredient', kind: 'text', ops: ['has', 'hasnot'] },
   tag: { label: 'Tag', kind: 'text', ops: ['has', 'hasnot'] },
+  times_made: { label: 'Times prepared', kind: 'num', ops: ['gte', 'lte'] },
+  cost: { label: 'Estimated cost per portion (from your ingredient prices)', kind: 'num', ops: ['lte', 'gte'] },
 };
+
+// Nutrition per portion, both as absolute amounts (n_chol: mg of cholesterol) and as a percent of the daily value (dv_chol).
+// Calories already have the plain `kcal` field, so only their percent form is added.
+for (const [k, label, unit] of NUTRIENTS) {
+  if (k !== 'kcal') FIELDS[`n_${k}`] = { label: `${label} per portion (${unit})`, kind: 'num', ops: ['lte', 'gte'], group: 'Nutrition' };
+}
+for (const [k, label] of NUTRIENTS) FIELDS[`dv_${k}`] = { label: `${label} per portion (% daily value)`, kind: 'num', ops: ['lte', 'gte'], group: 'Nutrition' };
 
 export const OP_LABEL = {
   lte: '≤', gte: '≥', eq: '=', in: 'is one of', nin: 'is none of', has: 'includes', hasnot: 'excludes',
@@ -42,7 +51,17 @@ export function metricsOf(recipe, ctx) {
     .map((i) => new Date(i.finished).getTime());
   const last = prepared.length ? Math.max(...prepared) : null;
   const rs = ratingSummary(ctx.ratings || [], recipe.id);
+  const nutrients = {};
+  for (const [k, , , daily] of NUTRIENTS) {
+    const v = nutr.coverage > 0.5 ? nutr.per[k] : null; // unknown when too few ingredients have data
+    if (k !== 'kcal') nutrients[`n_${k}`] = v;
+    nutrients[`dv_${k}`] = v == null ? null : (v / daily) * 100;
+  }
+  const cost = ctx.prices ? costOf(recipe, lookup, ctx.prices) : null;
   return {
+    ...nutrients,
+    times_made: prepared.length,
+    cost: cost && cost.coverage > 0.5 ? cost.per : null,
     diet: dietLevel(recipe, lookup),
     ethnicity: (recipe.ethnicity || []).map((x) => x.toLowerCase()),
     course: recipe.course || '',
@@ -57,7 +76,7 @@ export function metricsOf(recipe, ctx) {
     equipment: equipmentRefs(recipe),
     allergen: allergensOf(recipe, lookup),
     ingredient: (recipe.ingredients || []).map((l) => `${l.ref || ''} ${(l.ref && lookup(l.ref)?.name) || l.name || ''}`.toLowerCase()),
-    tag: (recipe.tags || []).map((t) => `${t} ${(ctx.tagName?.(t) || '').toLowerCase()}`),
+    tag: (ctx.tagsOf ? ctx.tagsOf(recipe) : recipe.tags || []).map((t) => `${t} ${(ctx.tagName?.(t) || '').toLowerCase()}`),
     rated: rs.n > 0,
   };
 }

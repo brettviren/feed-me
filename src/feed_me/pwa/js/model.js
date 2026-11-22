@@ -4,7 +4,7 @@ import { uniq } from './util.js';
 
 export const TYPES = [
   'equipment', 'ingredient', 'recipe', 'meal', 'batch', 'shopping_list', 'prep_timeline',
-  'constraint', 'tag', 'note', 'rating', 'instance', 'inventory', 'settings', 'folder',
+  'constraint', 'tag', 'tagging', 'note', 'rating', 'instance', 'inventory', 'settings', 'folder',
 ];
 
 // The Plant-to-Animal Dietary Spectrum, most plant-based first.
@@ -45,7 +45,7 @@ export const TAGS_TYPES = new Set(['recipe', 'meal', 'batch', 'ingredient', 'equ
 
 export const TYPE_LABEL = {
   recipe: 'Recipe', meal: 'Meal', batch: 'Batch plan', shopping_list: 'Shopping list', prep_timeline: 'Prep timeline',
-  ingredient: 'Ingredient', equipment: 'Equipment', tag: 'Tag', constraint: 'Constraint', note: 'Note', rating: 'Rating',
+  ingredient: 'Ingredient', equipment: 'Equipment', tag: 'Tag', tagging: 'Tags', constraint: 'Constraint', note: 'Note', rating: 'Rating',
   instance: 'Run', inventory: 'Kitchen', settings: 'Settings', folder: 'Folder',
 };
 
@@ -155,6 +155,30 @@ export function nutritionOf(recipe, lookup, portions) {
   const n = portions || portionsOf(recipe);
   const per = Object.fromEntries(Object.entries(total).map(([k, v]) => [k, v / n]));
   return { total, per, coverage: lines ? counted / lines : 1, portions: n };
+}
+
+// --- cost -----------------------------------------------------------------------------------------
+/**
+ * Estimated cost per portion from ``prices`` (ingredient id -> price per kg, entered by the user).  Pantry staples and free
+ * ingredients are ignored; ``coverage`` is the share of the remaining lines we could price.
+ */
+export function costOf(recipe, lookup, prices, portions) {
+  const scale = scaleOf(recipe, portions);
+  let total = 0;
+  let priced = 0;
+  let lines = 0;
+  for (const line of recipe.ingredients || []) {
+    const ing = ingredientOf(line, lookup);
+    if (ing?.free || ing?.staple) continue;
+    lines++;
+    const perKg = line.ref ? prices?.[line.ref] : null;
+    const g = ing && perKg > 0 ? toGrams(ing, (line.qty ?? 0) * scale, line.unit) : null;
+    if (g == null) continue;
+    priced++;
+    total += (g / 1000) * perKg;
+  }
+  const n = portions || portionsOf(recipe);
+  return { total, per: total / n, coverage: lines ? priced / lines : 0, portions: n };
 }
 
 // --- ratings -----------------------------------------------------------------------------

@@ -73,7 +73,7 @@ export async function setView(ctx, id) {
       h('div', { class: 'hero-art' }, icon(s, { size: 112 }), pictureControls(s, () => ctx.rerender())),
       h('div', { class: 'grow' }, h('h1', s.name),
         h('div', { class: 'row' }, badge(label(s.type)), plan.length ? dietBadge(SPECTRUM[level]) : null, s.occasion && badge(s.occasion), s.meal_type && badge(s.meal_type), s.period_days && badge(`${s.period_days} days`)),
-        s.description && h('p', s.description), tagChips(s, { editable, onChange: (tags) => save({ tags }) })),
+        s.description && h('p', s.description), tagChips(s, editable ? { editable, onChange: (tags) => save({ tags }) } : { overlay: true })),
       h('div', { class: 'row' }, myFoodButton(s), editable ? btn('Details', () => editDetails(s, save)) : null,
         btn(editable ? 'Copy' : 'Make my copy', async () => { const c = await store.fork(s.id); toast('Copied', 'good'); navigate(`/set/${c.id}`); }),
         btn('Share…', () => navigate(`/share?entity=${s.id}`)))),

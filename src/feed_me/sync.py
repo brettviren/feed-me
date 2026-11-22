@@ -24,7 +24,7 @@ log = logging.getLogger("feed_me.sync")
 
 TYPES = {
     "equipment", "ingredient", "recipe", "meal", "batch", "shopping_list",
-    "prep_timeline", "constraint", "tag", "note", "rating", "instance",
+    "prep_timeline", "constraint", "tag", "tagging", "note", "rating", "instance",
     "inventory", "settings", "folder",
 }
 MAX_ENTITY_BYTES = 256 * 1024
@@ -48,7 +48,7 @@ def validate(ent) -> dict:
         raise Rejected(f"unknown type {typ!r}")
     if len(json.dumps(ent)) > MAX_ENTITY_BYTES:
         raise Rejected("entity too large")
-    for key in ("tags", "members", "refs"):
+    for key in ("tags", "members", "refs", "applied"):
         if key in ent and not isinstance(ent[key], list):
             raise Rejected(f"{key} must be a list")
     return ent

@@ -7,6 +7,7 @@ import {
 } from '../model.js';
 import { fmtNum, fmtQty, normUnit, parseIngredientLine } from '../units.js';
 import { search } from '../search.js';
+import { SORTS, sortRecipes } from '../sorting.js';
 import {
   badge, btn, chips, confirmDialog, dialog, dietBadge, empty, field, link, metaLine, navigate, pageHeader, pickEntities, promptDialog,
   section, select, starText, tagChips, toast,
@@ -43,7 +44,8 @@ export function recipeCard(r, { extra } = {}) {
 export async function recipesList(ctx) {
   ctx.live();
   const saved = JSON.parse(sessionStorage.getItem('recipeFilters') || '{}');
-  const f = { q: '', course: [], source: 'all', ...saved };
+  const f = { q: '', course: [], source: 'all', sort: '', reverse: false, ...saved };
+  if (!SORTS[f.sort]) f.sort = '';
   const urlQ = new URLSearchParams(ctx.query || '').get('q');
   if (urlQ != null) { f.q = urlQ; f.course = []; f.source = 'all'; }
   const results = h('div');
@@ -56,7 +58,13 @@ export async function recipesList(ctx) {
     if (f.source === 'catalog') pool = pool.filter((r) => r.catalog);
     if (f.source === 'shared') pool = pool.filter((r) => !r.catalog && r.owner !== 'local' && r.owner !== store.state.user);
     if (f.course.length) pool = pool.filter((r) => f.course.includes(r.course));
-    const rows = f.q.trim() ? search(pool, f.q, constraintCtx()) : pool.sort((a, b) => a.name.localeCompare(b.name));
+    let rows = f.q.trim() ? search(pool, f.q, constraintCtx()) : pool.sort((a, b) => a.name.localeCompare(b.name));
+    let notes = null;
+    if (f.sort) {
+      const sorted = sortRecipes(rows, f.sort, { reverse: f.reverse, ctx: constraintCtx() });
+      rows = sorted.map((x) => x.r);
+      notes = new Map(sorted.map((x) => [x.r.id, x.note]));
+    } else if (f.reverse) rows = [...rows].reverse();
     if (!store.all('recipe').length) {
       results.append(empty('No recipes yet. Load the starter catalog, or write your own.',
         link('/settings', h('span', { class: 'btn primary' }, 'Load starter recipes')), link('/recipe/new', h('span', { class: 'btn' }, 'New recipe'))));
@@ -64,15 +72,27 @@ export async function recipesList(ctx) {
     }
     results.append(h('div', { class: 'row' }, h('p', { class: 'meta grow' }, `${rows.length} recipe${rows.length === 1 ? '' : 's'}`), f.q.trim() ? btn('☆ Save this search to My food', () => addSearchToMyFood(f.q.trim()), 'small') : null));
     if (!rows.length) results.append(empty('Nothing matches. Try fewer words or clear the filters.'));
-    results.append(h('div', { class: 'grid' }, rows.slice(0, 120).map((r) => recipeCard(r))));
+    results.append(h('div', { class: 'grid' }, rows.slice(0, 120).map((r) => recipeCard(r, { extra: notes?.get(r.id) ? h('p', { class: 'meta' }, notes.get(r.id)) : null }))));
     if (rows.length > 120) results.append(h('p', { class: 'muted' }, 'Showing the first 120; narrow the search to see more.'));
   };
+  // the natural direction of each ordering is the one you usually want first; this button flips it
+  const dirBtn = h('button', { type: 'button', class: 'btn small', onclick: () => { f.reverse = !f.reverse; drawDir(); draw(); } });
+  const drawDir = () => {
+    const desc = f.sort ? (SORTS[f.sort].dir === 'desc') !== f.reverse : f.reverse;
+    dirBtn.textContent = f.sort ? (desc ? '↓ Descending' : '↑ Ascending') : (f.reverse ? '⇅ Reversed' : '⇅ Reverse');
+    dirBtn.setAttribute('aria-pressed', String(f.reverse));
+    dirBtn.setAttribute('aria-label', 'Reverse the sort order');
+  };
+  drawDir();
   qInput.addEventListener('input', debounce(() => { f.q = qInput.value; draw(); }, 150));
   const page = h('div',
     pageHeader('Recipes', btn('Import', () => navigate('/import')), btn('+ New recipe', () => navigate('/recipe/new'), 'primary')),
     qInput,
     chips(COURSES, { selected: f.course, onToggle: (v) => { f.course = v; draw(); } }),
-    select([['all', 'All recipes'], ['mine', 'My recipes'], ['catalog', 'Built-in catalog'], ['shared', 'Shared with me']], f.source, (v) => { f.source = v; draw(); }, { 'aria-label': 'Source' }),
+    h('div', { class: 'row' },
+      select([['all', 'All recipes'], ['mine', 'My recipes'], ['catalog', 'Built-in catalog'], ['shared', 'Shared with me']], f.source, (v) => { f.source = v; draw(); }, { 'aria-label': 'Source' }),
+      select([['', 'Sort: best match / name'], ...Object.entries(SORTS).map(([k, s]) => [k, s.label, s.group])], f.sort, (v) => { f.sort = v; f.reverse = false; drawDir(); draw(); }, { 'aria-label': 'Sort by' }),
+      dirBtn),
     results);
   draw();
   return page;
@@ -111,7 +131,7 @@ export async function recipeView(ctx, id) {
           h('div', { class: 'row' }, dietBadge(diet), r.course && badge(r.course), ...(r.ethnicity || []).map((e) => badge(e)), ...(r.style || []).map((e) => badge(e))),
           h('p', { class: 'meta' }, `Source: ${provenance(r, store.state.user)}`, r.origin?.url ? [' · ', h('a', { href: r.origin.url, target: '_blank', rel: 'noopener noreferrer' }, 'original')] : '',
             r.derived_from ? [' · ', link(`/recipe/${r.derived_from}`, 'forked from')] : ''),
-          tagChips(r, { editable: canEdit, onChange: async (tags) => { await store.save({ ...store.get(r.id), tags }); } }),
+          tagChips(r, canEdit ? { editable: true, onChange: async (tags) => { await store.save({ ...store.get(r.id), tags }); } } : { overlay: true }),
           r.description && h('p', r.description)),
         h('div', { class: 'row' },
           myFoodButton(r),

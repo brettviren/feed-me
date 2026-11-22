@@ -32,7 +32,8 @@ function emit(ids = []) {
 }
 
 const byType = new Map();
-const invalidate = () => byType.clear();
+let taggingIdx = null;
+const invalidate = () => { byType.clear(); taggingIdx = null; };
 
 export async function init() {
   const [ents, metas] = await Promise.all([db.getAll('entities'), db.getAll('meta')]);
@@ -116,7 +117,7 @@ export async function fork(id, overrides = {}) {
   delete src.crev;
   const copy = make(src.type, {
     ...src, id: uid(), owner: state.user || 'local', rev: 0, _base: 0, derived_from: id,
-    name: `${src.name} (copy)`, origin: { ...(src.origin || {}), forked_from: id, forked_at: nowIso() },
+    tags: tagsOf(get(id)), name: `${src.name} (copy)`, origin: { ...(src.origin || {}), forked_from: id, forked_at: nowIso() },
     ...overrides,
   });
   return save(copy);
@@ -169,6 +170,36 @@ export function tagName(id) {
   return get(id)?.name || '';
 }
 
+// --- tags on things you cannot edit ---------------------------------------------------------------
+// Catalog (and other people's) entities are read-only, so the user's own tags on them live in a separate
+// 'tagging' entity {target, applied:[tag ids]}, the same way notes do.  Effective tags are both sets together.
+function taggingsByTarget() {
+  if (!taggingIdx) {
+    taggingIdx = new Map();
+    const me = state.user || 'local';
+    for (const t of all('tagging')) if (t.owner === me) taggingIdx.set(t.target, t);
+  }
+  return taggingIdx;
+}
+
+/** The tag ids you have added to ``id`` through a tagging entity. */
+export const overlayTags = (id) => taggingsByTarget().get(id)?.applied || [];
+
+/** Every tag on an entity: its own plus the ones you added on top. */
+export function tagsOf(e) {
+  const mine = overlayTags(e.id);
+  if (!mine.length) return e.tags || [];
+  return [...new Set([...(e.tags || []), ...mine])];
+}
+
+/** Replace your added tags on ``targetId`` (an entity you cannot edit directly). */
+export async function setOverlayTags(targetId, applied) {
+  const cur = taggingsByTarget().get(targetId);
+  if (cur) return applied.length ? save({ ...cur, applied }) : remove(cur.id);
+  if (!applied.length) return null;
+  return save(make('tagging', { target: targetId, applied }));
+}
+
 export function haveRefs() {
   return new Set(inventory().items.filter((i) => i.have !== false && i.ref).map((i) => i.ref));
 }
@@ -191,7 +222,7 @@ export function instancesFor(id) {
 
 /** Entities that mention ``id`` (member of a set, tag, ...) - used to warn before deleting. */
 export function referencedBy(id) {
-  return [...state.entities.values()].filter((e) => !e.deleted && (e.tags?.includes(id) || e.members?.includes(id)));
+  return [...state.entities.values()].filter((e) => !e.deleted && (e.tags?.includes(id) || e.applied?.includes(id) || e.members?.includes(id)));
 }
 
 export function dirtyCount() {

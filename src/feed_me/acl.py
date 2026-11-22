@@ -14,7 +14,8 @@ The most specific selector matching an entity decides the access.  At equal
 specificity ``none`` beats ``write`` beats ``read``.  Because specificity wins,
 an owner can share ``all`` but hide one recipe with ``entity:<id> none``.
 
-Ratings and notes are separate entities owned by their author; they are shared
+Ratings, notes and taggings (the user's own tags on something they cannot edit,
+such as a catalog recipe) are separate entities owned by their author; they are shared
 by the same rules but do *not* inherit from the thing they are about, so
 sharing a recipe never leaks the owner's ratings of it.
 """
@@ -107,7 +108,7 @@ def resolve_owner(ents: dict, grants: list[dict]) -> dict[str, str]:
         for t in tag_ancestors(ents, eid):
             add(SPEC["tag"], "tag", t)
         add(SPEC["entity"], "entity", eid)
-        if e["type"] not in ("rating", "note"):
+        if e["type"] not in ("rating", "note", "tagging"):
             for c in cont[eid]:
                 add(SPEC["contained"], "entity", c)
         if not cands:

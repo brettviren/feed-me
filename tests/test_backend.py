@@ -128,6 +128,23 @@ def test_share_by_type_tag_and_entity(make_client):
     assert "n1" not in ids(bob.sync())
 
 
+def test_taggings_are_private_overlays_like_notes(make_client):
+    ann, bob = make_client("ann"), make_client("bob")
+    r = ann.sync([ent("t1", "tag", name="weeknight"), ent("r1"), ent("m1", "meal", members=["r1"]),
+                  ent("g1", "tagging", target="cat:recipe:miso-soup", applied=["t1"])])
+    assert len(r["accepted"]) == 4 and not r["rejected"]
+    # a second device of the same user gets it back
+    assert "g1" in ids(make_client("ann").sync())
+    # sharing a container does not leak the owner's taggings; sharing the tagging itself does
+    share(ann, "bob", "entity", "m1")
+    assert "g1" not in ids(bob.sync())
+    share(ann, "bob", "entity", "g1")
+    assert "g1" in ids(bob.sync())
+    # `applied` is a list like `tags`
+    r = ann.sync([ent("g2", "tagging", target="cat:recipe:edamame", applied="t1")])
+    assert r["rejected"] and not r["accepted"]
+
+
 def test_specific_overrides_broad(make_client):
     ann, bob = make_client("ann"), make_client("bob")
     ann.sync([ent("r1"), ent("r2"), ent("r3", "meal")])

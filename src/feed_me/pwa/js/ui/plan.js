@@ -81,7 +81,7 @@ export async function finder(ctx) {
     persist();
     clear(clauseBox);
     draft.clauses.forEach((c, i) => {
-      const fieldSel = select(Object.entries(FIELDS).map(([k, v]) => [k, v.label]), c.field, (v) => { c.field = v; c.op = FIELDS[v].ops[0]; c.value = FIELDS[v].kind === 'num' ? 0 : FIELDS[v].kind === 'list' ? [] : ''; drawClauses(); });
+      const fieldSel = select(Object.entries(FIELDS).map(([k, v]) => [k, v.label, v.group]), c.field, (v) => { c.field = v; c.op = FIELDS[v].ops[0]; c.value = FIELDS[v].kind === 'num' ? 0 : FIELDS[v].kind === 'list' ? [] : ''; drawClauses(); });
       const opSel = select(FIELDS[c.field].ops.map((o) => [o, OP_LABEL[o]]), c.op, (v) => { c.op = v; drawClauses(); });
       clauseBox.append(h('div', { class: 'row', style: { marginBottom: '.4rem' } }, fieldSel, opSel, valueEditor(c, persist), btn('✕', () => { draft.clauses.splice(i, 1); drawClauses(); }, 'small ghost', { 'aria-label': 'remove clause' })));
     });

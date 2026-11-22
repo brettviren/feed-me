@@ -72,13 +72,19 @@ export function field(label, input, hint) {
   return h('label', { class: 'field' }, h('span', label), input, hint && h('small', hint));
 }
 
+/** Options are values or [value, label] or [value, label, group]; consecutive options with the same group share an <optgroup>. */
 export function select(options, value, onchange, attrs = {}) {
-  const el = h('select', { onchange: (e) => onchange?.(e.target.value), ...attrs },
-    options.map((o) => {
-      const [v, l] = Array.isArray(o) ? o : [o, o];
-      return h('option', { value: v, selected: v === value }, l);
-    }));
-  return el;
+  const children = [];
+  let group = null;
+  let groupLabel;
+  for (const o of options) {
+    const [v, l, g] = Array.isArray(o) ? o : [o, o];
+    const opt = h('option', { value: v, selected: v === value }, l);
+    if (!g) { children.push(opt); group = null; continue; }
+    if (g !== groupLabel || !group) { group = h('optgroup', { label: g }); groupLabel = g; children.push(group); }
+    group.append(opt);
+  }
+  return h('select', { onchange: (e) => onchange?.(e.target.value), ...attrs }, children);
 }
 
 export function chips(items, { selected = [], onToggle, multi = true } = {}) {
@@ -136,18 +142,30 @@ export function pageHeader(title, ...actions) {
   return h('div', { class: 'page-h' }, h('h1', title), h('div', { class: 'row' }, actions));
 }
 
-export function tagChips(ent, { editable = false, onChange } = {}) {
+/**
+ * Tag chips for an entity.  ``editable`` edits ``ent.tags`` directly.  ``overlay`` is for things you cannot edit (catalog
+ * recipes, other people's): its own tags are shown fixed, and the ones you add are kept in a separate tagging entity.
+ */
+export function tagChips(ent, { editable = false, overlay = false, onChange } = {}) {
   const wrap = h('div', { class: 'tags' });
+  let mine = overlay ? [...store.overlayTags(ent.id)] : null;
+  const ids = () => (overlay ? [...new Set([...(ent.tags || []), ...mine])] : ent.tags || []);
+  const set = (next) => {
+    if (overlay) { mine = next; store.setOverlayTags(ent.id, mine); } else ent.tags = next;
+    draw();
+    onChange?.(next);
+  };
   const draw = () => {
     clear(wrap);
-    for (const id of ent.tags || []) {
+    for (const id of ids()) {
       const t = store.get(id);
       if (!t) continue;
+      const removable = overlay ? mine.includes(id) : editable;
       wrap.append(h('span', { class: 'tag' },
         link(`/tag/${id}`, '#', t.name),
-        editable && h('button', { type: 'button', class: 'x', 'aria-label': `remove tag ${t.name}`, onclick: () => { ent.tags = ent.tags.filter((x) => x !== id); draw(); onChange?.(ent.tags); } }, '×')));
+        removable && h('button', { type: 'button', class: 'x', 'aria-label': `remove tag ${t.name}`, onclick: () => set((overlay ? mine : ent.tags).filter((x) => x !== id)) }, '×')));
     }
-    if (editable) {
+    if (editable || overlay) {
       const input = h('input', { type: 'text', placeholder: 'add tag…', list: 'taglist', class: 'tag-input' });
       const add = async () => {
         const name = input.value.trim().replace(/^#/, '');
@@ -155,9 +173,7 @@ export function tagChips(ent, { editable = false, onChange } = {}) {
         if (!name) return;
         let tag = store.all('tag').find((t) => t.name.toLowerCase() === name.toLowerCase());
         if (!tag) tag = await store.save(store.make('tag', { name }));
-        if (!ent.tags.includes(tag.id)) ent.tags = [...(ent.tags || []), tag.id];
-        draw();
-        onChange?.(ent.tags);
+        if (!ids().includes(tag.id)) set([...(overlay ? mine : ent.tags || []), tag.id]);
       };
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
       input.addEventListener('change', add);
@@ -174,7 +190,7 @@ export async function pickEntities({ title = 'Choose', types = ['recipe'], multi
   const chosen = new Set(selected);
   const list = h('div', { class: 'picker-list' });
   const q = h('input', { type: 'search', placeholder: 'search recipes, tags, ingredients…', autofocus: true });
-  const ctx = () => ({ lookup: store.lookup, haveRefs: store.haveRefs(), equipOwned: store.equipmentOwned(), ratings: store.all('rating'), instances: store.all('instance'), now: Date.now(), tagName: store.tagName });
+  const ctx = () => ({ lookup: store.lookup, haveRefs: store.haveRefs(), equipOwned: store.equipmentOwned(), ratings: store.all('rating'), instances: store.all('instance'), now: Date.now(), tagName: store.tagName, tagsOf: store.tagsOf });
   const pool = () => types.flatMap((t) => store.all(t)).filter((e) => !exclude.includes(e.id));
   const draw = () => {
     clear(list);

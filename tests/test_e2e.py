@@ -135,6 +135,133 @@ def test_finder_thanksgiving_template(page, server):
     page.wait_for_selector("text=What’s in it")
 
 
+def test_finder_constrains_on_nutrition_per_portion(page, server):
+    load_catalog(page, server)
+    page.goto(server.url + "#/find")
+    page.click("text=+ Blank constraint")
+    page.click("button:has-text('+ Restriction')")
+    # absolute amount: no cholesterol at all
+    page.select_option(".card .row select >> nth=0", "n_chol")
+    page.select_option(".card .row select >> nth=1", "lte")
+    page.fill(".card .row input[type=number]", "0")
+    page.press(".card .row input[type=number]", "Tab")
+    page.click("text=Find ideas")
+    page.wait_for_selector("text=satisfy the restrictions")
+    absolute = int(page.inner_text(".meta:has-text('satisfy the restrictions')").split(" of ")[0])
+    assert 0 < absolute < 47
+    # as a share of the daily value it is a looser limit, so at least as many recipes pass
+    page.select_option(".card .row select >> nth=0", "dv_chol")
+    page.fill(".card .row input[type=number]", "10")
+    page.press(".card .row input[type=number]", "Tab")
+    page.click("text=Find ideas")
+    page.wait_for_function("(n) => !document.body.innerText.includes(n + ' of 47 recipes satisfy')", arg=str(absolute))
+    relaxed = int(page.inner_text(".meta:has-text('satisfy the restrictions')").split(" of ")[0])
+    assert relaxed >= absolute
+
+
+def test_recipe_list_sorts_and_reverses(page, server):
+    load_catalog(page, server)
+    page.goto(server.url + "#/recipes")
+    page.wait_for_selector(".recipe-card")
+    names = lambda: page.locator(".recipe-card h3").all_inner_texts()  # noqa: E731
+    assert names() == sorted(names(), key=str.lower)  # the default is A-Z
+    # calories low to high, with the number shown on each card
+    page.select_option("select[aria-label='Sort by']", "kcal")
+    page.wait_for_selector(".recipe-card .meta:has-text('kcal') >> nth=0")
+    kcal = [int(t.split(" kcal")[0].split()[-1]) for t in page.locator(".recipe-card p.meta:has-text(' kcal')").all_inner_texts() if t.strip().endswith("kcal")]
+    assert kcal and kcal == sorted(kcal)
+    first = names()[0]
+    # reversing puts the heaviest first
+    page.click("button[aria-label='Reverse the sort order']")
+    page.wait_for_function("(n) => document.querySelector('.recipe-card h3').textContent !== n", arg=first)
+    kcal = [int(t.split(" kcal")[0].split()[-1]) for t in page.locator(".recipe-card p.meta:has-text(' kcal')").all_inner_texts() if t.strip().endswith("kcal")]
+    assert kcal == sorted(kcal, reverse=True)
+    # time since last made: log one, and it sinks to the end (never-made first), until reversed
+    page.goto(server.url + "#/recipe/cat:recipe:miso-soup")
+    page.click("text=✓ I made this")
+    page.click("dialog >> text=Skip")
+    page.goto(server.url + "#/recipes")
+    page.select_option("select[aria-label='Sort by']", "days_since")
+    page.wait_for_selector(".recipe-card")
+    assert "never made" in page.locator(".recipe-card").first.inner_text()
+    assert "Miso soup" not in page.locator(".recipe-card h3").first.inner_text()
+    page.click("button[aria-label='Reverse the sort order']")
+    page.wait_for_selector(".recipe-card h3:has-text('Miso soup')")
+    assert "Miso soup" in page.locator(".recipe-card h3").first.inner_text()
+    assert "made today" in page.locator(".recipe-card").first.inner_text()
+
+
+def test_tag_catalog_things_without_copying(page, server):
+    load_catalog(page, server)
+    page.goto(server.url + "#/recipe/cat:recipe:miso-soup")
+    page.wait_for_selector(".hero")
+    for t in ("soup-night", "quick"):
+        page.fill(".tag-input", t)
+        page.press(".tag-input", "Enter")
+        page.wait_for_selector(f".tag:has-text('{t}')")
+    assert page.locator("h1:has-text('copy')").count() == 0  # still the catalog recipe itself
+    # survives a reload, and the tag is found through the tag pages, search and constraints
+    page.reload()
+    page.wait_for_selector(".tag:has-text('soup-night')")
+    page.goto(server.url + "#/tags")
+    page.wait_for_selector(".cloud-tag:has-text('#soup-night')")
+    page.click(".cloud-tag:has-text('#soup-night')")
+    page.wait_for_selector("li:has-text('Miso soup')")
+    page.goto(server.url + "#/recipes?q=tag:soup-night")
+    page.wait_for_function("document.querySelectorAll('.recipe-card').length === 1")
+    # a copy keeps the tags you could see
+    page.goto(server.url + "#/recipe/cat:recipe:miso-soup")
+    page.click("button:text-is('Copy')")
+    page.wait_for_selector("h1:has-text('copy')")
+    assert page.locator(".tag:has-text('quick')").count() == 1
+    # removing an added tag works, and the recipe's own tags are not removable
+    page.goto(server.url + "#/recipe/cat:recipe:miso-soup")
+    page.click("button[aria-label='remove tag quick']")
+    page.wait_for_selector(".tag:has-text('quick')", state="detached")
+    page.wait_for_timeout(300)  # let the local database write finish before reloading
+    page.reload()
+    page.wait_for_selector(".tag:has-text('soup-night')")
+    assert page.locator(".tag:has-text('quick')").count() == 0
+    # ingredients take tags too, and deleting a tag takes it off everything
+    page.goto(server.url + "#/ingredient/cat:ingredient:miso")
+    page.fill(".tag-input", "soup-night")
+    page.press(".tag-input", "Enter")
+    page.wait_for_selector(".tag:has-text('soup-night')")
+    page.goto(server.url + "#/tags")
+    page.click(".cloud-tag:has-text('#soup-night')")
+    page.click("button:text-is('Delete')")
+    page.click("dialog button:text-is('Delete')")
+    page.wait_for_selector("h1:has-text('Tags')")
+    page.goto(server.url + "#/recipe/cat:recipe:miso-soup")
+    page.wait_for_selector(".hero")
+    assert page.locator(".tag:has-text('soup-night')").count() == 0
+
+
+def test_ingredient_price_is_remembered_and_feeds_cost_sorting(page, server):
+    load_catalog(page, server)
+    price = "input[aria-label^='price per']"
+    page.goto(server.url + "#/ingredient/cat:ingredient:miso")
+    page.fill(price, "12.5")
+    page.press(price, "Tab")
+    page.wait_for_timeout(300)  # let the local database write finish before reloading
+    page.reload()
+    page.wait_for_selector(price)
+    assert page.input_value(price) == "12.5"
+    # a cost is only claimed once most of a recipe's ingredients are priced (miso soup has five that count)
+    page.goto(server.url + "#/recipes")
+    page.select_option("select[aria-label='Sort by']", "cost")
+    page.wait_for_selector(".recipe-card")
+    assert page.locator(".recipe-card p.meta:has-text('per portion')").count() == 0
+    for ing in ("kombu", "tofu-firm", "wakame"):
+        page.goto(server.url + f"#/ingredient/cat:ingredient:{ing}")
+        page.fill(price, "10")
+        page.press(price, "Tab")
+        page.wait_for_timeout(150)
+    page.goto(server.url + "#/recipes")
+    page.wait_for_selector(".recipe-card p.meta:has-text('per portion')")
+    assert "Miso soup" in page.locator(".recipe-card").first.inner_text()
+
+
 def test_recipe_create_edit_and_fork(page, server):
     page.goto(server.url)
     page.goto(server.url + "#/recipe/new")
