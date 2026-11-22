@@ -14,7 +14,7 @@ from pathlib import Path
 
 import click
 
-from . import catalog, catalog_text, config, jobs, pwa, suggest, sync
+from . import catalog, catalog_text, config, doctor, jobs, pwa, suggest, sync
 from .store import Store, StoreError, now_iso
 
 log = logging.getLogger("feed_me")
@@ -44,6 +44,7 @@ def setup_logging(level: str, sink: str) -> None:
 class Ctx:
     def __init__(self, cfg, level, sink):
         self.cfg, self.level, self.sink = cfg, level, sink
+        self.catalog_dir = None  # set by `doctor -d`: where new ingredients are added
         self._store = None
 
     @property
@@ -539,6 +540,259 @@ def catalog_dump(obj, catalog_dir, overwrite):
     for p in written:
         click.echo(f"wrote {p}")
     click.echo(f"{len(written)} written, {len(skipped)} already there" + ("" if overwrite or not skipped else " (use --overwrite to replace)"))
+
+
+# -- doctor ----------------------------------------------------------------------------------------
+def _finding_arg(store, ident):
+    """The finding a number or check name refers to."""
+    f = store.finding(int(ident) if str(ident).isdigit() else str(ident))
+    if not f:
+        raise click.ClickException(f"no such finding: {ident} (see `feed-me doctor list`)")
+    return f
+
+
+def _pending(store, ident):
+    return [_finding_arg(store, ident)] if ident else store.findings("pending")
+
+
+def _tally_text(t: dict) -> str:
+    return ", ".join(f"{v} {k}" for k, v in t.items() if v) or "nothing"
+
+
+@main.group("doctor", invoke_without_command=True)
+@click.option("--check", "only", default=None, help="Run only this check: " + ", ".join(doctor.CHECKS) + ".")
+@DIR_OPT
+@click.pass_context
+def doctor_(ctx, only, catalog_dir):
+    """Look for problems in the database and work through fixing them.
+
+    On its own this runs the checks and files what they find in the review queue (one finding per check; running it
+    again refreshes the findings and keeps earlier decisions).  Then `doctor review` goes through the queue,
+    `doctor list` shows it, `doctor llm` has the LLM answer the items you delegated, `doctor prompt` writes a prompt
+    for an agent of your own and `doctor apply` applies the form it returns.
+
+    A line whose ingredient the catalog lacks is answered `+slug` and the form describes the new ingredient in a block;
+    it is added to the catalog's ingredients.json (commit that file) and the line is linked to it.  The LLM may propose
+    such ingredients too; they wait in the form for you to confirm.
+
+    The `item-art` check finds catalog ingredients and equipment that are drawn by a default picture.  Give one a drawing
+    by answering `svg` with an <svg> drawing under the line, or the path of an .svg file; the LLM draws them too (a few at a
+    time), and its drawings wait for your confirmation like proposed ingredients: `doctor preview` writes a page that shows
+    them, and `doctor accept` (or `a` in the review) accepts them all.
+    """
+    ctx.obj.catalog_dir = catalog_dir
+    if ctx.invoked_subcommand:
+        return
+    try:
+        results = doctor.run_checks(ctx.obj.store, only, catalog_dir)
+    except doctor.DoctorError as exc:
+        raise click.ClickException(str(exc))
+    for r in results:
+        click.echo(f"{r['check']:<16} {r['queued']} to look at ({r['new']} new), finding #{r['finding']}")
+    if any(r["queued"] for r in results):
+        click.echo("run `feed-me doctor review` to go through them")
+    else:
+        click.echo("nothing to fix")
+
+
+@doctor_.command("list")
+@click.option("-a", "--all", "show_all", is_flag=True, help="Include findings with nothing left to do.")
+@click.pass_obj
+def doctor_list(obj, show_all):
+    """List the review queue."""
+    rows = obj.store.findings(None if show_all else "pending")
+    if not rows:
+        click.echo("(nothing queued; run `feed-me doctor` to check)")
+    for f in rows:
+        c = doctor.counts(f)
+        click.echo(f"#{f['id']:<3} {f['check_name']:<16} {f['status']:<8} {c['open']} open"
+                   + (f" ({c['proposed']} proposed)" if c["proposed"] else "") + f", {c['delegated']} with the LLM, {c['kept']} kept   "
+                   f"checked {suggest.age(f['checked'])}")
+
+
+@doctor_.command("review")
+@click.argument("finding", required=False)
+@click.pass_obj
+def doctor_review(obj, finding):
+    """Go through the queued findings: edit the form, delegate to the LLM, or get a prompt for your own agent.
+
+    Editing opens the form in $VISUAL / $EDITOR.  Answer the lines you can and close it: those are applied, the rest stay
+    in the queue.  Mark a line `llm` to leave it to the LLM.
+    """
+    rows = _pending(obj.store, finding)
+    if not rows:
+        click.echo("nothing is waiting (run `feed-me doctor` to check)")
+        return
+    for f in rows:
+        if _review_finding(obj, f) == "quit":
+            break
+
+
+def _review_finding(obj, f) -> str:
+    store = obj.store
+    while True:
+        f = store.finding(f["id"])
+        c = doctor.counts(f)
+        if not (c["open"] or c["delegated"]):
+            click.echo(f"#{f['id']} {f['check_name']}: nothing left to do")
+            return "done"
+        check = doctor.CHECKS[f["check_name"]]
+        click.secho(f"\n=== #{f['id']} {check.title}: {c['open']} open" + (f" ({c['proposed']} proposed)" if c["proposed"] else "")
+                    + f", {c['delegated']} with the LLM, {c['kept']} kept ===", bold=True)
+        for i in [i for i in f["items"] if i["state"] != doctor.KEPT][:12]:
+            click.echo(f"  {i['n']:>3}  {check.describe(i)[:60]:<46} in {i['where']} ({i['owner']})" + ("   [llm]" if i["state"] == doctor.DELEGATED else "")
+                       + ("   [proposed]" if i.get("draft") else "") + (f"   {i['why']}" if i.get("why") and (not i.get("draft") or i["why"].startswith("could not")) else ""))
+        if c["open"] + c["delegated"] > 12:
+            click.echo(f"  ... and {c['open'] + c['delegated'] - 12} more")
+        menu = {"e": "edit the form", "d": "delegate all to the LLM", "p": "prompt for your own agent", "l": "later", "q": "quit"}
+        if c["delegated"]:
+            menu = {"r": f"run the LLM on the {c['delegated']} delegated", **menu}
+        if c["proposed"]:
+            menu = {"a": f"accept the {c['proposed']} proposed", **({"v": "view them"} if hasattr(check, "preview") else {}), **menu}
+        choice = click.prompt("  " + "  ".join(f"[{k}] {v}" for k, v in menu.items()), type=click.Choice(list(menu)), default="l",
+                              show_choices=False)
+        if choice == "l":
+            return "later"
+        if choice == "q":
+            return "quit"
+        if choice == "e":
+            _edit_finding(obj, f)
+        elif choice == "d":
+            click.echo(f"delegated {doctor.delegate_all(store, f, obj.catalog_dir)} item(s)")
+            if click.confirm("Ask the LLM to answer them now?", default=True):
+                _run_llm(obj, store.finding(f["id"]))
+        elif choice == "r":
+            _run_llm(obj, f)
+        elif choice == "p":
+            _write_prompt(obj, f)
+        elif choice == "a":
+            click.echo("applied: " + _tally_text(doctor.accept_proposed(store, f, obj.catalog_dir)))
+        elif choice == "v":
+            _write_preview(obj, f, None)
+
+
+def _edit_finding(obj, f) -> None:
+    store, text = obj.store, doctor.to_text(obj.store, f, root=obj.catalog_dir)
+    while True:
+        edited = click.edit(text, extension=".txt")
+        if edited is None:
+            click.echo("no changes")
+            return
+        decisions, problems = doctor.from_text(store, f, edited, root=obj.catalog_dir, files=True)
+        for p in problems:
+            click.secho(f"  could not use: {p}", fg="red")
+        if problems and click.confirm("Edit again?", default=True):
+            text = edited  # what was fine stays in the text
+            continue
+        break
+    click.echo("applied: " + _tally_text(doctor.apply(store, f, decisions, root=obj.catalog_dir)) + (f"; {len(problems)} line(s) left as they were" if problems else ""))
+    f = store.finding(f["id"])
+    n = doctor.counts(f)["delegated"]
+    if n and click.confirm(f"Ask the LLM to answer the {n} delegated item(s) now?", default=True):
+        _run_llm(obj, f)
+
+
+def _run_llm(obj, f) -> None:
+    try:
+        r = doctor.run_llm(obj.store, f, doctor.default_llm(obj.cfg), obj.catalog_dir)
+    except Exception as exc:  # the LLM backends raise all sorts; the items stay delegated
+        click.secho(f"the LLM could not be used: {exc}", fg="red")
+        return
+    click.echo(f"asked the LLM about {r['asked']}: {r['fixed']} fixed, "
+               + (f"{r['proposed']} proposed to confirm (a accepts them all, e is the form), " if r["proposed"] else "")
+               + f"{r['unplaced']} it could not place (back in the queue with a note)")
+
+
+def _write_prompt(obj, f) -> None:
+    store = obj.store
+    text = doctor.agent_prompt(store, f, root=obj.catalog_dir)
+    path = click.prompt("File to write the prompt to (empty: print it here)", default="", show_default=False)
+    if path:
+        Path(path).expanduser().write_text(text)
+        click.echo(f"wrote {path}")
+    else:
+        click.echo("\n" + text)
+    click.echo(f"Give that to your agent.  Save its reply (the filled-in lines) to a file and run:  feed-me doctor apply {f['id']} FILE")
+
+
+@doctor_.command("prompt")
+@click.argument("finding")
+@click.option("-o", "--output", type=click.Path(dir_okay=False), default="-", help="Output file (default stdout).")
+@click.pass_obj
+def doctor_prompt(obj, finding, output):
+    """Write a prompt for an agent of your own, that asks it to fill in the form of a finding.
+
+    Apply its reply with `feed-me doctor apply`.
+    """
+    text = doctor.agent_prompt(obj.store, _finding_arg(obj.store, finding), root=obj.catalog_dir)
+    if output == "-":
+        click.echo(text, nl=False)
+    else:
+        Path(output).write_text(text)
+        click.echo(f"wrote {output}", err=True)
+
+
+@doctor_.command("apply")
+@click.argument("finding")
+@click.argument("file", type=click.File("r"), default="-")
+@click.pass_obj
+def doctor_apply(obj, finding, file):
+    """Apply a filled-in form (an agent's reply, or an edited copy) read from FILE or stdin.
+
+    Lines with a usable answer are applied; everything else is left in the queue.
+    """
+    f = _finding_arg(obj.store, finding)
+    decisions, problems = doctor.from_text(obj.store, f, file.read(), root=obj.catalog_dir, files=True)
+    for p in problems:
+        click.secho(f"could not use: {p}", fg="red", err=True)
+    click.echo("applied: " + _tally_text(doctor.apply(obj.store, f, decisions, root=obj.catalog_dir)))
+
+
+@doctor_.command("accept")
+@click.argument("finding", required=False)
+@click.pass_obj
+def doctor_accept(obj, finding):
+    """Accept every proposal the LLM left in the queue (all findings, or just FINDING).
+
+    The same as deleting the ? before each proposed answer in the form.  Look at them first with `doctor preview`
+    (drawings) or `doctor review` (the form shows each proposal).
+    """
+    todo = [f for f in _pending(obj.store, finding) if doctor.counts(f)["proposed"]]
+    if not todo:
+        click.echo("nothing has been proposed")
+    for f in todo:
+        click.echo(f"#{f['id']} {f['check_name']}: applied: " + _tally_text(doctor.accept_proposed(obj.store, f, obj.catalog_dir)))
+
+
+def _write_preview(obj, f, output) -> None:
+    page = doctor.preview_html(f)
+    if page is None:
+        raise click.ClickException(f"#{f['id']} {f['check_name']} has no proposed drawings to view")
+    path = Path(output).expanduser() if output else obj.cfg.state_dir / "doctor-preview.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(page)
+    click.echo(f"wrote {path} (open it in a browser: file://{path.resolve()})")
+
+
+@doctor_.command("preview")
+@click.argument("finding")
+@click.option("-o", "--output", type=click.Path(dir_okay=False), default=None, help="Where to write the page (default: the state directory).")
+@click.pass_obj
+def doctor_preview(obj, finding, output):
+    """Write a web page that shows the drawings proposed for a finding, to look at before accepting them."""
+    _write_preview(obj, _finding_arg(obj.store, finding), output)
+
+
+@doctor_.command("llm")
+@click.argument("finding", required=False)
+@click.pass_obj
+def doctor_llm(obj, finding):
+    """Have the LLM answer the items marked `llm` (all findings, or just FINDING)."""
+    todo = [f for f in _pending(obj.store, finding) if doctor.counts(f)["delegated"]]
+    if not todo:
+        click.echo("nothing is delegated to the LLM")
+    for f in todo:
+        _run_llm(obj, f)
 
 
 @main.command("config")

@@ -50,11 +50,12 @@ def _run(args: list[str], prompt: str, cwd: str, timeout: float, cfg) -> dict:
     return data
 
 
-def text_call(prompt: str, model: str | None, attachment: tuple[bytes, str] | None, cfg) -> str:
+def text_call(prompt: str, model: str | None, attachment: tuple[bytes, str] | None, cfg, system: str | None = None) -> str:
     """One plain completion (recipe text -> JSON, or a photo described to the model)."""
     model = model or getattr(cfg, "claude_model", "haiku")
     with tempfile.TemporaryDirectory(prefix="feedme-claude-") as tmp:
-        args = ["--model", model, "--system-prompt", "You convert recipes into the JSON the user asks for. Reply with only that JSON."]
+        args = ["--model", model, "--system-prompt",
+                system or "You convert recipes into the JSON the user asks for. Reply with only that JSON."]
         if attachment:
             ext = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif"}.get(attachment[1], "jpg")
             Path(tmp, f"photo.{ext}").write_bytes(attachment[0])

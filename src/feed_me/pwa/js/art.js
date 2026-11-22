@@ -44,6 +44,49 @@ export function sanitizeSpec(spec) {
   return out;
 }
 
+// A catalog item with no motif that fits carries `art: {svg}`: the inside of a 64x64 drawing, written by the doctor from an LLM's or the
+// admin's SVG.  The server already rewrote it from an allow-list; it is checked again here, token by token, and anything that is not
+// a plain shape in flat colours (so no script, link, style, image, gradient or event handler) means the whole drawing is not used.
+const SVG_NUM = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/;
+const SVG_COLOR = /^(?:none|#[0-9a-fA-F]{3,8}|[a-zA-Z]{3,20})$/;
+const SVG_UNIT = /^(?:0|1|0?\.\d+|0\.\d+|1\.0+)$/;
+const SVG_ATTRS = {
+  d: /^[MmLlHhVvCcSsQqTtAaZz0-9eE+\-.,\s]+$/, points: /^[0-9eE+\-.,\s]+$/,
+  transform: /^(?:(?:translate|scale|rotate|skewX|skewY|matrix)\([0-9eE+\-.,\s]+\)\s*)+$/,
+  fill: SVG_COLOR, stroke: SVG_COLOR, 'stroke-width': SVG_NUM, 'fill-opacity': SVG_UNIT, 'stroke-opacity': SVG_UNIT, opacity: SVG_UNIT,
+  'stroke-linecap': /^(?:butt|round|square)$/, 'stroke-linejoin': /^(?:miter|round|bevel)$/, 'fill-rule': /^(?:nonzero|evenodd)$/,
+  ...Object.fromEntries(['x', 'y', 'cx', 'cy', 'r', 'rx', 'ry', 'x1', 'y1', 'x2', 'y2', 'width', 'height'].map((k) => [k, SVG_NUM])),
+};
+const hasSvg = (art) => !!art && typeof art === 'object' && 'svg' in art;
+const SVG_TAGS = new Set(['g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon']);
+
+/** The drawing as safe markup, or null when any of it is not an allowed shape with allowed attributes. */
+export function safeSvg(markup) {
+  if (typeof markup !== 'string' || !markup || markup.length > 12000) return null;
+  const tag = /<(\/?)([a-z]+)((?:\s+[a-z][a-z0-9-]*="[^"<>&]*")*)\s*(\/?)>/y;
+  const stack = [];
+  let out = '';
+  for (let i = 0; i < markup.length; i = tag.lastIndex) {
+    tag.lastIndex = i;
+    const m = tag.exec(markup);
+    if (!m || !SVG_TAGS.has(m[2])) return null;
+    const [, close, name, attrs, self] = m;
+    if (close) {
+      if (self || attrs.trim() || stack.pop() !== name) return null;
+      out += `</${name}>`;
+      continue;
+    }
+    let text = '';
+    for (const a of attrs.matchAll(/\s+([a-z][a-z0-9-]*)="([^"]*)"/g)) {
+      if (!SVG_ATTRS[a[1]]?.test(a[2].trim()) || /url\(/i.test(a[2])) return null;
+      text += ` ${a[1]}="${a[2].trim()}"`;
+    }
+    out += `<${name}${text}${self ? '/' : ''}>`;
+    if (!self) stack.push(name);
+  }
+  return stack.length ? null : out;
+}
+
 // --- ingredient motifs -----------------------------------------------------------------------
 const M = {};
 
@@ -286,11 +329,16 @@ const AISLE_ART = {
 };
 
 export function ingredientArt(ing) {
+  if (hasSvg(ing?.art)) {
+    const svg = safeSvg(ing.art.svg);
+    return svg ? { k: 'svg', svg } : AISLE_ART[ing?.aisle] || AISLE_ART.other;
+  }
   return ing?.art ? sanitizeSpec(ing.art) : AISLE_ART[ing?.aisle] || AISLE_ART.other;
 }
 
 export function ingredientInner(ing) {
   const spec = ingredientArt(ing);
+  if (spec.svg) return spec.svg;
   return (M[spec.k] || M.ball)(spec);
 }
 
@@ -310,6 +358,7 @@ E.colander = () => path('M8 24 Q10 52 32 52 Q54 52 56 24Z', '#aab1b9') + ell(32,
 E.tool = () => rot(rect(28, 8, 8, 50, 4, '#4a4f56') + ell(32, 16, 12, 7, '#aab1b9'), 25);
 
 export function equipmentInner(eq) {
+  if (hasSvg(eq?.art)) { const svg = safeSvg(eq.art.svg); if (svg) return svg; }
   const spec = eq?.art ? sanitizeSpec(eq.art) : { k: 'tool' };
   return (E[spec.k] || E.tool)(spec);
 }
@@ -337,7 +386,7 @@ export function recipeArt(recipe, lookup) {
   });
   const ranked = lines.filter((l) => l.ing && l.w).sort((a, b) => weigh(b) - weigh(a));
   const picks = [];
-  for (const l of ranked) if (!picks.some((p) => ingredientArt(p.ing).k === ingredientArt(l.ing).k && ingredientArt(p.ing).c === ingredientArt(l.ing).c) && !/^(shaker|bottle)$/.test(ingredientArt(l.ing).k)) picks.push(l);
+  for (const l of ranked) if (!picks.some((p) => ingredientArt(p.ing).k === ingredientArt(l.ing).k && ingredientArt(p.ing).c === ingredientArt(l.ing).c && ingredientArt(p.ing).svg === ingredientArt(l.ing).svg) && !/^(shaker|bottle)$/.test(ingredientArt(l.ing).k)) picks.push(l);
   const top = picks.slice(0, 3);
   const fill = top[0] ? (ingredientArt(top[0].ing).c || '#c98b45') : '#c98b45';
   return { vessel, fill: soften(fill), items: top.map((l) => l.id), steam: !/salad|dip|cup|tray/.test(vessel) && course !== 'dessert' && course !== 'snack' };

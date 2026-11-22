@@ -127,6 +127,11 @@ def _signature(base: Path) -> tuple:
     return tuple(sig)
 
 
+def refresh() -> None:
+    """Forget the loaded catalogs, after a catalog file was written by this process."""
+    _load.cache_clear()
+
+
 def load(root: str | Path | None = None) -> dict:
     """Load and expand the whole catalog.  Returns ``{'entities': {id: entity}, 'revision': str}``."""
     base = Path(root) if root else HERE

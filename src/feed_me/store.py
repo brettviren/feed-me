@@ -52,6 +52,9 @@ CREATE TABLE IF NOT EXISTS entity_blobs (entity TEXT NOT NULL, sha TEXT NOT NULL
 CREATE TABLE IF NOT EXISTS suggestions (
   entity TEXT PRIMARY KEY, type TEXT NOT NULL, slug TEXT NOT NULL, user TEXT NOT NULL, via TEXT NOT NULL,
   name TEXT NOT NULL, created TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', reviewed TEXT, doc TEXT);
+CREATE TABLE IF NOT EXISTS findings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, check_name TEXT NOT NULL UNIQUE, created TEXT NOT NULL,
+  checked TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', next_n INTEGER NOT NULL DEFAULT 1, items TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
@@ -226,6 +229,10 @@ class Store:
         out = [self._unpack(r) for r in rows]
         return [e for e in out if not types or e["type"] in types]
 
+    def entities_of_type(self, typ: str) -> list[dict]:
+        """Every stored entity of a type (deleted ones included), whoever owns it."""
+        return [self._unpack(r) for r in self.q("SELECT * FROM entities WHERE type=? ORDER BY seq", typ)]
+
     def entities_by_ids(self, ids):
         out = []
         ids = list(ids)
@@ -378,6 +385,32 @@ class Store:
     def decide_suggestion(self, entity: str, status: str, doc: str | None = None, slug: str | None = None) -> None:
         self.x("UPDATE suggestions SET status=?, reviewed=?, doc=COALESCE(?, doc), slug=COALESCE(?, slug) WHERE entity=?",
                status, now_iso(), doc, slug, entity)
+
+    # -- doctor findings ---------------------------------------------------------------
+    @staticmethod
+    def _finding(r) -> dict:
+        d = dict(r)
+        d["items"] = json.loads(d["items"])
+        return d
+
+    def finding(self, ident: int | str):
+        """A finding by its number or by the name of its check."""
+        col = "id" if isinstance(ident, int) else "check_name"
+        r = self.q1(f"SELECT * FROM findings WHERE {col}=?", ident)
+        return self._finding(r) if r else None
+
+    def findings(self, status: str | None = None) -> list[dict]:
+        sql = "SELECT * FROM findings" + (" WHERE status=?" if status else "") + " ORDER BY id"
+        return [self._finding(r) for r in self.q(sql, *([status] if status else []))]
+
+    def save_finding(self, check: str, items: list[dict], status: str, next_n: int, checked: bool = True) -> int:
+        """Create or replace the one finding of a check.  ``checked`` stamps the time the check last ran."""
+        with self.tx():
+            self.x("""INSERT INTO findings(check_name,created,checked,status,next_n,items) VALUES(?,?,?,?,?,?)
+                      ON CONFLICT(check_name) DO UPDATE SET status=excluded.status, next_n=excluded.next_n, items=excluded.items"""
+                   + (", checked=excluded.checked" if checked else ""),
+                   check, now_iso(), now_iso(), status, next_n, json.dumps(items))
+            return self.q1("SELECT id FROM findings WHERE check_name=?", check)["id"]
 
     # -- blobs ---------------------------------------------------------------------
     def put_blob(self, owner: str, data: bytes, mime: str) -> str:

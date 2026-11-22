@@ -81,6 +81,12 @@ Decisions made while building the first vertical slice, and what is left.
   ingredient, `{vessel, fill, items}` for a recipe). Recipes without a spec (anything you write or an
   LLM creates) get one worked out from their ingredients and course, so everything has a picture.
   A meal or batch is drawn from its recipes' drawings (up to nine, main dishes first).
+* An ingredient or equipment item that no motif fits can instead carry `art: {svg: "<path …/>…"}`, the inside of a 64x64
+  drawing (`feed-me doctor`'s `item-art` check writes it from an LLM's or the admin's SVG). `svg_art.sanitize` parses the
+  SVG as XML and re-serializes it from an allow-list (shapes, a few presentation attributes with values of fixed shape,
+  flat colours, no references, at most 80 elements / 8000 characters); `safeSvg` in `art.js` re-checks the stored text token
+  by token and falls back to the aisle (or `tool`) drawing if anything is outside it. A test runs Python's output through
+  the JS checker so the two cannot drift, and another keeps the Python list of motifs equal to the one in `art.js`.
 * Specs may come from other users or an LLM, so `sanitizeSpec` allows only hex colours, short
   lowercase words and finite numbers before anything reaches the markup.
 * A user photo replaces a drawing via a *cover*: a `note` with `cover: true` and a photo targeting the
@@ -114,6 +120,32 @@ next sync. Search uses DuckDuckGo's HTML endpoint by default or a SearxNG instan
 * **Sharing** defaults to the item you came from (built-in recipes offer "make a copy and share it").
   Friends are remembered in your settings plus anyone you already share with, offered as chips and
   as completions; several people can be chosen at once.
+
+## Doctor
+
+`feed_me.doctor` holds the framework and `CHECKS` the checks (a check class has `find`, `guess`, `resolve`, `fix`). All items a
+check finds are one row of the `findings` table (items are numbered, never reused; states `open`, `delegated`, `kept`;
+answered-and-fixed items are removed). The text form, the editor, the LLM reply and an outside agent's reply are all read by one
+parser (`from_text`), so validation is identical. Repairs go through `edit_entity`, a new revision by editor `feed-me-doctor`
+with the usual owner notice. A check's fixes should only ever add information the user can still override.
+
+An answer `+slug` asks for an ingredient the catalog lacks. `feed_me.new_ingredient` reads the `+slug` blocks of the form
+(`parse_blocks`), validates one into the compact `ingredients.json` entry (`build_doc`; never an existing slug or name) and appends
+it to the file (`add_to_catalog`, one line, checked before the file is replaced, `contributor` records `via: doctor`). `apply` adds
+the ingredients first, once per slug, then links every line to `cat:ingredient:<slug>`, so a failure to add leaves the lines queued with the reason.
+The LLM's `+slug` answers are only *held* (`from_text(new="hold")`): the item keeps `guess: "+slug"` and `draft: {slug, doc}`, the form shows
+`?+slug` and the block, and the admin accepts by deleting the `?`; a catalog entry is permanent and its numbers come from the model's memory,
+unlike a link, which the admin can re-point. Checks that can define ingredients have `define` and `create`; the others never see a `+`.
+
+The checks share these hooks: `find`, `guess`, `describe`, `vocabulary`, `resolve(…, payload, files)` (the value an answer stands for),
+`fix(…, root)` (returns `{item key: why not}`), `hold`/`accept`/`after_line`/`appendix` (proposals kept with an item), `batch` (items per
+LLM call) and optionally `extract` (take multi-line payloads out of the form before it is parsed by line). A *draft* is a proposal
+held with an item (`item["draft"]`, shown as `=> ?guess`); `accept_proposed` turns every draft into the decision the admin would have made by
+deleting the `?`. `item-art` is the second check: it finds catalog ingredients and equipment with no art, art of no known motif, or the
+equipment `tool`, keyed by catalog id with owner `@catalog`. Its answers are `svg` (the `<svg>` under the line, taken out of the form
+by `extract` and attached to the numbered line it follows) or a file path (only when `files=True`: the editor and `doctor apply`, never
+an LLM reply), `fix` writes `art` into the item's one line of the catalog file (`svg_art.set_art`), and the LLM's drawings are always
+held. `doctor preview` writes a page of the held drawings.
 
 ## LLM backends
 

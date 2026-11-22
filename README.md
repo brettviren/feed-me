@@ -50,6 +50,7 @@ feed-me [-c CONFIG] [-l LEVEL] [-L SINK] COMMAND
   user  add|invite|list|devices|revoke|rm
   export USER [-o FILE] [-t TYPE]...      import USER FILE
   catalog check|list|suggestions|review|dump         config
+  doctor [--check NAME] [-d DIR]   doctor list|review|llm|prompt|apply|accept|preview
 ```
 
 * `-l debug|info|warning|…` (default `info`: PWA API calls and queue push/pop),
@@ -78,6 +79,60 @@ feed-me [-c CONFIG] [-l LEVEL] [-L SINK] COMMAND
   lists the queue and `catalog review` walks through it: accept (writes `recipes/SLUG.json` or `meals/SLUG.json` in the
   catalog directory, `-d DIR` to use another), edit (a plain-text form in `$VISUAL`/`$EDITOR`), drop, or leave for later.
   `catalog dump` rewrites the files of accepted items. Commit the new files to keep them.
+
+* **Doctor.** `feed-me doctor` looks for problems in the database and files what it finds in a review queue, one *finding* per
+  check (so far: `ingredient-ref`, recipe ingredient lines that are not linked to an ingredient, which lose their nutrition,
+  diet, aisle and shopping-list merging; and `item-art`, catalog items drawn by a default picture). `doctor review` walks the queue. For each finding you can **edit** a text form in
+  `$EDITOR`: every item is a numbered line, and after its `=>` you write an answer (for this check an ingredient slug or name;
+  `keep` if the line really is free text; `llm` to leave it to the LLM; nothing to decide later). A half-filled form is fine:
+  the answered lines are applied, as new recipe revisions that the owners are told about and their devices pull, and the
+  rest stay queued. You can also **delegate the whole finding to the LLM** (same backend as the queue; it may only link, never
+  `keep`, and an item it cannot place returns to the queue with a note), or write a **prompt for your own agent**
+  (`doctor prompt N`, or the `p` choice): the agent fills in the form and `doctor apply N FILE` applies its reply, with the same
+  validation as the editor. `doctor llm` answers whatever is marked `llm`. Running `doctor` again refreshes the findings and
+  keeps earlier `keep`/`llm` decisions.
+
+  **Ingredients the catalog lacks.** Linking is only half of it: a line like "2 tbsp ground flaxseed" has nothing to link to.
+  Answer it `+ground-flaxseed` and describe the ingredient in a block at the end of the form (the form's header shows one; only
+  `name` and `aisle` are required, and `nutrition` is all 14 values per 100 g or nothing):
+
+  ```
+    11: 2 tbsp ground flaxseed  => +ground-flaxseed
+  +ground-flaxseed
+    name: Ground flaxseed
+    aisle: baking
+    animal: none
+    nutrition: kcal=534 protein=18 carb=29 fat=42 satfat=3.7 fiber=27 sugar=1.6 sodium=30 chol=0 calcium=255 iron=5.7 potassium=813 vitc=0.6 vita=0
+    desc: Milled flax seeds.
+    units: tbsp=7
+  ```
+
+  Lines in several recipes can share one `+slug` and one block. When the form is applied the ingredient is appended to the
+  catalog's `ingredients.json` (the catalog in the package, or `doctor -d DIR`; **commit the file**, like the files `catalog review`
+  writes), every line is linked to it, and the owners are told as usual. A block is refused if the slug or name is already in
+  the catalog, so it can never replace an entry. The LLM can supply ingredients too (the prompt teaches it the block), but
+  its proposals are not added: they are kept with the lines as `=> ?+slug`, with the block in the form, and you accept one by
+  deleting the `?` (after fixing the block, if its numbers look wrong). A reply applied by hand with `doctor apply` is treated
+  as yours and is added at once.
+
+  **Accepting what the LLM proposed.** Anything the LLM proposes (new ingredients, drawings) waits for you. In `doctor review` the
+  finding shows `(N proposed)` and the menu gains **`a` accept the N proposed**, which does what deleting every `?` in the form
+  would do (an ingredient proposed for several lines is added once; if it has been added meanwhile the lines just link to
+  it). `feed-me doctor accept [N]` does the same from the shell.
+
+  **Pictures (`item-art`).** The second check lists catalog ingredients and equipment that are drawn by a default: no `art` at
+  all, art the app has no motif for, or equipment still on the plain `tool` (the rod with a knob). Answer a line with
+  the path of an SVG file (`~/art/baking-soda.svg`), or with `svg` and the `<svg>` drawing written under the line (or on it).
+  The drawing is *rewritten* before it is stored: it is read as XML and written again from an allow-list of shapes (path, circle,
+  ellipse, rect, line, polyline, polygon, g) and attributes (fill, stroke, widths, opacity, transform) in flat colours; scripts,
+  styles, images, text, gradients and references are refused, editor metadata is dropped, a `viewBox` of any size is scaled to
+  64 x 64, and `style="fill:…"` becomes plain attributes. It is stored as the item's `art: {"svg": …}` in `ingredients.json` /
+  `equipment.json` (**commit them**), and the PWA checks it again before drawing it. Files are only read from a form you edit
+  or `doctor apply`, never from an LLM's reply. To have the LLM draw them, delegate (`d` in the review, `llm` on a line,
+  `doctor llm`) or write a prompt for your own agent (`p`, `doctor prompt N`, then `doctor apply N FILE`), exactly as for
+  ingredient lines; the LLM is asked six at a time, and its drawings are held as `=> ?svg` with the drawing under the line.
+  Look at them with `doctor preview N` (writes a page you open in a browser; `v` in the review), then accept them all (`a`),
+  or delete the `?` of the good ones in the form and edit or `keep` the rest.
 
 ## Tests
 

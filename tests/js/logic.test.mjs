@@ -461,6 +461,33 @@ test('art specs from other people cannot inject markup', () => {
   assert.deepEqual(A.sanitizeSpec({ k: 'ball', c: '#abc', t: 'Bad Value!', n: 3, o: { x: 1 } }), { k: 'ball', c: '#abc', n: 3 });
 });
 
+test('an item can be drawn by an SVG of its own, which is checked before it is used', () => {
+  const svg = '<g transform="translate(1 2) scale(2)"><path d="M10 10 L50 10 L30 50Z" fill="#c9d65a" stroke="#2a1a0c" stroke-opacity=".38" stroke-width="1.1"/><circle cx="32" cy="30" r="4" fill="#fff" fill-opacity=".3"/></g>';
+  const ing = { type: 'ingredient', name: 'Pear', aisle: 'produce', art: { svg } };
+  const out = A.drawing(ing, lookup);
+  assert.ok(out.includes('<path d="M10 10 L50 10 L30 50Z" fill="#c9d65a"') && balanced(out));
+  assert.ok(A.drawing({ type: 'equipment', name: 'Zester', art: { svg } }, lookup).includes('fill="#c9d65a"'));
+  assert.equal(A.ingredientArt(ing).k, 'svg');
+  // two ingredients drawn differently are not mistaken for each other when a recipe picks what to show
+  const other = { ...ing, id: 'o', art: { svg: svg.replace('#c9d65a', '#e6c27a') } };
+  assert.notEqual(A.ingredientInner(ing), A.ingredientInner(other));
+  // anything outside plain flat shapes means the drawing is not used at all (the item falls back to its aisle's picture)
+  const evil = [
+    '<script>alert(1)</script>', '<path d="M0 0" onclick="x"/>', '<path d="M0 0" fill="url(#g)"/>', '<path d="M0 0" style="fill:red"/>',
+    '<path d="M0 0" fill="red" /><image href="x"/>', '<g><path d="M0 0"/>', '<path d="M0 0"/></g>', '<path d="M0 0" fill="javascript:alert(1)"/>',
+    '<path d="M0 0 <script>"/>', '<text>hi</text>', '', '<path d="M0 0" fill=\'red\'/>', '<foreignObject/>', '<path d="M0 0" transform="url(#a)"/>',
+  ];
+  const aisle = A.drawing({ type: 'ingredient', name: 'x', aisle: 'produce' }, lookup).replace(/aria-label="[^"]*"/, '');
+  for (const bad of evil) {
+    assert.equal(A.safeSvg(bad), null, bad);
+    const drawn = A.drawing({ type: 'ingredient', name: 'x', aisle: 'produce', art: { svg: bad } }, lookup).replace(/aria-label="[^"]*"/, '');
+    assert.equal(drawn, aisle, `falls back for ${bad}`);
+    assert.ok(!/script|onclick|javascript|image|foreignObject/.test(A.drawing({ type: 'equipment', name: 'x', art: { svg: bad } }, lookup).replace(/aria-label="[^"]*"/, '')), bad);
+  }
+  // art that is not even an object cannot break drawing
+  for (const art of ['<script>', 5, ['svg'], null]) assert.ok(balanced(A.drawing({ type: 'ingredient', name: 'x', aisle: 'produce', art }, lookup)));
+});
+
 import * as TR from '../../src/feed_me/pwa/js/tree.js';
 
 test('my-food tree: nesting, ordering, cycles and orphans', () => {
