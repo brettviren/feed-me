@@ -1,0 +1,34 @@
+{
+"name": "Oatmeal dark chocolate cookies (brown sugar, whole wheat)",
+"description": "Chewy oat cookies sweetened with brown sugar, made with whole wheat flour, walnuts and dark chocolate. No butter or eggs, so no dietary cholesterol. Flax eggs bind them.",
+"ethnicity": ["american"],
+"course": "dessert",
+"style": ["healthy", "baked"],
+"portions": 24,
+"difficulty": 1,
+"equipment": ["oven", "sheet-pan", "mixing-bowl", "stand-mixer"],
+"ingredients": [
+  [null, 2, "tbsp", {"name": "ground flaxseed"}],
+  ["water", 6, "tbsp", "for flax eggs"],
+  ["brown-sugar", 120, "g"],
+  ["olive-oil", 80, "ml"],
+  ["vanilla", 1, "tsp"],
+  [null, 100, "g", {"name": "whole wheat flour"}],
+  ["oats", 150, "g"],
+  [null, 0.5, "tsp", {"name": "baking soda"}],
+  ["cinnamon", 1, "tsp"],
+  ["salt", 0.25, "tsp"],
+  [null, 100, "g", {"name": "dark chocolate (70% or higher), chopped"}],
+  ["walnuts", 60, "g"]
+],
+"steps": [
+  ["Preheat the oven to 180°C (350°F). Line a sheet pan with parchment.", 3, 0],
+  ["Stir the ground flaxseed and water together in a small bowl and let sit 5 minutes to thicken.", 1, 5],
+  ["Whisk the brown sugar, oil, vanilla and flax mixture until smooth.", 2, 0],
+  ["In another bowl, combine the whole wheat flour, oats, baking soda, cinnamon and salt. Stir the dry mix into the wet until just combined, then fold in the chocolate and walnuts.", 4, 0],
+  ["Chill the dough 15 minutes so the oats hydrate and the cookies hold their shape.", 5, 15],
+  ["Scoop rounded tablespoons onto the sheet, spaced 5 cm apart, and flatten slightly.", 4, 0],
+  ["Bake 10 to 12 minutes until the edges are set and the centers look just underdone. Cool on the pan 5 minutes before moving to a rack.", 1, 14]
+],
+"contributor": {"user": "brett", "via": "llm", "suggested": "2026-11-22T12:00:38.637Z"}
+}

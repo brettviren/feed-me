@@ -1,6 +1,7 @@
 // The built-in recipe catalog: choosing what to include and removing what's unchecked.
 import * as store from './store.js';
 import { api } from './sync.js';
+import { nowIso } from './util.js';
 
 export async function fetchIndex() {
   return api('/api/catalog', { auth: false });
@@ -53,7 +54,9 @@ export async function plan(sel) {
 }
 
 export async function apply(p, { removeUsed = false } = {}) {
-  await store.putRaw([...p.add, ...p.update]);
+  // remember when each built-in item first arrived (the "time added" sort); updates keep the original time
+  const now = nowIso();
+  await store.putRaw([...p.add.map((e) => ({ ...e, created: now })), ...p.update.map((e) => ({ ...e, created: store.get(e.id)?.created || now }))]);
   const drop = [...p.remove, ...(removeUsed ? p.keep : [])].map((e) => e.id);
   if (drop.length) await store.dropRaw(drop);
   // sets lose members that were removed; ingredients/equipment are tiny, so they stay

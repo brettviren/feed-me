@@ -83,7 +83,8 @@ export async function dropRaw(ids) {
 /** Create a new user entity (not yet saved). */
 export function make(type, fields = {}) {
   if (!TYPES.includes(type)) throw new Error(`unknown type ${type}`);
-  return { id: uid(), type, owner: state.user || 'local', rev: 0, _base: 0, updated: nowIso(), deleted: false, tags: [], ...fields };
+  const now = nowIso();
+  return { id: uid(), type, owner: state.user || 'local', rev: 0, _base: 0, created: now, updated: now, deleted: false, tags: [], ...fields };
 }
 
 /** Persist a change to a user entity, marking it for the next sync. */
@@ -115,9 +116,10 @@ export async function fork(id, overrides = {}) {
   const src = structuredClone(stripLocal(get(id)));
   delete src.catalog;
   delete src.crev;
+  delete src.suggest; // a copy is not itself suggested for the catalog
   const copy = make(src.type, {
     ...src, id: uid(), owner: state.user || 'local', rev: 0, _base: 0, derived_from: id,
-    tags: tagsOf(get(id)), name: `${src.name} (copy)`, origin: { ...(src.origin || {}), forked_from: id, forked_at: nowIso() },
+    created: nowIso(), tags: tagsOf(get(id)), name: `${src.name} (copy)`, origin: { ...(src.origin || {}), forked_from: id, forked_at: nowIso() },
     ...overrides,
   });
   return save(copy);

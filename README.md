@@ -30,7 +30,7 @@ feed-me [-c CONFIG] [-l LEVEL] [-L SINK] COMMAND
   queue show|run|start|stop|add|retry|clear
   user  add|invite|list|devices|revoke|rm
   export USER [-o FILE] [-t TYPE]...      import USER FILE
-  catalog check|list         config
+  catalog check|list|suggestions|review|dump         config
 ```
 
 * `-l debug|info|warning|…` (default `info`: PWA API calls and queue push/pop),
@@ -54,6 +54,11 @@ feed-me [-c CONFIG] [-l LEVEL] [-L SINK] COMMAND
   (configure a model and key with `llm` as usual; `[queue] model = "…"`).
   `queue add USER directive "…"` queues one from the shell. `queue start` / `queue stop` toggle automatic processing in a running server, `queue run`
   drains it by hand.
+* **Catalog suggestions.** Users can tick "Suggest for the feed-me catalog" on a recipe, meal or batch (and give it a
+  slug, the future file name); everything the assistant creates is suggested automatically. `catalog suggestions`
+  lists the queue and `catalog review` walks through it: accept (writes `recipes/SLUG.json` or `meals/SLUG.json` in the
+  catalog directory, `-d DIR` to use another), edit (a plain-text form in `$VISUAL`/`$EDITOR`), drop, or leave for later.
+  `catalog dump` rewrites the files of accepted items. Commit the new files to keep them.
 
 ## Tests
 

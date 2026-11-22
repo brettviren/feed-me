@@ -109,7 +109,14 @@ function onChange(ids) {
   if (a && a.matches('textarea, input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit])') && $('#view')?.contains(a)) {
     if (!dirtyWhileTyping) {
       dirtyWhileTyping = true;
-      a.addEventListener('blur', () => { dirtyWhileTyping = false; render(); }, { once: true });
+      // The field also gets a blur when the whole window loses focus (switching desktops, say), yet it stays the active
+      // element and the user is still mid-edit, so only redraw once focus has really moved on.
+      const onBlur = () => {
+        if (document.activeElement === a && a.isConnected) { a.addEventListener('blur', onBlur, { once: true }); return; }
+        dirtyWhileTyping = false;
+        render();
+      };
+      a.addEventListener('blur', onBlur, { once: true });
     }
     return;
   }

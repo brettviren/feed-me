@@ -10,6 +10,7 @@ import * as T from '../../src/feed_me/pwa/js/timeline.js';
 import * as C from '../../src/feed_me/pwa/js/constraints.js';
 import * as Q from '../../src/feed_me/pwa/js/search.js';
 import * as O from '../../src/feed_me/pwa/js/sorting.js';
+import { slug } from '../../src/feed_me/pwa/js/util.js';
 
 // Load the real catalog through the Python loader so the tests use real data.
 const cat = JSON.parse(execFileSync('uv', ['run', 'python', '-c',
@@ -305,6 +306,34 @@ test('recipe listings sort by any measure and every sort reverses', () => {
   assert.deepEqual(order('nonsense'), ids(a, b, c, d));
   // every offered key sorts without error
   for (const key of Object.keys(O.SORTS)) assert.equal(order(key).length, 4, key);
+});
+
+test('recipes sort by when they were added, newest first, and older or built-in ones are placed sensibly', () => {
+  const day = 86400000;
+  const ago = (n) => new Date(Date.now() - n * day).toISOString();
+  const mk = (id, extra) => ({ id, type: 'recipe', name: id, ingredients: [], steps: [], tags: [], ...extra });
+  const fresh = mk('fresh', { created: ago(1), updated: ago(0) });
+  const old = mk('old', { created: ago(30), updated: ago(0) }); // edited recently, but added long ago
+  const legacy = mk('legacy', { updated: ago(10) }); // no created: falls back to the last edit
+  const builtIn = mk('builtin', { catalog: true, updated: '2026-01-01T00:00:00.000Z' }); // copied in before we recorded it
+  const copied = mk('copied', { catalog: true, created: ago(5), updated: '2026-01-01T00:00:00.000Z' });
+  const ctx = ctxFor();
+  const order = (opts) => O.sortRecipes([old, builtIn, fresh, legacy, copied], 'added', { ctx, ...opts });
+  assert.deepEqual(order().map((x) => x.r.id), ['fresh', 'copied', 'legacy', 'old', 'builtin']);
+  assert.deepEqual(order({ reverse: true }).map((x) => x.r.id), ['old', 'legacy', 'copied', 'fresh', 'builtin']); // unknown stays last
+  assert.equal(order()[0].note, 'added 1 day ago');
+  assert.equal(O.sortRecipes([mk('x', { created: ago(0) })], 'added', { ctx })[0].note, 'added today');
+  assert.equal(order()[4].note, '');
+  assert.equal(O.addedOf(builtIn), null);
+  assert.equal(O.SORTS.added.label, 'Time added');
+});
+
+test('slugs are washed like the server does', () => {
+  assert.equal(slug('Miso-glazed Eggplant (easy!)'), 'miso-glazed-eggplant-easy');
+  assert.equal(slug('Crème brûlée'), 'creme-brulee');
+  assert.equal(slug('  --  '), '');
+  assert.equal(slug('x'.repeat(100)).length, 60);
+  assert.equal(slug(`${'x'.repeat(59)} y`), 'x'.repeat(59)); // no trailing hyphen after cutting
 });
 
 test('solver fills slots with distinct recipes that satisfy the constraints', () => {

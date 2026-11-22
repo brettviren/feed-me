@@ -44,9 +44,31 @@ Decisions made while building the first vertical slice, and what is left.
   data, no prices) pass rather than fail. Recipe cost is estimated from per-kg ingredient prices you
   enter on an ingredient's page (kept in the inventory as `prices`), only when over half of the
   recipe's ingredients are priced.
-* **Recipe sorting** (`sorting.js`): name, time since last made, times made, rating, cost,
+* **Recipe sorting** (`sorting.js`): name, time added, time since last made, times made, rating, cost,
   calories and each nutrient per portion. Each has a natural direction and a reverse button;
   recipes without a value always sort last. The sort value is shown on each card.
+
+## Catalog suggestions
+
+* Every entity records `created` (when it was added; set by the PWA, or by the server for the assistant and imports, and
+  never changed afterwards; older items without it fall back to their first stored revision on the server and their last
+  edit in the PWA, and built-in recipes get the time they were copied in). "Time added" is a recipe sort.
+* A recipe, meal or batch is *suggested* by carrying `suggest: {slug}`: the checkbox (with a slug entry that follows the
+  washed name until edited, shown only when linked to a server) on the recipe editor and a meal/batch's Details dialog.
+  Everything created through "Ask feed-me" gets it automatically; the assistant supplies the slug (`slug` argument of
+  `create_recipe/meal/batch`, washed and numbered if taken). Imports from a URL, text or photo are not suggested.
+* On every push the server rewrites it to `{slug, by, via, at}` (`by` is the owner and `via` is `user` or `llm`, both
+  decided server side), makes the slug unique among catalog files of that folder (meals and batches share `meals/`) and
+  other live suggestions, and keeps a row in the `suggestions` table: the review queue. Unchecking or deleting withdraws
+  a pending row; accepted and dropped rows are final. Access to the server (the invite) is the only authorization.
+* `feed-me catalog review` is the admin's side: accept, edit (a text form, `catalog_text.py`, in `$EDITOR`), drop or leave.
+  Accepting converts the entity to the catalog's compact source format (`suggest.entity_to_doc`: catalog ingredient and
+  equipment refs become slugs, other ingredients stay as free text rows `[null, qty, unit, {"name": …}]`, private tags,
+  photos and user equipment are dropped, a `contributor` records who suggested it and how), checks it loads, and writes
+  the file; the document is kept in the table so `catalog dump` can write it again. A meal needs its recipes in the
+  catalog already, so recipes are reviewed first. The catalog loader notices new files by modification time, so a
+  running server serves accepted items at once.
+* Not done: telling the user the outcome of a review (the PWA keeps showing the box ticked), and a web UI for the admin.
 
 ## Pictures
 

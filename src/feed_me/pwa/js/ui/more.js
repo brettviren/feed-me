@@ -23,6 +23,12 @@ export async function moreView(ctx) {
     tile('/settings', 'Settings', 'Units, starter recipes, account, updates, backup.')));
 }
 
+// Text typed into the import boxes lives here as well as in the field, so it survives the page being redrawn (a sync
+// arriving, say) and stays until it is submitted or the user deletes it.
+const drafts = { ask: '', url: '', text: '' };
+const draftOf = (el, key) => { el.value = drafts[key]; el.addEventListener('input', () => { drafts[key] = el.value; }); return el; };
+const sent = (el, key) => { drafts[key] = ''; el.value = ''; };
+
 // --- import queue ---------------------------------------------------------------------------------------
 export async function importView(ctx) {
   ctx.live();
@@ -30,9 +36,9 @@ export async function importView(ctx) {
     return h('div', pageHeader('Import or ask'), empty('Importing from the web or a photo is done by the backend with help from an LLM, so this device needs to be linked to a feed-me server.', link('/settings', h('span', { class: 'btn primary' }, 'Open settings')),
       link('/recipe/new', h('span', { class: 'btn' }, 'Type a recipe in instead'))));
   }
-  const url = h('input', { type: 'url', class: 'wide', placeholder: 'https://example.com/recipe' });
-  const text = h('textarea', { rows: 6, placeholder: 'Paste a recipe here…' });
-  const ask = h('textarea', { rows: 4, placeholder: 'Describe what you want, eg: a mostly vegetarian Thanksgiving for two, easy dishes, Japanese and American, with two desserts', 'aria-label': 'request' });
+  const url = draftOf(h('input', { type: 'url', class: 'wide', placeholder: 'https://example.com/recipe' }), 'url');
+  const text = draftOf(h('textarea', { rows: 6, placeholder: 'Paste a recipe here…' }), 'text');
+  const ask = draftOf(h('textarea', { rows: 4, placeholder: 'Describe what you want, eg: a mostly vegetarian Thanksgiving for two, easy dishes, Japanese and American, with two desserts', 'aria-label': 'request' }), 'ask');
   const examples = ['Find three easy vegan Indian dinners and make them a work-week batch', 'Look online for a good miso-glazed eggplant recipe and add it', 'Make a Greek mezze meal for six, mostly vegetarian, using my equipment'];
   const list = h('div');
   const drawQueue = async () => {
@@ -57,10 +63,10 @@ export async function importView(ctx) {
     h('p', { class: 'muted' }, 'Requests go into the server’s queue. An LLM (or, for pages with recipe markup, a plain parser) converts them into feed-me recipes, which arrive the next time this app syncs. The server admin may process the queue automatically or by hand.'),
     section('Ask feed-me', h('div', {},
       h('p', { class: 'muted' }, 'Say what you want in your own words. An assistant on the server can search the web, read recipe pages, and create recipes, meals and batch plans in your collection (it cannot delete or change anything you already have, or touch other people’s data).'),
-      ask, h('div', { class: 'chips' }, examples.map((x) => h('button', { type: 'button', class: 'chip', onclick: () => { ask.value = x; ask.focus(); } }, x))),
-      btn('Queue request', () => ask.value.trim() && submit(async () => { await sync.enqueue('directive', { text: ask.value.trim() }); ask.value = ''; }), 'primary'))),
-    section('From a web page', h('div', {}, url, h('div', { class: 'row', style: { marginTop: '.5rem' } }, btn('Queue URL', () => url.value.trim() && submit(async () => { await sync.enqueue('url', { url: url.value.trim() }); url.value = ''; }), 'primary')))),
-    section('From pasted text', h('div', {}, text, btn('Queue text', () => text.value.trim() && submit(async () => { await sync.enqueue('text', { text: text.value }); text.value = ''; }), 'primary'))),
+      ask, h('div', { class: 'chips' }, examples.map((x) => h('button', { type: 'button', class: 'chip', onclick: () => { ask.value = drafts.ask = x; ask.focus(); } }, x))),
+      btn('Queue request', () => ask.value.trim() && submit(async () => { await sync.enqueue('directive', { text: ask.value.trim() }); sent(ask, 'ask'); }), 'primary'))),
+    section('From a web page', h('div', {}, url, h('div', { class: 'row', style: { marginTop: '.5rem' } }, btn('Queue URL', () => url.value.trim() && submit(async () => { await sync.enqueue('url', { url: url.value.trim() }); sent(url, 'url'); }), 'primary')))),
+    section('From pasted text', h('div', {}, text, btn('Queue text', () => text.value.trim() && submit(async () => { await sync.enqueue('text', { text: text.value }); sent(text, 'text'); }), 'primary'))),
     section('From a photo', h('div', {}, h('p', { class: 'muted' }, 'A photo of a recipe page or of a finished dish.'), photoInput((f) => submit(() => sync.enqueuePhoto(f)), 'Take or choose a photo'))),
     section('Queue', h('div', {}, list, btn('Refresh', drawQueue, 'small'))));
 }

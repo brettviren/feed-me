@@ -64,19 +64,23 @@ def expand_ingredient(slug: str, raw: dict) -> dict:
 
 
 def expand_recipe(slug: str, raw: dict, known: set[str], equip: set[str]) -> dict:
-    ent = {k: v for k, v in raw.items() if k not in ("ingredients", "steps", "equipment")}
+    ent = {k: v for k, v in raw.items() if k not in ("ingredients", "steps", "equipment", "source_url")}
     ent.update(id=cid("recipe", slug), type="recipe")
     ings = []
     for row in raw.get("ingredients", []):
         slug_i, qty, unit, *rest = row
-        if slug_i not in known:
+        if slug_i is not None and slug_i not in known:
             raise ValueError(f"recipe {slug}: unknown ingredient {slug_i!r}")
-        item = {"ref": cid("ingredient", slug_i), "qty": qty, "unit": unit}
+        item = {"qty": qty, "unit": unit}
+        if slug_i is not None:
+            item["ref"] = cid("ingredient", slug_i)
         for r in rest:
             if isinstance(r, str):
                 item["note"] = r
             elif isinstance(r, dict):
                 item.update(r)
+        if "ref" not in item and not item.get("name"):
+            raise ValueError(f"recipe {slug}: an ingredient with no catalog slug needs a name")
         ings.append(item)
     ent["ingredients"] = ings
     steps = []
@@ -96,11 +100,11 @@ def expand_recipe(slug: str, raw: dict, known: set[str], equip: set[str]) -> dic
         if e not in equip:
             raise ValueError(f"recipe {slug}: unknown equipment {e!r}")
     ent["equipment"] = [{"ref": cid("equipment", e)} for e in raw.get("equipment", [])]
-    level = max([ANIMAL_LEVEL.get(_animal(i["ref"]), 0) for i in ings] or [0])
+    level = max([ANIMAL_LEVEL.get(_animal(i.get("ref", "")), 0) for i in ings] or [0])
     ent["diet"] = SPECTRUM[level]
     ent.setdefault("tags", [])
     ent.setdefault("style", [])
-    ent["origin"] = {"source": "feed-me catalog"}
+    ent["origin"] = {"source": "feed-me catalog", **({"url": raw["source_url"]} if raw.get("source_url") else {})}
     return _finish(ent)
 
 
@@ -111,10 +115,27 @@ def _animal(ref: str) -> str:
     return _ANIMAL.get(ref, "none")
 
 
-@lru_cache(maxsize=4)
-def load(root: str | None = None) -> dict:
+def _signature(base: Path) -> tuple:
+    """Changes whenever a catalog file is added, removed or edited, so a running server notices new items."""
+    sig = []
+    for p in [base / "ingredients.json", base / "equipment.json", *sorted((base / "recipes").glob("*.json")),
+              *sorted((base / "meals").glob("*.json"))]:
+        try:
+            sig.append((p.name, p.stat().st_mtime_ns))
+        except OSError:
+            pass
+    return tuple(sig)
+
+
+def load(root: str | Path | None = None) -> dict:
     """Load and expand the whole catalog.  Returns ``{'entities': {id: entity}, 'revision': str}``."""
     base = Path(root) if root else HERE
+    return _load(str(base), _signature(base))
+
+
+@lru_cache(maxsize=4)
+def _load(root: str, _sig: tuple) -> dict:
+    base = Path(root)
     ents: dict[str, dict] = {}
     raw_ing = _read(base / "ingredients.json")
     for slug, raw in raw_ing.items():

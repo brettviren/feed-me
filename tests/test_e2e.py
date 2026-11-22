@@ -566,3 +566,109 @@ def test_share_button_defaults_to_the_entity_and_offers_friends(browser, server)
     assert ann.locator(".friend-chips .chip:has-text('cy')").count() == 1
     assert set(ann.eval_on_selector_all("#known-users option", "els => els.map(e => e.value)")) == {"bob", "cy"}
     assert not errs, errs
+
+
+def test_ask_text_survives_losing_window_focus_and_redraws(browser, server):
+    errs = []
+    pg = link_device(browser, server, "win", errs)
+    pg.goto(server.url + "#/import")
+    ask = pg.locator("textarea[aria-label=request]")
+    ask.fill("A Greek dinner for six")
+    ask.focus()
+    # something arrives from sync while typing, which defers the redraw until the field loses focus...
+    pg.evaluate("feedme.store.setMeta('probe', 1)")
+    pg.wait_for_timeout(150)
+    # ...and switching virtual desktops blurs the field although it stays the active element
+    pg.evaluate("document.querySelector('textarea[aria-label=request]').dispatchEvent(new FocusEvent('blur'))")
+    pg.wait_for_timeout(200)
+    assert ask.input_value() == "A Greek dinner for six"
+    assert ask.evaluate("el => el.isConnected && el === document.activeElement")
+    # the text also outlives the page being left and reopened, and goes only when it is sent
+    pg.goto(server.url + "#/more")
+    pg.goto(server.url + "#/import")
+    assert pg.locator("textarea[aria-label=request]").input_value() == "A Greek dinner for six"
+    pg.click("button:has-text('Queue request')")
+    pg.wait_for_selector("text=directive")
+    assert pg.locator("textarea[aria-label=request]").input_value() == ""
+    pg.goto(server.url + "#/more")
+    pg.goto(server.url + "#/import")
+    assert pg.locator("textarea[aria-label=request]").input_value() == ""
+    assert not errs, errs
+
+
+def test_recipes_sort_by_time_added(page, server):
+    for name in ("Zucchini bake", "Apple tart"):  # created in this order, so Apple is the newest
+        page.goto(server.url + "#/recipe/new")
+        page.fill("input[required]", name)
+        page.fill("textarea[aria-label='step text']", "Bake.")
+        page.click("button:has-text('Save recipe')")
+        page.wait_for_selector(f"h1:has-text('{name}')")
+        page.wait_for_timeout(20)
+    page.goto(server.url + "#/recipes")
+    page.select_option("select[aria-label='Sort by']", "added")
+    page.wait_for_selector(".recipe-card:has-text('added today')")
+    assert page.locator(".recipe-card h3").all_inner_texts() == ["Apple tart", "Zucchini bake"]
+    assert "added today" in page.locator(".recipe-card").first.inner_text()
+    page.click("button[aria-label='Reverse the sort order']")
+    page.wait_for_function("() => document.querySelector('.recipe-card h3').textContent === 'Zucchini bake'")
+
+
+def test_suggest_a_recipe_and_a_meal_for_the_catalog(browser, server):
+    errs = []
+    pg = link_device(browser, server, "sue", errs)
+    # not linked devices are not offered the checkbox at all; this one is, and it starts unchecked
+    pg.goto(server.url + "#/recipe/new")
+    box = pg.locator("label:has-text('Suggest for the feed-me catalog') input")
+    assert not box.is_checked() and not pg.locator("input[aria-label='catalog slug']").is_visible()
+    pg.fill("input[required]", "Miso Eggplant (easy!)")
+    pg.fill("textarea[aria-label='step text']", "Fry.")
+    pg.fill("input[aria-label='ingredient name']", "eggplant")
+    box.check()
+    slug = pg.locator("input[aria-label='catalog slug']")
+    assert slug.input_value() == "miso-eggplant-easy"  # washed from the name
+    pg.fill("input[required]", "Miso Eggplant")  # follows the name until it is edited by hand
+    assert slug.input_value() == "miso-eggplant"
+    pg.fill("input[required]", "Miso soup")
+    pg.wait_for_selector("text=already has an item with this name")
+    slug.fill("Not A Slug")
+    pg.click("button:has-text('Save recipe')")
+    assert pg.locator("h1:has-text('Miso soup')").count() == 0  # refused until the slug is usable
+    slug.fill("my-miso-eggplant")
+    pg.wait_for_selector("text=This name is free")
+    pg.click("button:has-text('Save recipe')")
+    pg.wait_for_selector("h1:has-text('Miso soup')")
+    pg.evaluate("feedme.sync.syncNow()")
+    pg.wait_for_selector("#syncdot:has-text('synced')")
+    (row,) = server.store.suggestions()
+    assert (row["slug"], row["user"], row["via"], row["type"], row["name"]) == ("my-miso-eggplant", "sue", "user", "recipe", "Miso soup")
+    # editing shows it checked; unchecking withdraws it
+    pg.click("text=Edit")
+    box = pg.locator("label:has-text('Suggest for the feed-me catalog') input")
+    assert box.is_checked() and pg.locator("input[aria-label='catalog slug']").input_value() == "my-miso-eggplant"
+    box.uncheck()
+    pg.click("button:has-text('Save recipe')")
+    pg.wait_for_selector("h1:has-text('Miso soup')")
+    pg.evaluate("feedme.sync.syncNow()")
+    pg.wait_for_selector("#syncdot:has-text('synced')")
+    assert server.store.suggestions() == []
+    # a meal, through its Details dialog
+    pg.goto(server.url + "#/sets")
+    pg.click("button:has-text('+ Meal')")
+    pg.fill("dialog input", "Sunday supper")
+    pg.click("dialog >> text=OK")
+    pg.wait_for_selector("h1:has-text('Sunday supper')")
+    pg.click("button:has-text('Details')")
+    pg.locator("dialog label:has-text('Suggest for the feed-me catalog') input").check()
+    assert pg.locator("dialog input[aria-label='catalog slug']").input_value() == "sunday-supper"
+    pg.click("dialog >> text=Save")
+    pg.evaluate("feedme.sync.syncNow()")
+    pg.wait_for_selector("#syncdot:has-text('synced')")
+    (row,) = server.store.suggestions()
+    assert (row["slug"], row["type"], row["user"]) == ("sunday-supper", "meal", "sue")
+    assert not errs, errs
+
+
+def test_suggest_checkbox_is_hidden_without_a_server(page, server):
+    page.goto(server.url + "#/recipe/new")
+    page.wait_for_selector("input[required]")
+    assert page.locator("text=Suggest for the feed-me catalog").count() == 0

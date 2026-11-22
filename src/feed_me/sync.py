@@ -17,7 +17,7 @@ import json
 import logging
 import re
 
-from . import acl
+from . import acl, suggest
 from .store import Store, now_iso
 
 log = logging.getLogger("feed_me.sync")
@@ -114,7 +114,12 @@ def push_entity(store: Store, user: str, ent: dict) -> dict:
 
     if existing is None:
         incoming.update(owner=user, rev=1)
-        store.put_entity(incoming, user)
+        if not ISO_RE.match(str(incoming.get("created"))):
+            incoming["created"] = now_iso()
+        with store.tx():
+            suggest.stamp(store, incoming, user)
+            store.put_entity(incoming, user)
+            suggest.register(store, incoming)
         return {"id": eid, "status": "accepted", "rev": 1}
 
     level = acl.access_to(store, user, existing)
@@ -141,7 +146,13 @@ def push_entity(store: Store, user: str, ent: dict) -> dict:
     final["rev"] = existing["rev"] + 1
     final["updated"] = final.get("updated") or updated
     final.setdefault("deleted", False)
-    store.put_entity(final, user)
+    created = existing.get("created") or store.first_revision_time(eid)
+    if created:
+        final["created"] = created  # when it was added never changes
+    with store.tx():
+        suggest.stamp(store, final, final["owner"])
+        store.put_entity(final, user)
+        suggest.register(store, final)
     notify(store, user, existing, final)
     res = {"id": eid, "status": status, "rev": final["rev"]}
     if status == "merged":

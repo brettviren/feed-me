@@ -13,7 +13,7 @@ from pathlib import Path
 
 import click
 
-from . import catalog, config, jobs, pwa, sync
+from . import catalog, catalog_text, config, jobs, pwa, suggest, sync
 from .store import Store, StoreError, now_iso
 
 log = logging.getLogger("feed_me")
@@ -383,7 +383,7 @@ def import_(obj, name, file):
 # -- misc -----------------------------------------------------------------------------------------
 @main.group("catalog")
 def catalog_():
-    """Inspect the built-in recipe catalog."""
+    """Inspect the built-in recipe catalog and review user suggestions for it."""
 
 
 @catalog_.command("check")
@@ -403,6 +403,108 @@ def catalog_list():
     for r in catalog.index(catalog.load())["items"]:
         if r["type"] == "recipe":
             click.echo(f"{r['id']:<44} {r['diet']:<12} {','.join(r['ethnicity'] or []):<22} {r['course']}")
+
+
+DIR_OPT = click.option("-d", "--catalog-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
+                       help="Catalog source directory (default: the one inside the feed-me package).")
+
+
+@catalog_.command("suggestions")
+@click.option("-a", "--all", "show_all", is_flag=True, help="Include accepted and dropped ones.")
+@click.pass_obj
+def catalog_suggestions(obj, show_all):
+    """List items users have suggested for the catalog."""
+    rows = obj.store.suggestions(None if show_all else "pending")
+    if not rows:
+        click.echo("(no suggestions)")
+    for r in rows:
+        click.echo(f"{r['status']:<9} {r['type']:<7} {r['slug']:<34} {r['user']:<12} {r['via']:<5} {suggest.age(r['created']):<8} {r['name']}")
+
+
+@catalog_.command("review")
+@DIR_OPT
+@click.option("-u", "--user", default=None, help="Only suggestions from this user.")
+@click.pass_obj
+def catalog_review(obj, catalog_dir, user):
+    """Go through the pending suggestions: accept, edit, drop or leave each one for later.
+
+    Accepting writes the item into the catalog directory.  Recipes come first, so a suggested meal can be
+    accepted once the recipes it uses are in.  Editing opens a plain-text form in $VISUAL / $EDITOR.
+    """
+    rows = [r for r in obj.store.suggestions("pending") if not user or r["user"] == user]
+    rows.sort(key=lambda r: (r["type"] != "recipe", r["created"]))
+    if not rows:
+        click.echo("no suggestions are waiting")
+        return
+    tally: dict[str, int] = {}
+    for n, row in enumerate(rows, 1):
+        outcome = _review_one(obj.store, row, catalog_dir, f"{n}/{len(rows)}")
+        if outcome == "quit":
+            break
+        tally[outcome] = tally.get(outcome, 0) + 1
+    click.echo("done: " + (", ".join(f"{v} {k}" for k, v in tally.items()) or "nothing decided"))
+
+
+def _review_one(store, row, root, where) -> str:
+    doc, slug = None, row["slug"]
+    while True:
+        cat = catalog.load(root)
+        problem = None
+        try:
+            doc = doc or suggest.entity_to_doc(store, row, root)
+            suggest.check_doc(row["type"], slug, doc, root)
+            problem = suggest.slug_conflict(store, row["type"], slug, root, row["entity"])
+        except suggest.SuggestError as exc:
+            problem = str(exc)
+        click.secho(f"\n=== {where}: {row['type']} suggested by {row['user']} ({row['via']}), {suggest.age(row['created'])} ===", bold=True)
+        if doc is not None:
+            click.echo(catalog_text.to_text(row["type"], slug, doc, cat))
+        if problem:
+            click.secho(f"cannot be accepted yet: {problem}", fg="red")
+        choice = click.prompt("[a]ccept  [e]dit  [d]rop  [l]ater  [q]uit", type=click.Choice(list("aedlq")), default="l", show_choices=False)
+        if choice == "l":
+            return "left"
+        if choice == "q":
+            return "quit"
+        if choice == "d":
+            if click.confirm("Drop this suggestion for good (the user keeps their copy)?"):
+                suggest.drop(store, row)
+                return "dropped"
+        elif choice == "a" and doc is not None:
+            try:
+                path = suggest.accept(store, row, root, doc, slug)
+            except suggest.SuggestError as exc:
+                click.secho(f"not accepted: {exc}", fg="red")
+                continue
+            click.echo(f"accepted: wrote {path}")
+            return "accepted"
+        elif choice == "e" and doc is not None:
+            text = catalog_text.to_text(row["type"], slug, doc, cat, "Edit, save and quit. Lines starting with # are ignored.\n"
+                                        f"Suggested by {row['user']} ({row['via']}).")
+            while True:
+                edited = click.edit(text, extension=".txt")
+                if edited is None:
+                    break  # unchanged
+                try:
+                    slug, doc = catalog_text.from_text(row["type"], edited, doc, cat)
+                    break
+                except suggest.SuggestError as exc:
+                    click.secho(f"could not read that: {exc}", fg="red")
+                    text = edited
+                    if not click.confirm("Edit again?", default=True):
+                        break
+
+
+@catalog_.command("dump")
+@DIR_OPT
+@click.option("--overwrite", is_flag=True, help="Replace files that already exist.")
+@click.pass_obj
+def catalog_dump(obj, catalog_dir, overwrite):
+    """Write the JSON file of every accepted suggestion (they are also written when accepted)."""
+    written, skipped = suggest.dump_all(obj.store, catalog_dir, overwrite)
+    for p in written:
+        click.echo(f"wrote {p}")
+    click.echo(f"{len(written)} written, {len(skipped)} already there" + ("" if overwrite or not skipped else " (use --overwrite to replace)"))
 
 
 @main.command("config")

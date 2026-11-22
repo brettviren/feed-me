@@ -53,7 +53,8 @@ export function timeAgo(iso, now = Date.now()) {
   return `${Math.round(s / 86400)} d ago`;
 }
 
-export const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** A file-name style word for a title: 'Crème brûlée (easy!)' -> 'creme-brulee-easy'.  Like the server's `slugify` (which also falls back to "item" when nothing is left). */
+export const slug = (s) => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '');
 
 export async function sha256Hex(buf) {
   const d = await crypto.subtle.digest('SHA-256', buf);

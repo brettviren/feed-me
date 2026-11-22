@@ -7,6 +7,7 @@ import { badge, btn, chips, confirmDialog, dialog, dietBadge, empty, field, link
 import { icon } from './icon.js';
 import { myFoodButton } from './myfood.js';
 import { pictureControls } from './recipes.js';
+import { suggestField } from './suggest.js';
 import { createShoppingList, notesView, noteDialog, ratingDialog, ratingsView, timelineDialog } from './actions.js';
 
 const label = (t) => (t === 'batch' ? 'Batch plan' : 'Meal');
@@ -99,7 +100,9 @@ export async function setView(ctx, id) {
 const stat = (v, l) => h('div', { class: 'stat' }, h('b', v), h('span', l));
 
 async function editDetails(s, save) {
-  const name = h('input', { type: 'text', class: 'wide', value: s.name });
+  const draft = { suggest: s.suggest ? { ...s.suggest } : undefined };
+  const sug = suggestField(draft, { type: s.type, getName: () => name.value });
+  const name = h('input', { type: 'text', class: 'wide', value: s.name, oninput: () => sug?.nameChanged() });
   const desc = h('textarea', { rows: 3, value: s.description || '' });
   const occ = h('input', { type: 'text', value: s.occasion || '', list: 'occ' });
   let mt = s.meal_type || '';
@@ -107,10 +110,10 @@ async function editDetails(s, save) {
   const res = await dialog({
     title: 'Details',
     body: [field('Name', name), field('Description', desc), field('Occasion', occ), h('datalist', { id: 'occ' }, OCCASIONS.map((o) => h('option', { value: o }))),
-      s.type === 'meal' ? field('Meal type', select(['', ...MEAL_TYPES], mt, (v) => { mt = v; })) : field('Days covered', days)],
-    actions: [{ label: 'Cancel', value: null }, { label: 'Save', cls: 'primary', onclick: () => true }],
+      s.type === 'meal' ? field('Meal type', select(['', ...MEAL_TYPES], mt, (v) => { mt = v; })) : field('Days covered', days), sug?.node],
+    actions: [{ label: 'Cancel', value: null }, { label: 'Save', cls: 'primary', onclick: () => { if (sug?.problem()) { toast(sug.problem(), 'error'); return false; } return true; } }],
   });
-  if (res) await save({ name: name.value.trim() || s.name, description: desc.value, occasion: occ.value.trim(), meal_type: s.type === 'meal' ? mt : undefined, period_days: s.type === 'batch' ? +days.value || 5 : undefined });
+  if (res) await save({ name: name.value.trim() || s.name, description: desc.value, occasion: occ.value.trim(), meal_type: s.type === 'meal' ? mt : undefined, period_days: s.type === 'batch' ? +days.value || 5 : undefined, suggest: draft.suggest });
 }
 
 async function mealFeedback(s) {

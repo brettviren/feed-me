@@ -14,6 +14,7 @@ import {
 } from './common.js';
 import { clearCover, hasMyCover, icon, setCover } from './icon.js';
 import { addSearchToMyFood, myFoodButton } from './myfood.js';
+import { suggestField } from './suggest.js';
 import {
   constraintCtx, createShoppingList, logCooked, noteDialog, notesView, ratingDialog, ratingsView, timelineDialog,
 } from './actions.js';
@@ -321,7 +322,10 @@ export async function recipeEdit(ctx, id) {
     for (const s of draft.steps) { s.after = (s.after || []).filter((a) => ids.has(a)); if (!s.ahead) delete s.ahead; }
     draft.diet = dietOf(draft, store.lookup);
     draft.ethnicity = [...new Set(draft.ethnicity.map((e) => e.toLowerCase()))];
-    const saved = await store.save(isNew ? draft : { ...store.get(draft.id), ...draft });
+    if (sug?.problem()) { toast(sug.problem(), 'error'); return; }
+    const merged = isNew ? draft : { ...store.get(draft.id), ...draft };
+    if (!draft.suggest) delete merged.suggest; // unchecked: withdraw the suggestion
+    const saved = await store.save(merged);
     toast('Saved', 'good');
     navigate(`/recipe/${saved.id}`);
   };
@@ -332,10 +336,11 @@ export async function recipeEdit(ctx, id) {
 
   drawIngredients(); drawSteps(); drawEq(); drawEth();
   const tagWidget = tagChips(draft, { editable: true });
+  const sug = suggestField(draft, { type: 'recipe', getName: () => draft.name });
   return h('form', { onsubmit: (e) => { e.preventDefault(); saveIt(); } },
     pageHeader(isNew ? 'New recipe' : 'Edit recipe', btn('Cancel', () => navigate(isNew ? '/recipes' : `/recipe/${draft.id}`)), btn('Save', saveIt, 'primary')),
     h('div', { class: 'card' },
-      field('Name', h('input', { type: 'text', class: 'wide', value: draft.name, required: true, oninput: (e) => { draft.name = e.target.value; } })),
+      field('Name', h('input', { type: 'text', class: 'wide', value: draft.name, required: true, oninput: (e) => { draft.name = e.target.value; sug?.nameChanged(); } })),
       field('Description', h('textarea', { rows: 2, value: draft.description || '', oninput: (e) => { draft.description = e.target.value; } })),
       h('div', { class: 'inline-fields' },
         field('Portions', h('input', { type: 'number', min: 1, value: draft.portions, onchange: (e) => { draft.portions = Math.max(1, +e.target.value || 1); } })),
@@ -345,6 +350,7 @@ export async function recipeEdit(ctx, id) {
       field('Style (comma separated)', h('input', { type: 'text', class: 'wide', value: (draft.style || []).join(', '), onchange: (e) => { draft.style = e.target.value.split(',').map((x) => x.trim()).filter(Boolean); } })),
       field('Source URL', h('input', { type: 'url', class: 'wide', value: draft.origin?.url || '', placeholder: 'https://…', onchange: (e) => { draft.origin = { ...(draft.origin || {}), url: e.target.value.trim() || undefined }; } })),
       field('Tags', tagWidget)),
+    sug?.node,
     h('div', { class: 'card' }, h('h2', 'Ingredients'),
       h('datalist', { id: 'ing-names' }, store.all('ingredient').map((i) => h('option', { value: i.name }))),
       ingBox, h('div', { class: 'row' }, btn('+ Ingredient', () => { draft.ingredients.push({ name: '', qty: null, unit: 'g' }); drawIngredients(); }),

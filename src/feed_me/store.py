@@ -49,6 +49,9 @@ CREATE TABLE IF NOT EXISTS blobs (
   created TEXT NOT NULL, data BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS entity_blobs (entity TEXT NOT NULL, sha TEXT NOT NULL,
   PRIMARY KEY (entity, sha));
+CREATE TABLE IF NOT EXISTS suggestions (
+  entity TEXT PRIMARY KEY, type TEXT NOT NULL, slug TEXT NOT NULL, user TEXT NOT NULL, via TEXT NOT NULL,
+  name TEXT NOT NULL, created TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', reviewed TEXT, doc TEXT);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
@@ -259,6 +262,11 @@ class Store:
     def revisions(self, eid: str):
         return [dict(r) for r in self.q("SELECT id,rev,ts,editor FROM revisions WHERE id=? ORDER BY rev", eid)]
 
+    def first_revision_time(self, eid: str) -> str | None:
+        """When the first revision of an entity was stored (its creation time for older entities)."""
+        r = self.q1("SELECT ts FROM revisions WHERE id=? ORDER BY rev LIMIT 1", eid)
+        return r["ts"] if r else None
+
     def counts(self, owner: str) -> dict:
         rows = self.q("SELECT type, COUNT(*) n FROM entities WHERE owner=? AND deleted=0 GROUP BY type", owner)
         return {r["type"]: r["n"] for r in rows}
@@ -347,6 +355,29 @@ class Store:
     def clear_queue(self, done_only: bool = True) -> int:
         sql = "DELETE FROM queue WHERE status IN ('done','failed')" if done_only else "DELETE FROM queue"
         return self.x(sql).rowcount
+
+    # -- catalog suggestions -------------------------------------------------------
+    def suggestion(self, entity: str):
+        r = self.q1("SELECT * FROM suggestions WHERE entity=?", entity)
+        return dict(r) if r else None
+
+    def suggestions(self, status: str | None = "pending"):
+        sql = "SELECT * FROM suggestions" + (" WHERE status=?" if status else "") + " ORDER BY created, entity"
+        return [dict(r) for r in self.q(sql, *([status] if status else []))]
+
+    def put_suggestion(self, entity: str, typ: str, slug: str, user: str, via: str, name: str) -> None:
+        """Queue (or refresh, while still pending) a suggestion; decided ones are left alone."""
+        self.x("""INSERT INTO suggestions(entity,type,slug,user,via,name,created) VALUES(?,?,?,?,?,?,?)
+                  ON CONFLICT(entity) DO UPDATE SET type=excluded.type, slug=excluded.slug, user=excluded.user,
+                    via=excluded.via, name=excluded.name WHERE suggestions.status='pending'""",
+               entity, typ, slug, user, via, name, now_iso())
+
+    def withdraw_suggestion(self, entity: str) -> bool:
+        return self.x("DELETE FROM suggestions WHERE entity=? AND status='pending'", entity).rowcount > 0
+
+    def decide_suggestion(self, entity: str, status: str, doc: str | None = None, slug: str | None = None) -> None:
+        self.x("UPDATE suggestions SET status=?, reviewed=?, doc=COALESCE(?, doc), slug=COALESCE(?, slug) WHERE entity=?",
+               status, now_iso(), doc, slug, entity)
 
     # -- blobs ---------------------------------------------------------------------
     def put_blob(self, owner: str, data: bytes, mime: str) -> str:
