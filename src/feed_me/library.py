@@ -428,6 +428,29 @@ class Library:
         self._own(lid)
         return self.add_entry({"lid": lid}, self.folder(path, catalog=catalog) if path else None, catalog=catalog)
 
+    def file_many(self, lids: list[str], path: str = "", *, catalog: str = "Mine") -> list[str]:
+        """File several of my lineages (floating) in one catalog edit.  Lineages already filed there are left alone."""
+        for lid in lids:
+            self._own(lid)
+        folder = self.folder(path, catalog=catalog) if path else None
+        eids: list[str] = []
+
+        def edit(items):
+            have = {i["target"]["lid"] for i in items if i["kind"] == "entry" and not i.get("deleted")
+                    and i.get("parent") == folder and "vid" not in i["target"]}
+            for lid in lids:
+                if lid in have:
+                    continue
+                have.add(lid)
+                item = {"eid": self.env.uuid(), "stamp": self.env.stamp(), "kind": "entry", "target": {"lid": lid}}
+                if folder:
+                    item["parent"] = folder
+                items.append(item)
+                eids.append(item["eid"])
+
+        self._edit_catalog(catalog, edit)
+        return eids
+
     def move(self, eid: str, folder: str | None, *, catalog: str = "Mine") -> None:
         def edit(items):
             item = next((i for i in items if i["eid"] == eid and not i.get("deleted")), None)

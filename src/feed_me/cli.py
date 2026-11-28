@@ -138,5 +138,40 @@ def migrate(check, drafts, records, no_backup, path):
     click.echo(json.dumps(report, indent=2, sort_keys=True))
 
 
+@cli.command("import", context_settings=CONTEXT)
+@click.argument("fmt", metavar="FORMAT", type=click.Choice(["open-recipe-archive", "anymeal"]))
+@click.argument("paths", nargs=-1, required=True, type=click.Path(exists=True, path_type=Path))
+@click.option("-o", "--output", type=click.Path(dir_okay=False, path_type=Path), help="Write the JSONL here (default: standard output).")
+@click.option("--uid", help="The importing user's UUID: author of what is made, and namespace of its lineages (default: a fixed importer).")
+@click.option("--handle", default="importer", show_default=True, help="Handle for the user record.")
+@click.option("--limit", type=int, help="Stop after this many recipes have been added.")
+@click.option("--skip", type=int, default=0, show_default=True, help="Read past this many recipes of the source first.")
+def import_(fmt, paths, output, uid, handle, limit, skip):
+    """Convert recipes of another format to feed-me JSONL.
+
+    FORMAT is open-recipe-archive (recipes.jsonl files, or a collection directory) or anymeal (Meal-Master text).  Importing the
+    same source again with the same --uid gives the same lineages and versions, so loading it twice adds nothing.
+    """
+    import json
+
+    from .importers import IMPORTER_UID
+    from .importers import run as runner
+    from .jsonl import write_lines
+
+    lines, report = runner.run(fmt, list(paths), uid=uid or IMPORTER_UID, handle=handle, limit=limit, skip=skip)
+    if output:
+        with output.open("w", encoding="utf-8") as f:
+            write_lines(lines, f)
+    else:
+        write_lines(lines, sys.stdout)
+    summary = report.as_dict()
+    skipped = summary.pop("skipped")
+    click.echo(json.dumps(summary, sort_keys=True), err=True)
+    for item in skipped[:20]:
+        click.echo(f"skipped {item['title']!r}: {item['why']}", err=True)
+    if len(skipped) > 20:
+        click.echo(f"... and {len(skipped) - 20} more skipped", err=True)
+
+
 def main() -> None:
     cli()

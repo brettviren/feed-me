@@ -42,6 +42,13 @@ class Env:
 
         return cls(uuid_fn, lambda: "".join(rng.choice(_KEYS) for _ in range(8)), now_fn, device or uuid_fn())
 
+    def keyed(self, key_fn: Callable[[], str]) -> "Env":
+        """The same environment with another source of part keys (an importer derives them from the source, so that importing the
+        same recipe again gives the same versions)."""
+        e = Env(self._uuid, key_fn, self._now, self.device)
+        e._counter = self._counter
+        return e
+
     def uuid(self) -> str:
         return self._uuid()
 

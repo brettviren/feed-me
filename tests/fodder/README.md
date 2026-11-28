@@ -45,3 +45,10 @@ Sources: `ann.txt` (10 kinds, 2 recipes) and `ben.txt` (5 kinds, 1 recipe) in th
 | advisory pulled by a holder, invisible to others | Ben, Cy |
 | fork of an adopted recipe with a substituted ingredient; `from`; variants | Ben's vegan pie |
 | replicate / restore, multi-device draft conflict and conflict copy | Ann's phone |
+
+## Import fodder
+
+`import/` holds a few recipes copied verbatim from the two large sources the importers read (`open-recipe-archive.jsonl`, `anymeal.mm`), chosen
+by rule to show each pattern (`FEATURES.md` says which recipe is there for what), and `feed-me.jsonl`, what importing them produces
+(deterministic, so it is committed and compared like the data above).  `python tests/import_fodder.py` reselects from the full
+sources; `python tests/import_fodder.py --build` only remakes `feed-me.jsonl`.  See `docs/design/importers.md`.

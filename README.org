@@ -18,6 +18,7 @@ Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =
 | =src/feed_me/finalize.py=        | plan and make versions; =derive.py= forks, menus, dishes             |
 | =src/feed_me/reconcile.py=       | equivalent ingredients and equipment                                 |
 | =src/feed_me/sharing.py=         | the hub (publish, grant, visibility) and adoption                    |
+| =src/feed_me/importers/=         | read open-recipe-archive and AnyMeal (Meal-Master) recipes into JSONL |
 | =tests/=                         | tests with valid and invalid examples; =tests/fodder/= sample catalogs|
 
 * Use
@@ -31,4 +32,6 @@ uv run feed-me json-to-text draft.json
 uv run feed-me schema sql
 uv run feed-me generations
 uv run feed-me migrate --check feed.db
+uv run feed-me import open-recipe-archive ../open-recipe-archive/collections/japanese-kitchen -o japan.jsonl
+uv run feed-me import anymeal ../anymeal/recipes.mm --limit 500 -o meals.jsonl
 #+end_src
