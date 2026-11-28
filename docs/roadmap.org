@@ -1,0 +1,35 @@
+#+title Development roadmap for feed-me
+
+Major development steps, in order:
+
+- [ ] Design and ratify identity system as description in markdown file.
+
+- [ ] Design and ratify initial feed-me schema as informal markdown file.
+
+- [ ] Developer JSON Schema and sqlite table schema descriptions from schema design file.
+
+- [ ] Design a schema evolution plan.
+
+- [ ] Generate small number of catalogs with small number of small graphs to use as fodder for testing.
+
+- [ ] Develop initial backend with identity system, schema and its evolution.  Tests for round trip between JSONL and sqlite, handling of import collisions and redundancy and identity.  Tests for derivation, finalization of graphs.
+
+- [ ] Develop backend to include parser for open-recipe-archive and anymail data to produce feed-me JSONL.  Select or generate small number of examples of these two formats to included in the source as test fodder.
+
+- [ ] Prototype initial HTML views served directly by backend 
+
+- [ ] Prototype initial PDF views rendered by backend CLI via latex/tikz.
+
+- [ ] Develop keyword, constraint and vector search with tests against fodder.
+
+- [ ] Develop backend HTML to add browsing and searching against backend catalogs provided by test fodder.
+
+- [ ] Develop backend to combine recipe graphs into menu graphs and serve presentation views.
+
+- [ ] Design PWA UI elements and behavior as superset of what backend HTML provides
+
+- [ ] Initial PWA implementation.
+
+- [ ] Browse catalogs
+
+- [ ] Add RecipeClipper to PWA.
