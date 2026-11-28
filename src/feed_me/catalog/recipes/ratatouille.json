@@ -6,7 +6,7 @@
 "style": ["make-ahead", "vegan", "one-pot"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["dutch-oven", "chef-knife", "cutting-board"],
+"equipment": ["dutch-oven", "stovetop", "chef-knife", "cutting-board"],
 "ingredients": [
   ["eggplant", 1, "each", "cubed"],
   ["zucchini", 2, "each", "sliced"],
@@ -21,10 +21,16 @@
   ["pepper", 0.5, "tsp"]
 ],
 "steps": [
-  ["Chop all the vegetables.", 20, 0],
-  ["Saute the eggplant in half the oil until golden; set aside. Then saute the onion, peppers and zucchini.", 15, 0],
-  ["Add garlic, tomatoes, thyme, salt and pepper and return the eggplant. Simmer covered 30 minutes.", 3, 30],
-  ["Stir in parsley. Serve warm or at room temperature.", 1, 0, {"ahead": 48}]
+  ["Cut the eggplant into 2 cm cubes.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "eggplant", "qty": 1, "unit": "each"}], "makes": "cubed eggplant"}],
+  ["Slice the 2 zucchini into 1 cm rounds (halve the rounds if the zucchini are wide).", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "zucchini", "qty": 2, "unit": "each"}], "makes": "sliced zucchini"}],
+  ["Core, seed and chop the 2 bell peppers into 2 cm pieces.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "bell pepper", "qty": 2, "unit": "each"}], "makes": "chopped peppers"}],
+  ["Dice the onion.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}], "makes": "diced onion"}],
+  ["Chop the 4 tomatoes.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "tomato", "qty": 4, "unit": "each"}], "makes": "chopped tomatoes"}],
+  ["Mince the 4 garlic cloves and chop the 0.25 cup parsley.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 4, "unit": "clove"}, {"name": "parsley", "qty": 0.25, "unit": "cup"}], "makes": "garlic and parsley"}],
+  ["Saute the cubed eggplant in 2 tbsp of the olive oil in the Dutch oven over medium-high heat about 8 minutes, stirring, until golden; transfer to a bowl and set aside.", 3, 5, {"after": [1], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}], "makes": "browned eggplant"}],
+  ["Saute the diced onion, peppers and zucchini in the remaining 2 tbsp oil in the same pot over medium heat about 10 minutes, stirring, until softened.", 3, 7, {"after": [2, 3, 4, 7], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}]}],
+  ["Add the garlic, chopped tomatoes, 1 tsp thyme, 1.5 tsp salt and 0.5 tsp pepper, return the eggplant, cover, and simmer on low 30 minutes until the vegetables are very tender.", 3, 30, {"after": [5, 6, 7, 8], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "thyme", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 1.5, "unit": "tsp"}, {"name": "pepper", "qty": 0.5, "unit": "tsp"}], "start_within": {"8": 3}, "makes": "ratatouille", "ahead": 48}],
+  ["Stir in the chopped parsley. Serve warm or at room temperature.", 1, 0, {"after": [6, 9], "eq": ["dutch-oven"]}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:eggplant", "cat:ingredient:zucchini", "cat:ingredient:tomato"], "fill": "#c0452a", "steam": true}
 }

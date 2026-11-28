@@ -6,7 +6,7 @@
 "style": ["make-ahead", "vegetarian"],
 "portions": 6,
 "difficulty": 2,
-"equipment": ["saucepan"],
+"equipment": ["saucepan", "stovetop", "mixing-bowl", "colander"],
 "ingredients": [
   ["rice-basmati", 0.5, "cup"],
   ["milk", 4, "cup"],
@@ -16,9 +16,12 @@
   ["almonds", 2, "tbsp", "sliced"]
 ],
 "steps": [
-  ["Rinse the rice and soak 20 minutes.", 2, 20],
-  ["Simmer the rice in the milk over low heat, stirring often, for 40 minutes until creamy.", 15, 40],
-  ["Stir in the sugar, cardamom and raisins and simmer 5 more minutes; top with almonds. Serve warm or chilled.", 3, 5, {"ahead": 48}]
+  ["Rinse the basmati rice under cold water until it runs clear, then soak in a bowl of cold water for 20 minutes.", 2, 20, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "basmati rice", "qty": 0.5, "unit": "cup"}]}],
+  ["Pour the milk into a saucepan and heat over medium until it just comes to a gentle simmer, about 8 minutes.", 1, 8, {"after": [], "eq": ["saucepan", "stovetop"], "uses": [{"name": "milk", "qty": 4, "unit": "cup"}]}],
+  ["Drain the rice and add it to the hot milk; simmer over low heat, stirring often, for 20 minutes.", 5, 15, {"after": [1, 2], "eq": ["saucepan", "stovetop"], "start_within": {"2": 5}, "uses": [{"name": "basmati rice", "qty": 0.5, "unit": "cup"}]}],
+  ["Stir well, scraping the bottom, and simmer 20 more minutes over low heat, stirring often, until the rice is soft and the pudding creamy.", 5, 15, {"after": [3], "eq": ["saucepan", "stovetop"], "start_within": {"3": 0}}],
+  ["Stir in the sugar, cardamom and raisins and simmer 5 more minutes until the sugar dissolves.", 3, 5, {"after": [4], "eq": ["saucepan", "stovetop"], "start_within": {"4": 0}, "uses": [{"name": "sugar", "qty": 0.5, "unit": "cup"}, {"name": "cardamom", "qty": 0.5, "unit": "tsp"}, {"name": "raisins", "qty": 2, "unit": "tbsp"}], "makes": "kheer", "ahead": 48}],
+  ["Spoon into bowls and top with the sliced almonds. Serve warm or chilled.", 1, 0, {"after": [5], "uses": [{"name": "almonds", "qty": 2, "unit": "tbsp"}]}]
 ],
 "art": {"vessel": "cup", "items": ["cat:ingredient:rice-basmati", "cat:ingredient:almonds", "cat:ingredient:cardamom"], "fill": "#f6ecd2", "steam": false}
 }

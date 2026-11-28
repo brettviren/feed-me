@@ -6,7 +6,7 @@
 "style": ["comfort", "make-ahead", "one-pot"],
 "portions": 6,
 "difficulty": 2,
-"equipment": ["dutch-oven", "chef-knife"],
+"equipment": ["dutch-oven", "stovetop", "chef-knife", "cutting-board", "mixing-bowl", "colander"],
 "ingredients": [
   ["beef-ground", 700, "g"],
   ["onion", 1, "each", "diced"],
@@ -23,10 +23,17 @@
   ["cayenne", 1, "pinch"]
 ],
 "steps": [
-  ["Dice the onion and pepper, mince the garlic.", 10, 0],
-  ["Brown the beef in a Dutch oven, breaking it up, about 8 minutes; drain excess fat.", 8, 0, {"after": []}],
-  ["Add the onion, pepper and garlic and cook 5 minutes; stir in spices and tomato paste for 1 minute.", 6, 0, {"after": [1, 2]}],
-  ["Add tomatoes, beans, water and salt. Simmer partly covered for 45 minutes.", 3, 45, {"ahead": 48}]
+  ["Dice the onion.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}], "makes": "diced onion"}],
+  ["Core, seed and dice the bell pepper.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "bell pepper", "qty": 1, "unit": "each"}], "makes": "diced pepper"}],
+  ["Mince the garlic.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 4, "unit": "clove"}], "makes": "minced garlic"}],
+  ["Measure the chili powder, cumin, paprika and cayenne into a small bowl and mix.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "chili powder", "qty": 3, "unit": "tbsp"}, {"name": "cumin", "qty": 2, "unit": "tsp"}, {"name": "paprika", "qty": 1, "unit": "tsp"}, {"name": "cayenne", "qty": 1, "unit": "pinch"}], "makes": "spice mix"}],
+  ["Open the cans of tomatoes and beans; drain and rinse the kidney beans in a colander.", 3, 0, {"after": [], "eq": ["colander"], "makes": "opened cans"}],
+  ["Heat the Dutch oven over medium-high heat, add the beef and brown it, breaking it up, about 8 minutes.", 8, 0, {"after": [], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "ground beef", "qty": 700, "unit": "g"}], "makes": "browned beef"}],
+  ["Drain off the excess fat into a heatproof container (leave a spoonful in the pot).", 2, 0, {"after": [6], "eq": ["dutch-oven", "stovetop"], "start_within": {"6": 0}}],
+  ["Add the onion, pepper and garlic and cook, stirring, 5 minutes until the onion softens.", 2, 3, {"after": [1, 2, 3, 7], "eq": ["dutch-oven", "stovetop"], "start_within": {"7": 5}}],
+  ["Stir in the spice mix and the tomato paste and cook 1 minute until fragrant.", 1, 0, {"after": [4, 8], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "tomato paste", "qty": 2, "unit": "tbsp"}], "start_within": {"8": 0}}],
+  ["Add the canned tomatoes with their juice, the beans, the water and the salt and bring to a simmer, about 5 minutes.", 3, 5, {"after": [5, 9], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "Diced tomatoes (canned)", "qty": 2, "unit": "can"}, {"name": "kidney beans", "qty": 2, "unit": "can"}, {"name": "water", "qty": 1, "unit": "cup"}, {"name": "salt", "qty": 1.5, "unit": "tsp"}], "start_within": {"9": 0}}],
+  ["Simmer partly covered, stirring now and then, for 45 minutes until thick. Better made a day ahead.", 3, 45, {"after": [10], "eq": ["dutch-oven", "stovetop"], "makes": "beef and bean chili", "start_within": {"10": 0}, "ahead": 48}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:beef-ground", "cat:ingredient:kidney-beans", "cat:ingredient:tomatoes-canned"], "fill": "#a8321f", "steam": true}
 }

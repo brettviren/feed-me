@@ -6,7 +6,7 @@
 "style": ["home", "quick", "vegan"],
 "portions": 2,
 "difficulty": 1,
-"equipment": ["saucepan", "cutting-board", "chef-knife", "whisk"],
+"equipment": ["saucepan", "stovetop", "cutting-board", "chef-knife", "whisk", "mixing-bowl", "colander"],
 "ingredients": [
   ["kombu", 10, "g"],
   ["water", 600, "ml"],
@@ -16,11 +16,16 @@
   ["miso", 2, "tbsp"]
 ],
 "steps": [
-  ["Soak the kombu in the water in a saucepan; longer soaking gives more umami.", 2, 30, {"ahead": 12}],
-  ["Heat over medium until tiny bubbles form at the edge (about 8 minutes), then remove and discard the kombu. Do not let it boil.", 2, 8],
-  ["Meanwhile rehydrate the wakame in a bowl of cold water for 5 minutes and drain. Cube the tofu and slice the scallion.", 6, 0, {"after": [1]}],
-  ["Lower the heat and add the tofu and wakame; warm for 2 minutes.", 2, 0, {"after": [2, 3]}],
-  ["Ladle some hot broth into a small bowl, whisk in the miso until smooth, and stir it back into the pot. Do not boil. Serve topped with scallion.", 3, 0]
+  ["Soak the kombu in the water in a saucepan; longer soaking gives more umami.", 2, 30, {"after": [], "eq": ["saucepan"], "uses": [{"name": "kombu", "qty": 10, "unit": "g"}, {"name": "water", "qty": 600, "unit": "ml"}], "ahead": 12}],
+  ["Heat over medium until tiny bubbles form at the edge (about 8 minutes). Do not let it boil.", 1, 8, {"after": [1], "eq": ["saucepan", "stovetop"]}],
+  ["Remove and discard the kombu, leaving the dashi in the saucepan.", 1, 0, {"after": [2], "eq": ["saucepan", "stovetop"], "start_within": {"2": 0}, "makes": "kombu dashi"}],
+  ["Rehydrate the wakame in a bowl of cold water for 5 minutes.", 1, 5, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "wakame", "qty": 1, "unit": "tbsp"}]}],
+  ["Drain the wakame.", 1, 0, {"after": [4], "eq": ["colander"], "makes": "rehydrated wakame"}],
+  ["Cube the tofu.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "firm tofu", "qty": 0.5, "unit": "block"}]}],
+  ["Thinly slice the scallion.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "scallion", "qty": 1, "unit": "each"}]}],
+  ["Lower the heat and add the tofu and wakame to the dashi; warm for 2 minutes.", 1, 2, {"after": [3, 5, 6], "eq": ["saucepan", "stovetop"]}],
+  ["Ladle some hot broth into a small bowl, whisk in the miso until smooth, and stir it back into the pot. Do not boil.", 3, 0, {"after": [8], "eq": ["saucepan", "stovetop", "whisk", "mixing-bowl"], "start_within": {"8": 0}, "uses": [{"name": "miso", "qty": 2, "unit": "tbsp"}]}],
+  ["Ladle into bowls and top with the scallion. Serve hot.", 1, 0, {"after": [7, 9], "start_within": {"9": 5}, "uses": [{"name": "scallion", "qty": 1, "unit": "each"}], "makes": "miso soup"}]
 ],
 "art": {"vessel": "soup", "items": ["cat:ingredient:tofu-firm", "cat:ingredient:scallion", "cat:ingredient:wakame"], "fill": "#d9a15a", "steam": true}
 }

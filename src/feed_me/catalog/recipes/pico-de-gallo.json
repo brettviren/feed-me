@@ -6,7 +6,7 @@
 "style": ["dip", "quick", "vegan"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["chef-knife", "mixing-bowl"],
+"equipment": ["chef-knife", "cutting-board", "mixing-bowl"],
 "ingredients": [
   ["tomato", 4, "each", "diced"],
   ["red-onion", 0.5, "each", "minced"],
@@ -16,7 +16,12 @@
   ["salt", 0.5, "tsp"]
 ],
 "steps": [
-  ["Combine everything and let it sit 15 minutes before serving.", 10, 15, {"ahead": 6}]
+  ["Core and dice the 4 tomatoes into 1 cm pieces; scrape them with their juices into a bowl.", 5, 0, {"after": [], "eq": ["cutting-board", "chef-knife", "mixing-bowl"], "uses": [{"name": "tomato", "qty": 4, "unit": "each"}], "makes": "diced tomato"}],
+  ["Mince the half red onion.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "red onion", "qty": 0.5, "unit": "each"}], "makes": "minced onion"}],
+  ["Mince the jalapeno (seed it for less heat).", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "jalapeno", "qty": 1, "unit": "each"}], "makes": "minced jalapeno"}],
+  ["Chop the 0.25 cup cilantro leaves.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "cilantro", "qty": 0.25, "unit": "cup"}], "makes": "chopped cilantro"}],
+  ["Juice the lime (about 2 tbsp).", 1, 0, {"after": [], "uses": [{"name": "lime", "qty": 1, "unit": "each"}], "makes": "lime juice"}],
+  ["Add the minced onion, jalapeno, cilantro, lime juice and 0.5 tsp salt to the tomatoes, stir, and let the pico sit 15 minutes so the flavors blend. Keeps up to 6 hours ahead, covered, in the fridge.", 2, 15, {"after": [1, 2, 3, 4, 5], "eq": ["mixing-bowl"], "uses": [{"name": "salt", "qty": 0.5, "unit": "tsp"}], "ahead": 6}]
 ],
 "art": {"vessel": "dip", "items": ["cat:ingredient:tomato", "cat:ingredient:red-onion", "cat:ingredient:jalapeno"], "fill": "#d9452f", "steam": false}
 }

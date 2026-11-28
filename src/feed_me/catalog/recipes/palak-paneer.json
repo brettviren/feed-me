@@ -6,7 +6,7 @@
 "style": ["home", "vegetarian"],
 "portions": 4,
 "difficulty": 3,
-"equipment": ["skillet", "blender", "dutch-oven", "colander"],
+"equipment": ["skillet", "blender", "dutch-oven", "colander", "saucepan", "stovetop", "chef-knife", "cutting-board", "grater", "mixing-bowl"],
 "ingredients": [
   ["spinach", 500, "g"],
   ["paneer", 250, "g", "cubed"],
@@ -21,13 +21,25 @@
   ["turmeric", 0.5, "tsp"],
   ["cream", 0.25, "cup"],
   ["neutral-oil", 3, "tbsp"],
-  ["salt", 1, "tsp"]
+  ["salt", 1, "tsp"],
+  ["water", 2, "l", "for blanching"]
 ],
 "steps": [
-  ["Blanch the spinach for 1 minute, plunge into cold water, then blend with the jalapeno until smooth.", 8, 0],
-  ["Pan-fry the paneer cubes in 1 tbsp oil until golden on all sides; set aside.", 8, 0, {"after": []}],
-  ["Cook the onion in the remaining oil for 8 minutes; add garlic, ginger, spices and tomato and cook 6 minutes.", 4, 14, {"after": []}],
-  ["Add the spinach puree and salt and simmer 8 minutes. Stir in the cream and paneer and warm through.", 3, 10, {"after": [1, 2, 3]}]
+  ["Bring 2 litres of water to a boil in a large saucepan over high heat (about 10 minutes). Set a bowl of cold water by the sink.", 1, 10, {"after": [], "eq": ["saucepan", "stovetop"], "uses": [{"name": "water for blanching", "qty": 2, "unit": "l"}]}],
+  ["Wash the 500 g spinach and blanch it in the boiling water for 1 minute, in two batches, until bright green and wilted.", 3, 1, {"after": [1], "eq": ["saucepan", "stovetop"], "uses": [{"name": "spinach", "qty": 500, "unit": "g"}]}],
+  ["Lift the spinach into the cold water to stop the cooking, then drain in the colander and squeeze out the water.", 3, 2, {"after": [2], "eq": ["colander"], "start_within": {"2": 0}, "makes": "blanched spinach"}],
+  ["Stem and roughly chop the jalapeno.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "jalapeno", "qty": 1, "unit": "each"}]}],
+  ["Blend the blanched spinach with the jalapeno until smooth, about 1 minute, scraping down once.", 3, 0, {"after": [3, 4], "eq": ["blender"], "makes": "spinach puree"}],
+  ["Cut the 250 g paneer into 2 cm cubes.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "paneer", "qty": 250, "unit": "g"}], "makes": "paneer cubes"}],
+  ["Pan-fry the paneer cubes in 1 tbsp of the oil in a skillet over medium-high heat for about 7 minutes, turning, until golden on all sides; set aside.", 8, 0, {"after": [6], "eq": ["skillet", "stovetop"], "uses": [{"name": "neutral oil", "qty": 1, "unit": "tbsp"}], "makes": "fried paneer"}],
+  ["Chop the onion.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}], "makes": "chopped onion"}],
+  ["Mince the 4 garlic cloves and grate the 1 tbsp ginger.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife", "grater"], "uses": [{"name": "garlic", "qty": 4, "unit": "clove"}, {"name": "ginger", "qty": 1, "unit": "tbsp"}], "makes": "garlic and ginger"}],
+  ["Chop the tomato.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "tomato", "qty": 1, "unit": "each"}], "makes": "chopped tomato"}],
+  ["Measure the 1 tsp cumin, 1 tsp coriander, 1 tsp garam masala and 0.5 tsp turmeric into a small bowl.", 1, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "coriander", "qty": 1, "unit": "tsp"}, {"name": "garam masala", "qty": 1, "unit": "tsp"}, {"name": "turmeric", "qty": 0.5, "unit": "tsp"}], "makes": "spice mix"}],
+  ["Cook the chopped onion in the remaining 2 tbsp oil in the Dutch oven over medium heat for 8 minutes, stirring now and then, until soft and golden.", 2, 6, {"after": [8], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "neutral oil", "qty": 2, "unit": "tbsp"}]}],
+  ["Add the garlic and ginger, the spice mix and the chopped tomato, and cook 6 minutes, stirring, until the tomato breaks down and the oil separates.", 2, 4, {"after": [9, 10, 11, 12], "eq": ["dutch-oven", "stovetop"], "start_within": {"12": 2}}],
+  ["Add the spinach puree and 1 tsp salt and simmer over medium-low heat 8 minutes, stirring occasionally.", 1, 8, {"after": [5, 13], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "salt", "qty": 1, "unit": "tsp"}], "start_within": {"13": 5}}],
+  ["Stir in the 0.25 cup cream and the fried paneer and warm through 2 minutes, without boiling. Serve hot.", 2, 2, {"after": [7, 14], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "cream", "qty": 0.25, "unit": "cup"}], "start_within": {"14": 0}}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:spinach", "cat:ingredient:paneer"], "fill": "#4a8a3a", "steam": true}
 }

@@ -18,11 +18,15 @@
   ["sesame-seeds", 1, "tbsp", "toasted"]
 ],
 "steps": [
-  ["Rinse the rice in several changes of water until nearly clear. Drain and soak for 30 minutes.", 5, 30],
-  ["Cut the sweet potato into 1.5 cm cubes and soak in water for 5 minutes, then drain.", 8, 0, {"after": []}],
-  ["Put the rice, water, soy sauce, sake, salt and kombu in the rice cooker or a heavy pot. Scatter the sweet potato on top without stirring.", 3, 0, {"after": [1, 2]}],
-  ["Cook on the normal rice cycle (or in a pot: boil, then 12 minutes on the lowest heat, covered).", 2, 40],
-  ["Rest covered for 10 minutes, remove the kombu, fold gently and sprinkle with sesame.", 2, 10]
+  ["Rinse 2 cups short-grain rice in several changes of cold water until the water is nearly clear.", 5, 0, {"after": [], "eq": ["colander"], "uses": [{"name": "short-grain rice", "qty": 2, "unit": "cup"}]}],
+  ["Soak the rice in cold water for 30 minutes.", 1, 30, {"after": [1], "eq": ["mixing-bowl"]}],
+  ["Scrub and cut 1.5 sweet potatoes into 1.5 cm cubes.", 8, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "sweet potato", "qty": 1.5, "unit": "each"}]}],
+  ["Soak the cubes in cold water for 5 minutes to remove surface starch.", 1, 5, {"after": [3], "eq": ["mixing-bowl"]}],
+  ["Toast 1 tbsp sesame seeds in a dry skillet over medium heat for 2 minutes until golden; tip out to cool.", 2, 0, {"after": [], "eq": ["skillet", "stovetop"], "uses": [{"name": "sesame seeds", "qty": 1, "unit": "tbsp"}]}],
+  ["Drain the rice and the sweet potato. Put the rice, 520 ml water, 1 tbsp soy sauce, 1 tbsp sake, 1/2 tsp salt and 5 g kombu in the rice cooker; scatter the sweet potato on top without stirring.", 3, 0, {"after": [2, 4], "eq": ["rice-cooker"], "uses": [{"name": "water", "qty": 520, "unit": "ml"}, {"name": "soy sauce", "qty": 1, "unit": "tbsp"}, {"name": "sake", "qty": 1, "unit": "tbsp"}, {"name": "salt", "qty": 0.5, "unit": "tsp"}, {"name": "kombu", "qty": 5, "unit": "g"}]}],
+  ["Cook on the normal rice cycle (or in a heavy pot: boil, then 12 minutes on the lowest heat, covered).", 1, 40, {"after": [6], "eq": ["rice-cooker"], "start_within": {"6": 0}}],
+  ["Leave covered in the rice cooker to rest for 10 minutes.", 0, 10, {"after": [7], "eq": ["rice-cooker"], "start_within": {"7": 0}}],
+  ["Remove the kombu, fold the rice and sweet potato gently and sprinkle with the toasted sesame.", 2, 0, {"after": [5, 8], "eq": ["rice-cooker"], "start_within": {"8": 10}}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:rice-short", "cat:ingredient:sweet-potato", "cat:ingredient:sesame-seeds"], "fill": "#f2e6c8", "steam": true}
 }

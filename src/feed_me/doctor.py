@@ -49,9 +49,19 @@ def _num(x) -> str:
     return str(int(x)) if isinstance(x, (int, float)) and float(x).is_integer() else str(x)
 
 
+def _resolves(store: Store, cat: dict, ref: str | None) -> bool:
+    """Whether a recipe line's ``ref`` leads to an ingredient (a catalog one, or one a user made that is not deleted)."""
+    if not ref:
+        return False
+    if ref in cat["entities"]:
+        return True
+    e = store.get_entity(ref)
+    return bool(e) and not e.get("deleted")
+
+
 # -- the ingredient check ----------------------------------------------------------------------------------
 class IngredientRef:
-    """Recipe ingredient lines that are not linked (``ref``) to an ingredient.
+    """Recipe ingredient lines that are not linked (``ref``) to an ingredient, or whose link leads to no ingredient.
 
     Without the link a line has no nutrition, diet, aisle or price, and the shopping list cannot merge it with
     the same ingredient in other recipes.  Some lines honestly are free text (an ingredient the catalog lacks);
@@ -81,12 +91,13 @@ class IngredientRef:
             seen = set()
             for line in ent.get("ingredients") or []:
                 name = str(line.get("name") or "").strip()
-                if line.get("ref") or not name or name.lower() in seen:
+                if _resolves(store, cat, line.get("ref")) or not name or name.lower() in seen:
                     continue
                 seen.add(name.lower())
                 out.append({"key": f"{ent['id']}#{name.lower()}", "entity": ent["id"], "owner": ent["owner"],
                             "where": str(ent.get("name") or ent["id"]), "name": name, "qty": line.get("qty"),
-                            "unit": line.get("unit") or "", "note": line.get("note") or ""})
+                            "unit": line.get("unit") or "", "note": line.get("note") or "",
+                            "broken": line.get("ref")})  # always set, so a rerun updates it
         return out
 
     def guess(self, item: dict, cat: dict) -> str | None:
@@ -95,7 +106,8 @@ class IngredientRef:
 
     def describe(self, item: dict) -> str:
         qty = " ".join(x for x in (_num(item.get("qty")), item.get("unit")) if x)
-        return f"{qty} {item['name']}".strip() + (f"  ({item['note']})" if item.get("note") else "")
+        text = f"{qty} {item['name']}".strip() + (f"  ({item['note']})" if item.get("note") else "")
+        return text + (f"  [links to missing {item['broken']}]" if item.get("broken") else "")
 
     def vocabulary(self, cat: dict) -> list[tuple[str, str]]:
         return sorted((i.removeprefix("cat:ingredient:"), e["name"]) for i, e in cat["entities"].items() if e["type"] == "ingredient")
@@ -172,7 +184,7 @@ class IngredientRef:
                 changed = False
                 for line in rec.get("ingredients") or []:
                     ref = wanted.get(str(line.get("name") or "").strip().lower())
-                    if ref and not line.get("ref"):
+                    if ref and not _resolves(store, cat, line.get("ref")):
                         line["ref"] = ref
                         changed = True
                 if changed and "diet" in rec:  # the diet follows the ingredients, as when the app saves a recipe

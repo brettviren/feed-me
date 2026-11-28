@@ -5,6 +5,23 @@ import { btn, dialog, empty, field, pageHeader, promptDialog, section, toast } f
 import { scan } from './barcode.js';
 import { icon } from './icon.js';
 
+const slugOf = (e) => String(e.id).split(':').pop();
+
+/** "how many" and "holds" for equipment that limits prep timelines; kept in the inventory as equip_spec overrides. */
+function specInputs(e, inv) {
+  const spec = (inv.equip_spec || {})[slugOf(e)] || {};
+  const save = (k, v) => store.updateInventory((x) => {
+    const all = { ...(x.equip_spec || {}) };
+    const cur = { ...(all[slugOf(e)] || {}) };
+    if (v && v !== +e[k]) cur[k] = v; else delete cur[k];
+    if (Object.keys(cur).length) all[slugOf(e)] = cur; else delete all[slugOf(e)];
+    x.equip_spec = all;
+  });
+  const num = (k, label) => h('label', { class: 'spec' }, h('small', label), h('input', { type: 'number', min: 1, max: 12, value: spec[k] ?? e[k] ?? 1, 'aria-label': `${e.name}: ${label}`,
+    onchange: (ev) => save(k, Math.max(1, Math.min(12, Math.round(+ev.target.value || 1)))) }));
+  return h('span', { class: 'specs' }, num('count', 'how many'), e.capacity > 1 || e.env?.length ? num('capacity', e.env?.length ? 'pans at once' : 'holds') : null);
+}
+
 export async function kitchenView(ctx) {
   ctx.live();
   const inv = store.inventory();
@@ -35,7 +52,9 @@ export async function kitchenView(ctx) {
     section(`Equipment (${owned.size} of ${equipment.length})`, h('div', {},
       h('ul', { class: 'plain check-list' }, equipment.map((e) => h('li', { class: owned.has(e.id) ? '' : '' },
         h('input', { type: 'checkbox', checked: owned.has(e.id), id: `eq-${e.id}`, onchange: (ev) => toggleEq(e, ev.target.checked) }), icon(e, { size: 32 }),
-        h('label', { class: 'label', for: `eq-${e.id}` }, e.name, e.desc ? h('small', { style: { display: 'block' } }, e.desc) : '')))),
+        h('label', { class: 'label', for: `eq-${e.id}` }, e.name, e.desc ? h('small', { style: { display: 'block' } }, e.desc) : ''),
+        e.count && owned.has(e.id) ? specInputs(e, inv) : null))),
+      h('p', { class: 'muted' }, 'How many of each you have, and how much fits in at once, decide what prep timelines can do in parallel: an oven holding two sheet pans can roast two things at one temperature together.'),
       btn('+ Add other equipment', async () => {
         const name = await promptDialog('Name of the equipment', '');
         if (!name) return;

@@ -61,7 +61,7 @@ directives = true
 # Which LLM backend: "llm" (the `llm` package; needs an API key via `llm keys set …`) or
 # "claude-code" (the logged-in `claude` CLI, so a Claude subscription works; no API key needed).
 backend = "llm"
-# claude_model = "haiku"        # alias or full model name, for backend = "claude-code"
+# claude_model = "sonnet"       # alias or full model name, for backend = "claude-code" ("haiku" is ~10x cheaper)
 # claude_command = "claude"
 # claude_timeout = 600          # seconds per request
 max_tool_calls = 30
@@ -90,7 +90,7 @@ class Config:
     llm_model: str | None = None
     directives: bool = True
     backend: str = "llm"
-    claude_model: str = "haiku"
+    claude_model: str = "sonnet"
     claude_command: str = "claude"
     claude_timeout: float = 600.0
     max_tool_calls: int = 30

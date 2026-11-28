@@ -38,9 +38,8 @@ Decisions made while building the first vertical slice, and what is left.
   vegan through beef. Served from `/api/catalog`; the PWA copies the chosen subset locally.
   Editing a catalog recipe forks it; unchecking a cuisine/diet asks whether to keep recipes you
   prepared, rated or built meals from.
-* **Timelines**: backward list scheduling from the ready time (or forward from a start),
-  honouring dependencies, the number of cooks and single-use equipment (one oven, one air
-  fryer…). Steps flagged make-ahead move to the evening before when that is in the future.
+* **Timelines**: meal prep as a Resource-Constrained Project Scheduling Problem (see below).
+  Steps flagged make-ahead move to the evening before when that is in the future.
 * **Constraint finder**: hard clauses over recipe metrics, then a seeded randomised search over
   slot assignments that favours ratings, ease, ingredients on hand, novelty, variety of cuisine
   and shared ingredients. Clauses cover nutrition per portion, both absolute (`n_chol` ≤ 0 mg: no
@@ -93,9 +92,46 @@ Decisions made while building the first vertical slice, and what is left.
   item. It works for catalog items and shared items too, syncs like any note, and "Use the drawing"
   removes it. Icons appear wherever an item is listed (cards, pickers, shopping lists, timelines…).
 
+## Prep timelines as RCPSP
+
+Every step of every recipe in a meal is a task (`feed_me/steps.py` documents the fields):
+
+* duration: `active` hands-on minutes, done by one cook at the start of the step, then `wait` unattended minutes;
+* `after`: the steps whose result it needs.  A recipe's independent parts (topping, sauce, main element) are
+  branches; the step finishing a part names its product in `makes`, and the parts join where they are combined.
+  A meal is the same graph with several recipes, all ending at the meal;
+* `equipment`, occupied for the whole step, in an environment `env` (`{"oven": {"temp_c": 200}}`) and taking
+  `load` of its capacity (a preheat takes `{"oven": 0}`, two sheet pans in the oven `{"oven": 2}`);
+* `uses`: the ingredients combined in the step; `start_within` (`{"s7": 0}`): how soon after a step it follows it must start (0: at once).
+
+The kitchen (`catalog/equipment.json`, overridden per user in *My kitchen*) says how many of each piece of
+equipment there are (`count`), how much each holds (`capacity`) and which environment keys apply (`env`);
+equipment without a count (knives, boards) does not limit anything.  Uses of one piece within a recipe are grouped
+into *claims* (a sheet pan held from lining it until the roast comes off; an oven held at 200 C from the preheat
+to the end of the roast that needed it).  Claims on one unit must fit its capacity, and claims at different
+temperatures (beyond 10 C) never overlap; interchangeable pieces that hold one thing each (pans, pots, bowls) are
+a pool, so a step can take two.  A step without a stated temperature takes the one of the step it continues.
+
+`feed_me/solver.py` solves it exactly with OR-Tools CP-SAT (`POST /api/solve`, used whenever the PWA is linked):
+minimise total time, then the time food waits between steps.  Offline, `pwa/js/timeline.js` uses a backward list
+scheduler with the same model.  The prep page shows the result four ways (`pwa/js/ui/tlviews.js`): the
+chronological list with a coloured rail per recipe (cooking mode), a gitk-style branch graph of how the parts
+come together, equipment Gantt lanes (cooks, oven with temperatures, pans…) and per-recipe clusters.  Colour is the
+recipe; gold is equipment claims; tapping a step explains what it shares and what moved it.
+
+## Recipes from the LLM
+
+Two queue kinds turn text into recipes with the prompts in `feed_me/recipe_prompts.py`: `describe` (the user
+describes a dish; the LLM writes new recipes) and `text` (the user pastes a recipe; the LLM interprets it
+faithfully, also used for pages without recipe markup and for photos).  Both prompts explain the scheduler and
+require complete, self-contained steps with the fields above; they come from the recipe-generation experiment in
+`experiments/recipe-gen` (prompts P1/P2, judged best one-shot, extended as P3).  The importer reports problems it
+can see (unknown equipment, dependencies on later steps, ingredients not in the catalog, diet claims the
+ingredients contradict) with the queue result.  The default model for the claude-code backend is Sonnet.
+
 ## Directives (natural-language requests)
 
-`queue` kind `directive` runs `agent.process_directive`: the `llm` package's tool loop with
+`queue` kind `directive` runs `agent.process_directive` (its system prompt includes the step rules above): the `llm` package's tool loop with
 `Toolbox` (web_search, read_web_page, find_recipes, get_recipe, get_my_kitchen, create_recipe,
 create_meal, create_batch, add_tags, add_note). Safety lives in the tools: writes only to the
 requester's own data, nothing deleted or overwritten, budgets on calls/searches/page reads/created

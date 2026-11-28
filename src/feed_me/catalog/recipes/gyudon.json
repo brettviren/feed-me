@@ -20,10 +20,14 @@
   ["scallion", 1, "each"]
 ],
 "steps": [
-  ["Rinse the rice and cook it.", 5, 30],
-  ["Slice the onion. Simmer water, soy sauce, mirin, sake, sugar and ginger in a skillet and add the onion for 5 minutes.", 6, 5, {"after": []}],
-  ["Add the beef, separating the slices, and simmer 4 minutes, skimming any foam.", 3, 4],
-  ["Spoon over hot rice with some of the sauce and top with scallion.", 2, 0, {"after": [1, 3]}]
+  ["Rinse the rice in a sieve or the rice-cooker pot until the water runs mostly clear.", 3, 0, {"after": [], "eq": ["rice-cooker"], "uses": [{"name": "rice short", "qty": 1, "unit": "cup"}]}],
+  ["Cook the rinsed rice with 1 cup water in the rice cooker, about 30 minutes including steaming.", 1, 30, {"after": [1], "eq": ["rice-cooker"], "makes": "cooked rice"}],
+  ["Slice the onion into thin half-moons.", 3, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}]}],
+  ["Grate the ginger and thinly slice the scallion.", 3, 0, {"after": [], "eq": ["grater", "chef-knife", "cutting-board"], "uses": [{"name": "ginger", "qty": 1, "unit": "tsp"}, {"name": "scallion", "qty": 1, "unit": "each"}]}],
+  ["Bring the water, soy sauce, mirin, sake, sugar and ginger to a simmer in the skillet over medium heat.", 2, 3, {"after": [4], "eq": ["skillet", "stovetop"], "uses": [{"name": "water", "qty": 150, "unit": "ml"}, {"name": "soy sauce", "qty": 3, "unit": "tbsp"}, {"name": "mirin", "qty": 3, "unit": "tbsp"}, {"name": "sake", "qty": 2, "unit": "tbsp"}, {"name": "sugar", "qty": 1, "unit": "tbsp"}]}],
+  ["Add the sliced onion and simmer 5 minutes until soft.", 1, 5, {"after": [3, 5], "eq": ["skillet", "stovetop"], "start_within": {"5": 3}}],
+  ["Add the beef, separating the slices, and simmer 4 minutes, skimming any foam, until no longer pink.", 3, 4, {"after": [6], "eq": ["skillet", "stovetop"], "start_within": {"6": 0}, "uses": [{"name": "beef sliced", "qty": 250, "unit": "g"}], "makes": "simmered beef and onion"}],
+  ["Spoon the beef and onion over the hot rice in two bowls with some of the sauce and top with the scallion.", 2, 0, {"after": [2, 7], "start_within": {"7": 5}, "makes": "gyudon"}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:beef-sliced", "cat:ingredient:onion", "cat:ingredient:rice-short"], "fill": "#c98b45", "steam": true}
 }

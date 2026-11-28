@@ -6,16 +6,20 @@
 "style": ["staple", "vegan"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["saucepan"],
+"equipment": ["saucepan", "stovetop", "colander", "mixing-bowl"],
 "ingredients": [
   ["rice-basmati", 1.5, "cup"],
   ["water", 2.25, "cup"],
   ["salt", 0.5, "tsp"]
 ],
 "steps": [
-  ["Rinse the rice until the water runs clear and soak for 20 minutes; drain.", 3, 20],
-  ["Bring rice, water and salt to a boil, cover, and cook on lowest heat for 12 minutes.", 2, 12],
-  ["Rest covered for 5 minutes, then fluff.", 1, 5]
+  ["Rinse the rice in a colander under cold water, swirling, until the water runs clear.", 3, 0, {"after": [], "eq": ["colander"], "uses": [{"name": "basmati rice", "qty": 1.5, "unit": "cup"}], "makes": "rinsed rice"}],
+  ["Cover the rice with cold water in a bowl and soak for 20 minutes.", 1, 20, {"after": [1], "eq": ["mixing-bowl"], "makes": "soaked rice"}],
+  ["Drain the soaked rice well in the colander.", 1, 2, {"after": [2], "eq": ["colander"], "makes": "drained rice"}],
+  ["Put the drained rice, 2.25 cups water and the salt in a saucepan and bring to a boil over high heat.", 1, 5, {"after": [3], "eq": ["saucepan", "stovetop"], "uses": [{"name": "water", "qty": 2.25, "unit": "cup"}, {"name": "salt", "qty": 0.5, "unit": "tsp"}]}],
+  ["Cover, turn to the lowest heat and cook 12 minutes until the water is absorbed.", 1, 12, {"after": [4], "eq": ["saucepan", "stovetop"], "start_within": {"4": 1}}],
+  ["Take off the heat and rest covered for 5 minutes.", 1, 5, {"after": [5], "eq": ["saucepan"], "start_within": {"5": 0}}],
+  ["Fluff the rice with a fork and serve.", 1, 0, {"after": [6], "eq": ["saucepan"], "start_within": {"6": 10}}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:rice-basmati"], "fill": "#f8f3e0", "steam": true}
 }

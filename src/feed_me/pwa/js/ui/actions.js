@@ -4,7 +4,7 @@ import * as sync from '../sync.js';
 import { h, clear, fmtDateTime, timeAgo, toLocalInput } from '../util.js';
 import { RATING_DIMS, entityName, ratingSummary } from '../model.js';
 import { buildItems, expandPlan } from '../shopping.js';
-import { buildTimeline, learnDurations } from '../timeline.js';
+import { buildTimeline, buildTimelineWith, learnDurations, resourcesFrom } from '../timeline.js';
 import { btn, dialog, field, navigate, photoInput, promptDialog, select, stars, starText, toast } from './common.js';
 
 export function constraintCtx() {
@@ -52,13 +52,19 @@ export async function shopInstance(list, { create = false } = {}) {
 }
 
 // --- prep timelines -------------------------------------------------------------------------------------
-export function buildFor(ids, mult, opts) {
+/** The kitchen as scheduling resources: equipment counts, capacities and environments, with the user's overrides. */
+export const kitchenResources = () => resourcesFrom(store.all('equipment'), store.inventory().equip_spec || {});
+
+/** Build a timeline: with the backend's CP-SAT solver when this device is linked, else (or if that fails) locally. */
+export async function buildFor(ids, mult, opts) {
   const plan = expandPlan(ids, store.lookup, mult);
   const settings = store.settings();
-  return buildTimeline({
+  const o = {
     plan, mode: opts.mode, at: new Date(opts.at), cooks: opts.cooks ?? settings.cooks, prepAhead: opts.prepAhead ?? settings.prepAhead,
-    prepEvening: opts.prepEvening ?? settings.prepEvening, adjust: learnDurations(store.all('instance')),
-  });
+    prepEvening: opts.prepEvening ?? settings.prepEvening, adjust: learnDurations(store.all('instance')), resources: kitchenResources(),
+  };
+  if (!sync.isLinked()) return buildTimeline(o);
+  return buildTimelineWith(o, (tasks, cooks, resources) => sync.api('/api/solve', { method: 'POST', body: { tasks, cooks, resources } }));
 }
 
 export async function timelineDialog(ids, mult = 1, existing = null) {
@@ -87,7 +93,7 @@ export async function timelineDialog(ids, mult = 1, existing = null) {
   if (!res) return null;
   const when = res.mode === 'now' ? new Date() : new Date(res.at);
   const opts = { mode: res.mode === 'now' ? 'start' : res.mode, at: when.toISOString(), cooks: res.cooks, prepAhead: res.prepAhead, prepEvening: s.prepEvening, label: res.mode };
-  const tl = buildFor(ids, mult, opts);
+  const tl = await buildFor(ids, mult, opts);
   if (existing) {
     const next = await store.save({ ...existing, opts, tl, generated: new Date().toISOString() });
     toast('Timeline rebuilt', 'good');

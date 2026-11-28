@@ -15,7 +15,7 @@ log = logging.getLogger("feed_me.http")
 
 MAX_BLOB = 12 * 1024 * 1024
 BLOB_MIMES = ("image/", "application/pdf")
-QUEUE_KINDS = {"url", "text", "photo", "directive"}
+QUEUE_KINDS = {"url", "text", "photo", "describe", "directive"}
 MAX_PENDING = 25
 
 
@@ -311,13 +311,13 @@ def create_app(cfg: Config, store: Store | None = None) -> Flask:
         if kind not in QUEUE_KINDS:
             raise ApiError("bad kind")
         payload = {k: d[k] for k in ("url", "text", "sha") if k in d}
-        need = {"url": "url", "text": "text", "photo": "sha", "directive": "text"}[kind]
+        need = {"url": "url", "text": "text", "photo": "sha", "describe": "text", "directive": "text"}[kind]
         if not isinstance(payload.get(need), str) or not payload[need].strip():
             raise ApiError(f"{need} required")
         if kind == "directive" and not cfg.directives:
             raise ApiError("directives are disabled on this server", 403)
-        if kind == "directive" and len(payload["text"]) > 4000:
-            raise ApiError("directive too long (4000 characters max)")
+        if kind in ("directive", "describe") and len(payload["text"]) > 4000:
+            raise ApiError(f"{kind} too long (4000 characters max)")
         if kind == "photo" and not store.get_blob(payload["sha"]):
             raise ApiError("upload the photo to /api/blobs first")
         if len(store.queue_items("pending", g.user)) >= MAX_PENDING:
@@ -341,6 +341,29 @@ def create_app(cfg: Config, store: Store | None = None) -> Flask:
         if not n:
             raise ApiError("not found", 404)
         return jsonify(ok=True)
+
+    # -- meal prep scheduling ----------------------------------------------------------------
+    @app.post("/api/solve")
+    @auth
+    def solve_schedule():
+        """Place prep tasks with the CP-SAT solver: {tasks, cooks, resources} -> {status, makespan, tasks}."""
+        from . import solver
+
+        d = body()
+        tasks = d.get("tasks")
+        if not isinstance(tasks, list) or not all(isinstance(t, dict) and isinstance(t.get("id"), str) for t in tasks):
+            raise ApiError("tasks must be a list of {id, active, wait, deps, eq, env, load}")
+        res = d.get("resources")
+        if res is None:
+            res = solver.resources_from({k: v for k, v in catalog.load()["entities"].items() if v["type"] == "equipment"})
+        if not isinstance(res, dict):
+            raise ApiError("resources must be an object")
+        try:
+            out = solver.solve(tasks, int(d.get("cooks") or 1), res, time_limit=min(10.0, float(d.get("time_limit") or 5)))
+        except (solver.Unsolvable, TypeError, ValueError, KeyError) as exc:
+            raise ApiError(f"cannot schedule: {exc}", 422)
+        log.info("solve: %d tasks, %s cooks -> %s %s min in %.2fs", len(tasks), d.get("cooks") or 1, out["status"], out["makespan"], out["wall_time"])
+        return jsonify(out)
 
     # -- catalog (public) --------------------------------------------------------------------
     @app.get("/api/catalog")

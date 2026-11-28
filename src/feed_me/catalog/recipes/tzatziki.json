@@ -17,9 +17,14 @@
   ["salt", 0.5, "tsp"]
 ],
 "steps": [
-  ["Grate the cucumber, toss with a pinch of salt and drain 15 minutes; squeeze dry.", 5, 15],
-  ["Stir everything together.", 3, 0],
-  ["Chill at least 30 minutes so the flavors meld.", 0, 30, {"ahead": 48}]
+  ["Grate 1 cucumber on the coarse side of the grater.", 3, 0, {"after": [], "eq": ["grater", "mixing-bowl"], "uses": [{"name": "cucumber", "qty": 1, "unit": "each"}]}],
+  ["Toss the cucumber with a pinch of salt and leave to drain in a colander for 15 minutes.", 1, 15, {"after": [1], "eq": ["colander"], "uses": [{"name": "salt", "qty": 0.125, "unit": "tsp"}]}],
+  ["Squeeze the cucumber dry in a clean towel.", 2, 0, {"after": [2], "start_within": {"2": 20}}],
+  ["Mince 1 clove garlic.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 1, "unit": "clove"}]}],
+  ["Chop 2 tbsp dill.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "dill", "qty": 2, "unit": "tbsp"}]}],
+  ["Juice 1/2 lemon.", 1, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "lemon", "qty": 0.5, "unit": "each"}]}],
+  ["Stir the yogurt, squeezed cucumber, garlic, dill, lemon juice, 1 tbsp olive oil and remaining salt together until even.", 3, 0, {"after": [3, 4, 5, 6], "eq": ["mixing-bowl"], "uses": [{"name": "yogurt", "qty": 2, "unit": "cup"}, {"name": "olive oil", "qty": 1, "unit": "tbsp"}, {"name": "salt", "qty": 0.375, "unit": "tsp"}]}],
+  ["Chill at least 30 minutes so the flavors meld.", 0, 30, {"after": [7], "eq": ["mixing-bowl"], "makes": "tzatziki", "ahead": 48}]
 ],
 "art": {"vessel": "dip", "items": ["cat:ingredient:yogurt", "cat:ingredient:cucumber", "cat:ingredient:dill"], "fill": "#f4f1e4", "steam": false}
 }

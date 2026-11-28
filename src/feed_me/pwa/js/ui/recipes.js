@@ -14,6 +14,7 @@ import {
 } from './common.js';
 import { clearCover, hasMyCover, icon, setCover } from './icon.js';
 import { addSearchToMyFood, myFoodButton } from './myfood.js';
+import { envLabel } from '../timeline.js';
 import { suggestField } from './suggest.js';
 import {
   constraintCtx, createShoppingList, logCooked, noteDialog, notesView, ratingDialog, ratingsView, timelineDialog,
@@ -165,7 +166,9 @@ export async function recipeView(ctx, id) {
       section('Method', h('ol', { class: 'steps' }, (r.steps || []).map((s) =>
         h('li', h('div', {}, s.text, h('div', { class: 'step-time' },
           [s.active ? `${fmtDuration(s.active)} hands-on` : '', s.wait ? `${fmtDuration(s.wait)} waiting` : '',
-            s.ahead ? `can be made up to ${fmtDuration(s.ahead * 60)} ahead` : '', s.equipment?.length ? s.equipment.map((e) => store.get(e)?.name || e).join(', ') : ''].filter(Boolean).join(' · '))))))),
+            s.ahead ? `can be made up to ${fmtDuration(s.ahead * 60)} ahead` : '',
+            s.equipment?.length ? s.equipment.map((e) => { const env = envLabel(s.env?.[String(e).split(':').pop()]); return `${store.get(e)?.name || e}${env ? ` at ${env}` : ''}`; }).join(', ') : '',
+            s.makes ? `makes ${s.makes}` : ''].filter(Boolean).join(' · '))))))),
       section(`Nutrition per portion (estimate)`, nutritionTable(n, allergens)),
       section('Ratings', h('div', {}, ratingsView(r), btn('Rate this recipe', async () => { await ratingDialog(r, { dims: ['ease', 'enjoyment', 'taste', 'repeat'] }); draw(); }, 'small'))),
       section('Notes', h('div', {}, notesView(r, draw), btn('+ Add note or photo', async () => { await noteDialog(r); draw(); }, 'small'))),

@@ -6,7 +6,7 @@
 "style": ["home", "make-ahead", "vegan"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["saucepan", "chef-knife", "cutting-board"],
+"equipment": ["saucepan", "stovetop", "chef-knife", "cutting-board"],
 "ingredients": [
   ["kabocha", 0.5, "each", "seeded, cut in 4 cm chunks"],
   ["water", 300, "ml"],
@@ -17,10 +17,11 @@
   ["sugar", 1, "tbsp"]
 ],
 "steps": [
-  ["Scoop out the seeds, pare away parts of the skin in stripes, and cut into 4 cm chunks.", 10, 0],
-  ["Arrange skin-side down in a single layer in a saucepan. Add water, kombu, sake, mirin and sugar and bring to a boil.", 3, 5],
-  ["Cover with a drop-lid (foil or parchment with a hole) and simmer on low for 12 minutes.", 2, 12],
-  ["Add the soy sauce and simmer 5 more minutes until a skewer slides in easily. Turn off the heat and let it rest in the liquid to absorb flavor.", 2, 15, {"ahead": 24}]
+  ["Scoop out the seeds of the half kabocha, pare away parts of the skin in stripes, and cut into 4 cm chunks.", 10, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "kabocha", "qty": 0.5, "unit": "each"}], "makes": "cut kabocha"}],
+  ["Arrange the kabocha skin-side down in a single layer in a saucepan. Add the water, kombu, sake, mirin and sugar and bring to a boil over medium-high heat (about 5 minutes).", 3, 5, {"after": [1], "eq": ["saucepan", "stovetop"], "uses": [{"name": "kabocha", "qty": 0.5, "unit": "each"}, {"name": "water", "qty": 300, "unit": "ml"}, {"name": "kombu", "qty": 5, "unit": "g"}, {"name": "sake", "qty": 1, "unit": "tbsp"}, {"name": "mirin", "qty": 2, "unit": "tbsp"}, {"name": "sugar", "qty": 1, "unit": "tbsp"}]}],
+  ["Cover with a drop-lid (foil or parchment with a hole) and simmer on low for 12 minutes.", 2, 12, {"after": [2], "eq": ["saucepan", "stovetop"], "start_within": {"2": 0}}],
+  ["Add the soy sauce and simmer, drop-lid on, 5 more minutes until a skewer slides in easily.", 1, 5, {"after": [3], "eq": ["saucepan", "stovetop"], "start_within": {"3": 0}, "uses": [{"name": "soy sauce", "qty": 2, "unit": "tbsp"}]}],
+  ["Turn off the heat and let the kabocha rest in the liquid for 10 minutes to absorb flavor. Serve warm, or keep in its liquid and reheat.", 1, 10, {"after": [4], "eq": ["saucepan"], "start_within": {"4": 0}, "makes": "simmered kabocha", "ahead": 24}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:kabocha"], "fill": "#e08a2a", "steam": true}
 }

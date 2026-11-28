@@ -18,9 +18,11 @@
   ["water", 3, "tbsp", "ice cold"]
 ],
 "steps": [
-  ["Blend tahini and lemon juice in the food processor for 1 minute; add garlic, oil, cumin and salt and blend again.", 3, 0],
-  ["Add chickpeas and process 3 minutes, adding the cold water until very smooth.", 4, 0],
-  ["Spoon into a bowl, swirl and drizzle with olive oil.", 2, 0, {"ahead": 72}]
+  ["Drain the chickpeas; juice the lemons (1 1/2) and mince the garlic clove.", 4, 0, {"after": [], "eq": ["colander", "chef-knife", "cutting-board"], "uses": [{"name": "chickpeas", "qty": 1, "unit": "can"}, {"name": "lemon", "qty": 1.5, "unit": "each"}, {"name": "garlic", "qty": 1, "unit": "clove"}]}],
+  ["Blend the tahini and lemon juice in the food processor for 1 minute.", 2, 1, {"after": [1], "eq": ["food-processor"], "uses": [{"name": "tahini", "qty": 0.25, "unit": "cup"}]}],
+  ["Add the garlic, 2 tbsp of the oil, cumin and salt and blend again until combined, about 1 minute.", 1, 1, {"after": [2], "eq": ["food-processor"], "start_within": {"2": 0}, "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}, {"name": "cumin", "qty": 0.5, "unit": "tsp"}, {"name": "salt", "qty": 0.75, "unit": "tsp"}]}],
+  ["Add the chickpeas and process 3 minutes, adding the ice-cold water a little at a time until very smooth.", 1, 3, {"after": [3], "eq": ["food-processor"], "start_within": {"3": 0}, "uses": [{"name": "water", "qty": 3, "unit": "tbsp"}]}],
+  ["Spoon into a bowl, swirl and drizzle with the remaining 1 tbsp olive oil.", 2, 0, {"after": [4], "eq": ["mixing-bowl"], "ahead": 72, "uses": [{"name": "olive oil", "qty": 1, "unit": "tbsp"}], "makes": "hummus"}]
 ],
 "art": {"vessel": "dip", "items": ["cat:ingredient:chickpeas", "cat:ingredient:olive-oil", "cat:ingredient:lemon"], "fill": "#e6c88a", "steam": false}
 }

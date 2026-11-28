@@ -52,7 +52,7 @@ def _run(args: list[str], prompt: str, cwd: str, timeout: float, cfg) -> dict:
 
 def text_call(prompt: str, model: str | None, attachment: tuple[bytes, str] | None, cfg, system: str | None = None) -> str:
     """One plain completion (recipe text -> JSON, or a photo described to the model)."""
-    model = model or getattr(cfg, "claude_model", "haiku")
+    model = model or getattr(cfg, "claude_model", "sonnet")
     with tempfile.TemporaryDirectory(prefix="feedme-claude-") as tmp:
         args = ["--model", model, "--system-prompt",
                 system or "You convert recipes into the JSON the user asks for. Reply with only that JSON."]
@@ -88,7 +88,7 @@ class ClaudeCodeRunner:
             mcp_file = os.path.join(tmp, "mcp.json")
             Path(mcp_file).write_text(json.dumps(mcp))
             allowed = [MCP_PREFIX + n for n in names] + ["WebSearch"]
-            args = ["--model", model or getattr(self.cfg, "claude_model", "haiku"), "--system-prompt", system,
+            args = ["--model", model or getattr(self.cfg, "claude_model", "sonnet"), "--system-prompt", system,
                     "--strict-mcp-config", "--mcp-config", mcp_file, "--tools", "WebSearch", "--allowedTools", ",".join(allowed),
                     "--permission-mode", "dontAsk"]
             try:

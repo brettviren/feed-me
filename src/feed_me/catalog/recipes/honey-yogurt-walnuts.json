@@ -6,7 +6,7 @@
 "style": ["quick", "vegetarian"],
 "portions": 2,
 "difficulty": 1,
-"equipment": [],
+"equipment": ["chef-knife", "cutting-board"],
 "ingredients": [
   ["yogurt", 1, "cup"],
   ["honey", 2, "tbsp"],
@@ -14,7 +14,8 @@
   ["cinnamon", 1, "pinch"]
 ],
 "steps": [
-  ["Spoon the yogurt into bowls, drizzle with honey and top with walnuts and cinnamon.", 3, 0]
+  ["Chop the walnuts.", 2, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "walnuts", "qty": 0.25, "unit": "cup"}]}],
+  ["Spoon the yogurt into two bowls, drizzle with honey and top with the walnuts and a pinch of cinnamon.", 2, 0, {"after": [1], "uses": [{"name": "yogurt", "qty": 1, "unit": "cup"}, {"name": "honey", "qty": 2, "unit": "tbsp"}, {"name": "cinnamon", "qty": 1, "unit": "pinch"}], "makes": "honey yogurt with walnuts"}]
 ],
 "art": {"vessel": "cup", "items": ["cat:ingredient:yogurt", "cat:ingredient:honey", "cat:ingredient:walnuts"], "fill": "#f6f1e4", "steam": false}
 }

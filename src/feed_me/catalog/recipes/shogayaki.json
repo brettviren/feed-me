@@ -19,10 +19,17 @@
   ["cabbage", 2, "cup", "finely shredded"]
 ],
 "steps": [
-  ["Mix ginger, soy sauce, mirin, sake and sugar; marinate the pork for 10 minutes.", 3, 10, {"ahead": 12}],
-  ["Shred the cabbage and arrange on plates.", 6, 0, {"after": []}],
-  ["Saute the onion in the oil for 2 minutes, then add the pork in a single layer and cook 2 minutes per side.", 8, 0, {"after": [1]}],
-  ["Pour in the remaining marinade and let it glaze for 1 minute. Serve over the cabbage.", 2, 0, {"after": [2, 3]}]
+  ["Grate 1 tbsp ginger.", 2, 0, {"after": [], "eq": ["grater"], "uses": [{"name": "ginger", "qty": 1, "unit": "tbsp"}]}],
+  ["Slice 300 g pork loin thinly (about 3 mm).", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "pork loin", "qty": 300, "unit": "g"}]}],
+  ["Slice 1 onion into thin half-moons.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}]}],
+  ["Finely shred 2 cups cabbage.", 6, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "cabbage", "qty": 2, "unit": "cup"}]}],
+  ["Arrange the shredded cabbage on 2 plates.", 1, 0, {"after": [4]}],
+  ["Mix the ginger, 2 tbsp soy sauce, 2 tbsp mirin, 1 tbsp sake and 1 tsp sugar until the sugar dissolves.", 1, 0, {"after": [1], "eq": ["mixing-bowl"], "uses": [{"name": "soy sauce", "qty": 2, "unit": "tbsp"}, {"name": "mirin", "qty": 2, "unit": "tbsp"}, {"name": "sake", "qty": 1, "unit": "tbsp"}, {"name": "sugar", "qty": 1, "unit": "tsp"}], "makes": "ginger marinade"}],
+  ["Marinate the pork slices in the marinade for 10 minutes (up to 12 hours chilled).", 2, 10, {"after": [2, 6], "eq": ["mixing-bowl"], "makes": "marinated pork", "ahead": 12}],
+  ["Heat 1 tbsp neutral oil in a skillet over medium-high heat and saute the onion for 2 minutes until it softens.", 2, 0, {"after": [3], "eq": ["skillet", "stovetop"], "uses": [{"name": "neutral oil", "qty": 1, "unit": "tbsp"}]}],
+  ["Lift the pork from the marinade (keep the marinade), add it to the skillet in a single layer and cook 2 minutes per side until browned.", 4, 0, {"after": [7, 8], "eq": ["skillet", "stovetop"], "start_within": {"8": 0}}],
+  ["Pour in the remaining marinade and let it bubble and glaze the pork for 1 minute.", 1, 0, {"after": [9], "eq": ["skillet", "stovetop"], "start_within": {"9": 0}}],
+  ["Serve the hot pork and onion over the cabbage.", 1, 0, {"after": [5, 10], "start_within": {"10": 0}}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:pork-loin", "cat:ingredient:cabbage", "cat:ingredient:onion"], "fill": "#c98b55", "steam": false}
 }

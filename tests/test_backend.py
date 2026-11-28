@@ -246,6 +246,8 @@ def test_catalog_loads_and_bundles_dependencies():
     # every ingredient a bundled recipe uses is present
     have = {e["id"] for e in vegan}
     assert all(i["ref"] in have for r in recipes for i in r["ingredients"])
+    # and every ingredient and piece of equipment, since users' own recipes link to them too
+    assert have >= {i for i, e in cat["entities"].items() if e["type"] in ("ingredient", "equipment")}
 
 
 def test_catalog_api_is_public(app):

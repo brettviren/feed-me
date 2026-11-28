@@ -6,7 +6,7 @@
 "style": ["street-food", "vegan", "air-fryer"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["air-fryer", "skillet", "chef-knife"],
+"equipment": ["air-fryer", "skillet", "stovetop", "sheet-pan", "chef-knife", "cutting-board", "mixing-bowl"],
 "ingredients": [
   ["sweet-potato", 3, "each", "cut in wedges"],
   ["neutral-oil", 1, "tbsp"],
@@ -16,10 +16,15 @@
   ["sesame-seeds", 1, "tbsp"]
 ],
 "steps": [
-  ["Cut the sweet potatoes into rough 3 cm wedges, soak 10 minutes in water, then pat dry.", 8, 10],
-  ["Toss with the oil and air-fry at 180 C / 350 F for 15-18 minutes, shaking once, until tender.", 3, 18, {"eq": ["air-fryer"]}],
-  ["In a skillet boil the sugar, water and soy sauce until syrupy with large bubbles.", 3, 4, {"after": [1]}],
-  ["Toss the hot potatoes in the caramel off the heat, sprinkle with sesame and let cool on parchment.", 4, 5, {"after": [2, 3]}]
+  ["Cut the 3 sweet potatoes into rough 3 cm wedges (skin on, scrubbed).", 7, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "sweet potato", "qty": 3, "unit": "each"}]}],
+  ["Soak the wedges in a bowl of cold water 10 minutes, then drain and pat dry.", 1, 10, {"after": [1], "eq": ["mixing-bowl"], "makes": "dry sweet potato wedges"}],
+  ["Preheat the air fryer to 180 C / 350 F.", 1, 4, {"after": [], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 180}}, "load": {"air-fryer": 0}}],
+  ["Pat the wedges fully dry, toss with the oil and put in the air fryer basket in a single layer (two batches if needed).", 3, 0, {"after": [2, 3], "eq": ["air-fryer", "mixing-bowl"], "env": {"air-fryer": {"temp_c": 180}}, "uses": [{"name": "neutral oil", "qty": 1, "unit": "tbsp"}], "start_within": {"3": 5}}],
+  ["Air-fry at 180 C / 350 F for 9 minutes.", 0, 9, {"after": [4], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 180}}, "start_within": {"4": 0}}],
+  ["Shake the basket, then air-fry 8 more minutes, until tender inside and crisp outside.", 1, 8, {"after": [5], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 180}}, "start_within": {"5": 0}, "makes": "air-fried sweet potato"}],
+  ["Line a tray or plate with parchment for the finished potatoes.", 1, 0, {"after": [], "eq": ["sheet-pan"]}],
+  ["In the skillet boil the sugar, water and soy sauce over medium heat until syrupy with large bubbles, about 4 minutes.", 3, 4, {"after": [5], "eq": ["skillet", "stovetop"], "uses": [{"name": "sugar", "qty": 4, "unit": "tbsp"}, {"name": "water", "qty": 2, "unit": "tbsp"}, {"name": "soy sauce", "qty": 1, "unit": "tsp"}], "makes": "caramel"}],
+  ["Off the heat, toss the hot potatoes in the caramel, sprinkle with the sesame seeds and spread on the parchment to cool 5 minutes.", 4, 5, {"after": [6, 7, 8], "eq": ["skillet", "sheet-pan"], "start_within": {"6": 5, "8": 3}, "uses": [{"name": "sesame seeds", "qty": 1, "unit": "tbsp"}]}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:sweet-potato", "cat:ingredient:sesame-seeds"], "fill": "#c9783a", "steam": false}
 }

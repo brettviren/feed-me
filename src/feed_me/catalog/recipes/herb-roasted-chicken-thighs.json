@@ -18,10 +18,12 @@
   ["pepper", 0.5, "tsp"]
 ],
 "steps": [
-  ["Toss the chicken with oil, thyme, paprika, garlic, lemon zest and juice, salt and pepper. Marinate 30 minutes or overnight.", 5, 30, {"ahead": 24}],
-  ["Heat the oven to 220 C / 425 F.", 1, 15, {"after": [], "eq": ["oven"]}],
-  ["Roast on a sheet pan for 22-25 minutes until 74 C / 165 F inside.", 2, 25, {"after": [1, 2], "eq": ["oven"]}],
-  ["Rest 5 minutes before serving.", 0, 5]
+  ["Zest the lemon, then juice it; mince the 3 garlic cloves.", 4, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "lemon", "qty": 1, "unit": "each"}, {"name": "garlic", "qty": 3, "unit": "clove"}]}],
+  ["Toss the chicken in the mixing bowl with the oil, thyme, paprika, garlic, lemon zest and juice, salt and pepper. Marinate 30 minutes or overnight in the refrigerator.", 5, 30, {"after": [1], "eq": ["mixing-bowl"], "ahead": 24, "uses": [{"name": "chicken thigh", "qty": 800, "unit": "g"}, {"name": "olive oil", "qty": 2, "unit": "tbsp"}, {"name": "thyme", "qty": 1, "unit": "tsp"}, {"name": "paprika", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}, {"name": "pepper", "qty": 0.5, "unit": "tsp"}], "makes": "marinated chicken"}],
+  ["Heat the oven to 220 C / 425 F.", 1, 14, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 220}}, "load": {"oven": 0}}],
+  ["Arrange the marinated thighs skin side up in a single layer on the sheet pan (lined with foil if you like).", 3, 0, {"after": [2], "eq": ["sheet-pan"]}],
+  ["Roast 22-25 minutes until 74 C / 165 F inside.", 1, 25, {"after": [3, 4], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 220}}, "start_within": {"4": 0}}],
+  ["Rest the chicken on the pan 5 minutes before serving.", 0, 5, {"after": [5], "eq": ["sheet-pan"], "start_within": {"5": 0}, "makes": "roasted chicken thighs"}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:chicken-thigh", "cat:ingredient:lemon", "cat:ingredient:garlic"], "fill": "#d9a060", "steam": false}
 }

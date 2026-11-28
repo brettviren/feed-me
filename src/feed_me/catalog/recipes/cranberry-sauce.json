@@ -6,7 +6,7 @@
 "style": ["holiday", "make-ahead", "vegan"],
 "portions": 6,
 "difficulty": 1,
-"equipment": ["saucepan", "grater"],
+"equipment": ["saucepan", "stovetop", "grater", "mixing-bowl"],
 "ingredients": [
   ["cranberries", 1, "bag"],
   ["sugar", 0.75, "cup"],
@@ -15,9 +15,11 @@
   ["cinnamon", 0.25, "tsp"]
 ],
 "steps": [
-  ["Combine cranberries, sugar, water, lemon zest and cinnamon in a saucepan and bring to a boil.", 3, 5],
-  ["Simmer 10-12 minutes until the berries pop and the sauce thickens.", 1, 12],
-  ["Cool, then chill; it thickens further as it sets.", 0, 120, {"ahead": 72}]
+  ["Zest the lemon with the fine side of the grater (no white pith).", 2, 0, {"after": [], "eq": ["grater"], "uses": [{"name": "lemon", "qty": 1, "unit": "each"}], "makes": "lemon zest"}],
+  ["Rinse the cranberries and pick out any soft ones. Combine them with the sugar, water, lemon zest and cinnamon in a saucepan and bring to a boil over medium-high heat, stirring until the sugar dissolves.", 3, 5, {"after": [1], "eq": ["saucepan", "stovetop"], "uses": [{"name": "cranberries", "qty": 1, "unit": "bag"}, {"name": "sugar", "qty": 0.75, "unit": "cup"}, {"name": "water", "qty": 0.5, "unit": "cup"}, {"name": "cinnamon", "qty": 0.25, "unit": "tsp"}]}],
+  ["Reduce the heat and simmer 12 minutes, stirring occasionally, until most berries have popped and the sauce thickens.", 1, 12, {"after": [2], "eq": ["saucepan", "stovetop"], "start_within": {"2": 0}}],
+  ["Scrape the sauce into a bowl and let it cool at room temperature 30 minutes.", 1, 30, {"after": [3], "eq": ["mixing-bowl"], "start_within": {"3": 0}, "makes": "cooled cranberry sauce"}],
+  ["Cover and chill in the fridge at least 90 minutes; it thickens further as it sets.", 1, 90, {"after": [4], "eq": ["mixing-bowl"], "makes": "chilled cranberry sauce", "ahead": 72}]
 ],
 "art": {"vessel": "dip", "items": ["cat:ingredient:cranberries"], "fill": "#b0243a", "steam": false}
 }

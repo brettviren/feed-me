@@ -6,7 +6,7 @@
 "style": ["autumn", "vegan", "one-pot"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["dutch-oven", "chef-knife"],
+"equipment": ["dutch-oven", "stovetop", "chef-knife", "cutting-board"],
 "ingredients": [
   ["kabocha", 0.5, "each", "cut in 3 cm chunks"],
   ["onion", 1, "each", "diced"],
@@ -24,10 +24,12 @@
   ["salt", 0.5, "tsp"]
 ],
 "steps": [
-  ["Cut the kabocha into chunks (leave the skin on) and dice the onion.", 12, 0],
-  ["Cook the onion in oil for 6 minutes; add garlic, ginger and spices for 1 minute.", 3, 7, {"after": [1]}],
-  ["Add kabocha, coconut milk, water and soy sauce; simmer covered for 15 minutes.", 2, 15],
-  ["Add chickpeas, spinach and salt and cook 5 minutes until the spinach wilts.", 2, 5]
+  ["Cut the kabocha (half, seeds scooped out, skin left on) into 3 cm chunks; they are done when all the pieces are about the same size.", 8, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "kabocha", "qty": 0.5, "unit": "each"}], "makes": "cut kabocha"}],
+  ["Dice the onion, mince the garlic and grate the ginger.", 8, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}, {"name": "garlic", "qty": 3, "unit": "clove"}, {"name": "ginger", "qty": 1, "unit": "tbsp"}]}],
+  ["Heat the oil in the dutch oven over medium heat and cook the diced onion, stirring now and then, for 6 minutes until soft and translucent.", 2, 6, {"after": [2], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "neutral oil", "qty": 2, "unit": "tbsp"}, {"name": "onion", "qty": 1, "unit": "each"}]}],
+  ["Stir in the garlic, ginger, cumin, turmeric and garam masala and cook 1 minute until fragrant.", 1, 1, {"after": [3], "eq": ["dutch-oven", "stovetop"], "start_within": {"3": 0}, "uses": [{"name": "garlic", "qty": 3, "unit": "clove"}, {"name": "ginger", "qty": 1, "unit": "tbsp"}, {"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "turmeric", "qty": 0.5, "unit": "tsp"}, {"name": "garam masala", "qty": 1.5, "unit": "tsp"}]}],
+  ["Add the kabocha, coconut milk, water and soy sauce; bring to a simmer, cover and simmer on medium-low for 15 minutes until the kabocha is tender.", 2, 15, {"after": [1, 4], "eq": ["dutch-oven", "stovetop"], "start_within": {"4": 0}, "uses": [{"name": "kabocha", "qty": 0.5, "unit": "each"}, {"name": "coconut milk", "qty": 1, "unit": "can"}, {"name": "water", "qty": 1, "unit": "cup"}, {"name": "soy sauce", "qty": 1, "unit": "tbsp"}]}],
+  ["Drain the chickpeas and add them with the spinach and salt; cook 5 minutes until the spinach wilts. Serve hot.", 2, 5, {"after": [5], "eq": ["dutch-oven", "stovetop"], "start_within": {"5": 0}, "uses": [{"name": "chickpeas", "qty": 1, "unit": "can"}, {"name": "spinach", "qty": 2, "unit": "cup"}, {"name": "salt", "qty": 0.5, "unit": "tsp"}], "makes": "kabocha coconut curry"}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:kabocha", "cat:ingredient:coconut-milk", "cat:ingredient:chickpeas"], "fill": "#e0912a", "steam": true}
 }

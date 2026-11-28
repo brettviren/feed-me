@@ -6,7 +6,7 @@
 "style": ["holiday", "comfort", "vegetarian"],
 "portions": 6,
 "difficulty": 1,
-"equipment": ["oven", "baking-dish", "mixing-bowl", "chef-knife", "peeler"],
+"equipment": ["oven", "baking-dish", "mixing-bowl", "chef-knife", "peeler", "cutting-board"],
 "ingredients": [
   ["apple", 6, "each", "peeled, cored and sliced"],
   ["lemon", 0.5, "each", "juiced"],
@@ -20,11 +20,17 @@
   ["salt", 0.25, "tsp"]
 ],
 "steps": [
-  ["Heat the oven to 175 C / 350 F.", 1, 15, {"eq": ["oven"]}],
-  ["Peel, core and slice the apples; toss in the baking dish with lemon, sugar, cinnamon and nutmeg.", 15, 0, {"after": []}],
-  ["Rub the butter into the oats, flour, brown sugar and salt until crumbly.", 6, 0, {"after": []}],
-  ["Scatter the topping over the apples and bake 40-45 minutes until bubbling and golden.", 2, 45, {"after": [1, 2, 3], "eq": ["oven"]}],
-  ["Let cool 15 minutes before serving.", 0, 15]
+  ["Heat the oven to 175 C / 350 F with the rack in the middle; it takes about 15 minutes.", 1, 14, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 175}}, "load": {"oven": 0}}],
+  ["Peel the apples.", 6, 0, {"after": [], "eq": ["peeler", "cutting-board"], "uses": [{"name": "apple", "qty": 6, "unit": "each"}], "makes": "peeled apples"}],
+  ["Core the apples and slice them about 5 mm thick.", 8, 0, {"after": [2], "eq": ["cutting-board", "chef-knife"], "makes": "sliced apples"}],
+  ["Juice the half lemon.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "lemon", "qty": 0.5, "unit": "each"}], "makes": "lemon juice"}],
+  ["Toss the sliced apples in the baking dish with the lemon juice, sugar, cinnamon and nutmeg until evenly coated; spread level.", 2, 0, {"after": [3, 4], "eq": ["baking-dish"], "uses": [{"name": "sugar", "qty": 2, "unit": "tbsp"}, {"name": "cinnamon", "qty": 1, "unit": "tsp"}, {"name": "nutmeg", "qty": 0.25, "unit": "tsp"}], "makes": "spiced apples"}],
+  ["Cut the cold butter into small cubes and keep it cold.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "butter", "qty": 6, "unit": "tbsp"}], "makes": "cubed butter"}],
+  ["Stir the oats, flour, brown sugar and salt together in a mixing bowl.", 1, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "oats", "qty": 1, "unit": "cup"}, {"name": "flour", "qty": 0.5, "unit": "cup"}, {"name": "brown sugar", "qty": 0.5, "unit": "cup"}, {"name": "salt", "qty": 0.25, "unit": "tsp"}], "makes": "dry topping mix"}],
+  ["Rub the cold butter into the dry mix with your fingertips until the topping is crumbly with some pea-sized lumps.", 5, 0, {"after": [6, 7], "eq": ["mixing-bowl"], "makes": "crumble topping"}],
+  ["Scatter the crumble topping evenly over the apples in the baking dish.", 2, 0, {"after": [5, 8], "eq": ["baking-dish"], "makes": "assembled crisp"}],
+  ["Bake at 175 C / 350 F for 43 minutes until the apples bubble at the edges and the topping is golden.", 1, 43, {"after": [1, 9], "eq": ["oven", "baking-dish"], "env": {"oven": {"temp_c": 175}}, "start_within": {"9": 10, "1": 10}}],
+  ["Take the crisp out of the oven and let it cool in the baking dish 15 minutes before serving.", 1, 15, {"after": [10], "eq": ["baking-dish"], "start_within": {"10": 0}}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:apple", "cat:ingredient:oats"], "fill": "#c98b45", "steam": false}
 }

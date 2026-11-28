@@ -6,6 +6,7 @@ import { shiftTimeline } from '../timeline.js';
 import { badge, btn, confirmDialog, dialog, empty, link, navigate, pageHeader, pickEntities, promptDialog, stars, toast } from './common.js';
 import { icon } from './icon.js';
 import { createShoppingList, myRating, prepInstance, timelineDialog } from './actions.js';
+import { depBadges, eqPills, recipeColors, taskNode, timelineFrame, waitNote } from './tlviews.js';
 
 export async function prepsList(ctx) {
   ctx.live();
@@ -66,28 +67,35 @@ export async function prepView(ctx, id) {
         btn('Done', () => mark(nextTask, { started: c?.started, done: new Date().toISOString() }), c?.started ? 'primary' : '')));
   })() : null;
 
-  let lastDay = null;
-  const rows = [];
-  for (const task of tasks) {
-    const start = new Date(task.start);
-    const key = `${task.phase}:${start.toDateString()}`;
-    if (key !== lastDay) {
-      lastDay = key;
-      rows.push(h('div', { class: 'timeline-day' }, `${fmtDay(start)}`, task.phase === 'pre' ? ' · prepare ahead' : ' · cooking day'));
+  const colors = recipeColors(t.tl);
+  const listView = () => {
+    let lastDay = null;
+    const rows = [];
+    for (const task of tasks) {
+      const start = new Date(task.start);
+      const key = `${task.phase}:${start.toDateString()}`;
+      if (key !== lastDay) {
+        lastDay = key;
+        rows.push(h('div', { class: 'timeline-day' }, `${fmtDay(start)}`, task.phase === 'pre' ? ' · prepare ahead' : ' · cooking day'));
+      }
+      const c = checks[task.id] || {};
+      const overdue = !c.done && new Date(task.end) < now;
+      const running = c.started && !c.done;
+      const actual = c.started && c.done ? (new Date(c.done) - new Date(c.started)) / 60000 : null;
+      const note = waitNote(t.tl, task);
+      rows.push(taskNode(t.tl, colors, task, `task rail ${c.done ? 'done' : ''} ${running ? 'running' : ''} ${overdue ? 'overdue' : ''}`, {},
+        h('input', { type: 'checkbox', checked: !!c.done, 'aria-label': `done: ${task.text.slice(0, 40)}`, onchange: (e) => mark(task, e.target.checked ? { done: new Date().toISOString() } : { done: undefined }) }),
+        h('div', { class: 'when' }, fmtClock(start), h('small', `${fmtDuration(task.active + task.wait)}`)),
+        icon(store.get(task.recipe), { size: 30 }),
+        h('div', { class: 'body' }, h('div', { class: 'rn' }, task.recipeName), h('div', task.text),
+          h('div', { class: 'gline' }, eqPills(t.tl, task), depBadges(t.tl, task)),
+          note ? h('div', { class: 'wait-note' }, '⏳ ', note) : null,
+          h('small', { class: 'muted' }, [task.active ? `${fmtDuration(task.active)} hands-on${t.tl.cooks > 1 && task.cook != null ? ` (cook ${task.cook + 1})` : ''}` : '', task.wait ? `${fmtDuration(task.wait)} waiting` : '',
+            actual != null ? `actually took ${fmtDuration(actual)}` : running ? `running ${timeAgo(c.started)}` : ''].filter(Boolean).join(' · '))),
+        !c.done && !c.started ? h('span', { class: 'task-actions' }, btn('Start', () => mark(task, { started: new Date().toISOString() }), 'small')) : null));
     }
-    const c = checks[task.id] || {};
-    const overdue = !c.done && new Date(task.end) < now;
-    const running = c.started && !c.done;
-    const actual = c.started && c.done ? (new Date(c.done) - new Date(c.started)) / 60000 : null;
-    rows.push(h('div', { class: `task ${c.done ? 'done' : ''} ${running ? 'running' : ''} ${overdue ? 'overdue' : ''}` },
-      h('input', { type: 'checkbox', checked: !!c.done, 'aria-label': `done: ${task.text.slice(0, 40)}`, onchange: (e) => mark(task, e.target.checked ? { done: new Date().toISOString() } : { done: undefined }) }),
-      h('div', { class: 'when' }, fmtClock(start), h('small', `${fmtDuration(task.active + task.wait)}`)),
-      icon(store.get(task.recipe), { size: 30 }),
-      h('div', { class: 'body' }, h('div', { class: 'rn' }, task.recipeName), h('div', task.text),
-        h('small', { class: 'muted' }, [task.active ? `${fmtDuration(task.active)} hands-on` : '', task.wait ? `${fmtDuration(task.wait)} waiting` : '',
-          task.eq?.length ? task.eq.join(', ') : '', actual != null ? `actually took ${fmtDuration(actual)}` : running ? `running ${timeAgo(c.started)}` : ''].filter(Boolean).join(' · '))),
-      !c.done && !c.started ? btn('Start', () => mark(task, { started: new Date().toISOString() }), 'small') : null));
-  }
+    return h('div', nextCard, rows);
+  };
 
   return h('div',
     h('p', link('/preps', '← Prep timelines')),
@@ -110,7 +118,7 @@ export async function prepView(ctx, id) {
         inst && !inst.finished ? btn('Finish cooking…', () => finishCooking(t, inst), 'small') : null,
         inst?.finished ? btn('How was the meal?', () => mealRating(t, inst), 'small') : null,
         inst?.finished ? btn('Cook again (reset checks)', async () => { await prepInstance(t, { create: true }); }, 'small') : null)),
-    nextCard, rows,
+    timelineFrame(t.tl, listView, () => ctx.rerender()),
     h('p', { class: 'muted' }, 'Timings are estimates that improve: when you Start and finish tasks here, the actual durations are used the next time you build a timeline with the same recipes.'),
     canEdit ? h('p', btn('Delete timeline', async () => { if (await confirmDialog(`Delete “${t.name}”?`, { ok: 'Delete', danger: true })) { await store.remove(t.id); navigate('/preps'); } }, 'danger small')) : null);
 }

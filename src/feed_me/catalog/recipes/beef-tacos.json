@@ -6,7 +6,7 @@
 "style": ["weeknight", "quick"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["skillet"],
+"equipment": ["skillet", "microwave", "mixing-bowl", "cutting-board", "chef-knife", "grater"],
 "ingredients": [
   ["beef-ground", 500, "g"],
   ["onion", 0.5, "each", "diced"],
@@ -25,9 +25,14 @@
   ["sour-cream", 0.25, "cup"]
 ],
 "steps": [
-  ["Brown the beef with the onion for 8 minutes; drain off excess fat.", 8, 0],
-  ["Add garlic, spices, tomato paste and water and simmer 5 minutes.", 2, 5],
-  ["Warm the tortillas and fill with the beef and toppings.", 8, 0]
+  ["Dice the onion (half) and mince the garlic (2 cloves).", 4, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "onion", "qty": 0.5, "unit": "each"}, {"name": "garlic", "qty": 2, "unit": "clove"}]}],
+  ["Shred the cabbage (1 cup) and the cheese (1 cup), dice the tomato and cut the lime into wedges.", 6, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "cabbage", "qty": 1, "unit": "cup"}, {"name": "cheese melting", "qty": 1, "unit": "cup"}, {"name": "tomato", "qty": 1, "unit": "each"}, {"name": "lime", "qty": 1, "unit": "each"}], "makes": "taco toppings"}],
+  ["Stir the chili powder, cumin, paprika, salt, tomato paste and water together in a small bowl into a loose spice paste.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "chili powder", "qty": 2, "unit": "tbsp"}, {"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "paprika", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}, {"name": "tomato paste", "qty": 1, "unit": "tbsp"}, {"name": "water", "qty": 0.25, "unit": "cup"}], "makes": "spice paste"}],
+  ["Brown the ground beef (500 g) with the diced onion in the skillet over medium-high heat for 8 minutes, breaking it up, until no pink remains.", 8, 0, {"after": [1], "eq": ["skillet", "stovetop"], "uses": [{"name": "beef ground", "qty": 500, "unit": "g"}]}],
+  ["Drain off the excess fat from the skillet.", 1, 0, {"after": [4], "eq": ["skillet"], "start_within": {"4": 0}}],
+  ["Add the minced garlic and the spice paste to the beef and simmer over medium heat 5 minutes, stirring once or twice, until thick and not watery.", 2, 5, {"after": [5, 3], "eq": ["skillet", "stovetop"], "start_within": {"5": 0}, "makes": "seasoned beef"}],
+  ["Wrap the 8 corn tortillas in a damp towel and warm in the microwave 1 minute until soft and pliable.", 2, 0, {"after": [5], "eq": ["microwave"], "uses": [{"name": "tortilla corn", "qty": 8, "unit": "each"}]}],
+  ["Fill the warm tortillas with the beef, cheese, cabbage and tomato; add sour cream and squeeze lime over.", 5, 0, {"after": [6, 7, 2], "start_within": {"6": 5, "7": 5}, "uses": [{"name": "sour cream", "qty": 0.25, "unit": "cup"}]}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:tortilla-corn", "cat:ingredient:beef-ground", "cat:ingredient:cheese-melting"], "fill": "#c98b45", "steam": false}
 }

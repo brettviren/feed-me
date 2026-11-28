@@ -22,11 +22,14 @@
   ["parsley", 0.25, "cup", "chopped"]
 ],
 "steps": [
-  ["Dice the onion and pepper and mince the garlic.", 8, 0],
-  ["Cook onion and pepper in the oil for 8 minutes; add garlic, spices and paste for 1 minute.", 9, 0],
-  ["Add tomatoes and salt and simmer 12 minutes until thick.", 2, 12],
-  ["Make 6 wells, crack in the eggs, cover and cook 6-8 minutes until the whites are set.", 2, 8],
-  ["Top with feta and parsley and serve with bread.", 1, 0]
+  ["Dice 1 onion and 1 bell pepper into 1 cm pieces.", 7, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}, {"name": "bell pepper", "qty": 1, "unit": "each"}]}],
+  ["Mince 3 cloves garlic.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 3, "unit": "clove"}]}],
+  ["Chop 1/4 cup parsley and crumble 1/4 cup feta for the topping.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "parsley", "qty": 0.25, "unit": "cup"}, {"name": "feta", "qty": 0.25, "unit": "cup"}], "makes": "feta and parsley topping", "ahead": 4}],
+  ["Heat 2 tbsp olive oil in a large skillet over medium heat and cook the onion and pepper for 8 minutes, stirring, until soft.", 8, 0, {"after": [1], "eq": ["skillet", "stovetop"], "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}]}],
+  ["Add the garlic, 1 tsp cumin, 1 tsp paprika and 1 tbsp tomato paste and stir for 1 minute.", 1, 0, {"after": [2, 4], "eq": ["skillet", "stovetop"], "uses": [{"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "paprika", "qty": 1, "unit": "tsp"}, {"name": "tomato paste", "qty": 1, "unit": "tbsp"}], "start_within": {"4": 0}}],
+  ["Add the 2 cans of tomatoes and 1 tsp salt, breaking up the tomatoes, and simmer 12 minutes until thick.", 2, 12, {"after": [5], "eq": ["skillet", "stovetop"], "uses": [{"name": "tomatoes canned", "qty": 2, "unit": "can"}, {"name": "salt", "qty": 1, "unit": "tsp"}], "start_within": {"5": 0}}],
+  ["Make 6 wells in the sauce, crack in the 6 eggs, cover and cook 6-8 minutes over medium-low heat until the whites are set and the yolks still soft.", 3, 7, {"after": [6], "eq": ["skillet", "stovetop"], "uses": [{"name": "eggs", "qty": 6, "unit": "each"}], "start_within": {"6": 0}}],
+  ["Top with the feta and parsley and serve at once from the skillet with bread.", 1, 0, {"after": [3, 7], "eq": ["skillet"], "start_within": {"7": 3}}]
 ],
 "art": {"vessel": "pan", "items": ["cat:ingredient:eggs", "cat:ingredient:tomato", "cat:ingredient:bell-pepper"], "fill": "#d9452a", "steam": true}
 }

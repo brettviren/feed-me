@@ -6,7 +6,7 @@
 "style": ["make-ahead", "braise"],
 "portions": 6,
 "difficulty": 2,
-"equipment": ["oven", "dutch-oven", "sheet-pan", "skillet"],
+"equipment": ["oven", "dutch-oven", "sheet-pan", "skillet", "mixing-bowl", "chef-knife", "cutting-board", "microwave"],
 "ingredients": [
   ["pork-shoulder", 1.4, "kg", "cut in 5 cm chunks"],
   ["onion", 1, "each", "quartered"],
@@ -24,11 +24,23 @@
   ["cilantro", 0.25, "cup"]
 ],
 "steps": [
-  ["Rub the pork with the salt, pepper, cumin, oregano and chili powder; refrigerate 2 hours or overnight.", 12, 120, {"ahead": 24}],
-  ["Heat the oven to 150 C / 300 F.", 1, 15, {"after": [], "eq": ["oven"]}],
-  ["Put pork, onion, garlic, lime juice and water in a Dutch oven, cover and braise 3 hours until tender.", 3, 180, {"after": [1, 2], "eq": ["oven"]}],
-  ["Shred the meat, spread on a sheet pan with some juices and broil 6-8 minutes until crisp at the edges.", 8, 8, {"eq": ["oven"]}],
-  ["Serve in warm tortillas with cabbage, red onion and cilantro.", 8, 0]
+  ["Cut the 1.4 kg pork shoulder into 5 cm chunks, trimming any very thick fat cap.", 8, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "pork shoulder", "qty": 1.4, "unit": "kg"}], "makes": "pork chunks"}],
+  ["Mix the 2 tsp salt, 1 tsp pepper, 2 tsp cumin, 2 tsp oregano and 1 tbsp chili powder in a small bowl.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "salt", "qty": 2, "unit": "tsp"}, {"name": "pepper", "qty": 1, "unit": "tsp"}, {"name": "cumin", "qty": 2, "unit": "tsp"}, {"name": "oregano", "qty": 2, "unit": "tsp"}, {"name": "chili powder", "qty": 1, "unit": "tbsp"}], "makes": "spice rub"}],
+  ["Rub the spice mix all over the pork chunks, cover, and refrigerate 2 hours or overnight.", 4, 120, {"after": [1, 2], "eq": ["mixing-bowl"], "makes": "rubbed pork", "ahead": 24}],
+  ["Heat the oven to 150 C / 300 F (about 15 minutes), rack in the lower third.", 1, 14, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 150}}, "load": {"oven": 0}}],
+  ["Quarter the onion.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}], "makes": "quartered onion"}],
+  ["Peel the 6 garlic cloves and leave them whole.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 6, "unit": "clove"}], "makes": "peeled garlic"}],
+  ["Juice the 2 limes (about 4 tbsp).", 2, 0, {"after": [], "uses": [{"name": "lime", "qty": 2, "unit": "each"}], "makes": "lime juice"}],
+  ["Put the rubbed pork, onion, garlic, lime juice and 0.5 cup water in a Dutch oven, cover, and braise at 150 C / 300 F for 3 hours until the meat is fork-tender and shreds easily.", 3, 180, {"after": [3, 4, 5, 6, 7], "eq": ["oven", "dutch-oven"], "env": {"oven": {"temp_c": 150}}, "uses": [{"name": "water", "qty": 0.5, "unit": "cup"}], "start_within": {"4": 30}}],
+  ["Take the Dutch oven out of the oven, uncover, and let the pork rest 10 minutes until cool enough to handle.", 1, 10, {"after": [8], "eq": ["dutch-oven"], "start_within": {"8": 0}}],
+  ["Switch the oven to broil (about 250 C / 480 F) and let it heat 5 minutes.", 1, 5, {"after": [9], "eq": ["oven"], "env": {"oven": {"temp_c": 250}}, "load": {"oven": 0}}],
+  ["Shred the pork with two forks, discarding any large pieces of fat, and moisten with a few spoonfuls of the pot juices.", 10, 0, {"after": [9], "eq": ["dutch-oven"], "makes": "shredded pork"}],
+  ["Spread the shredded meat on a sheet pan in a single layer with a little of the juices.", 3, 0, {"after": [11], "eq": ["sheet-pan"], "makes": "panned pork"}],
+  ["Broil the pork 6 to 8 minutes, about 15 cm from the element, until crisp and browned at the edges.", 1, 7, {"after": [10, 12], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 250}}, "start_within": {"12": 5}, "makes": "crisped carnitas"}],
+  ["Shred the 1 cup cabbage.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "cabbage", "qty": 1, "unit": "cup"}], "makes": "shredded cabbage"}],
+  ["Thinly slice the 0.25 red onion and chop the 0.25 cup cilantro.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "red onion", "qty": 0.25, "unit": "each"}, {"name": "cilantro", "qty": 0.25, "unit": "cup"}], "makes": "onion and cilantro"}],
+  ["Wrap the 12 corn tortillas in a damp towel and warm in the microwave about 1 minute until soft and hot.", 2, 1, {"after": [], "eq": ["microwave"], "uses": [{"name": "tortilla corn", "qty": 12, "unit": "each"}], "makes": "warm tortillas"}],
+  ["Serve the carnitas in the warm tortillas with the cabbage, red onion and cilantro.", 6, 0, {"after": [13, 14, 15, 16], "start_within": {"13": 10, "16": 10}}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:pork-shoulder", "cat:ingredient:tortilla-corn", "cat:ingredient:lime"], "fill": "#c9834a", "steam": false}
 }

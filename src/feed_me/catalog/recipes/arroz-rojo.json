@@ -6,7 +6,7 @@
 "style": ["staple", "vegan"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["blender", "saucepan"],
+"equipment": ["blender", "saucepan", "stovetop", "colander", "cutting-board", "chef-knife"],
 "ingredients": [
   ["rice-long", 1.5, "cup"],
   ["neutral-oil", 2, "tbsp"],
@@ -18,10 +18,15 @@
   ["cumin", 0.5, "tsp"]
 ],
 "steps": [
-  ["Blend the tomatoes, onion and garlic with a little stock until smooth.", 4, 0],
-  ["Toast the rinsed, drained rice in the oil until golden, about 5 minutes.", 5, 0, {"after": []}],
-  ["Add the tomato puree and cook 2 minutes, then the stock, salt and cumin. Bring to a boil, cover, and simmer on low for 18 minutes.", 3, 20, {"after": [1, 2]}],
-  ["Rest 5 minutes and fluff.", 1, 5]
+  ["Roughly chop the tomatoes and the onion half and peel the garlic cloves.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "tomato", "qty": 2, "unit": "each"}, {"name": "onion", "qty": 0.5, "unit": "each"}, {"name": "garlic", "qty": 2, "unit": "clove"}], "makes": "chopped vegetables"}],
+  ["Blend the chopped tomatoes, onion and garlic with 0.5 cup of the stock until smooth.", 2, 0, {"after": [1], "eq": ["blender"], "uses": [{"name": "vegetable stock", "qty": 0.5, "unit": "cup"}], "makes": "tomato puree"}],
+  ["Rinse the rice in a colander until the water runs fairly clear, then drain well.", 2, 3, {"after": [], "eq": ["colander"], "makes": "rinsed rice"}],
+  ["Heat the oil in a saucepan over medium heat, add the drained rice and toast, stirring, until golden, about 5 minutes.", 5, 0, {"after": [3], "eq": ["saucepan", "stovetop"], "uses": [{"name": "Long-grain white rice", "qty": 1.5, "unit": "cup"}, {"name": "neutral oil", "qty": 2, "unit": "tbsp"}], "makes": "toasted rice"}],
+  ["Add the tomato puree and cook, stirring, 2 minutes until it thickens.", 2, 0, {"after": [2, 4], "eq": ["saucepan", "stovetop"], "start_within": {"4": 0}}],
+  ["Add the remaining 1.5 cups stock, the salt and the cumin and bring to a boil.", 1, 3, {"after": [5], "eq": ["saucepan", "stovetop"], "uses": [{"name": "vegetable stock", "qty": 1.5, "unit": "cup"}, {"name": "salt", "qty": 1, "unit": "tsp"}, {"name": "cumin", "qty": 0.5, "unit": "tsp"}], "start_within": {"5": 0}}],
+  ["Cover, turn the heat to low and simmer 18 minutes until the liquid is absorbed.", 1, 18, {"after": [6], "eq": ["saucepan", "stovetop"], "start_within": {"6": 0}}],
+  ["Take the pan off the heat and rest it covered for 5 minutes.", 1, 5, {"after": [7], "eq": ["saucepan"], "start_within": {"7": 0}}],
+  ["Fluff the rice with a fork and serve.", 1, 0, {"after": [8], "eq": ["saucepan"], "start_within": {"8": 10}}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:rice-long", "cat:ingredient:tomato"], "fill": "#d9573a", "steam": true}
 }

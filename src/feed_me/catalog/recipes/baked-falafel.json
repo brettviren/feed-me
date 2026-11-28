@@ -6,7 +6,7 @@
 "style": ["air-fryer", "vegan", "make-ahead"],
 "portions": 4,
 "difficulty": 3,
-"equipment": ["food-processor", "air-fryer", "toaster-oven"],
+"equipment": ["food-processor", "air-fryer", "toaster-oven", "colander", "cutting-board", "chef-knife", "mixing-bowl", "sheet-pan"],
 "ingredients": [
   ["chickpeas", 2, "can", "drained very well"],
   ["onion", 0.5, "each"],
@@ -22,11 +22,23 @@
   ["tomato", 1, "each"]
 ],
 "steps": [
-  ["Pulse the chickpeas, onion, garlic, herbs, spices, flour and salt in the food processor until coarse but holding together.", 8, 0],
-  ["Chill the mixture for 30 minutes (or up to a day).", 0, 30, {"ahead": 24}],
-  ["Shape into about 16 balls, flatten slightly, and brush with oil.", 12, 0],
-  ["Air-fry at 190 C / 375 F for 12 minutes, in batches, turning once.", 4, 14, {"eq": ["air-fryer"]}],
-  ["Warm the pita (toaster oven) and fill with falafel, tomato and a spoonful of hummus or tzatziki.", 4, 0, {"eq": ["toaster-oven"]}]
+  ["Open the cans, drain the chickpeas in a colander and pat them very dry with a towel.", 3, 0, {"after": [], "eq": ["colander"], "makes": "dry chickpeas"}],
+  ["Peel and roughly chop the onion half and peel the garlic cloves.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 0.5, "unit": "each"}, {"name": "garlic", "qty": 3, "unit": "clove"}], "makes": "chopped onion and garlic"}],
+  ["Pick the parsley and cilantro leaves from the stems and roughly chop them.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "parsley", "qty": 0.5, "unit": "cup"}, {"name": "cilantro", "qty": 0.5, "unit": "cup"}], "makes": "chopped herbs"}],
+  ["Measure the cumin, coriander, flour and salt into a small bowl and mix.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "cumin", "qty": 2, "unit": "tsp"}, {"name": "Ground coriander", "qty": 1, "unit": "tsp"}, {"name": "flour", "qty": 3, "unit": "tbsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}], "makes": "spice and flour mix"}],
+  ["Pulse the chickpeas, onion, garlic, herbs and the spice and flour mix in the food processor, scraping down once, until coarse but holding together when pinched; transfer to a bowl.", 8, 0, {"after": [1, 2, 3, 4], "eq": ["food-processor"], "uses": [{"name": "chickpeas", "qty": 2, "unit": "can"}], "makes": "falafel mixture"}],
+  ["Cover the bowl and chill the mixture for 30 minutes (or up to a day).", 1, 30, {"after": [5], "eq": ["mixing-bowl"], "makes": "chilled falafel mixture", "ahead": 24}],
+  ["Shape the chilled mixture into about 16 balls and flatten each slightly, setting them on a parchment-lined sheet pan.", 12, 0, {"after": [6], "eq": ["sheet-pan"], "makes": "shaped falafel"}],
+  ["Brush the falafel all over with the olive oil.", 3, 0, {"after": [7], "eq": ["sheet-pan"], "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}], "makes": "oiled falafel"}],
+  ["Preheat the air fryer to 190 C / 375 F.", 1, 4, {"after": [], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 190}}, "load": {"air-fryer": 0}}],
+  ["Air-fry the first batch of 8 falafel at 190 C / 375 F for 6 minutes in a single layer.", 1, 6, {"after": [8, 9], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 190}}, "start_within": {"9": 10}}],
+  ["Turn the falafel in the air fryer and fry 6 minutes more until golden and crisp.", 1, 6, {"after": [10], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 190}}, "start_within": {"10": 0}}],
+  ["Load the second batch of 8 falafel into the air fryer and fry at 190 C / 375 F for 6 minutes.", 1, 6, {"after": [11], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 190}}, "start_within": {"11": 3}}],
+  ["Turn the second batch and fry 6 minutes more until golden and crisp.", 1, 6, {"after": [12], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 190}}, "makes": "fried falafel", "start_within": {"12": 0}}],
+  ["Slice the tomato.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "tomato", "qty": 1, "unit": "each"}], "makes": "sliced tomato"}],
+  ["Preheat the toaster oven to 150 C / 300 F.", 1, 4, {"after": [], "eq": ["toaster-oven"], "env": {"toaster-oven": {"temp_c": 150}}, "load": {"toaster-oven": 0}}],
+  ["Warm the pita in the toaster oven at 150 C / 300 F for 4 minutes until soft and hot.", 1, 4, {"after": [15], "eq": ["toaster-oven"], "env": {"toaster-oven": {"temp_c": 150}}, "uses": [{"name": "pita", "qty": 4, "unit": "each"}], "makes": "warm pita", "start_within": {"15": 10}}],
+  ["Split the warm pita and fill with the falafel, sliced tomato and a spoonful of hummus or tzatziki. Serve right away.", 4, 0, {"after": [13, 14, 16], "eq": ["cutting-board", "chef-knife"], "start_within": {"13": 5, "16": 5}}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:chickpeas", "cat:ingredient:pita", "cat:ingredient:tomato"], "fill": "#c9a050", "steam": false}
 }

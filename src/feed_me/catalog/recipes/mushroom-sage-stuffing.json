@@ -6,7 +6,7 @@
 "style": ["holiday", "make-ahead", "vegetarian"],
 "portions": 6,
 "difficulty": 2,
-"equipment": ["oven", "sheet-pan", "skillet", "baking-dish", "chef-knife"],
+"equipment": ["oven", "sheet-pan", "skillet", "stovetop", "baking-dish", "mixing-bowl", "chef-knife", "cutting-board"],
 "ingredients": [
   ["bread", 8, "slice", "cut in 2 cm cubes"],
   ["butter", 4, "tbsp"],
@@ -23,11 +23,21 @@
   ["pepper", 0.5, "tsp"]
 ],
 "steps": [
-  ["Spread the bread cubes on a sheet pan and dry them in a 150 C / 300 F oven for 20 minutes.", 4, 20, {"ahead": 48, "eq": ["oven"]}],
-  ["Dice the onion and celery, slice the mushrooms and mince the garlic.", 12, 0, {"after": []}],
-  ["Saute the vegetables in the butter until golden, about 10 minutes; add garlic, sage, thyme, salt and pepper.", 10, 0, {"after": [2]}],
-  ["Whisk the stock with the egg, then toss everything with the bread and parsley in a buttered baking dish.", 5, 0, {"after": [1, 3]}],
-  ["Bake covered at 190 C / 375 F for 25 minutes, then uncovered for 15 until golden.", 3, 40, {"eq": ["oven"]}]
+  ["Heat the oven to 150 C / 300 F.", 1, 15, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 150}}, "load": {"oven": 0}}],
+  ["Cut the bread into 2 cm cubes.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "bread", "qty": 8, "unit": "slice"}]}],
+  ["Spread the bread cubes on a sheet pan and dry them in the 150 C / 300 F oven for 20 minutes until crisp.", 2, 20, {"after": [1, 2], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 150}}, "makes": "dried bread cubes", "ahead": 48}],
+  ["Dice the onion and the celery.", 6, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}, {"name": "celery", "qty": 2, "unit": "each"}]}],
+  ["Slice the mushrooms.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "mushroom", "qty": 300, "unit": "g"}]}],
+  ["Mince the garlic.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 3, "unit": "clove"}]}],
+  ["Chop the parsley.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "parsley", "qty": 0.25, "unit": "cup"}]}],
+  ["Melt 3 tbsp of the butter in the skillet over medium-high heat; saute the onion, celery and mushrooms until golden, about 10 minutes.", 4, 6, {"after": [4, 5], "eq": ["skillet", "stovetop"], "uses": [{"name": "butter", "qty": 3, "unit": "tbsp"}, {"name": "onion", "qty": 1, "unit": "each"}, {"name": "celery", "qty": 2, "unit": "each"}, {"name": "mushroom", "qty": 300, "unit": "g"}]}],
+  ["Add the garlic, sage, thyme, salt and pepper and cook 1 minute until fragrant.", 1, 1, {"after": [6, 8], "eq": ["skillet", "stovetop"], "start_within": {"8": 0}, "uses": [{"name": "garlic", "qty": 3, "unit": "clove"}, {"name": "sage", "qty": 1, "unit": "tsp"}, {"name": "thyme", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}, {"name": "pepper", "qty": 0.5, "unit": "tsp"}], "makes": "sauteed vegetables"}],
+  ["Raise the oven to 190 C / 375 F once the bread has come out.", 1, 8, {"after": [3], "eq": ["oven"], "env": {"oven": {"temp_c": 190}}, "load": {"oven": 0}}],
+  ["Butter the baking dish with the remaining 1 tbsp butter.", 1, 0, {"after": [], "eq": ["baking-dish"], "uses": [{"name": "butter", "qty": 1, "unit": "tbsp"}]}],
+  ["Whisk the stock with the beaten egg in a bowl.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "vegetable stock", "qty": 1, "unit": "cup"}, {"name": "eggs", "qty": 1, "unit": "each"}]}],
+  ["Toss the dried bread, sauteed vegetables, parsley and the stock-egg mixture together in the buttered baking dish and cover with foil.", 5, 0, {"after": [3, 7, 9, 11, 12], "eq": ["baking-dish"]}],
+  ["Bake covered with foil at 190 C / 375 F for 25 minutes.", 2, 25, {"after": [10, 13], "eq": ["oven", "baking-dish"], "env": {"oven": {"temp_c": 190}}, "start_within": {"13": 10}}],
+  ["Remove the foil and bake uncovered 15 more minutes until golden on top. Serve hot.", 2, 15, {"after": [14], "eq": ["oven", "baking-dish"], "env": {"oven": {"temp_c": 190}}, "start_within": {"14": 0}, "makes": "mushroom and sage stuffing"}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:bread", "cat:ingredient:mushroom", "cat:ingredient:celery"], "fill": "#d9b068", "steam": true}
 }

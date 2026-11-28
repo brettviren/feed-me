@@ -23,12 +23,20 @@
   ["maple-syrup", 1, "tbsp"]
 ],
 "steps": [
-  ["Heat the oven to 200 C / 400 F.", 1, 15, {"eq": ["oven"]}],
-  ["Halve the squash and scoop out the seeds.", 8, 0, {"after": []}],
-  ["Rub with oil, salt and pepper and roast cut-side down for 40 minutes.", 3, 40, {"after": [1, 2], "eq": ["oven"]}],
-  ["Rinse the wild rice and simmer covered in the stock for 40-45 minutes until the grains split.", 3, 45, {"after": []}],
-  ["Saute the onion and garlic in oil for 6 minutes; add the sage, thyme and pecans and toast 2 minutes.", 10, 0, {"after": []}],
-  ["Fold the rice, raisins and onion mixture together, fill the squash, drizzle with maple syrup and roast 15 minutes more.", 5, 15, {"after": [3, 4, 5], "eq": ["oven"]}]
+  ["Heat the oven to 200 C / 400 F.", 1, 14, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 200}}, "load": {"oven": 0}}],
+  ["Line a sheet pan with parchment paper.", 1, 0, {"after": [], "eq": ["sheet-pan"]}],
+  ["Halve 2 acorn squash through the stem and scoop out the seeds.", 8, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "acorn squash", "qty": 2, "unit": "each"}]}],
+  ["Rub the 4 squash halves with 2 tbsp olive oil, 1.5 tsp salt and 1/2 tsp pepper and set them cut-side down on the lined sheet pan.", 3, 0, {"after": [2, 3], "eq": ["sheet-pan"], "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}, {"name": "salt", "qty": 1.5, "unit": "tsp"}, {"name": "pepper", "qty": 0.5, "unit": "tsp"}]}],
+  ["Roast the squash cut-side down for 40 minutes until tender.", 1, 40, {"after": [1, 4], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 200}}}],
+  ["Rinse 1 cup wild rice under cold water.", 2, 0, {"after": [], "eq": ["colander"], "uses": [{"name": "wild rice", "qty": 1, "unit": "cup"}]}],
+  ["Simmer the wild rice covered in 2 cups vegetable stock for 45 minutes until most grains split; drain any excess stock.", 2, 43, {"after": [6], "eq": ["saucepan", "stovetop"], "uses": [{"name": "vegetable stock", "qty": 2, "unit": "cup"}], "makes": "cooked wild rice"}],
+  ["Dice 1 onion.", 4, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}]}],
+  ["Mince 2 cloves garlic.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "garlic", "qty": 2, "unit": "clove"}]}],
+  ["Chop 1/2 cup pecans.", 2, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "pecans", "qty": 0.5, "unit": "cup"}]}],
+  ["Saute the onion and garlic in 1 tbsp olive oil over medium heat for 6 minutes until soft.", 6, 0, {"after": [8, 9], "eq": ["skillet", "stovetop"], "uses": [{"name": "olive oil", "qty": 1, "unit": "tbsp"}]}],
+  ["Add 1 tsp sage, 1/2 tsp thyme and the pecans and toast 2 minutes.", 2, 0, {"after": [10, 11], "eq": ["skillet", "stovetop"], "uses": [{"name": "sage", "qty": 1, "unit": "tsp"}, {"name": "thyme", "qty": 0.5, "unit": "tsp"}], "makes": "onion-pecan mixture", "start_within": {"11": 0}}],
+  ["Fold the cooked rice, 1/4 cup raisins and the onion mixture together.", 3, 0, {"after": [7, 12], "eq": ["mixing-bowl"], "uses": [{"name": "raisins", "qty": 0.25, "unit": "cup"}], "makes": "wild rice filling"}],
+  ["Turn the roasted squash cut-side up, fill with the rice mixture, drizzle with 1 tbsp maple syrup and return to the oven; roast 15 minutes more until the filling is hot and the edges caramelize.", 5, 15, {"after": [5, 13], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 200}}, "uses": [{"name": "maple syrup", "qty": 1, "unit": "tbsp"}], "start_within": {"5": 10, "13": 10}}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:acorn-squash", "cat:ingredient:rice-wild", "cat:ingredient:pecans"], "fill": "#d98a3a", "steam": false}
 }

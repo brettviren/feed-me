@@ -6,7 +6,7 @@
 "style": ["home", "vegan", "comfort"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["dutch-oven", "skillet", "chef-knife"],
+"equipment": ["dutch-oven", "skillet", "stovetop", "chef-knife", "cutting-board", "colander"],
 "ingredients": [
   ["lentils-red", 1.5, "cup", "rinsed"],
   ["water", 4, "cup"],
@@ -23,10 +23,14 @@
   ["lemon", 0.5, "each", "juiced"]
 ],
 "steps": [
-  ["Simmer the lentils with the water, turmeric and salt for 20-25 minutes until soft.", 3, 25],
-  ["Meanwhile dice the onion and tomato and slice the garlic.", 8, 0, {"after": []}],
-  ["Heat the oil, pop the mustard seeds, add cumin, garlic and onion and cook until golden; add tomato and cayenne for 3 minutes.", 4, 9, {"after": [2]}],
-  ["Stir the tadka into the dal, finish with lemon juice and cilantro.", 2, 0, {"after": [1, 3]}]
+  ["Rinse the 1.5 cups red lentils in a colander under cold water until the water runs mostly clear; drain.", 2, 0, {"after": [], "eq": ["colander"], "uses": [{"name": "lentils red", "qty": 1.5, "unit": "cup"}]}],
+  ["Dice the onion and the tomato and slice the 4 garlic cloves.", 8, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}, {"name": "tomato", "qty": 1, "unit": "each"}, {"name": "garlic", "qty": 4, "unit": "clove"}], "makes": "tadka vegetables"}],
+  ["Juice the half lemon and chop the cilantro (1/4 cup).", 3, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "lemon", "qty": 0.5, "unit": "each"}, {"name": "cilantro", "qty": 0.25, "unit": "cup"}], "makes": "lemon juice and cilantro"}],
+  ["Put the lentils in the dutch oven with the 4 cups water, turmeric and salt; bring to a boil, then simmer, partly covered, 20-25 minutes until soft and falling apart.", 3, 25, {"after": [1], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "water", "qty": 4, "unit": "cup"}, {"name": "turmeric", "qty": 0.5, "unit": "tsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}], "makes": "cooked dal"}],
+  ["Heat the oil in the skillet over medium-high heat; add the mustard seeds and cover until they pop, then add the cumin for 10 seconds.", 2, 1, {"after": [], "eq": ["skillet", "stovetop"], "uses": [{"name": "neutral oil", "qty": 2, "unit": "tbsp"}, {"name": "mustard seeds", "qty": 1, "unit": "tsp"}, {"name": "cumin", "qty": 1, "unit": "tsp"}]}],
+  ["Add the sliced garlic and diced onion to the skillet and cook 5 minutes, stirring, until golden.", 1, 4, {"after": [2, 5], "eq": ["skillet", "stovetop"], "start_within": {"5": 0}}],
+  ["Add the diced tomato and cayenne and cook 3 minutes until the tomato breaks down.", 1, 3, {"after": [6], "eq": ["skillet", "stovetop"], "start_within": {"6": 0}, "uses": [{"name": "cayenne", "qty": 0.25, "unit": "tsp"}], "makes": "tadka"}],
+  ["Stir the sizzling tadka into the dal, then the lemon juice and cilantro; serve hot.", 2, 0, {"after": [3, 4, 7], "eq": ["dutch-oven"], "start_within": {"7": 3}}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:lentils-red", "cat:ingredient:tomato", "cat:ingredient:cilantro"], "fill": "#e8b030", "steam": true}
 }

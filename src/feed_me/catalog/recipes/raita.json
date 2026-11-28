@@ -6,7 +6,7 @@
 "style": ["quick", "vegetarian"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["grater"],
+"equipment": ["grater", "cutting-board", "chef-knife", "mixing-bowl"],
 "ingredients": [
   ["yogurt", 1.5, "cup"],
   ["cucumber", 0.5, "each", "grated"],
@@ -15,7 +15,10 @@
   ["cilantro", 2, "tbsp"]
 ],
 "steps": [
-  ["Stir everything together and chill until needed.", 5, 0, {"ahead": 24}]
+  ["Grate the half cucumber on the coarse side of the grater and squeeze out the excess liquid with your hands.", 3, 0, {"after": [], "eq": ["grater"], "uses": [{"name": "cucumber", "qty": 0.5, "unit": "each"}], "makes": "grated cucumber"}],
+  ["Chop the 2 tbsp cilantro.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "cilantro", "qty": 2, "unit": "tbsp"}], "makes": "chopped cilantro"}],
+  ["Stir the 1.5 cups yogurt, 0.5 tsp cumin and 0.25 tsp salt together in a bowl, then fold in the grated cucumber and cilantro.", 2, 0, {"after": [1, 2], "eq": ["mixing-bowl"], "uses": [{"name": "yogurt", "qty": 1.5, "unit": "cup"}, {"name": "cumin", "qty": 0.5, "unit": "tsp"}, {"name": "salt", "qty": 0.25, "unit": "tsp"}], "makes": "raita"}],
+  ["Cover and chill the raita at least 20 minutes, until cold; it keeps well until needed.", 1, 20, {"after": [3], "eq": ["mixing-bowl"], "ahead": 24}]
 ],
 "art": {"vessel": "dip", "items": ["cat:ingredient:yogurt", "cat:ingredient:cucumber"], "fill": "#f4f1e4", "steam": false}
 }

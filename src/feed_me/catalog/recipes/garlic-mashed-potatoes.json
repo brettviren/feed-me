@@ -17,10 +17,13 @@
   ["nutmeg", 1, "pinch"]
 ],
 "steps": [
-  ["Peel and cut the potatoes into even chunks.", 8, 0],
-  ["Cover with cold salted water, bring to a boil, and simmer 20 minutes until tender.", 3, 22],
-  ["Meanwhile warm the milk, butter and smashed garlic together.", 2, 5, {"after": [1]}],
-  ["Drain the potatoes, mash, and beat in the warm garlic milk, pepper and nutmeg.", 5, 0, {"after": [2, 3]}]
+  ["Peel the 4 potatoes and cut them into even chunks, about 4 cm / 1.5 in.", 8, 0, {"after": [], "eq": ["peeler", "chef-knife", "cutting-board"], "uses": [{"name": "potato", "qty": 4, "unit": "each"}]}],
+  ["Put the potato chunks in the dutch oven, cover with cold water, add 1/2 tsp salt and bring to a boil over high heat, about 10 minutes.", 2, 10, {"after": [1], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "potato", "qty": 4, "unit": "each"}, {"name": "salt", "qty": 0.5, "unit": "tsp"}]}],
+  ["Reduce to a simmer and cook the potatoes 15-20 minutes until a knife slides in easily.", 1, 18, {"after": [2], "eq": ["dutch-oven", "stovetop"]}],
+  ["Smash and peel the 3 garlic cloves.", 1, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "garlic", "qty": 3, "unit": "clove"}]}],
+  ["Warm the milk, butter and smashed garlic in the saucepan over low heat 5 minutes until the butter melts and the garlic is fragrant; keep warm.", 2, 5, {"after": [4], "eq": ["saucepan", "stovetop"], "uses": [{"name": "milk", "qty": 0.5, "unit": "cup"}, {"name": "butter", "qty": 4, "unit": "tbsp"}]}],
+  ["Drain the potatoes in the colander and return them to the dutch oven; mash with the potato masher until smooth.", 4, 0, {"after": [3], "eq": ["colander", "dutch-oven", "potato-masher"], "start_within": {"3": 2}, "uses": [{"name": "potato", "qty": 4, "unit": "each"}]}],
+  ["Beat the warm garlic milk, 1/2 tsp salt, pepper and nutmeg into the mash and serve hot.", 3, 0, {"after": [5, 6], "eq": ["dutch-oven"], "start_within": {"6": 5}, "uses": [{"name": "pepper", "qty": 0.25, "unit": "tsp"}, {"name": "nutmeg", "qty": 1, "unit": "pinch"}, {"name": "salt", "qty": 0.5, "unit": "tsp"}], "makes": "garlic mashed potatoes"}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:potato", "cat:ingredient:butter", "cat:ingredient:garlic"], "fill": "#f4e8c0", "steam": true}
 }

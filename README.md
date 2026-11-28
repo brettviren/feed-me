@@ -60,15 +60,16 @@ feed-me [-c CONFIG] [-l LEVEL] [-L SINK] COMMAND
 * `serve` re-examines the PWA files on every request: edit a file while it runs and the
   build id changes; the PWA's *Check for updates* button (or the automatic check) then
   offers **Update now**. *Settings → Apply updates automatically* skips the click.
-* The queue converts imports (URL, text, photo) into recipes, and carries **directives**: free-text
+* The queue turns a **description** of a dish into new recipes, **imports** a recipe (pasted text, URL, photo),
+  and carries **directives**: free-text
   requests ("find three easy vegan Indian dinners and make them a work-week batch") handled by an LLM
   agent that can search the web, read pages and use a few safe tools (find/get recipes, create recipes,
   meals and batches, add tags and notes, read your kitchen). It only ever writes to the requester's own
   data, never deletes or overwrites, and has hard budgets (`max_tool_calls`, `max_created`); web fetches
   refuse non-public addresses. Two LLM backends (`[queue] backend`): `"llm"` (the `llm` package; a
   tool-capable model and API key) or `"claude-code"`, which runs the logged-in `claude -p` CLI, so a
-  Claude subscription pays instead of an API key. With `claude-code`, `claude_model = "haiku"` is
-  cheap and quick; Claude's own WebSearch is used, and feed-me's tools reach it over a small MCP
+  Claude subscription pays instead of an API key. With `claude-code`, `claude_model` defaults to `"sonnet"`
+  (`"haiku"` is about ten times cheaper, with clearly weaker recipes); Claude's own WebSearch is used, and feed-me's tools reach it over a small MCP
   server (`feed_me.mcp_tools`) so the same guards apply. See `config`. Pages with schema.org recipe
   markup are parsed directly; everything else goes through [`llm`](https://llm.datasette.io)
   (configure a model and key with `llm` as usual; `[queue] model = "…"`).

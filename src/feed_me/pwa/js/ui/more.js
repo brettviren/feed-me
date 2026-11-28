@@ -25,7 +25,7 @@ export async function moreView(ctx) {
 
 // Text typed into the import boxes lives here as well as in the field, so it survives the page being redrawn (a sync
 // arriving, say) and stays until it is submitted or the user deletes it.
-const drafts = { ask: '', url: '', text: '' };
+const drafts = { ask: '', describe: '', url: '', text: '' };
 const draftOf = (el, key) => { el.value = drafts[key]; el.addEventListener('input', () => { drafts[key] = el.value; }); return el; };
 const sent = (el, key) => { drafts[key] = ''; el.value = ''; };
 
@@ -37,7 +37,9 @@ export async function importView(ctx) {
       link('/recipe/new', h('span', { class: 'btn' }, 'Type a recipe in instead'))));
   }
   const url = draftOf(h('input', { type: 'url', class: 'wide', placeholder: 'https://example.com/recipe' }), 'url');
-  const text = draftOf(h('textarea', { rows: 6, placeholder: 'Paste a recipe here…' }), 'text');
+  const text = draftOf(h('textarea', { rows: 6, placeholder: 'Paste a recipe here: its ingredients and method, as written anywhere…', 'aria-label': 'recipe text' }), 'text');
+  const describe = draftOf(h('textarea', { rows: 4, placeholder: 'Describe the dish, eg: a couple of low-cholesterol sweet potato and candied pecan sides for Thanksgiving, for 8', 'aria-label': 'recipe description' }), 'describe');
+  const describeExamples = ['A make-ahead vegetarian gravy for six', 'A quick weeknight miso salmon with rice for two, one sheet pan', 'Two gluten-free desserts that bake at the same oven temperature'];
   const ask = draftOf(h('textarea', { rows: 4, placeholder: 'Describe what you want, eg: a mostly vegetarian Thanksgiving for two, easy dishes, Japanese and American, with two desserts', 'aria-label': 'request' }), 'ask');
   const examples = ['Find three easy vegan Indian dinners and make them a work-week batch', 'Look online for a good miso-glazed eggplant recipe and add it', 'Make a Greek mezze meal for six, mostly vegetarian, using my equipment'];
   const list = h('div');
@@ -49,10 +51,12 @@ export async function importView(ctx) {
     list.append(h('ul', { class: 'plain' }, items.map((i) => h('li', { style: { padding: '.5rem 0', borderBottom: '1px solid var(--line)' } },
       h('div', { class: 'row' }, badge(i.status, i.status === 'done' ? 'good' : i.status === 'failed' ? 'warn' : ''), badge(i.kind),
         h('span', { class: 'grow' }, i.payload.url || (i.payload.text || '').slice(0, 90) || 'photo'),
+        i.result?.created?.length > 1 && i.kind === 'describe' ? null :
         i.result?.entity ? link(`/recipe/${i.result.entity}`, i.result.name) : null, h('small', timeAgo(i.created)),
         i.status !== 'running' ? btn('✕', async () => { await sync.api(`/api/queue/${i.id}`, { method: 'DELETE' }); drawQueue(); }, 'small ghost', { 'aria-label': 'remove' }) : null),
       i.error ? h('small', { class: 'pill-warn', style: { display: 'block' } }, i.error) : null,
       i.result?.summary ? h('p', { class: 'meta' }, i.result.summary) : null,
+      i.result?.warnings?.length ? h('details', { class: 'meta' }, h('summary', `${i.result.warnings.length} thing${i.result.warnings.length > 1 ? 's' : ''} to check`), h('ul', i.result.warnings.map((w) => h('li', w)))) : null,
       i.result?.created?.length ? h('div', { class: 'chips' }, i.result.created.filter((c) => route(c)).map((c) => h('a', { class: 'chip', href: `#/${route(c)}/${c.id}` }, `${c.type}: ${c.name}`))) : null))));
   };
   const submit = async (fn) => { try { await fn(); toast('Queued. It will appear in your recipes after the server processes it.', 'good'); drawQueue(); } catch (e) { toast(e.message, 'error'); } };
@@ -61,12 +65,18 @@ export async function importView(ctx) {
   ctx.onDestroy(() => clearInterval(timer));
   return h('div', pageHeader('Import or ask'),
     h('p', { class: 'muted' }, 'Requests go into the server’s queue. An LLM (or, for pages with recipe markup, a plain parser) converts them into feed-me recipes, which arrive the next time this app syncs. The server admin may process the queue automatically or by hand.'),
+    section('Describe a recipe', h('div', {},
+      h('p', { class: 'muted' }, 'Say what dish you want and the server’s LLM writes the recipe, with every step timed and tied to its equipment and oven temperature so it fits into prep timelines with your other recipes.'),
+      describe, h('div', { class: 'chips' }, describeExamples.map((x) => h('button', { type: 'button', class: 'chip', onclick: () => { describe.value = drafts.describe = x; describe.focus(); } }, x))),
+      btn('Write it', () => describe.value.trim() && submit(async () => { await sync.enqueue('describe', { text: describe.value.trim() }); sent(describe, 'describe'); }), 'primary'))),
+    section('Import a recipe from text', h('div', {},
+      h('p', { class: 'muted' }, 'Paste a recipe you have (from a book, a message, a site). The LLM keeps its ingredients and method but restructures the steps for timelines: implicit work becomes steps, parts that can be made in parallel are separated, and missing times are estimated.'),
+      text, btn('Import it', () => text.value.trim() && submit(async () => { await sync.enqueue('text', { text: text.value }); sent(text, 'text'); }), 'primary'))),
     section('Ask feed-me', h('div', {},
-      h('p', { class: 'muted' }, 'Say what you want in your own words. An assistant on the server can search the web, read recipe pages, and create recipes, meals and batch plans in your collection (it cannot delete or change anything you already have, or touch other people’s data).'),
+      h('p', { class: 'muted' }, 'For bigger requests: an assistant on the server can search the web, read recipe pages, and create recipes, meals and batch plans in your collection (it cannot delete or change anything you already have, or touch other people’s data).'),
       ask, h('div', { class: 'chips' }, examples.map((x) => h('button', { type: 'button', class: 'chip', onclick: () => { ask.value = drafts.ask = x; ask.focus(); } }, x))),
       btn('Queue request', () => ask.value.trim() && submit(async () => { await sync.enqueue('directive', { text: ask.value.trim() }); sent(ask, 'ask'); }), 'primary'))),
     section('From a web page', h('div', {}, url, h('div', { class: 'row', style: { marginTop: '.5rem' } }, btn('Queue URL', () => url.value.trim() && submit(async () => { await sync.enqueue('url', { url: url.value.trim() }); sent(url, 'url'); }), 'primary')))),
-    section('From pasted text', h('div', {}, text, btn('Queue text', () => text.value.trim() && submit(async () => { await sync.enqueue('text', { text: text.value }); sent(text, 'text'); }), 'primary'))),
     section('From a photo', h('div', {}, h('p', { class: 'muted' }, 'A photo of a recipe page or of a finished dish.'), photoInput((f) => submit(() => sync.enqueuePhoto(f)), 'Take or choose a photo'))),
     section('Queue', h('div', {}, list, btn('Refresh', drawQueue, 'small'))));
 }

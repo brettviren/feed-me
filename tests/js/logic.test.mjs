@@ -151,14 +151,81 @@ test('timeline: cook capacity is respected', () => {
   assert.ok(one.dayMinutes >= two.dayMinutes, 'two cooks are never slower');
 });
 
-test('timeline: single oven is never double-booked', () => {
+test('timeline: the oven holds two things only at one temperature', () => {
   const plan = ['stuffed-acorn-squash', 'maple-roasted-brussels', 'miso-roasted-sweet-potatoes', 'apple-crisp'].map((s) => ({ recipe: recipe(s), portions: 2 }));
   const tl = T.buildTimeline({ plan, mode: 'finish', at: D('2026-11-26T17:00:00'), cooks: 2, prepAhead: false, now: D('2026-11-20') });
-  const oven = tl.tasks.filter((t) => t.eq.includes('oven')).map((t) => [+D(t.start), +D(t.end), t.id]);
+  const oven = tl.tasks.filter((t) => t.eq.includes('oven'));
   assert.ok(oven.length >= 6);
-  for (const [s, e, id] of oven) for (const [s2, e2, id2] of oven) {
-    if (id !== id2) assert.ok(e <= s2 || e2 <= s, `${id} overlaps ${id2} in the oven`);
+  for (const a of oven) {
+    const s = +D(a.start);
+    const now = oven.filter((b) => +D(b.start) <= s && s < +D(b.end));
+    assert.ok(now.filter((b) => (b.load?.oven ?? 1) > 0).length <= 2, `more than two things in the oven at ${a.start}`);
+    for (const b of now) if (b.group !== a.group) assert.ok(T.envCompatible(a.env.oven, b.env.oven), `${a.id} and ${b.id} at different temperatures`);
   }
+  // with a one-pan oven nothing overlaps across recipes
+  const small = T.buildTimeline({ plan, mode: 'finish', at: D('2026-11-26T17:00:00'), cooks: 2, prepAhead: false, now: D('2026-11-20'),
+    resources: { ...T.DEFAULT_RESOURCES, oven: { count: 1, capacity: 1, env: ['temp_c'] } } });
+  assert.ok(small.dayMinutes >= tl.dayMinutes);
+});
+
+test('timeline: temperatures, claims and units', () => {
+  assert.equal(T.guessTempC('Heat the oven to 200 C / 400 F.'), 200);
+  assert.equal(T.guessTempC('Bake at 350°F until golden'), 175);
+  assert.equal(T.guessTempC('Simmer 10 minutes'), null);
+  assert.ok(T.envCompatible({ temp_c: 200 }, { temp_c: 190 }) && !T.envCompatible({ temp_c: 200 }, { temp_c: 160 }) && !T.envCompatible(null, { temp_c: 200 }));
+  const step = (id, active, wait, after, equipment, extra = {}) => ({ id, text: id, active, wait, after, equipment: equipment.map((e) => `cat:equipment:${e}`), ...extra });
+  const hot = { id: 'r:hot', name: 'Hot', portions: 2, steps: [
+    step('s1', 1, 12, [], ['oven'], { env: { oven: { temp_c: 220 } }, load: { oven: 0 } }),
+    step('s2', 5, 0, [], ['sheet-pan']),
+    step('s3', 1, 20, ['s1', 's2'], ['oven', 'sheet-pan']),
+  ] };
+  const cool = { id: 'r:cool', name: 'Cool', portions: 2, steps: [step('s1', 1, 12, [], ['oven'], { env: { oven: { temp_c: 160 } }, load: { oven: 0 } }), step('s2', 2, 25, ['s1'], ['oven'])] };
+  const tl = T.buildTimeline({ plan: [{ recipe: hot, portions: 2 }, { recipe: cool, portions: 2 }], at: D('2026-11-26T17:00:00'), cooks: 1, prepAhead: false, now: D('2026-11-20') });
+  const by = Object.fromEntries(tl.tasks.map((t) => [t.id, t]));
+  assert.deepEqual(by['r:cool:s2'].env.oven, { temp_c: 160 }, 'the bake takes its preheat temperature');
+  // the 160 C and 220 C oven sessions (preheat through bake) never overlap
+  const span = (a, b) => [+D(by[a].start), +D(by[b].end)];
+  const [h0, h1] = span('r:hot:s1', 'r:hot:s3'), [c0, c1] = span('r:cool:s1', 'r:cool:s2');
+  assert.ok(h1 <= c0 || c1 <= h0, 'different temperatures overlap in the oven');
+  // the sheet pan is one unit, held from lining to baking
+  assert.equal(by['r:hot:s2'].units['sheet-pan'], by['r:hot:s3'].units['sheet-pan']);
+  const claims = T.claimsOf(tl.tasks, T.DEFAULT_RESOURCES);
+  assert.ok(claims.some((c) => c.eq === 'oven' && c.tasks.length === 2 && c.env.temp_c === 220));
+  // explanations: the one done first finishes early or the later one is held back because of the oven
+  const notes = tl.tasks.map((t) => T.explainTask(tl, t)).filter((x) => x.blockers.length || x.earlyBlockers.length);
+  assert.ok(notes.length && notes.every((x) => [...x.blockers, ...x.earlyBlockers].every((b) => b.eq === 'oven' && b.why === 'env')));
+});
+
+test('timeline: a result that must be used at once is not left waiting', () => {
+  const st = (id, active, wait, after, eq, extra = {}) => ({ id, text: id, active, wait, after, equipment: eq.map((e) => `cat:equipment:${e}`), ...extra });
+  const a = { id: 'r:a', name: 'A', portions: 2, steps: [st('s1', 5, 0, [], ['skillet']), st('s2', 2, 0, ['s1'], [], { start_within: { s1: 0 } }), st('s3', 20, 0, [], []), st('s4', 2, 0, ['s2', 's3'], [])] };
+  const b = { id: 'r:b', name: 'B', portions: 2, steps: [st('s1', 10, 0, [], ['skillet']), st('s2', 5, 0, ['s1'], [])] };
+  const tl = T.buildTimeline({ plan: [{ recipe: a, portions: 2 }, { recipe: b, portions: 2 }], at: D('2026-11-26T17:00:00'), cooks: 1, prepAhead: false, now: D('2026-11-20') });
+  const by = Object.fromEntries(tl.tasks.map((t) => [t.id, t]));
+  assert.equal(by['r:a:s2'].start, by['r:a:s1'].end);
+  assert.deepEqual(T.solverTask(by['r:a:s2']).start_within, { 'r:a:s1': 0 });
+});
+
+test('timeline: a solver result is used as given', async () => {
+  const plan = [{ recipe: recipe('miso-soup'), portions: 2 }];
+  let sent;
+  const tl = await T.buildTimelineWith({ plan, mode: 'finish', at: D('2026-11-26T17:00:00'), prepAhead: false, now: D('2026-11-20') }, async (tasks, cooks) => {
+    sent = tasks;
+    let t = 0;
+    return { makespan: tasks.reduce((a, x) => a + x.active + x.wait, 0), tasks: Object.fromEntries(tasks.map((x) => { const s = t; t += x.active + x.wait; return [x.id, { start: s, end: t, cook: 0, units: {} }]; })) };
+  });
+  assert.equal(tl.solver, 'cp-sat');
+  assert.ok(sent.every((x) => 'env' in x && 'load' in x && 'group' in x));
+  assert.equal(+D(tl.tasks.at(-1).end), +D('2026-11-26T17:00:00'));
+  const failed = await T.buildTimelineWith({ plan, mode: 'finish', at: D('2026-11-26T17:00:00'), prepAhead: false, now: D('2026-11-20') }, async () => { throw new Error('offline'); });
+  assert.equal(failed.solver, 'local');
+});
+
+test('timeline: default resources match the catalog equipment', () => {
+  const fromCat = T.resourcesFrom(Object.values(cat).filter((e) => e.type === 'equipment'));
+  for (const [k, r] of Object.entries(fromCat)) assert.deepEqual({ env: [], ...T.DEFAULT_RESOURCES[k] }, r, k);
+  assert.equal(Object.keys(fromCat).length, Object.keys(T.DEFAULT_RESOURCES).length);
+  assert.deepEqual(T.resourcesFrom(Object.values(cat).filter((e) => e.type === 'equipment'), { oven: { capacity: 4 } }).oven, { count: 1, capacity: 4, env: ['temp_c'] });
 });
 
 test('timeline: start mode anchors the first task at the start time', () => {
@@ -215,7 +282,7 @@ test('clauses filter recipes', () => {
   assert.ok(quick.length && quick.every((r) => M.recipeTimes(r).span <= 20));
   const noNuts = C.filterRecipes([{ field: 'allergen', op: 'hasnot', value: 'nuts' }], recipes, ctx);
   assert.ok(!noNuts.some((r) => r.id === 'cat:recipe:spiced-roasted-nuts'));
-  const owned = new Set(['cat:equipment:saucepan', 'cat:equipment:chef-knife', 'cat:equipment:cutting-board', 'cat:equipment:whisk']);
+  const owned = new Set(['saucepan', 'stovetop', 'chef-knife', 'cutting-board', 'whisk', 'mixing-bowl', 'colander'].map((e) => `cat:equipment:${e}`));
   const can = C.filterRecipes([{ field: 'equipment', op: 'owned' }], recipes, ctxFor({ equipOwned: owned }));
   assert.ok(can.some((r) => r.id === 'cat:recipe:miso-soup') && !can.some((r) => r.id === 'cat:recipe:apple-crisp'));
   const onHand = C.metricsOf(recipe('miso-soup'), ctxFor({ haveRefs: new Set(['cat:ingredient:miso', 'cat:ingredient:tofu-firm']) }));

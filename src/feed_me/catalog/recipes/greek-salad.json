@@ -20,8 +20,12 @@
   ["salt", 0.25, "tsp"]
 ],
 "steps": [
-  ["Cut the tomatoes, cucumber, onion and pepper into large pieces and combine in a bowl with the olives.", 12, 0],
-  ["Whisk oil, lemon juice, oregano and salt; pour over, top with the feta slab and serve.", 3, 0]
+  ["Cut the 3 tomatoes into wedges and the cucumber into chunks.", 6, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "tomato", "qty": 3, "unit": "each"}, {"name": "cucumber", "qty": 1, "unit": "each"}]}],
+  ["Slice the red onion and the bell pepper.", 4, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "red onion", "qty": 0.5, "unit": "each"}, {"name": "bell pepper", "qty": 1, "unit": "each"}]}],
+  ["Juice the half lemon.", 1, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "lemon", "qty": 0.5, "unit": "each"}]}],
+  ["Combine the cut vegetables and the olives in the mixing bowl.", 2, 0, {"after": [1, 2], "eq": ["mixing-bowl"], "uses": [{"name": "olives", "qty": 0.5, "unit": "cup"}]}],
+  ["Whisk the olive oil, lemon juice, oregano and salt together, then pour over the vegetables.", 2, 0, {"after": [3, 4], "eq": ["mixing-bowl", "whisk"], "uses": [{"name": "olive oil", "qty": 3, "unit": "tbsp"}, {"name": "oregano", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 0.25, "unit": "tsp"}]}],
+  ["Top with the feta slab and serve.", 1, 0, {"after": [5], "eq": ["mixing-bowl"], "uses": [{"name": "feta", "qty": 150, "unit": "g"}], "makes": "Greek salad"}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:tomato", "cat:ingredient:cucumber", "cat:ingredient:feta"], "fill": "#8fbf5a", "steam": false}
 }

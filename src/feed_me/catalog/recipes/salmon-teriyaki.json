@@ -6,7 +6,7 @@
 "style": ["home", "quick"],
 "portions": 2,
 "difficulty": 2,
-"equipment": ["skillet"],
+"equipment": ["skillet", "stovetop", "mixing-bowl", "chef-knife", "cutting-board"],
 "ingredients": [
   ["salmon", 2, "each", "fillets"],
   ["soy-sauce", 2, "tbsp"],
@@ -18,10 +18,14 @@
   ["scallion", 1, "each", "sliced"]
 ],
 "steps": [
-  ["Stir together the soy sauce, mirin, sake and sugar.", 2, 0],
-  ["Pat the salmon dry and dust lightly with flour.", 3, 0, {"after": []}],
-  ["Sear skin-side down in the oiled skillet over medium heat for 4 minutes, then flip and cook 3 minutes.", 3, 7, {"after": [2]}],
-  ["Pour in the sauce and spoon it over the fish for about 2 minutes until glossy and thick. Top with scallion.", 2, 0, {"after": [1, 3]}]
+  ["Stir together the 2 tbsp soy sauce, 2 tbsp mirin, 1 tbsp sake and 2 tsp sugar in a small bowl until the sugar dissolves.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "soy sauce", "qty": 2, "unit": "tbsp"}, {"name": "mirin", "qty": 2, "unit": "tbsp"}, {"name": "sake", "qty": 1, "unit": "tbsp"}, {"name": "sugar", "qty": 2, "unit": "tsp"}], "makes": "teriyaki sauce"}],
+  ["Slice the scallion thinly.", 1, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "scallion", "qty": 1, "unit": "each"}], "makes": "sliced scallion"}],
+  ["Pat the 2 salmon fillets dry and dust lightly on both sides with the 1 tbsp flour, shaking off the excess.", 3, 0, {"after": [], "uses": [{"name": "salmon", "qty": 2, "unit": "each"}, {"name": "flour", "qty": 1, "unit": "tbsp"}], "makes": "floured salmon"}],
+  ["Heat the 1 tsp oil in the skillet over medium heat for 2 minutes until shimmering.", 1, 2, {"after": [], "eq": ["skillet", "stovetop"], "uses": [{"name": "neutral oil", "qty": 1, "unit": "tsp"}]}],
+  ["Lay the salmon skin-side down in the oiled skillet and sear over medium heat for 4 minutes until the skin is crisp.", 1, 4, {"after": [3, 4], "eq": ["skillet", "stovetop"], "start_within": {"4": 0}}],
+  ["Flip the fillets and cook 3 minutes more until just cooked through and flaking.", 1, 3, {"after": [5], "eq": ["skillet", "stovetop"], "start_within": {"5": 0}}],
+  ["Pour the sauce into the skillet and spoon it over the fish for about 2 minutes until glossy and thick.", 2, 0, {"after": [1, 6], "eq": ["skillet", "stovetop"], "start_within": {"6": 0}, "makes": "glazed salmon"}],
+  ["Plate the salmon with the sauce from the pan and top with the sliced scallion. Serve hot.", 1, 0, {"after": [2, 7], "start_within": {"7": 2}}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:salmon", "cat:ingredient:scallion", "cat:ingredient:rice-short"], "fill": "#e0864a", "steam": false}
 }

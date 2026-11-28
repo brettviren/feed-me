@@ -6,7 +6,7 @@
 "style": ["air-fryer", "marinade"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["air-fryer", "mixing-bowl", "grater"],
+"equipment": ["air-fryer", "mixing-bowl", "grater", "cutting-board", "chef-knife"],
 "ingredients": [
   ["chicken-breast", 700, "g", "cut in 3 cm pieces"],
   ["yogurt", 0.5, "cup"],
@@ -21,8 +21,14 @@
   ["neutral-oil", 1, "tbsp"]
 ],
 "steps": [
-  ["Mix the yogurt, garlic, ginger, spices, lemon juice, salt and oil; coat the chicken and marinate at least 2 hours.", 10, 120, {"ahead": 24}],
-  ["Air-fry at 200 C / 390 F for 12-14 minutes in batches, turning once, until 74 C / 165 F inside.", 4, 14, {"eq": ["air-fryer"]}]
+  ["Cut the 700 g chicken breast into 3 cm pieces.", 6, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "chicken breast", "qty": 700, "unit": "g"}]}],
+  ["Mince the 4 garlic cloves, grate the 1 tbsp ginger and juice the lemon.", 5, 0, {"after": [], "eq": ["cutting-board", "grater"], "uses": [{"name": "garlic", "qty": 4, "unit": "clove"}, {"name": "ginger", "qty": 1, "unit": "tbsp"}, {"name": "lemon", "qty": 1, "unit": "each"}], "makes": "garlic, ginger and lemon juice"}],
+  ["Mix the yogurt, garlic, ginger, garam masala, paprika, cumin, turmeric, lemon juice, salt and oil in a bowl; coat the chicken and marinate at least 2 hours, covered, in the fridge.", 5, 120, {"after": [1, 2], "eq": ["mixing-bowl"], "uses": [{"name": "yogurt", "qty": 0.5, "unit": "cup"}, {"name": "garam masala", "qty": 2, "unit": "tsp"}, {"name": "paprika", "qty": 2, "unit": "tsp"}, {"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "turmeric", "qty": 0.5, "unit": "tsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}, {"name": "neutral oil", "qty": 1, "unit": "tbsp"}], "makes": "marinated chicken", "ahead": 24}],
+  ["Preheat the air fryer to 200 C / 390 F.", 1, 4, {"after": [3], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "load": {"air-fryer": 0}}],
+  ["Air-fry the first half of the chicken in a single layer at 200 C / 390 F for 7 minutes, until the edges start to char.", 2, 5, {"after": [4], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "start_within": {"4": 3}}],
+  ["Turn the pieces over and air-fry 6 more minutes, until browned and 74 C / 165 F inside.", 1, 6, {"after": [5], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "start_within": {"5": 0}}],
+  ["Air-fry the second half of the chicken at 200 C / 390 F for 7 minutes, until the edges start to char.", 2, 5, {"after": [6], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "start_within": {"6": 0}}],
+  ["Turn the pieces over and air-fry 6 more minutes, until browned and 74 C / 165 F inside; serve hot.", 1, 6, {"after": [7], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "start_within": {"7": 0}, "makes": "cooked chicken tikka"}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:chicken-breast", "cat:ingredient:lemon", "cat:ingredient:yogurt"], "fill": "#e08a4a", "steam": false}
 }

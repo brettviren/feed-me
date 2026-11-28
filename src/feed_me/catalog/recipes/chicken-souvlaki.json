@@ -6,7 +6,7 @@
 "style": ["grill", "marinade"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["skillet", "air-fryer", "mixing-bowl"],
+"equipment": ["air-fryer", "skillet", "stovetop", "mixing-bowl", "cutting-board", "chef-knife"],
 "ingredients": [
   ["chicken-thigh", 700, "g", "cut in 3 cm pieces"],
   ["olive-oil", 3, "tbsp"],
@@ -20,9 +20,15 @@
   ["red-onion", 0.5, "each", "sliced"]
 ],
 "steps": [
-  ["Marinate the chicken in oil, lemon juice, garlic, oregano, salt and pepper for at least 2 hours.", 8, 120, {"ahead": 24}],
-  ["Cook in a hot skillet in two batches, 8 minutes each, or air-fry at 200 C / 400 F for 12 minutes.", 4, 16, {"eq": ["air-fryer"]}],
-  ["Warm the pita and serve the chicken with tomato, onion and tzatziki.", 5, 0]
+  ["Cut the 700 g chicken thighs into 3 cm pieces, trimming excess fat.", 8, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "chicken thigh", "qty": 700, "unit": "g"}]}],
+  ["Juice the 2 lemons and mince the 4 garlic cloves.", 5, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "lemon", "qty": 2, "unit": "each"}, {"name": "garlic", "qty": 4, "unit": "clove"}], "makes": "lemon juice and garlic"}],
+  ["Whisk the olive oil, lemon juice, garlic, oregano, salt and pepper in a bowl, add the chicken and toss to coat; cover and marinate at least 2 hours in the fridge.", 4, 120, {"after": [1, 2], "eq": ["mixing-bowl"], "uses": [{"name": "olive oil", "qty": 3, "unit": "tbsp"}, {"name": "oregano", "qty": 2, "unit": "tsp"}, {"name": "salt", "qty": 1, "unit": "tsp"}, {"name": "pepper", "qty": 0.5, "unit": "tsp"}], "makes": "marinated chicken", "ahead": 24}],
+  ["Preheat the air fryer to 200 C / 400 F.", 1, 4, {"after": [3], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "load": {"air-fryer": 0}}],
+  ["Air-fry the first half of the chicken in a single layer at 200 C / 400 F for 12 minutes, until browned and 74 C / 165 F inside.", 2, 10, {"after": [4], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "start_within": {"4": 3}}],
+  ["Air-fry the second half of the chicken at 200 C / 400 F for 12 minutes, until browned and 74 C / 165 F inside.", 2, 10, {"after": [5], "eq": ["air-fryer"], "env": {"air-fryer": {"temp_c": 200}}, "start_within": {"5": 0}, "makes": "cooked chicken"}],
+  ["Slice the 2 tomatoes and the half red onion.", 4, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "tomato", "qty": 2, "unit": "each"}, {"name": "red onion", "qty": 0.5, "unit": "each"}], "makes": "sliced tomato and onion"}],
+  ["Warm the 4 pitas one at a time in a dry skillet over medium heat, about 30 seconds a side; keep them wrapped in a towel.", 3, 0, {"after": [5], "eq": ["skillet", "stovetop"], "uses": [{"name": "pita", "qty": 4, "unit": "each"}]}],
+  ["Serve the chicken in the warm pita with the tomato and onion (and tzatziki, if you have it).", 4, 0, {"after": [6, 7, 8], "start_within": {"6": 10, "8": 10}}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:chicken-thigh", "cat:ingredient:pita", "cat:ingredient:tomato"], "fill": "#e8b080", "steam": false}
 }

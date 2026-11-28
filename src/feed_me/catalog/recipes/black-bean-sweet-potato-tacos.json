@@ -6,7 +6,7 @@
 "style": ["weeknight", "vegetarian", "oven"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["oven", "sheet-pan", "skillet", "chef-knife"],
+"equipment": ["oven", "sheet-pan", "skillet", "stovetop", "chef-knife", "cutting-board", "mixing-bowl", "colander"],
 "ingredients": [
   ["sweet-potato", 3, "each", "cut in 1.5 cm cubes"],
   ["olive-oil", 2, "tbsp"],
@@ -22,11 +22,16 @@
   ["cilantro", 0.25, "cup"]
 ],
 "steps": [
-  ["Heat the oven to 220 C / 425 F.", 1, 15, {"eq": ["oven"]}],
-  ["Cube the sweet potato; toss with oil, chili powder, cumin and salt.", 10, 0, {"after": []}],
-  ["Roast 25 minutes, adding the drained beans for the last 5.", 2, 25, {"after": [1, 2], "eq": ["oven"]}],
-  ["Shred the cabbage, slice the avocado, chop the cilantro.", 8, 0, {"after": []}],
-  ["Warm the tortillas in a dry skillet, fill with the roasted mix and toppings and squeeze lime over.", 6, 0, {"after": [3, 4]}]
+  ["Heat the oven to 220 C / 425 F.", 1, 14, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 220}}, "load": {"oven": 0}}],
+  ["Scrub the sweet potatoes and cut them into 1.5 cm cubes.", 8, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "sweet potato", "qty": 3, "unit": "each"}]}],
+  ["Toss the cubes with the olive oil, chili powder, cumin and salt and spread in a single layer on a sheet pan (lined with parchment if you like).", 2, 0, {"after": [2], "eq": ["sheet-pan", "mixing-bowl"], "uses": [{"name": "olive oil", "qty": 2, "unit": "tbsp"}, {"name": "chili powder", "qty": 2, "unit": "tsp"}, {"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 0.75, "unit": "tsp"}]}],
+  ["Roast the sweet potato in the 220 C / 425 F oven for 20 minutes, until browning at the edges.", 1, 20, {"after": [1, 3], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 220}}}],
+  ["Open the can of black beans, drain and rinse them in a colander, and shake dry.", 2, 0, {"after": [], "eq": ["colander"], "uses": [{"name": "black beans", "qty": 1, "unit": "can"}]}],
+  ["Scatter the drained beans over the sweet potato on the pan and roast 5 more minutes, until the beans are hot and the sweet potato is tender.", 1, 5, {"after": [4, 5], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 220}}, "start_within": {"4": 0}, "makes": "roasted sweet potato and beans"}],
+  ["Shred the cabbage (1 cup), crumble the queso fresco (1/2 cup) and chop the cilantro (1/4 cup).", 6, 0, {"after": [], "eq": ["cutting-board"], "uses": [{"name": "cabbage", "qty": 1, "unit": "cup"}, {"name": "queso fresco", "qty": 0.5, "unit": "cup"}, {"name": "cilantro", "qty": 0.25, "unit": "cup"}], "makes": "taco toppings"}],
+  ["Halve, stone and slice the avocado.", 2, 0, {"after": [4], "eq": ["cutting-board"], "uses": [{"name": "avocado", "qty": 1, "unit": "each"}]}],
+  ["Warm the 12 tortillas in a dry skillet over medium heat, about 30 seconds a side in batches; stack them in a clean towel to keep them warm.", 6, 0, {"after": [4], "eq": ["skillet", "stovetop"], "uses": [{"name": "tortilla corn", "qty": 12, "unit": "each"}]}],
+  ["Fill the warm tortillas with the roasted sweet potato and beans, cabbage, queso fresco, avocado and cilantro, and squeeze the lime over.", 5, 0, {"after": [6, 7, 8, 9], "start_within": {"6": 10, "9": 10}, "uses": [{"name": "lime", "qty": 1, "unit": "each"}]}]
 ],
 "art": {"vessel": "plate", "items": ["cat:ingredient:tortilla-corn", "cat:ingredient:sweet-potato", "cat:ingredient:black-beans"], "fill": "#d98a3a", "steam": false}
 }

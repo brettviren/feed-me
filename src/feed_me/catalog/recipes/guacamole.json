@@ -16,8 +16,10 @@
   ["salt", 0.75, "tsp"]
 ],
 "steps": [
-  ["Mash the avocados with the lime juice and salt, leaving some chunks.", 4, 0],
-  ["Fold in the onion, jalapeno and cilantro. Serve right away (or press plastic onto the surface).", 4, 0]
+  ["Mince the quarter red onion and the jalapeno; chop the cilantro.", 5, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "red onion", "qty": 0.25, "unit": "each"}, {"name": "jalapeno", "qty": 1, "unit": "each"}, {"name": "cilantro", "qty": 0.25, "unit": "cup"}]}],
+  ["Juice the 2 limes.", 2, 0, {"after": [], "eq": ["chef-knife", "cutting-board"], "uses": [{"name": "lime", "qty": 2, "unit": "each"}]}],
+  ["Halve, pit and scoop the 3 avocados into the mixing bowl; mash with the lime juice and salt, leaving some chunks.", 4, 0, {"after": [1, 2], "eq": ["mixing-bowl", "chef-knife", "cutting-board"], "uses": [{"name": "avocado", "qty": 3, "unit": "each"}, {"name": "salt", "qty": 0.75, "unit": "tsp"}]}],
+  ["Fold in the onion, jalapeno and cilantro. Serve right away (or press plastic onto the surface).", 2, 0, {"after": [1, 3], "eq": ["mixing-bowl"], "start_within": {"3": 5}, "makes": "guacamole"}]
 ],
 "art": {"vessel": "dip", "items": ["cat:ingredient:avocado", "cat:ingredient:lime", "cat:ingredient:jalapeno"], "fill": "#8fb04a", "steam": false}
 }

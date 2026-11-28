@@ -6,19 +6,27 @@
 "style": ["home", "make-ahead", "vegan", "quick"],
 "portions": 4,
 "difficulty": 1,
-"equipment": ["dutch-oven", "colander", "chef-knife"],
+"equipment": ["dutch-oven", "colander", "chef-knife", "skillet", "mixing-bowl", "cutting-board", "stovetop"],
 "ingredients": [
   ["spinach", 400, "g"],
   ["soy-sauce", 2, "tbsp"],
   ["mirin", 1, "tbsp"],
   ["water", 100, "ml"],
-  ["sesame-seeds", 1, "tbsp", "toasted"]
+  ["sesame-seeds", 1, "tbsp", "toasted"],
+  ["water", 3, "l", "for blanching"]
 ],
 "steps": [
-  ["Blanch the spinach in a big pot of boiling water for 40 seconds, then plunge into ice water. Squeeze out the water firmly.", 8, 0],
-  ["Stir together the soy sauce, mirin and water.", 1, 0, {"after": []}],
-  ["Cut spinach into 4 cm lengths and squeeze again. Arrange in a small mound, pour over the sauce and sprinkle with sesame.", 5, 0, {"after": [1, 2]}],
-  ["Chill for 10 minutes before serving (or keep chilled up to a day).", 0, 10, {"ahead": 8}]
+  ["Bring 3 liters of water to a boil in a large pot.", 1, 10, {"after": [], "eq": ["dutch-oven", "stovetop"], "uses": [{"name": "blanching water", "qty": 3, "unit": "l"}]}],
+  ["Fill a large bowl with cold water and ice for the ice bath.", 2, 0, {"after": [], "eq": ["mixing-bowl"]}],
+  ["Wash the 400 g spinach well in several changes of water and drain it in a colander.", 3, 0, {"after": [], "eq": ["colander"], "uses": [{"name": "spinach", "qty": 400, "unit": "g"}]}],
+  ["Blanch the spinach in the boiling water for 40 seconds, pushing it under, then lift it out.", 2, 0, {"after": [1, 3], "eq": ["dutch-oven", "stovetop"]}],
+  ["Plunge the spinach into the ice bath and cool 3 minutes.", 1, 3, {"after": [2, 4], "eq": ["mixing-bowl"], "start_within": {"4": 0}}],
+  ["Lift the spinach out of the ice bath and squeeze out the water firmly.", 3, 0, {"after": [5], "start_within": {"5": 5}}],
+  ["Toast 1 tbsp sesame seeds in a dry skillet over medium heat for 2 minutes until golden; tip out to cool.", 2, 0, {"after": [], "eq": ["skillet", "stovetop"], "uses": [{"name": "sesame seeds", "qty": 1, "unit": "tbsp"}]}],
+  ["Stir together 2 tbsp soy sauce, 1 tbsp mirin and 100 ml water.", 1, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "soy sauce", "qty": 2, "unit": "tbsp"}, {"name": "mirin", "qty": 1, "unit": "tbsp"}, {"name": "water", "qty": 100, "unit": "ml"}], "makes": "soy-mirin dressing"}],
+  ["Cut the spinach into 4 cm lengths and squeeze again.", 3, 0, {"after": [6], "eq": ["cutting-board", "chef-knife"]}],
+  ["Arrange the spinach in a small mound in a bowl, pour over the dressing and sprinkle with the sesame seeds.", 2, 0, {"after": [7, 8, 9], "eq": ["mixing-bowl"]}],
+  ["Chill for 10 minutes before serving (or keep chilled up to a day).", 0, 10, {"after": [10], "eq": ["mixing-bowl"], "ahead": 8}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:spinach", "cat:ingredient:sesame-seeds"], "fill": "#5a9a44", "steam": false}
 }

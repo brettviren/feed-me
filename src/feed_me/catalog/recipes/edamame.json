@@ -13,8 +13,9 @@
   ["water", 1.5, "l"]
 ],
 "steps": [
-  ["Boil the salted water and cook the frozen pods for 5 minutes.", 2, 7],
-  ["Drain, toss with a pinch more salt and serve warm.", 1, 0]
+  ["Pour 1.5 l (6 cups) water into the saucepan, add 1 tsp salt and bring to a rolling boil over high heat, about 10 minutes.", 1, 10, {"after": [], "eq": ["saucepan", "stovetop"], "uses": [{"name": "water", "qty": 1.5, "unit": "l"}, {"name": "salt", "qty": 0.75, "unit": "tsp"}]}],
+  ["Add the frozen edamame pods to the boiling water, return to a boil and cook 5 minutes until bright green and tender.", 1, 5, {"after": [1], "eq": ["saucepan", "stovetop"], "start_within": {"1": 3}, "uses": [{"name": "edamame", "qty": 400, "unit": "g"}]}],
+  ["Drain the pods in the colander, toss with a pinch more salt and serve warm.", 1, 0, {"after": [2], "eq": ["colander"], "start_within": {"2": 0}, "uses": [{"name": "salt", "qty": 0.25, "unit": "tsp"}], "makes": "salted edamame"}]
 ],
 "art": {"vessel": "bowl", "items": ["cat:ingredient:edamame", "cat:ingredient:salt"], "fill": "#7bb04a", "steam": false}
 }

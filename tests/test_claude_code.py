@@ -72,7 +72,7 @@ def test_directive_runs_through_claude_code_and_mcp(store, cfg, fake):
     assert store.entities_of("ann", ["meal"])[0]["name"] == "Fake Greek"
     got = json.loads(argfile.read_text())
     argv = got["argv"]
-    assert "-p" in argv and argv[argv.index("--model") + 1] == "haiku"
+    assert "-p" in argv and argv[argv.index("--model") + 1] == "sonnet"
     assert argv[argv.index("--tools") + 1] == "WebSearch" and "--strict-mcp-config" in argv
     allowed = argv[argv.index("--allowedTools") + 1].split(",")
     assert "WebSearch" in allowed and "mcp__feedme__create_meal" in allowed and not any(a in ("Bash", "Read", "Write", "Edit", "WebFetch") for a in allowed)

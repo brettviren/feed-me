@@ -22,13 +22,18 @@
   ["walnuts", 60, "g"]
 ],
 "steps": [
-  ["Preheat the oven to 180°C (350°F). Line a sheet pan with parchment.", 3, 0],
-  ["Stir the ground flaxseed and water together in a small bowl and let sit 5 minutes to thicken.", 1, 5],
-  ["Whisk the brown sugar, oil, vanilla and flax mixture until smooth.", 2, 0],
-  ["In another bowl, combine the whole wheat flour, oats, baking soda, cinnamon and salt. Stir the dry mix into the wet until just combined, then fold in the chocolate and walnuts.", 4, 0],
-  ["Chill the dough 15 minutes so the oats hydrate and the cookies hold their shape.", 5, 15],
-  ["Scoop rounded tablespoons onto the sheet, spaced 5 cm apart, and flatten slightly.", 4, 0],
-  ["Bake 10 to 12 minutes until the edges are set and the centers look just underdone. Cool on the pan 5 minutes before moving to a rack.", 1, 14]
+  ["Preheat the oven to 180°C (350°F) with the rack in the middle.", 2, 13, {"after": [], "eq": ["oven"], "env": {"oven": {"temp_c": 180}}, "load": {"oven": 0}}],
+  ["Line two sheet pans with parchment paper (24 cookies need two pans to sit 5 cm apart in a single layer).", 2, 0, {"after": [], "eq": ["sheet-pan"], "load": {"sheet-pan": 2}}],
+  ["Stir the 2 tbsp ground flaxseed and 6 tbsp water together in a small bowl and let sit 5 minutes until thick and gel-like (flax eggs).", 1, 5, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "ground flaxseed", "qty": 2, "unit": "tbsp"}, {"name": "water", "qty": 6, "unit": "tbsp"}], "makes": "flax eggs"}],
+  ["Whisk the 120 g brown sugar, 80 ml olive oil, 1 tsp vanilla and the flax eggs in a large bowl until smooth.", 3, 0, {"after": [3], "eq": ["mixing-bowl"], "uses": [{"name": "brown sugar", "qty": 120, "unit": "g"}, {"name": "olive oil", "qty": 80, "unit": "ml"}, {"name": "vanilla", "qty": 1, "unit": "tsp"}], "makes": "wet mix"}],
+  ["In another bowl, stir together 100 g whole wheat flour, 150 g oats, 0.5 tsp baking soda, 1 tsp cinnamon and 0.25 tsp salt.", 2, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "whole wheat flour", "qty": 100, "unit": "g"}, {"name": "oats", "qty": 150, "unit": "g"}, {"name": "baking soda", "qty": 0.5, "unit": "tsp"}, {"name": "cinnamon", "qty": 1, "unit": "tsp"}, {"name": "salt", "qty": 0.25, "unit": "tsp"}], "makes": "dry mix"}],
+  ["Chop the 100 g dark chocolate into small chunks.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "dark chocolate (70% or higher), chopped", "qty": 100, "unit": "g"}], "makes": "chopped chocolate"}],
+  ["Stir the dry mix into the wet mix until just combined, then fold in the chopped chocolate and 60 g walnuts.", 4, 0, {"after": [4, 5, 6], "eq": ["mixing-bowl"], "uses": [{"name": "walnuts", "qty": 60, "unit": "g"}], "makes": "cookie dough"}],
+  ["Cover the bowl and chill the dough 15 minutes so the oats hydrate and the cookies hold their shape.", 1, 15, {"after": [7], "eq": ["mixing-bowl"]}],
+  ["Scoop 24 rounded tablespoons of dough onto the two lined sheet pans (12 per pan), spaced 5 cm apart, and flatten slightly.", 6, 0, {"after": [2, 8], "eq": ["sheet-pan"], "load": {"sheet-pan": 2}, "makes": "panned cookies"}],
+  ["Bake both pans together 10 to 12 minutes at 180°C (350°F) until the edges are set and the centers look just underdone.", 1, 10, {"after": [1, 9], "eq": ["oven", "sheet-pan"], "env": {"oven": {"temp_c": 180}}, "load": {"oven": 2, "sheet-pan": 2}, "start_within": {"9": 5}}],
+  ["Take the pans out of the oven and cool the cookies on the pans 5 minutes.", 1, 5, {"after": [10], "eq": ["sheet-pan"], "load": {"sheet-pan": 2}, "start_within": {"10": 0}}],
+  ["Move the cookies to a rack to finish cooling.", 2, 0, {"after": [11], "eq": ["sheet-pan"], "load": {"sheet-pan": 2}}]
 ],
 "contributor": {"user": "brett", "via": "llm", "suggested": "2026-11-22T12:00:38.637Z"}
 }

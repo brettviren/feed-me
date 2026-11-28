@@ -6,7 +6,7 @@
 "style": ["home", "vegan"],
 "portions": 4,
 "difficulty": 2,
-"equipment": ["skillet", "chef-knife"],
+"equipment": ["skillet", "stovetop", "chef-knife", "cutting-board", "grater", "mixing-bowl"],
 "ingredients": [
   ["potato", 3, "each", "cut in 2 cm cubes"],
   ["cauliflower", 0.75, "each", "in small florets"],
@@ -15,6 +15,7 @@
   ["ginger", 1, "tbsp", "grated"],
   ["garlic", 3, "clove", "minced"],
   ["neutral-oil", 3, "tbsp"],
+  ["water", 0.25, "cup"],
   ["cumin", 1, "tsp"],
   ["turmeric", 1, "tsp"],
   ["coriander", 1, "tsp"],
@@ -25,10 +26,19 @@
   ["lemon", 0.5, "each", "juiced"]
 ],
 "steps": [
-  ["Cut the potatoes and cauliflower.", 12, 0],
-  ["Cook onion in the oil for 6 minutes; add ginger, garlic and spices for 1 minute.", 3, 7, {"after": []}],
-  ["Add tomato and cook 4 minutes, then the potato and 0.25 cup water; cover and cook 10 minutes.", 3, 14, {"after": [1, 2]}],
-  ["Add the cauliflower, cover and cook 12-15 minutes more until tender. Finish with cilantro, lemon and garam masala.", 3, 15]
+  ["Cut the potatoes into 2 cm cubes.", 6, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "potato", "qty": 3, "unit": "each"}], "makes": "cubed potatoes"}],
+  ["Cut the cauliflower into small florets.", 6, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "cauliflower", "qty": 0.75, "unit": "each"}], "makes": "cauliflower florets"}],
+  ["Chop the onion.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "onion", "qty": 1, "unit": "each"}], "makes": "chopped onion"}],
+  ["Chop the tomatoes.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "tomato", "qty": 2, "unit": "each"}], "makes": "chopped tomato"}],
+  ["Grate the ginger and mince the garlic.", 3, 0, {"after": [], "eq": ["grater", "cutting-board", "chef-knife"], "uses": [{"name": "ginger", "qty": 1, "unit": "tbsp"}, {"name": "garlic", "qty": 3, "unit": "clove"}], "makes": "ginger and garlic"}],
+  ["Juice the lemon half and chop the cilantro.", 3, 0, {"after": [], "eq": ["cutting-board", "chef-knife"], "uses": [{"name": "lemon", "qty": 0.5, "unit": "each"}, {"name": "cilantro", "qty": 0.25, "unit": "cup"}], "makes": "lemon juice and cilantro"}],
+  ["Measure the cumin, turmeric, coriander and cayenne into a small bowl and mix (the garam masala is kept separate for the end).", 1, 0, {"after": [], "eq": ["mixing-bowl"], "uses": [{"name": "cumin", "qty": 1, "unit": "tsp"}, {"name": "turmeric", "qty": 1, "unit": "tsp"}, {"name": "coriander", "qty": 1, "unit": "tsp"}, {"name": "cayenne", "qty": 0.25, "unit": "tsp"}], "makes": "spice mix"}],
+  ["Heat the oil in a large deep skillet over medium heat, add the onion and cook, stirring now and then, 6 minutes until soft.", 3, 4, {"after": [3], "eq": ["skillet", "stovetop"], "uses": [{"name": "neutral oil", "qty": 3, "unit": "tbsp"}]}],
+  ["Add the ginger, garlic and spice mix; cook, stirring, 1 minute until fragrant.", 1, 0, {"after": [5, 7, 8], "eq": ["skillet", "stovetop"], "start_within": {"8": 0}}],
+  ["Add the tomato and cook 4 minutes until it softens.", 1, 3, {"after": [4, 9], "eq": ["skillet", "stovetop"], "start_within": {"9": 0}}],
+  ["Add the potato, the salt and 0.25 cup water; cover and cook 10 minutes.", 2, 10, {"after": [1, 10], "eq": ["skillet", "stovetop"], "uses": [{"name": "salt", "qty": 1.5, "unit": "tsp"}, {"name": "water", "qty": 0.25, "unit": "cup"}], "start_within": {"10": 0}}],
+  ["Add the cauliflower, cover and cook 14 minutes more until the potato and cauliflower are tender.", 1, 13, {"after": [2, 11], "eq": ["skillet", "stovetop"], "start_within": {"11": 0}}],
+  ["Finish with the garam masala, lemon juice and cilantro, stir through and serve hot.", 2, 0, {"after": [6, 12], "eq": ["skillet", "stovetop"], "uses": [{"name": "garam masala", "qty": 1, "unit": "tsp"}], "start_within": {"12": 5}}]
 ],
 "art": {"vessel": "pan", "items": ["cat:ingredient:potato", "cat:ingredient:cauliflower", "cat:ingredient:tomato"], "fill": "#e3a22a", "steam": true}
 }

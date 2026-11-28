@@ -12,9 +12,11 @@ pytestmark = pytest.mark.skipif(not CHROMIUM, reason="no chromium available")
 
 from werkzeug.serving import make_server  # noqa: E402
 
-from feed_me import config, pwa  # noqa: E402
+from feed_me import catalog, config, pwa  # noqa: E402
 from feed_me.api import create_app  # noqa: E402
 from feed_me.store import Store  # noqa: E402
+
+N_RECIPES = sum(1 for e in catalog.load()["entities"].values() if e["type"] == "recipe")
 
 
 @pytest.fixture
@@ -54,7 +56,7 @@ def page(browser):
 def load_catalog(page, server):
     page.goto(server.url)
     page.click("text=Load all starter recipes")
-    page.wait_for_selector("text=Loaded 48 recipes")
+    page.wait_for_selector(f"text=Loaded {N_RECIPES} recipes")
 
 
 def test_version_stamp_and_catalog_load(page, server):
@@ -65,14 +67,14 @@ def test_version_stamp_and_catalog_load(page, server):
     load_catalog(page, server)
     page.goto(server.url + "#/recipes")
     page.wait_for_selector(".recipe-card")
-    assert page.locator(".recipe-card").count() == 48
+    assert page.locator(".recipe-card").count() == N_RECIPES
 
 
 def test_search_and_portions(page, server):
     load_catalog(page, server)
     page.goto(server.url + "#/recipes")
     page.fill("input[type=search]", "chickpea diet:vegan")
-    page.wait_for_function("document.querySelectorAll('.recipe-card').length < 48")
+    page.wait_for_function(f"document.querySelectorAll('.recipe-card').length < {N_RECIPES}")
     names = page.locator(".recipe-card h3").all_inner_texts()
     assert any("Chana" in n for n in names) and not any("tikka" in n for n in names)
     page.goto(server.url + "#/recipe/cat:recipe:chana-masala")
@@ -148,13 +150,13 @@ def test_finder_constrains_on_nutrition_per_portion(page, server):
     page.click("text=Find ideas")
     page.wait_for_selector("text=satisfy the restrictions")
     absolute = int(page.inner_text(".meta:has-text('satisfy the restrictions')").split(" of ")[0])
-    assert 0 < absolute < 48
+    assert 0 < absolute < N_RECIPES
     # as a share of the daily value it is a looser limit, so at least as many recipes pass
     page.select_option(".card .row select >> nth=0", "dv_chol")
     page.fill(".card .row input[type=number]", "10")
     page.press(".card .row input[type=number]", "Tab")
     page.click("text=Find ideas")
-    page.wait_for_function("(n) => !document.body.innerText.includes(n + ' of 48 recipes satisfy')", arg=str(absolute))
+    page.wait_for_function(f"(n) => !document.body.innerText.includes(n + ' of {N_RECIPES} recipes satisfy')", arg=str(absolute))
     relaxed = int(page.inner_text(".meta:has-text('satisfy the restrictions')").split(" of ")[0])
     assert relaxed >= absolute
 
@@ -485,7 +487,7 @@ def test_my_food_tree_folders_items_searches_and_move(page, server):
     page.click(".tree-leaf:has-text('Quick vegan') .tree-name")
     page.wait_for_selector("input[type=search]")
     assert page.input_value("input[type=search]") == "diet:vegan time:<30"
-    assert page.locator(".recipe-card").count() < 48
+    assert page.locator(".recipe-card").count() < N_RECIPES
 
 
 def test_tags_cloud_navigation_and_links(page, server):
@@ -776,7 +778,7 @@ def test_works_behind_a_path_stripping_reverse_proxy(browser, server):
     pg.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
     # the catalog is fetched through the prefix, not from the origin's root
     pg.click("text=Load all starter recipes")
-    pg.wait_for_selector("text=Loaded 48 recipes")
+    pg.wait_for_selector(f"text=Loaded {N_RECIPES} recipes")
     pg.evaluate("location.hash = '#/settings'")
     assert pg.input_value("textarea") == base
     pg.fill("input[placeholder=username]", "bv")
@@ -791,3 +793,47 @@ def test_works_behind_a_path_stripping_reverse_proxy(browser, server):
     assert not errs, errs
     front.shutdown()
     backend.shutdown()
+
+
+def test_timeline_views_with_backend_solver(page, server):
+    """The four timeline views over a CP-SAT schedule: recipe rails, branch graph, equipment lanes, clusters."""
+    shots = os.environ.get("FEEDME_SHOTS")  # a directory: save a screenshot of each view there
+    server.store.add_user("bv")
+    page.set_viewport_size({"width": 1100, "height": 1000})
+    page.goto(server.url + "#/settings")
+    page.fill("input[placeholder=username]", "bv")
+    page.fill("input[placeholder^='invite code']", server.store.make_invite("bv"))
+    page.click("button:has-text('Link this device')")
+    page.wait_for_selector("text=Linked to")
+    load_catalog(page, server)
+    page.goto(server.url + "#/set/cat:meal:fusion-thanksgiving")
+    page.click("text=⏱ Prep timeline")
+    page.wait_for_selector("dialog")
+    page.select_option("dialog select", "finish")
+    page.fill("dialog input[type=datetime-local]", "2030-11-28T17:00")
+    page.uncheck("dialog input[type=checkbox]")
+    page.click("dialog >> text=Create timeline")
+    page.wait_for_selector(".tl-banner:has-text('CP-SAT')")
+    assert page.locator(".task.rail").count() > 20
+    if shots:
+        page.screenshot(path=f"{shots}/list.png", full_page=True)
+    page.click(".eq-filter[data-eq=oven]")
+    assert page.locator(".tnode.hl-eq").count() >= 5 and page.locator(".tnode.hl-dim").count() > 0
+    assert "Oven: 1 unit, each holds 2" in page.inner_text(".tl-banner")
+    page.click(".tl-reset")
+    page.click(".tl-tabs >> text=Branches")
+    page.wait_for_selector(".graph svg path", state="attached")
+    page.locator(".gcard").nth(3).click()
+    assert page.locator(".tnode.hl-self").count() == 1 and "step" in page.inner_text(".tl-banner")
+    if shots:
+        page.screenshot(path=f"{shots}/graph.png", full_page=True)
+    page.click(".tl-tabs >> text=Equipment")
+    page.wait_for_selector(".g-row:has-text('Oven')")
+    if shots:
+        page.locator(".eq-filter[data-eq=oven]").click()
+        page.screenshot(path=f"{shots}/gantt.png", full_page=True)
+    page.click(".tl-tabs >> text=Recipes")
+    assert page.locator(".cluster").count() >= 5
+    if shots:
+        page.screenshot(path=f"{shots}/clusters.png", full_page=True)
+    page.click(".tl-tabs >> text=List")

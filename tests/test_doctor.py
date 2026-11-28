@@ -102,6 +102,25 @@ def test_bad_answers_are_reported_and_the_good_ones_still_count(kitchen):
     assert len(problems) == 2 and "no-such-thing" in problems[0] and "no item 99" in problems[1]
 
 
+def test_lines_linked_to_a_missing_ingredient_are_found_and_relinked(store):
+    push(store, "ann", ent("gone", "ingredient", name="Old flour", deleted=True))
+    push(store, "ann", ent("mine", "ingredient", name="My flour"))
+    push(store, "ann", ent("r1", name="Bread", ingredients=[
+        line("Flour", "cat:ingredient:no-such-thing"), line("Rye flour", "gone"), line("Spelt", "mine"),
+        line("Onion", "cat:ingredient:onion")]))
+    (r,) = doctor.run_checks(store, "ingredient-ref")
+    assert r["found"] == 2  # the linked ones (to the catalog, or the user's own) are fine
+    f = store.finding("ingredient-ref")
+    n = {i["name"]: i["n"] for i in f["items"]}
+    assert "[links to missing cat:ingredient:no-such-thing]" in doctor.to_text(store, f)
+    decisions, problems = doctor.from_text(store, f, f"  {n['Flour']}: x => flour\n  {n['Rye flour']}: x => mine\n")
+    assert problems == []
+    doctor.apply(store, f, decisions)
+    refs = {l["name"]: l["ref"] for l in store.get_entity("r1")["ingredients"]}
+    assert refs == {"Flour": "cat:ingredient:flour", "Rye flour": "mine", "Spelt": "mine", "Onion": "cat:ingredient:onion"}
+    assert doctor.run_checks(store, "ingredient-ref")[0]["queued"] == 0
+
+
 def test_answers_by_slug_name_or_own_ingredient_id(kitchen):
     doctor.run_checks(kitchen, "ingredient-ref")
     push(kitchen, "ann", ent("myflour", "ingredient", name="Grandma's flour"))

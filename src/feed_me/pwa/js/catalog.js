@@ -39,9 +39,13 @@ export function usedCatalogIds() {
   return used;
 }
 
-/** Work out what applying ``sel`` would change. */
+const isPart = (e) => ['ingredient', 'equipment'].includes(e.type);
+
+/** Work out what applying ``sel`` would change.  Ingredients and equipment come even without the recipes:
+ *  the user's own recipes link to them too. */
 export async function plan(sel) {
-  const bundle = sel.enabled === false ? { entities: [], revision: null } : await fetchBundle(sel);
+  const bundle = await fetchBundle(sel);
+  if (sel.enabled === false) bundle.entities = bundle.entities.filter(isPart);
   const want = new Map(bundle.entities.map((e) => [e.id, e]));
   const have = store.allIncludingDeleted().filter(hasCatalogParent);
   const used = usedCatalogIds();
@@ -67,8 +71,7 @@ export const catalogCount = () => store.allIncludingDeleted().filter((e) => e.ca
 
 /** Quietly refresh catalog entities already selected when the server catalog changed. */
 export async function refreshIfStale() {
-  const s = store.settings().starter;
-  if (!s?.enabled) return null;
+  const s = store.settings().starter || { enabled: false };
   try {
     const idx = await fetchIndex();
     if (idx.revision === store.meta('catalogRevision')) return null;
