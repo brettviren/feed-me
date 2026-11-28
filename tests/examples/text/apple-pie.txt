@@ -1,0 +1,62 @@
+recipe: Apple pie
+slug: apple-pie
+description: Double-crust apple pie.  The oven is preheated while the pie is made, and the pan stays with the pie until it is served.
+course: dessert
+culture: american
+difficulty: 3
+
+ingredients:
+  apple = 4 each
+  flour = 250 g
+  butter = 125 g
+  sugar = 100 g
+
+food: hot oven
+  virtual: yes
+  holds: o
+
+food: crust
+  holds: p
+
+food: raw pie
+  holds: p
+
+food: baked pie
+  holds: p
+  max_hold: 2h
+
+food: Apple pie
+  qty: 8 portion
+
+step: Preheat the oven
+  time: 15m
+  out: hot oven
+  with: oven @200C load=0 #o
+
+step: Make the crust
+  time: 25m active 15m
+  in: flour, butter, sugar
+  out: crust
+  with: pie-pan #p
+
+step: Make the filling
+  time: 10m active 10m
+  in: apple, sugar
+  out: filling
+  with: cutting-board, chef-knife
+
+step: Assemble
+  time: 5m active 5m
+  in: crust, filling
+  out: raw pie
+
+step: Bake
+  time: 45m
+  in: raw pie, hot oven
+  out: baked pie
+  loads: o=1
+
+step: Serve
+  time: 5m active 5m
+  in: baked pie
+  out: Apple pie

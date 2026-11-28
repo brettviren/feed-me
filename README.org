@@ -1,0 +1,26 @@
+#+title: feed-me
+
+Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =docs/initial-design.org= for the design,
+=docs/design/identity.md= and =docs/design/schema.md= for the ratified identity and schema, and =docs/roadmap.org= for progress.
+
+* Layout
+
+| =src/feed_me/schema/json/=       | JSON Schema (2020-12): bodies, drafts, class P records, JSONL lines |
+| =src/feed_me/schema/sql/=        | sqlite table schema                                                 |
+| =src/feed_me/schema/text/=       | the human text format: specification and grammar                     |
+| =src/feed_me/canon.py=           | canonical form and version IDs                                       |
+| =src/feed_me/validate.py=        | level 1 (JSON Schema) and level 2 (structure) validation             |
+| =src/feed_me/store.py=           | sqlite storage with the identity rules enforced                      |
+| =src/feed_me/text.py=            | text format parser and renderer                                      |
+| =tests/=                         | round-trip tests with valid and invalid examples                     |
+
+* Use
+
+#+begin_src sh
+uv sync
+uv run pytest
+uv run feed-me validate file.jsonl
+uv run feed-me text-to-json --author UUID recipe.txt
+uv run feed-me json-to-text draft.json
+uv run feed-me schema sql
+#+end_src

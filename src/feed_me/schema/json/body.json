@@ -1,0 +1,522 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feed-me.example/schema/1/body.json",
+  "title": "feed-me class C body",
+  "description": "The hashed body of an ingredient, equipment, recipe, menu, dish or meal.  Neutral about draft vs final: final.json requires `prev`, draft.json forbids it and loosens references.",
+  "$defs": {
+    "ref": {
+      "$dynamicAnchor": "ref",
+      "$ref": "defs.json#/$defs/ref_final"
+    },
+    "header": {
+      "properties": {
+        "type": {
+          "enum": [
+            "ingredient",
+            "equipment",
+            "recipe",
+            "menu",
+            "dish",
+            "meal"
+          ]
+        },
+        "schema": {
+          "const": 1
+        },
+        "lid": {
+          "$ref": "defs.json#/$defs/uuid"
+        },
+        "author": {
+          "$ref": "defs.json#/$defs/uuid"
+        },
+        "prev": {
+          "type": "array",
+          "items": {
+            "$ref": "defs.json#/$defs/vid"
+          },
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "$ref": "defs.json#/$defs/vid"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "schema",
+        "lid",
+        "author"
+      ]
+    },
+    "ingredient": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "defs.json#/$defs/descriptive"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ingredient"
+            },
+            "aisle": {
+              "$ref": "defs.json#/$defs/aisle"
+            },
+            "animal": {
+              "$ref": "defs.json#/$defs/animal"
+            },
+            "allergens": {
+              "type": "array",
+              "items": {
+                "$ref": "defs.json#/$defs/allergen"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "staple": {
+              "const": true
+            },
+            "density": {
+              "$ref": "defs.json#/$defs/udec"
+            },
+            "grams_per": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "defs.json#/$defs/word"
+              },
+              "additionalProperties": {
+                "$ref": "defs.json#/$defs/udec"
+              },
+              "minProperties": 1
+            },
+            "nutrition": {
+              "$ref": "defs.json#/$defs/nutrition"
+            }
+          },
+          "required": [
+            "name",
+            "aisle"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "equipment": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "defs.json#/$defs/descriptive"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "equipment"
+            },
+            "capacity": {
+              "$ref": "defs.json#/$defs/posint"
+            },
+            "states": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "$ref": "defs.json#/$defs/word"
+                  },
+                  "unit": {
+                    "$ref": "defs.json#/$defs/word"
+                  },
+                  "tolerance": {
+                    "$ref": "defs.json#/$defs/udec"
+                  }
+                },
+                "required": [
+                  "key",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "volume": {
+              "$ref": "defs.json#/$defs/qty"
+            },
+            "aisle": {
+              "$ref": "defs.json#/$defs/aisle"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "graph_common": {
+      "properties": {
+        "notes": {
+          "$ref": "defs.json#/$defs/text"
+        },
+        "course": {
+          "type": "array",
+          "items": {
+            "$ref": "defs.json#/$defs/course"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "credits": {
+          "type": "array",
+          "items": {
+            "$ref": "defs.json#/$defs/credit"
+          },
+          "minItems": 1
+        },
+        "foods": {
+          "type": "array",
+          "items": {
+            "$ref": "graph.json#/$defs/food"
+          },
+          "minItems": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "graph.json#/$defs/step"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "defs.json#/$defs/descriptive"
+        },
+        {
+          "$ref": "#/$defs/graph_common"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "recipe"
+            },
+            "origin": {
+              "type": "object",
+              "properties": {
+                "cultures": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.json#/$defs/word"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "region": {
+                  "$ref": "defs.json#/$defs/text"
+                }
+              },
+              "minProperties": 1,
+              "additionalProperties": false
+            },
+            "difficulty": {
+              "$ref": "defs.json#/$defs/score"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "menu": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "defs.json#/$defs/descriptive"
+        },
+        {
+          "$ref": "#/$defs/graph_common"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "menu"
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mkey": {
+                    "$ref": "defs.json#/$defs/key"
+                  },
+                  "recipe": {
+                    "$dynamicRef": "#ref"
+                  },
+                  "scale": {
+                    "$ref": "defs.json#/$defs/udec"
+                  }
+                },
+                "required": [
+                  "mkey",
+                  "recipe"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "dish": {
+      "description": "A dish (type dish, of a recipe) or a meal (type meal, of a menu)",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/header"
+        },
+        {
+          "$ref": "defs.json#/$defs/descriptive"
+        },
+        {
+          "properties": {
+            "type": {
+              "enum": [
+                "dish",
+                "meal"
+              ]
+            },
+            "of": {
+              "$dynamicRef": "#ref"
+            },
+            "of_lid": {
+              "$ref": "defs.json#/$defs/uuid"
+            },
+            "prepare": {
+              "type": "object",
+              "properties": {
+                "began": {
+                  "$ref": "defs.json#/$defs/ts"
+                },
+                "duration": {
+                  "$ref": "defs.json#/$defs/dur"
+                },
+                "cooks": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "defs.json#/$defs/uuid"
+                      },
+                      {
+                        "$ref": "defs.json#/$defs/text"
+                      }
+                    ]
+                  },
+                  "minItems": 1
+                },
+                "scale": {
+                  "$ref": "defs.json#/$defs/udec"
+                },
+                "notes": {
+                  "$ref": "defs.json#/$defs/text"
+                },
+                "media": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.json#/$defs/media"
+                  },
+                  "minItems": 1
+                },
+                "accuracy": {
+                  "$ref": "defs.json#/$defs/score"
+                },
+                "difficulty": {
+                  "$ref": "defs.json#/$defs/score"
+                },
+                "actuals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "$ref": "defs.json#/$defs/node_ref"
+                      },
+                      "began": {
+                        "$ref": "defs.json#/$defs/ts"
+                      },
+                      "ended": {
+                        "$ref": "defs.json#/$defs/ts"
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "began",
+                      "ended"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "minProperties": 1,
+              "additionalProperties": false
+            },
+            "product": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "$ref": "defs.json#/$defs/text"
+                },
+                "qty": {
+                  "$ref": "defs.json#/$defs/qty"
+                },
+                "media": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "defs.json#/$defs/media"
+                  },
+                  "minItems": 1
+                },
+                "notes": {
+                  "$ref": "defs.json#/$defs/text"
+                },
+                "enjoyment": {
+                  "$ref": "defs.json#/$defs/score"
+                }
+              },
+              "minProperties": 1,
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "of",
+            "of_lid"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "enum": [
+        "ingredient",
+        "equipment",
+        "recipe",
+        "menu",
+        "dish",
+        "meal"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ingredient"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/ingredient"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "equipment"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/equipment"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "recipe"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/recipe"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "menu"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/menu"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "dish",
+              "meal"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/dish"
+      }
+    }
+  ]
+}

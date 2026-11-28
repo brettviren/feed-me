@@ -1,0 +1,50 @@
+[
+ {
+  "name": "empty object",
+  "input": "{}",
+  "canonical": "{}",
+  "vid": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+ },
+ {
+  "name": "key order and booleans",
+  "input": "{\"b\": 1, \"a\": [true, false, \"x\"]}",
+  "canonical": "{\"a\":[true,false,\"x\"],\"b\":1}",
+  "vid": "sha256:a0983e1b09a8dc0a3a4b610593fa9c9a42bb08f89b81175c9adfb24fef5dad8a"
+ },
+ {
+  "name": "string escapes",
+  "input": "{\"s\": \"quote\\\" back\\\\ nl\\n tab\\t ctl\\u0001 \u00e9 \u2713 \\u007f\"}",
+  "canonical": "{\"s\":\"quote\\\" back\\\\ nl\\n tab\\t ctl\\u0001 \u00e9 \u2713 \u007f\"}",
+  "vid": "sha256:68ddff400bd6f581e4e30f95fedb6d02e903c6c8730c62aebb85507050e4787f"
+ },
+ {
+  "name": "UTF-16 key order (astral before U+E000)",
+  "input": "{\"\\ue000\": 2, \"\\ud800\\udc00\": 1}",
+  "canonical": "{\"\ud800\udc00\":1,\"\ue000\":2}",
+  "vid": "sha256:4045c21a23c8ae8f8d9add81f54bd506bee65885099876fb4afb378b1f2c3516"
+ },
+ {
+  "name": "safe integers",
+  "input": "{\"n\": [0, -1, 9007199254740991, -9007199254740991]}",
+  "canonical": "{\"n\":[0,-1,9007199254740991,-9007199254740991]}",
+  "vid": "sha256:9865c628036ff2e59e127da0efe0c5f7bb4655b981608640ec0528f4662ddd4e"
+ },
+ {
+  "name": "decimal strings and empties",
+  "input": "{\"d\": \"0.5\", \"e\": [], \"f\": {}}",
+  "canonical": "{\"d\":\"0.5\",\"e\":[],\"f\":{}}",
+  "vid": "sha256:08fc948a73a4c9d454b34db74d83dafd6d6b1b528e0daadbb0ec26dcb59dd0b0"
+ },
+ {
+  "name": "nested objects",
+  "input": "{\"z\": {\"b\": [1, {\"y\": 2, \"x\": 1}], \"a\": \"k\"}}",
+  "canonical": "{\"z\":{\"a\":\"k\",\"b\":[1,{\"x\":1,\"y\":2}]}}",
+  "vid": "sha256:0bb14eea625760385698497a8026d3ce75b6728bf320b6c400dbc89eb9094e21"
+ },
+ {
+  "name": "ingredient body",
+  "input": "{\"type\": \"ingredient\", \"schema\": 1, \"lid\": \"6f1c2d3e-4a5b-4c6d-8e7f-0a1b2c3d4e5f\", \"author\": \"11111111-2222-4333-8444-555555555555\", \"prev\": [], \"name\": \"Potato\", \"aisle\": \"produce\", \"nutrition\": {\"kcal\": \"77\"}}",
+  "canonical": "{\"aisle\":\"produce\",\"author\":\"11111111-2222-4333-8444-555555555555\",\"lid\":\"6f1c2d3e-4a5b-4c6d-8e7f-0a1b2c3d4e5f\",\"name\":\"Potato\",\"nutrition\":{\"kcal\":\"77\"},\"prev\":[],\"schema\":1,\"type\":\"ingredient\"}",
+  "vid": "sha256:04f36c60c20e5490bb446f82bcf5c80fab7b09cbff50f75b120bf91c88c1230a"
+ }
+]

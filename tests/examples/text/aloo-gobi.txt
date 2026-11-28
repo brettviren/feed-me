@@ -1,0 +1,46 @@
+recipe: Aloo gobi
+slug: aloo-gobi
+description: Dry-style potato and cauliflower curry.
+course: main
+culture: indian
+difficulty: 2
+tags: vegan home
+credit: source Prototype catalog | https://example.org/aloo-gobi
+notes: |
+  Serve with rice.
+
+  Leftovers keep three days.
+
+ingredients:
+  potato = 3 each
+  cauliflower = 0.75 each
+  neutral-oil = 3 tbsp
+  salt = 1.5 tsp
+
+food: Aloo gobi
+  qty: 4 portion
+
+step: Cut the potatoes
+  time: 6m active 6m
+  in: potato
+  out: cubed potatoes
+  with: cutting-board, chef-knife
+  text: Cut the potatoes into 2 cm cubes.
+
+step: Cut the cauliflower
+  time: 6m active 6m
+  in: cauliflower
+  out: florets
+  with: cutting-board, chef-knife
+  text: Break the cauliflower into small florets.
+
+step: Fry
+  time: 25m active 8m
+  in: cubed potatoes, florets, neutral-oil, salt
+  out: Aloo gobi
+  with: skillet, stovetop count=1
+  text: |
+    Heat the oil in the skillet.
+    Add the potatoes and cauliflower with the salt.
+
+    Cover and cook until tender, stirring now and then.

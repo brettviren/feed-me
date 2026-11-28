@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feed-me.example/schema/1/line.json",
+  "title": "feed-me JSONL line",
+  "description": "One line of feed-me JSONL, and the shape of a single exported object: a version, a draft, a class P record or a blob (docs/design/schema.md section 8).  `id` is not trusted: validators recompute it from `body`.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {"const": "version"},
+        "id": {"$ref": "defs.json#/$defs/vid"},
+        "env": {
+          "type": "object",
+          "properties": {
+            "slug": {"$ref": "defs.json#/$defs/slug"},
+            "finalized_at": {"$ref": "defs.json#/$defs/ts"},
+            "device": {"$ref": "defs.json#/$defs/uuid"},
+            "sig": {"$ref": "defs.json#/$defs/text"}
+          },
+          "additionalProperties": false
+        },
+        "body": {"$ref": "final.json"}
+      },
+      "required": ["kind", "id", "body"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {"const": "draft"},
+        "lid": {"$ref": "defs.json#/$defs/uuid"},
+        "base": {"$ref": "defs.json#/$defs/vid"},
+        "stamp": {"type": "string", "minLength": 1},
+        "body": {"$ref": "draft.json"}
+      },
+      "required": ["kind", "lid", "body"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {"kind": {"const": "record"}},
+      "required": ["kind"],
+      "$ref": "record.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {"const": "blob"},
+        "bid": {"$ref": "defs.json#/$defs/bid"},
+        "mime": {"$ref": "defs.json#/$defs/mime"},
+        "data": {"type": "string", "pattern": "^[A-Za-z0-9+/]*={0,2}$"}
+      },
+      "required": ["kind", "bid", "mime", "data"],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+# Ingredient and equipment kinds used by the example recipes.  Documents are separated by a line of dashes.
+
+ingredient: Potato
+slug: potato
+aisle: produce
+animal: none
+grams_per: each=170
+nutrition: kcal=77 protein=2 carb=17 fat=0.1 fiber=2.2 sodium=6 potassium=421
+tags: vegetable
+
+----
+ingredient: Cauliflower
+slug: cauliflower
+aisle: produce
+animal: none
+grams_per: each=600
+nutrition: kcal=25 protein=1.9 carb=5 fat=0.3
+
+----
+ingredient: Apple
+slug: apple
+aisle: produce
+animal: none
+grams_per: each=180
+nutrition: kcal=52 carb=14 fiber=2.4 sugar=10 vitc=4.6
+link: wikipedia https://en.wikipedia.org/wiki/Apple | Apple
+
+----
+ingredient: Neutral oil
+slug: neutral-oil
+aisle: condiments
+animal: none
+density: 0.92
+grams_per: tbsp=14
+nutrition: kcal=884 fat=100
+staple: yes
+
+----
+ingredient: Salt
+slug: salt
+aisle: spices
+animal: none
+grams_per: tsp=6
+nutrition: sodium=38758
+staple: yes
+
+----
+ingredient: Flour
+slug: flour
+aisle: baking
+animal: none
+allergens: wheat gluten
+density: 0.53
+nutrition: kcal=364 protein=10 carb=76 fat=1
+
+----
+ingredient: Butter
+slug: butter
+aisle: dairy
+animal: dairy
+allergens: milk
+density: 0.96
+nutrition: kcal=717 fat=81 satfat=51 chol=215
+
+----
+ingredient: Sugar
+slug: sugar
+aisle: baking
+animal: none
+density: 0.85
+nutrition: kcal=387 carb=100 sugar=100
+
+----
+equipment: Oven
+slug: oven
+capacity: 2
+state: temp_c c tolerance=10
+aisle: equipment
+description: Gas or electric oven.  Holds two sheets or pans.
+
+----
+equipment: Stovetop
+slug: stovetop
+capacity: 4
+
+----
+equipment: Skillet
+slug: skillet
+capacity: 1
+
+----
+equipment: Pie pan
+slug: pie-pan
+capacity: 1
+volume: 1 l
+
+----
+equipment: Cutting board
+slug: cutting-board
+
+----
+equipment: Chef knife
+slug: chef-knife

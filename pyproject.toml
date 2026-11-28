@@ -1,0 +1,34 @@
+[project]
+name = "feed-me"
+version = "0.1.0"
+description = "Recipes, food preparation graphs, shopping lists and meal prep timelines"
+readme = {file = "README.org", content-type = "text/org"}
+authors = [
+    { name = "Brett Viren", email = "brett.viren@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1",
+    "jsonschema>=4.26.0",
+]
+
+[project.scripts]
+feed-me = "feed_me:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+feed_me = ["schema/**/*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
