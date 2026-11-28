@@ -1,0 +1,5 @@
+{
+  "description": "Sort rules of the canonical form for generation 1 (docs/design/identity.md 5.3).  Unordered collections are sorted so equal content has one byte string.",
+  "sorted_string_sets": ["prev", "from", "tags", "course", "cultures", "allergens", "in", "out", "holds"],
+  "sorted_object_sets": {"foods": "pkey", "steps": "pkey", "members": "mkey", "equipment": "akey", "states": "key"}
+}

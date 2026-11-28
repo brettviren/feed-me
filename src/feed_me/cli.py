@@ -94,5 +94,49 @@ def schema(name):
         raise click.ClickException(e.args[0]) from e
 
 
+@cli.command(context_settings=CONTEXT)
+def generations():
+    """List the schema generations this software knows and the table layout."""
+    from .generations import DEFAULT
+
+    for g in files.generations_table():
+        click.echo(f"{g['n']}{'*' if g['current'] else ' '} {g['compat']:<9} {g['summary']}")
+    click.echo(f"current generation {DEFAULT.current}, table layout {DEFAULT.layout}")
+
+
+@cli.command(context_settings=CONTEXT)
+@click.option("--to", type=int, help="Generation to upcast to (default: the current one).")
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+def upcast(to, path):
+    """Print the bodies and records in a file brought forward to a newer generation (views: their IDs no longer apply)."""
+    from .generations import GenerationError
+    from .jsonl import dumps_line
+
+    try:
+        for obj in files.upcast_file(path, to):
+            click.echo(dumps_line(obj))
+    except (GenerationError, ValueError) as e:
+        raise click.ClickException(str(e)) from e
+
+
+@cli.command(context_settings=CONTEXT)
+@click.option("--check", is_flag=True, help="Only report what the database holds; change nothing.")
+@click.option("--drafts", is_flag=True, help="Also migrate drafts to the current generation.")
+@click.option("--records", is_flag=True, help="Also migrate class P records to the current generation.")
+@click.option("--no-backup", is_flag=True, help="Do not copy the file before migrating its layout.")
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+def migrate(check, drafts, records, no_backup, path):
+    """Bring a database up to this software: layout, indexes, and optionally drafts and records."""
+    import json
+
+    from .store import MigrationError, StoreTooNew
+
+    try:
+        report = files.inspect_database(path) if check else files.migrate_database(path, drafts=drafts, records=records, backup=not no_backup)
+    except (StoreTooNew, MigrationError) as e:
+        raise click.ClickException(str(e)) from e
+    click.echo(json.dumps(report, indent=2, sort_keys=True))
+
+
 def main() -> None:
     cli()

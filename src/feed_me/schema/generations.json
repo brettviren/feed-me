@@ -1,0 +1,6 @@
+{
+  "description": "The generations of the feed-me schema (docs/design/evolution.md).  Append only: generation directories are never removed.",
+  "generations": [
+    {"n": 1, "compat": "baseline", "summary": "Initial generation: docs/design/schema.md as implemented."}
+  ]
+}

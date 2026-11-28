@@ -20,7 +20,7 @@ def test_no_arguments_prints_help(run):
 
 
 def test_help_everywhere(run):
-    for cmd in ("validate", "vid", "text-to-json", "json-to-text", "schema"):
+    for cmd in ("validate", "vid", "text-to-json", "json-to-text", "schema", "generations", "upcast", "migrate"):
         r = run(cmd, "-h")
         assert r.exit_code == 0 and "Usage:" in r.output, cmd
 
@@ -112,3 +112,53 @@ def test_schema_command(run):
     assert json.loads(r.output)["$id"].endswith("/body.json")
     r = run("schema", "nonsense")
     assert r.exit_code == 1 and "unknown schema" in r.output
+
+
+def test_generations_command(run):
+    r = run("generations")
+    assert r.exit_code == 0
+    assert r.output.splitlines()[0].startswith("1* baseline")
+    assert "current generation 1, table layout 1" in r.output
+
+
+def test_upcast_command(run, files, tmp_path, world, records):
+    r = run("upcast", files["body"])
+    assert r.exit_code == 0 and json.loads(r.output) == world.body("recipe:apple-pie"), "generation 1 to 1 is the identity"
+    r = run("upcast", files["good"])
+    assert r.exit_code == 0 and len(r.output.splitlines()) == len(world.versions) + len(records)
+    r = run("upcast", "--to", 2, files["body"])
+    assert r.exit_code == 1 and "cannot upcast" in r.output
+    newer = tmp_path / "newer.json"
+    newer.write_text(json.dumps({**world.body("recipe:apple-pie"), "schema": 2}))
+    r = run("upcast", newer)
+    assert r.exit_code == 1 and "newer than this software" in r.output
+
+
+def test_migrate_command(run, tmp_path, world, records):
+    from feed_me.store import Store
+
+    db = tmp_path / "feed.db"
+    s = Store(db)
+    s.import_lines(world.lines())
+    s.close()
+    r = run("migrate", "--check", db)
+    report = json.loads(r.output)
+    assert r.exit_code == 0 and report["layout_status"] == "current" and report["held"] == 0
+    assert report["versions"] == {"1": len(world.versions)}
+    r = run("migrate", "--drafts", "--records", db)
+    report = json.loads(r.output)
+    assert r.exit_code == 0 and report["drafts_migrated"] == 0 and report["records_migrated"] == 0 and report["backup"] is None
+    assert run("migrate", tmp_path / "missing.db").exit_code != 0
+    import sqlite3
+
+    c = sqlite3.connect(db)
+    c.execute("UPDATE meta SET value = '9' WHERE key = 'layout'")
+    c.commit()
+    c.close()
+    r = run("migrate", db)
+    assert r.exit_code == 1 and "layout 9" in r.output
+    assert json.loads(run("migrate", "--check", db).output)["layout_status"] == "newer than this software"
+
+
+def test_schema_core(run):
+    assert json.loads(run("schema", "core").output)["$id"] == "https://feed-me.example/schema/core.json"

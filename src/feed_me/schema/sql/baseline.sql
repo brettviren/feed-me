@@ -1,4 +1,4 @@
--- feed-me sqlite schema, generation 1.  See docs/design/schema.md section 9 and docs/design/identity.md.
+-- feed-me sqlite schema, layout 1 (the baseline; later layouts are in migrations/).  See docs/design/schema.md section 9 and docs/design/identity.md.
 --
 -- Authority:  `version.body` (the canonical bytes of a hashed body) is the only authoritative copy of class C content.
 -- Every table named version_* or ingredient_use/equipment_use and the FTS table are *derived indexes* that
@@ -11,7 +11,9 @@ CREATE TABLE meta (
   key   TEXT PRIMARY KEY,
   value TEXT NOT NULL
 ) WITHOUT ROWID;
-INSERT INTO meta VALUES ('schema_generation', '1');
+-- layout: the table layout (evolution.md 10).  indexed_generation: the highest data generation the derived indexes cover.
+INSERT INTO meta VALUES ('layout', '1');
+INSERT INTO meta VALUES ('indexed_generation', '0');
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- Class C: lineages, versions, drafts, blobs
@@ -148,7 +150,7 @@ WHERE NOT EXISTS (SELECT 1 FROM version_prev p JOIN version c ON c.vid = p.vid W
 -- `doc` holds every field except the common ones and the item collections.
 CREATE TABLE record (
   id      TEXT PRIMARY KEY CHECK (length(id) = 36),
-  type    TEXT NOT NULL CHECK (type IN ('user', 'kitchen', 'catalog', 'store', 'shopping_list', 'session', 'share_grant', 'attribute')),
+  type    TEXT NOT NULL,                       -- not constrained: a newer generation may add record types
   owner   TEXT NOT NULL,
   created TEXT NOT NULL,
   stamp   TEXT NOT NULL,

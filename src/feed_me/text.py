@@ -9,6 +9,7 @@ import uuid
 from dataclasses import dataclass, field
 
 from .canon import normalize
+from .generations import DEFAULT, Status
 from .refs import UUID, VID
 from .textcodec import (
     KEY8, SLUG_NAME, WORD, SeqKeys, TextError, fmt_dur, fmt_kv, fmt_name, fmt_qty, norm_dec, parse_dur, parse_int,
@@ -275,7 +276,7 @@ class _Parser:
         etype, name = header[0].key, header[0].value
         if not name:
             raise TextError("the entity needs a name", header[0].line)
-        body: dict = {"type": etype, "schema": 1, "name": name}
+        body: dict = {"type": etype, "schema": DEFAULT.current, "name": name}
         slug = None
         for f in header[1:]:
             if self.descriptive(body, f):
@@ -670,6 +671,10 @@ def render(body: dict, *, resolver: Resolver | None = None, slug: str | None = N
     ``keys=True`` writes ``^key`` markers so that parsing returns the identical body (use it when editing a stored draft).
     ``ids=False`` leaves out the ``lid`` and ``author`` lines.  ``slug`` is the envelope's slug (``type:name``).
     """
+    view = DEFAULT.view(body)
+    if view.status is Status.NEWER:
+        raise TextError(f"the text format cannot show generation {view.source}; this software understands up to {DEFAULT.current}")
+    body = view.body  # an older body is shown through its upcast, so the text is always the current generation
     t = body["type"]
     if t not in ENTITY_TYPES:
         raise TextError(f"the text format does not cover {t}")

@@ -15,12 +15,6 @@ from .problem import Problem, pointer
 
 SAFE_INT = 2**53 - 1
 
-# Field names whose list value is an unordered set of strings, sorted in a hashed body.
-SORTED_STRING_SETS = {"prev", "from", "tags", "course", "cultures", "allergens", "in", "out", "holds"}
-# Field names whose list value is an unordered set of objects, and the key to sort them by.
-SORTED_OBJECT_SETS = {"foods": "pkey", "steps": "pkey", "members": "mkey", "equipment": "akey", "states": "key"}
-
-
 class CanonError(ValueError):
     """The body cannot be given a canonical form."""
 
@@ -128,11 +122,15 @@ def bid_of(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
-def normalize(body):
+def normalize(body, registry=None):
     """A copy of ``body`` with every unordered collection sorted, as a finalized body must be.
 
-    Order that carries meaning (``seq`` on nodes, media, links, credits, ``cooks``) is left alone.
+    Which collections are unordered is a property of the body's generation (``canon.json``).  Order that carries meaning
+    (``seq`` on nodes, media, links, credits, ``cooks``) is left alone.
     """
+    from .generations import DEFAULT
+
+    string_sets, object_sets = (registry or DEFAULT).canon_rules(body)
 
     def walk(v):
         if isinstance(v, dict):
@@ -140,10 +138,10 @@ def normalize(body):
             for k, x in v.items():
                 x = walk(x)
                 if isinstance(x, list):
-                    if k in SORTED_STRING_SETS and all(isinstance(e, str) for e in x):
+                    if k in string_sets and all(isinstance(e, str) for e in x):
                         x = sorted(x, key=_utf16_key)
-                    elif k in SORTED_OBJECT_SETS and all(isinstance(e, dict) for e in x):
-                        sk = SORTED_OBJECT_SETS[k]
+                    elif k in object_sets and all(isinstance(e, dict) for e in x):
+                        sk = object_sets[k]
                         x = sorted(x, key=lambda e: _utf16_key(str(e.get(sk, ""))))
                 out[k] = x
             return out

@@ -5,9 +5,10 @@ Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =
 
 * Layout
 
-| =src/feed_me/schema/json/=       | JSON Schema (2020-12): bodies, drafts, class P records, JSONL lines |
-| =src/feed_me/schema/sql/=        | sqlite table schema                                                 |
-| =src/feed_me/schema/text/=       | the human text format: specification and grammar                     |
+| =src/feed_me/schema/g1/=         | generation 1: JSON Schema, sort rules, units, text format spec       |
+| =src/feed_me/schema/core.json=   | the frozen core that every generation shares                         |
+| =src/feed_me/schema/sql/=        | sqlite baseline layout and ordered layout migrations                 |
+| =src/feed_me/generations.py=     | generation registry, upcasting, classification                       |
 | =src/feed_me/canon.py=           | canonical form and version IDs                                       |
 | =src/feed_me/validate.py=        | level 1 (JSON Schema) and level 2 (structure) validation             |
 | =src/feed_me/store.py=           | sqlite storage with the identity rules enforced                      |
@@ -23,4 +24,6 @@ uv run feed-me validate file.jsonl
 uv run feed-me text-to-json --author UUID recipe.txt
 uv run feed-me json-to-text draft.json
 uv run feed-me schema sql
+uv run feed-me generations
+uv run feed-me migrate --check feed.db
 #+end_src

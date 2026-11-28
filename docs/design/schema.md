@@ -548,3 +548,5 @@ they make something exact that this document left loose.  The files are authorit
 12. **Text format**: foods are named by handle; unnamed ingredient-bound foods and unnamed produced foods are written with an `_n`
     handle; allocation labels (`#a1`) exist only in the text; menus refer to member nodes as `label.pkey` with the raw key.
     Food names must be unique within a graph to be written as text.  Full specification: `schema/text/format.md`.
+13. **Generations** (docs/design/evolution.md): the schema files live under `schema/g1/`, and the SQL baseline is `schema/sql/baseline.sql` with later layouts in
+    `schema/sql/migrations/`.  A class P principal record may carry `schema` (omitted means 1); `record.type` in sqlite is not constrained.

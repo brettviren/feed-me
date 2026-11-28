@@ -6,7 +6,7 @@ import copy
 import pytest
 from jsonschema import Draft202012Validator
 
-from feed_me import schema
+from feed_me.generations import DEFAULT
 from feed_me.canon import bid_of
 from feed_me.validate import validate_body, validate_line, validate_record
 from helpers import find
@@ -23,11 +23,12 @@ def level_and_text(problems):
 # ---- the schema documents themselves ------------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("name", sorted(schema.json_documents()))
+@pytest.mark.parametrize("name", sorted(DEFAULT.current_generation.json_documents))
 def test_schema_documents_are_valid_json_schema(name):
-    doc = schema.json_documents()[name]
+    gen = DEFAULT.current_generation
+    doc = gen.json_documents[name]
     Draft202012Validator.check_schema(doc)
-    assert doc["$id"] == schema.BASE + name
+    assert doc["$id"] == gen.base + name
 
 
 # ---- valid examples ------------------------------------------------------------------------------------------------------
@@ -106,7 +107,7 @@ LEVEL1 = [
     ("unknown food field", "recipe:apple-pie", lambda b: first_food(b).update(colour="red"), "colour"),
     ("unknown step field", "recipe:apple-pie", lambda b: b["steps"][0].update(speed=3), "speed"),
     ("wrong type name", "recipe:apple-pie", lambda b: b.update(type="soup"), "soup"),
-    ("schema generation 2", "recipe:apple-pie", lambda b: b.update(schema=2), "1 was expected"),
+    ("schema generation 2 is newer", "recipe:apple-pie", lambda b: b.update(schema=2), "newer than this software"),
     ("empty name", "recipe:apple-pie", lambda b: b.update(name=""), "should be non-empty"),
     ("empty optional list", "recipe:apple-pie", lambda b: b.update(tags=[]), "should be non-empty"),
     ("duplicate tag", "recipe:aloo-gobi", lambda b: b.update(tags=["vegan", "vegan"]), "non-unique"),

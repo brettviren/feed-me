@@ -1,8 +1,6 @@
-"""Unit vocabulary (schema.md 1.3) read from ``schema/units.json``."""
+"""Unit vocabulary (docs/design/schema.md 1.3) read from a generation's ``units.json``."""
 
 from decimal import Decimal
-
-from . import schema
 
 
 class Units:
@@ -15,6 +13,3 @@ class Units:
     def kind(self, unit: str) -> str:
         """``mass``, ``volume`` or ``count`` (every other word, including reserved ones)."""
         return self.dimension.get(unit, "count")
-
-
-UNITS = Units(schema.units_document())

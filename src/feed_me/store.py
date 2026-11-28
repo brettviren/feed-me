@@ -1,8 +1,12 @@
 """sqlite storage for feed-me objects.
 
-The store holds exactly what schema/sql/feed-me.sql describes and enforces the identity rules at the door: a version is
-stored only if it validates, its ID is the hash of its body, and it matches its lineage.  Every object comes back as the
-same JSON it went in as (docs/design/schema.md section 9).
+The store holds exactly what schema/sql/baseline.sql and the layout migrations describe and enforces the identity rules at the
+door: a version is stored only if it validates, its ID is the hash of its body, and it matches its lineage.  Every object comes
+back as the same JSON it went in as (docs/design/schema.md section 9).
+
+It also carries the evolution rules of docs/design/evolution.md: objects are validated at the generation they were written at,
+objects of a newer generation are stored opaque (not indexed), the table layout is migrated forward after a backup, and the
+derived indexes are rebuilt when the software gains a generation.
 """
 
 import base64
@@ -11,11 +15,11 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import schema
 from .canon import bid_of, canonical_bytes
+from .generations import DEFAULT, Registry, Status
 from .indexing import index_rows, search_text
 from .problem import Problem
-from .validate import validate_line
+from .validate import accept_line
 
 PRINCIPAL_TYPES = ("user", "kitchen", "catalog", "store", "shopping_list", "session", "share_grant", "attribute")
 COMMON = ("kind", "id", "type", "owner", "created", "stamp", "deleted")
@@ -25,10 +29,27 @@ COLLECTIONS = {
     "shopping_list": ("sources", "items"),
     "session": ("events", "notes"),
 }
+TYPED_ELSEWHERE = ("advisory", "publication", "equiv", "slug")  # records with their own tables (and no generation of their own)
 DERIVED_TABLES = (
     "version_prev", "version_from", "version_dep", "version_blob", "version_tag", "version_edge",
     "ingredient_use", "equipment_use",
 )
+
+
+class StoreTooNew(RuntimeError):
+    """The database has a table layout newer than this software knows.  Update the software (or restore a backup)."""
+
+    def __init__(self, found: int, supported: int):
+        super().__init__(f"the database uses layout {found} but this software supports up to layout {supported}")
+        self.found, self.supported = found, supported
+
+
+class MigrationError(RuntimeError):
+    """A layout migration failed and was rolled back.  ``backup`` is the file copied before it started, if any."""
+
+    def __init__(self, message: str, backup: Path | None = None):
+        super().__init__(message)
+        self.backup = backup
 
 
 class StoreError(ValueError):
@@ -44,13 +65,74 @@ def _dumps(v) -> str:
 
 
 class Store:
-    def __init__(self, path: str | Path = ":memory:"):
+    """A feed-me database.
+
+    ``registry`` says which generations and layouts this software knows (default: the program's own).  Opening a file whose layout is
+    older migrates it (after copying the file to ``<name>.bak-layout<N>`` unless ``backup`` is false); one that is newer raises
+    :class:`StoreTooNew`.  ``last_backup`` is the copy made by this open, if any.
+    """
+
+    def __init__(self, path: str | Path = ":memory:", registry: Registry | None = None, backup: bool = True):
+        self.registry = registry or DEFAULT
+        self.path = None if str(path) == ":memory:" else Path(path)
+        self.last_backup: Path | None = None
         self.db = sqlite3.connect(str(path))
         self.db.execute("PRAGMA foreign_keys = ON")
-        have = self.db.execute("SELECT 1 FROM sqlite_master WHERE name = 'meta'").fetchone()
-        if not have:
-            self.db.executescript(schema.sql_script())
-            self.db.commit()
+        if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name = 'meta'").fetchone():
+            self.db.executescript(self.registry.baseline_sql)
+            for m in self.registry.migrations:
+                self._apply(m)
+            self._set_meta("indexed_generation", self.registry.current)
+        else:
+            layout = self.layout
+            if layout > self.registry.layout:
+                self.db.close()
+                raise StoreTooNew(layout, self.registry.layout)
+            if layout < self.registry.layout:
+                if backup and self.path is not None:
+                    self.last_backup = self._backup(layout)
+                for m in self.registry.migrations:
+                    if m.layout > layout:
+                        self._apply(m)
+            if self.indexed_generation < self.registry.current:
+                self.rebuild_indexes()
+                self._set_meta("indexed_generation", self.registry.current)
+
+    # ---- layout --------------------------------------------------------------------------------------------
+
+    def _meta(self, key: str) -> str:
+        return self.db.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()[0]
+
+    def _set_meta(self, key: str, value) -> None:
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (key, str(value)))
+
+    @property
+    def layout(self) -> int:
+        return int(self._meta("layout"))
+
+    @property
+    def indexed_generation(self) -> int:
+        return int(self._meta("indexed_generation"))
+
+    def _backup(self, layout: int) -> Path:
+        dest = self.path.with_name(f"{self.path.name}.bak-layout{layout}")
+        copy = sqlite3.connect(str(dest))
+        try:
+            self.db.backup(copy)
+        finally:
+            copy.close()
+        return dest
+
+    def _apply(self, m) -> None:
+        """Run one layout migration atomically and record the new layout."""
+        script = f"BEGIN;\n{m.sql}\nUPDATE meta SET value = '{m.layout}' WHERE key = 'layout';\nCOMMIT;"
+        try:
+            self.db.executescript(script)
+        except sqlite3.Error as e:
+            if self.db.in_transaction:
+                self.db.rollback()
+            raise MigrationError(f"layout migration {m.layout} ({m.name}) failed: {e}", self.last_backup) from e
 
     def close(self) -> None:
         self.db.close()
@@ -64,18 +146,20 @@ class Store:
         except sqlite3.IntegrityError as e:
             raise StoreError(str(e)) from e
 
-    def _check(self, obj: dict, kind: str) -> None:
+    def _check(self, obj: dict, kind: str) -> Status:
+        """Validate a line at its own generation; returns its status.  A newer generation passes if its core is valid."""
         if not isinstance(obj, dict) or obj.get("kind") != kind:
             raise StoreError(f"expected an object of kind {kind}")
-        problems = validate_line(obj)
+        status, problems = accept_line(obj, self.registry)
         if problems:
             raise StoreError("; ".join(str(p) for p in problems), problems)
+        return status
 
     # ---- versions --------------------------------------------------------------------------------------------
 
     def put_version(self, line: dict) -> bool:
         """Store a version line.  Returns False if it was already stored (storing is idempotent)."""
-        self._check(line, "version")
+        status = self._check(line, "version")
         body, vid = line["body"], line["id"]
         if self.db.execute("SELECT 1 FROM version WHERE vid = ?", (vid,)).fetchone():
             return False
@@ -86,7 +170,8 @@ class Store:
                 (vid, body["lid"], body["type"], body["author"], body["schema"], canonical_bytes(body),
                  _dumps(line["env"]) if "env" in line else None),
             )
-            self._index(vid, body)
+            if status is not Status.NEWER:  # a newer generation is opaque: its dependencies and text are unknown to us
+                self._index(vid, body)
         return True
 
     def _ensure_lineage(self, body: dict) -> None:
@@ -133,6 +218,9 @@ class Store:
         """Store (replace) the working copy of a lineage."""
         self._check(line, "draft")
         body = line["body"]
+        have = self.db.execute("SELECT body FROM draft WHERE lid = ?", (line["lid"],)).fetchone()
+        if have and json.loads(have[0])["schema"] > body["schema"]:
+            raise StoreError(f"refusing to replace a generation {json.loads(have[0])['schema']} draft with a generation {body['schema']} one")
         with self._tx():
             self._ensure_lineage(body)
             self.db.execute(
@@ -171,10 +259,15 @@ class Store:
 
     def put_record(self, rec: dict) -> None:
         """Store (replace) a class P record, with all its collection items."""
-        self._check(rec, "record")
+        status = self._check(rec, "record")
         t = rec["type"]
+        if t in TYPED_ELSEWHERE and "schema" in rec:
+            raise StoreError(f"{t} rows have no generation of their own; a newer {t} needs a newer layout, not just a newer schema")
+        have = self.db.execute("SELECT doc FROM record WHERE id = ?", (rec.get("id"),)).fetchone() if "id" in rec else None
+        if have and json.loads(have[0]).get("schema", 1) > rec.get("schema", 1):
+            raise StoreError(f"refusing to replace a generation {json.loads(have[0]).get('schema', 1)} record with an older one")
         with self._tx():
-            if t in PRINCIPAL_TYPES:
+            if t in PRINCIPAL_TYPES or (status is Status.NEWER and t not in TYPED_ELSEWHERE and "id" in rec):
                 self._put_principal(rec)
             elif t == "advisory":
                 self.db.execute(
@@ -327,4 +420,68 @@ class Store:
                 self.db.execute(f"DELETE FROM {t}")
             self.db.execute("DELETE FROM version_fts")
             for vid, body in self.db.execute("SELECT vid, body FROM version").fetchall():
-                self._index(vid, json.loads(bytes(body)))
+                body = json.loads(bytes(body))
+                if body["schema"] <= self.registry.current:
+                    self._index(vid, body)
+
+    # ---- evolution ---------------------------------------------------------------------------------------------
+
+    def opaque_versions(self) -> list[str]:
+        """Versions stored at a generation newer than this software understands (stored and relayed, not indexed)."""
+        return [r[0] for r in self.db.execute("SELECT vid FROM version WHERE schema_gen > ? ORDER BY vid", (self.registry.current,))]
+
+    def read_view(self, vid: str):
+        """A stored version as this software may use it: upcast if older, opaque if newer (see :class:`feed_me.generations.View`)."""
+        line = self.get_version(vid)
+        return None if line is None else self.registry.view(line["body"])
+
+    def migrate_drafts(self, to: int | None = None) -> int:
+        """Rewrite every draft older than ``to`` (default current) at that generation.  Not an edit: stamps are kept.
+        The caller decides when it is safe (docs/design/evolution.md section 9).  Returns how many were migrated."""
+        target = self.registry.current if to is None else to
+        n = 0
+        with self._tx():
+            for lid, body in self.db.execute("SELECT lid, body FROM draft").fetchall():
+                body = json.loads(body)
+                if body["schema"] < target:
+                    up = self.registry.upcast(body, to=target)
+                    self.db.execute("UPDATE draft SET body = ? WHERE lid = ?", (canonical_bytes(up).decode("utf-8"), lid))
+                    n += 1
+        return n
+
+    def migrate_records(self, to: int | None = None) -> int:
+        """Rewrite every principal record older than ``to`` (default current) at that generation, keeping stamps.  Returns the count."""
+        target = self.registry.current if to is None else to
+        n = 0
+        with self._tx():
+            for rid in [r[0] for r in self.db.execute("SELECT id FROM record")]:
+                rec = self.get_record(rid)
+                if rec.get("schema", 1) < target:
+                    self._put_principal(self.registry.upcast(rec, to=target, kind="record"))
+                    n += 1
+        return n
+
+    def generation_report(self) -> dict:
+        """What the database holds, for people and for the UI's "Data and versions" page."""
+        count = lambda sql, *a: self.db.execute(sql, a).fetchone()[0]  # noqa: E731
+        cur = self.registry.current
+        records_by_gen: dict[int, int] = {}
+        for (doc,) in self.db.execute("SELECT doc FROM record"):
+            g = json.loads(doc).get("schema", 1)
+            records_by_gen[g] = records_by_gen.get(g, 0) + 1
+        drafts_by_gen: dict[int, int] = {}
+        for (body,) in self.db.execute("SELECT body FROM draft"):
+            g = json.loads(body)["schema"]
+            drafts_by_gen[g] = drafts_by_gen.get(g, 0) + 1
+        return {
+            "layout": self.layout,
+            "software_layout": self.registry.layout,
+            "indexed_generation": self.indexed_generation,
+            "current_generation": cur,
+            "versions": dict(self.db.execute("SELECT schema_gen, count(*) FROM version GROUP BY 1 ORDER BY 1").fetchall()),
+            "held": count("SELECT count(*) FROM version WHERE schema_gen > ?", cur),
+            "drafts": dict(sorted(drafts_by_gen.items())),
+            "drafts_to_migrate": sum(n for g, n in drafts_by_gen.items() if g < cur),
+            "records": dict(sorted(records_by_gen.items())),
+            "records_to_migrate": sum(n for g, n in records_by_gen.items() if g < cur),
+        }

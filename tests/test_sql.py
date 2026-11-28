@@ -6,7 +6,8 @@ import sqlite3
 
 import pytest
 
-from feed_me import jsonl, schema
+from feed_me import jsonl
+from feed_me.generations import DEFAULT
 from feed_me.canon import canonical_bytes
 from feed_me.store import Store, StoreError
 from feed_me.versions import make_version
@@ -40,11 +41,11 @@ def store(world, records):
 
 def test_schema_script_creates_the_tables():
     db = sqlite3.connect(":memory:")
-    db.executescript(schema.sql_script())
+    db.executescript(DEFAULT.sql_script())
     names = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type IN ('table', 'view')")}
     assert {"lineage", "version", "draft", "blob", "version_prev", "version_dep", "version_edge", "ingredient_use", "equipment_use",
             "record", "item", "attribute_target", "advisory", "publication", "equiv", "slug", "lineage_head", "version_fts"} <= names
-    assert db.execute("SELECT value FROM meta WHERE key = 'schema_generation'").fetchone() == ("1",)
+    assert db.execute("SELECT value FROM meta WHERE key = 'layout'").fetchone() == ("1",)
 
 
 def test_store_on_disk_reopens_without_recreating(tmp_path, world):
@@ -208,14 +209,13 @@ def test_versions_and_lineages_are_immutable(world, store):
         ("INSERT INTO lineage VALUES (?, 'soup', ?)", (wd.U(1), wd.AUTHOR)),
         ("INSERT INTO blob VALUES ('md5:abc', 'image/png', x'00')", ()),
         ("INSERT INTO record VALUES (?, 'user', ?, 't', 's', 2, '{}')", (wd.U(1), wd.U(1))),
-        ("INSERT INTO record VALUES (?, 'soup', ?, 't', 's', 0, '{}')", (wd.U(1), wd.U(1))),
         ("INSERT INTO record VALUES (?, 'user', ?, 't', 's', 0, 'not json')", (wd.U(1), wd.U(1))),
         ("INSERT INTO advisory VALUES (?, ?, 't', 's', 0, 'x', 'bad', NULL, 'r')", (wd.U(1), wd.U(1))),
         ("INSERT INTO equiv VALUES (?, ?, 'a', 'b', 'guess', 'p', 'd', 's', 0)", (wd.U(1), wd.U(1))),
         ("INSERT INTO version_dep VALUES ('sha256:' || hex(zeroblob(32)), 'recipe', 'x')", ()),
         ("INSERT INTO item VALUES (?, 'items', ?, 0, 's', 0, '{}')", (wd.U(1), wd.U(2))),
     ],
-    ids=["short lid", "bad type", "bad bid", "bad deleted flag", "bad record type", "bad json", "bad advice", "bad method",
+    ids=["short lid", "bad type", "bad bid", "bad deleted flag", "bad json", "bad advice", "bad method",
          "dangling derived row", "item without record"],
 )
 def test_database_constraints(sql, args):
