@@ -56,7 +56,7 @@ def _validator(registry: Registry, gen: Generation | None, ref: str):
         else:
             docs, base = list(gen.json_documents.values()), gen.base
         portable = [_portable(d) for d in docs]
-        res = RefRegistry().with_resources([(d["$id"], Resource.from_contents(d)) for d in portable])
+        res = RefRegistry().with_resources([(d["$id"], Resource.from_contents(d)) for d in portable]).crawl()
         cache[key] = Draft202012Validator({"$ref": base + ref}, registry=res)
     return cache[key]
 

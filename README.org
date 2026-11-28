@@ -13,7 +13,12 @@ Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =
 | =src/feed_me/validate.py=        | level 1 (JSON Schema) and level 2 (structure) validation             |
 | =src/feed_me/store.py=           | sqlite storage with the identity rules enforced                      |
 | =src/feed_me/text.py=            | text format parser and renderer                                      |
-| =tests/=                         | round-trip tests with valid and invalid examples                     |
+| =src/feed_me/draft.py=           | editing a working copy (add, connect, partition, remove)             |
+| =src/feed_me/library.py=         | one user's lineages, drafts, slugs, catalogs, annotations            |
+| =src/feed_me/finalize.py=        | plan and make versions; =derive.py= forks, menus, dishes             |
+| =src/feed_me/reconcile.py=       | equivalent ingredients and equipment                                 |
+| =src/feed_me/sharing.py=         | the hub (publish, grant, visibility) and adoption                    |
+| =tests/=                         | tests with valid and invalid examples; =tests/fodder/= sample catalogs|
 
 * Use
 

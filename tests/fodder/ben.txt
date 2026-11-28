@@ -1,0 +1,31 @@
+# Ben's kitchen: near-duplicates of Ann's kinds (same thing, other spelling or case) and a recipe that takes Ann's slug.
+ingredient: Apples
+aisle: produce
+----
+ingredient: Flour
+aisle: baking
+----
+ingredient: Plain flour
+aisle: baking
+----
+ingredient: Margarine
+aisle: dairy
+animal: none
+----
+equipment: Pie Pan
+capacity: 1
+----
+recipe: Dutch apple pie
+slug: apple-pie
+course: dessert
+ingredients:
+  apples = 3 each
+  flour = 200 g
+  margarine = 100 g
+food: Dutch apple pie
+  qty: 6 portion
+step: Bake
+  time: 1h active 20m
+  in: apples, flour, margarine
+  out: Dutch apple pie
+  with: pie-pan

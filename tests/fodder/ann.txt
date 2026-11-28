@@ -1,0 +1,84 @@
+# Ann's kitchen: kinds, then recipes.  Documents are separated by lines of dashes.
+ingredient: Potato
+aisle: produce
+----
+ingredient: Cauliflower
+aisle: produce
+----
+ingredient: Neutral oil
+aisle: condiments
+staple: yes
+----
+ingredient: Apple
+aisle: produce
+nutrition: kcal=52 sugar=10
+----
+ingredient: Flour
+aisle: baking
+allergens: wheat gluten
+density: 0.53
+----
+ingredient: Butter
+aisle: dairy
+animal: dairy
+allergens: milk
+----
+ingredient: Sugar
+aisle: baking
+----
+equipment: Skillet
+capacity: 1
+----
+equipment: Oven
+capacity: 2
+state: temp_c c tolerance=10
+----
+equipment: Pie pan
+capacity: 1
+----
+recipe: Aloo gobi
+course: main
+ingredients:
+  potato = 3 each
+  cauliflower = 1 each
+  neutral-oil = 2 tbsp
+food: Aloo gobi
+  qty: 4 portion
+step: Cook
+  time: 30m active 10m
+  in: potato, cauliflower, neutral-oil
+  out: Aloo gobi
+  with: skillet
+----
+recipe: Apple pie
+course: dessert
+ingredients:
+  apple = 4 each
+  flour = 250 g
+  butter = 125 g
+  sugar = 100 g
+food: hot oven
+  virtual: yes
+  holds: o
+food: crust
+  holds: p
+food: Apple pie
+  qty: 8 portion
+step: Preheat
+  time: 15m
+  out: hot oven
+  with: oven @200C load=0 #o
+step: Crust
+  time: 25m active 15m
+  in: flour, butter, sugar
+  out: crust
+  with: pie-pan #p
+step: Filling
+  time: 10m active 10m
+  in: apple, sugar
+  out: filling
+step: Bake
+  time: 45m
+  in: crust, filling, hot oven
+  out: Apple pie
+  loads: o=1

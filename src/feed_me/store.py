@@ -485,3 +485,123 @@ class Store:
             "records": dict(sorted(records_by_gen.items())),
             "records_to_migrate": sum(n for g, n in records_by_gen.items() if g < cur),
         }
+
+    # ---- queries used by the library and the hub ---------------------------------------------------------------
+
+    def lineage(self, lid: str) -> dict | None:
+        row = self.db.execute("SELECT type, author FROM lineage WHERE lid = ?", (lid,)).fetchone()
+        return None if row is None else {"lid": lid, "type": row[0], "author": row[1]}
+
+    def lineages(self, author: str | None = None, type: str | None = None) -> list[dict]:
+        sql, args = "SELECT lid, type, author FROM lineage WHERE 1 = 1", []
+        for col, v in (("author", author), ("type", type)):
+            if v is not None:
+                sql += f" AND {col} = ?"
+                args.append(v)
+        return [{"lid": r[0], "type": r[1], "author": r[2]} for r in self.db.execute(sql + " ORDER BY lid", args)]
+
+    def has_version(self, vid: str) -> bool:
+        return self.db.execute("SELECT 1 FROM version WHERE vid = ?", (vid,)).fetchone() is not None
+
+    def version_lines(self, lid: str) -> list[dict]:
+        return [self.get_version(v) for v in self.versions(lid)]
+
+    def lineage_of(self, vid: str) -> str | None:
+        row = self.db.execute("SELECT lid FROM version WHERE vid = ?", (vid,)).fetchone()
+        return row[0] if row else None
+
+    def draft_lids(self) -> list[str]:
+        return [r[0] for r in self.db.execute("SELECT lid FROM draft ORDER BY lid")]
+
+    def delete_draft(self, lid: str) -> bool:
+        with self._tx():
+            return self.db.execute("DELETE FROM draft WHERE lid = ?", (lid,)).rowcount > 0
+
+    def successors(self, vid: str) -> list[str]:
+        """Versions that list ``vid`` in ``prev``."""
+        return [r[0] for r in self.db.execute("SELECT vid FROM version_prev WHERE prev = ? ORDER BY vid", (vid,))]
+
+    def cited_by(self, vid: str) -> list[str]:
+        """Versions that list ``vid`` in ``from`` (forks and adaptations)."""
+        return [r[0] for r in self.db.execute("SELECT vid FROM version_from WHERE cite = ? ORDER BY vid", (vid,))]
+
+    def dependencies(self, vid: str) -> list[tuple[str, str]]:
+        """``(role, dep)`` rows of a version (empty for an opaque one)."""
+        return [(r[0], r[1]) for r in self.db.execute("SELECT role, dep FROM version_dep WHERE vid = ? ORDER BY role, dep", (vid,))]
+
+    def dependents(self, vid: str) -> list[str]:
+        return [r[0] for r in self.db.execute("SELECT DISTINCT vid FROM version_dep WHERE dep = ? ORDER BY vid", (vid,))]
+
+    def blobs_of(self, vid: str) -> list[str]:
+        return [r[0] for r in self.db.execute("SELECT bid FROM version_blob WHERE vid = ? ORDER BY bid", (vid,))]
+
+    def list_records(self, type: str | None = None, owner: str | None = None, include_deleted: bool = False) -> list[dict]:
+        """Principal records (and advisories) in ID order."""
+        out = []
+        for table in ("record", "advisory"):
+            sql, args = f"SELECT id FROM {table} WHERE 1 = 1", []
+            if type is not None:
+                if table == "record":
+                    sql += " AND type = ?"
+                    args.append(type)
+                elif type != "advisory":
+                    continue
+            if owner is not None:
+                sql += " AND owner = ?"
+                args.append(owner)
+            if not include_deleted:
+                sql += " AND deleted = 0"
+            out += [self.get_record(r[0]) for r in self.db.execute(sql + " ORDER BY id", args)]
+        return out
+
+    def list_relations(self, type: str, include_deleted: bool = False, **where) -> list[dict]:
+        """Rows of ``publication``, ``equiv`` or ``slug`` matching the given column values."""
+        cols = {
+            "publication": ("owner", "vid", "lid", "at", "withdrawn", "stamp", "deleted"),
+            "equiv": ("owner", "scope", "member", "canonical", "method", "profile", "decided", "stamp", "deleted"),
+            "slug": ("owner", "namespace", "name", "lid", "stamp", "deleted"),
+        }[type]
+        bad = set(where) - set(cols)
+        if bad:
+            raise ValueError(f"{type} has no column {sorted(bad)}")
+        sql = f"SELECT {', '.join(cols)} FROM {type} WHERE 1 = 1"
+        args = []
+        for k, v in where.items():
+            sql += f" AND {k} = ?"
+            args.append(v)
+        if not include_deleted:
+            sql += " AND deleted = 0"
+        out = []
+        for row in self.db.execute(sql + " ORDER BY 1, 2, 3", args):
+            rec = {"kind": "record", "type": type}
+            for n, v in zip(cols, row, strict=True):
+                if n == "deleted":
+                    if v:
+                        rec[n] = True
+                elif v is not None:
+                    rec[n] = v
+            out.append(rec)
+        return out
+
+    def attributes_targeting(self, lid: str | None = None, vid: str | None = None, tag: str | None = None,
+                             owner: str | None = None) -> list[dict]:
+        """Attribute records with a target naming the lineage, the version (any part) or the tag."""
+        sql = ("SELECT DISTINCT r.id FROM record r JOIN attribute_target t ON t.attribute_id = r.id "
+               "WHERE r.deleted = 0 AND (1 = 0")
+        args: list = []
+        for col, v in (("lid", lid), ("vid", vid), ("tag", tag)):
+            if v is not None:
+                sql += f" OR t.{col} = ?"
+                args.append(v)
+        sql += ")"
+        if owner is not None:
+            sql += " AND r.owner = ?"
+            args.append(owner)
+        return [self.get_record(r[0]) for r in self.db.execute(sql + " ORDER BY r.id", args)]
+
+    def drop_empty_lineage(self, lid: str) -> bool:
+        """Forget a lineage that has no version and no draft (a draft that was never finalized and was discarded)."""
+        with self._tx():
+            if self.db.execute("SELECT 1 FROM version WHERE lid = ? UNION SELECT 1 FROM draft WHERE lid = ?", (lid, lid)).fetchone():
+                return False
+            return self.db.execute("DELETE FROM lineage WHERE lid = ?", (lid,)).rowcount > 0
