@@ -1,0 +1,48 @@
+{% macro attributes(p) %}
+{% set a = p.attributes %}
+<h2>Yours: tags, ratings, notes and links</h2>
+<p class="muted">External attributes belong to you, not to the {{ p.type }}: you can add and change them at any time, and they are never shared.{% if a.tags %}  Your tags on it: {% for t in a.tags %}<a class="tag mine" href="{{ url_for('tag', word=t) }}">{{ t }}</a>{% endfor %}{% endif %}</p>
+{% if a.rows %}
+<table>
+{% for r in a.rows %}
+  <tr>
+    <td>{{ r.attr }}</td>
+    <td>{% if r.attr == 'tag' %}<a class="tag mine" href="{{ url_for('tag', word=r.value) }}">{{ r.value }}</a>
+        {% elif r.attr == 'rating' %}{{ r.value.dim }}: {{ r.value.score }} / 5
+        {% elif r.attr == 'note' %}<span style="white-space: pre-wrap">{{ r.value.text }}</span>
+        {% elif r.attr == 'link' %}<a href="{{ r.value.url }}">{{ r.value.title or r.value.url }}</a>{% if r.value.kind %} <span class="muted">({{ r.value.kind }})</span>{% endif %}
+        {% else %}{{ r.value|tojson }}{% endif %}</td>
+    <td class="muted">{{ r.about }}</td>
+    <td>
+      {% if r.attr in ('note', 'rating', 'link') %}
+      <details><summary>change</summary>
+        <form method="post" action="{{ url_for('attr_update', attr_id=r.id) }}">
+          <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+          {% if r.attr == 'note' %}<textarea name="text" rows="3" cols="40">{{ r.value.text }}</textarea>
+          {% elif r.attr == 'rating' %}<input type="text" name="score" value="{{ r.value.score }}" size="2"> out of 5
+          {% else %}<input type="text" name="url" value="{{ r.value.url }}" size="30"> <input type="text" name="title" value="{{ r.value.title or '' }}" size="16" placeholder="title">{% endif %}
+          <button>save</button>
+        </form>
+      </details>
+      {% endif %}
+      <form class="inline" method="post" action="{{ url_for('attr_remove', attr_id=r.id) }}"><input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}"><button class="danger">remove</button></form>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+{% else %}<p class="muted">Nothing yet.</p>{% endif %}
+<details><summary>add a tag, rating, note or link</summary>
+<div class="edit">
+{% macro about() %}<label>about <select name="about">
+  <option value="item">the whole {{ p.type }} (every version)</option>
+  {% if a.can_version %}<option value="version">this version only</option>{% endif %}
+  {% for part in a.parts %}<option value="part:{{ part.pkey }}">{{ part.label }} (a step or food)</option>{% endfor %}
+</select></label>{% endmacro %}
+{% macro form(kind) %}<form method="post" action="{{ url_for('attr_add', type_=p.type, ref=p.lid) }}"><input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="vid" value="{{ p.vid or '' }}"><input type="hidden" name="v" value="{{ p.vid if p.vid and not p.is_head else '' }}">{{ caller() }}</form>{% endmacro %}
+{% call form('tag') %}<p>tag <input type="text" name="word" size="14" placeholder="favorite, kid-friendly"> {% if p.type != 'ingredient' and p.type != 'equipment' %}{{ about() }}{% endif %} <button>add tag</button></p>{% endcall %}
+{% call form('rating') %}<p>rate <select name="dim">{% for d in a.dims %}<option>{{ d }}</option>{% endfor %}</select> <input type="text" name="score" size="2" placeholder="1-5"> {{ about() }} <button>rate</button></p>{% endcall %}
+{% call form('note') %}<p>note <textarea name="text" rows="3" placeholder="Better the next day."></textarea><br>{{ about() }} <button>add note</button></p>{% endcall %}
+{% call form('link') %}<p>link <input type="text" name="url" size="30" placeholder="https://..."> <input type="text" name="title" size="16" placeholder="title"> <select name="link_kind"><option value=""></option>{% for k in a.link_kinds %}<option>{{ k }}</option>{% endfor %}</select> {{ about() }} <button>add link</button></p>{% endcall %}
+</div>
+</details>
+{% endmacro %}

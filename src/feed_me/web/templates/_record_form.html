@@ -1,0 +1,14 @@
+{% macro record_fields(f) %}
+<table>
+  <tr><th>began (UTC)</th><td><input type="text" name="began" value="{{ f.began }}" size="18" placeholder="2026-01-04 16:00"></td></tr>
+  <tr><th>took</th><td><input type="text" name="duration" value="{{ f.duration }}" size="10" placeholder="1h45m"></td></tr>
+  <tr><th>cooks</th><td><input type="text" name="cooks" value="{{ f.cooks }}" size="30" placeholder="handles of people here, or names"></td></tr>
+  <tr><th>portions multiplier</th><td><input type="text" name="scale" value="{{ f.scale }}" size="5" placeholder="1"></td></tr>
+  <tr><th>how well the recipe matched</th><td><input type="text" name="accuracy" value="{{ f.accuracy }}" size="2"> <span class="muted">1 to 5</span></td></tr>
+  <tr><th>how hard it was</th><td><input type="text" name="difficulty" value="{{ f.difficulty }}" size="2"> <span class="muted">1 to 5</span></td></tr>
+  <tr><th>notes</th><td><textarea name="notes" rows="4" placeholder="Substitutions, what went wrong, what to change next time">{{ f.notes }}</textarea></td></tr>
+  <tr><th>what it made</th><td><input type="text" name="product_name" value="{{ f.product_name }}" size="20" placeholder="name"> <input type="text" name="product_qty" value="{{ f.product_qty }}" size="10" placeholder="6 portion"></td></tr>
+  <tr><th>enjoyment</th><td><input type="text" name="enjoyment" value="{{ f.enjoyment }}" size="2"> <span class="muted">1 to 5</span></td></tr>
+  <tr><th>notes on it</th><td><textarea name="product_notes" rows="2">{{ f.product_notes }}</textarea></td></tr>
+</table>
+{% endmacro %}

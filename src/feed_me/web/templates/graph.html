@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% from "_macros.html" import link, tags, versions %}
+{% from "_attributes.html" import attributes %}
+{% from "_filing.html" import filing %}
+{% from "_menu_editor.html" import menu_editor %}
+{% from "_record_form.html" import record_fields %}
 {% block title %}{{ p.name }}{% endblock %}
 {% block body %}
 {% if p.draft_only %}<h1>{{ p.name }}</h1><p class="muted">Only a working copy exists: nothing has been finalized yet.</p>
@@ -7,9 +11,19 @@
 {% else %}
 <h1>{{ p.name }}</h1>
 {% if p.title %}<p><em>{{ p.title }}</em></p>{% endif %}
-<p class="muted">{{ p.type }} &middot; by {{ p.author.handle }}{{ ' (you)' if p.mine }} &middot; version <code>{{ p.vid[7:15] }}</code>
-  {% if p.slug %}&middot; <code>{{ p.slug }}</code>{% endif %} &middot; <a href="{{ url_for('raw', type_=p.type, ref=p.lid, v=p.vid) }}">raw JSON</a></p>
-{% if not p.is_head %}<p class="old">An older version.  <a href="{{ url_for('item', type_=p.type, ref=p.lid) }}">See the current one.</a></p>{% endif %}
+<p class="muted">{{ p.type }} &middot; by {{ p.author.handle }}{{ ' (you)' if p.mine }}{% if p.vid %} &middot; version <code>{{ p.vid[7:15] }}</code>{% endif %}
+  {% if p.slug %}&middot; <code>{{ p.slug }}</code>{% endif %}{% if p.vid %} &middot; <a href="{{ url_for('raw', type_=p.type, ref=p.lid, v=p.vid) }}">raw JSON</a>{% endif %}
+  {% if p.type in ('recipe', 'menu') %}&middot; <a href="{{ url_for('cook_form', type_=p.type, ref=p.lid) }}">I cooked this</a>{% endif %}
+  {% if p.type == 'recipe' and p.mine %}&middot; <form class="inline" method="get" action="{{ url_for('menu_new') }}"><input type="hidden" name="find" value="{{ p.name }}"><button>use in a menu</button></form>{% endif %}</p>
+{% if p.working %}
+<div class="working">
+  <strong>Working copy.</strong> {% if p.working.new %}Nothing has been finalized yet.{% else %}These changes are not in the current version (<code>{{ p.heads[-1][7:15] }}</code>) yet.{% endif %}
+  {% if p.working.problems %}<ul>{% for x in p.working.problems %}<li>{{ x }}</li>{% endfor %}</ul><span class="muted">Finalizing waits until these are fixed.</span>{% endif %}
+  <form class="inline" method="post" action="{{ url_for('publish', type_=p.type, ref=p.lid) }}"><button {{ 'disabled' if p.working.problems }}>finalize</button></form>
+  <form class="inline" method="post" action="{{ url_for('revert', type_=p.type, ref=p.lid) }}"><button class="danger">{{ 'throw it away' if p.working.new else 'throw the changes away' }}</button></form>
+</div>
+{% endif %}
+{% if not p.is_head and not p.working %}<p class="old">An older version.  <a href="{{ url_for('item', type_=p.type, ref=p.lid) }}">See the current one.</a></p>{% endif %}
 {% if p.diverged %}<p class="warn">This lineage has {{ p.heads|length }} current versions (diverged); the last is shown.</p>{% endif %}
 {% for a in p.advisories %}<p class="warn">Advisory from the author: {{ a.kind }}{% if a.note %} &mdash; {{ a.note }}{% endif %}</p>{% endfor %}
 
@@ -17,6 +31,21 @@
 <p>{{ tags(p.tags) }}
   {% for c in p.course %}<a class="tag" href="{{ url_for('search', q='course:' + c) }}">course: {{ c }}</a>{% endfor %}
   {% if p.origin and p.origin.cultures %}{% for c in p.origin.cultures %}<a class="tag" href="{{ url_for('search', q='culture:' + c) }}">culture: {{ c }}</a>{% endfor %}{% endif %}</p>
+
+{% if p.attributes.tags %}<p>your tags: {{ tags(p.attributes.tags, true) }}</p>{% endif %}
+{% if p.editable %}
+<details><summary>edit name, description{{ ', notes, course' if p.type == 'menu' }} and tags</summary>
+<form class="edit" method="post" action="{{ url_for('fields', type_=p.type, ref=p.lid) }}">
+  <p>name <input type="text" name="name" value="{{ p.name }}" size="40"></p>
+  <p>title <input type="text" name="title" value="{{ p.title or '' }}" size="40"></p>
+  <p>description<br><textarea name="description" rows="3">{{ p.description or '' }}</textarea></p>
+  {% if p.type == 'menu' %}<p>notes<br><textarea name="notes" rows="3">{{ p.notes or '' }}</textarea></p>
+  <p>course <input type="text" name="course" value="{{ p.course|join(', ') }}" size="30" placeholder="main, dessert"></p>{% endif %}
+  <p>tags <input type="text" name="tags" value="{{ p.tags|join(', ') }}" size="30" placeholder="sunday, family"></p>
+  <button>save</button>
+</form>
+</details>
+{% endif %}
 
 <h2>At a glance <span class="muted">(derived, never stored)</span></h2>
 <table>
@@ -32,6 +61,30 @@
 <ul>{% for m in p.members %}<li>{{ link(m.type, m.lid, m.name, m.vid) }}{% if m.scale %} <span class="muted">&times; {{ m.scale }}</span>{% endif %}</li>{% endfor %}</ul>
 {% endif %}
 {% if p.of %}<p>Cooked from {{ link(p.of.type, p.of.lid, p.of.name, p.of.vid) }}.</p>{% endif %}
+{% if p.extension %}
+<h2>What was cooked <span class="muted">(the graph of {{ p.of.name if p.of else 'the original' }}, extended by the <em>prepare</em> step)</span></h2>
+{% set x = p.extension %}
+<div class="step">
+  <strong>prepare</strong> <span class="muted">{% if x.began %}began {{ x.began }}{% endif %}{% if x.duration %}, took {{ x.duration }}{% endif %}{% if x.scale %}, &times; {{ x.scale }}{% endif %}</span>
+  <div class="muted">in: {% for f in x.consumes %}{{ f.name }}{{ ', ' if not loop.last }}{% else %}—{% endfor %}
+    &rarr; out: {{ x.product.name or p.name }}{% if x.product.qty %} ({{ x.product.qty.v }} {{ x.product.qty.u }}){% endif %}</div>
+  {% if x.cooks %}<div>cooks: {{ x.cooks|join(', ') }}</div>{% endif %}
+  {% if x.accuracy %}<div>the recipe matched: {{ x.accuracy }} / 5</div>{% endif %}
+  {% if x.difficulty %}<div>difficulty: {{ x.difficulty }} / 5</div>{% endif %}
+  {% if x.notes %}<div style="white-space: pre-wrap">{{ x.notes }}</div>{% endif %}
+  {% if x.product.enjoyment %}<div>enjoyment: {{ x.product.enjoyment }} / 5{% if x.product.notes %} &mdash; {{ x.product.notes }}{% endif %}</div>{% endif %}
+</div>
+{% if p.editable %}
+<details {{ 'open' if p.working and p.working.new }}><summary>edit what was recorded</summary>
+<form class="edit" method="post" action="{{ url_for('record', type_=p.type, ref=p.lid) }}">{{ record_fields(p.record) }}<button>save</button></form>
+</details>
+{% endif %}
+{% endif %}
+{% if p.type in ('recipe', 'menu') %}
+<h2>Cooked</h2>
+{% if p.cooked %}<ul>{% for c in p.cooked %}<li>{{ link(c.type, c.lid, c.name) }} <span class="muted">{{ c.began or 'undated' }}{% if c.enjoyment %}, enjoyment {{ c.enjoyment }}/5{% endif %}{% if c.working %}, working copy{% endif %}</span></li>{% endfor %}</ul>
+{% else %}<p class="muted">Not cooked yet.</p>{% endif %}
+{% endif %}
 
 <h2>Ingredients</h2>
 {% if p.ingredients %}
@@ -72,8 +125,14 @@
 
 {% if p.derived_from %}<h2>Derived from</h2><ul>{% for o in p.derived_from %}<li>{{ link(o.type, o.lid, o.name, o.vid) }}</li>{% endfor %}</ul>{% endif %}
 {% if p.variants %}<h2>Variants</h2><ul>{% for v in p.variants %}<li style="margin-left: {{ v.depth * 1.2 }}rem">{{ link(v.type, v.lid, v.name) }}</li>{% endfor %}</ul>{% endif %}
-{% if p.filed %}<h2>Filed in</h2><ul>{% for f in p.filed %}<li>{{ f.catalog }}{% if f.path %} / {{ f.path.replace('/', ' / ') }}{% endif %}{% if f.pinned %} <span class="muted">pinned to <code>{{ f.pinned[7:15] }}</code></span>{% elif f.follow %} <span class="muted">follows updates</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
-{% if p.annotations %}<h2>Your annotations</h2><ul>{% for a in p.annotations %}<li>{{ a.attr }}: {{ a.value if a.value is string else a.value|tojson_pretty }} <span class="muted">({{ a.scope }})</span></li>{% endfor %}</ul>{% endif %}
+{% if p.type == 'menu' and p.editable %}{{ menu_editor(p) }}{% endif %}
+{{ filing(p) }}
+{{ attributes(p) }}
+{% if p.editable %}
+<h2>Delete</h2>
+<form method="post" action="{{ url_for('delete', type_=p.type, ref=p.lid) }}"><button class="danger">{{ 'delete this working copy' if p.working and p.working.new else 'take it out of every catalog' }}</button>
+  <span class="muted">Finalized versions are permanent (others may use them); deleting only removes them from your catalogs.</span></form>
+{% endif %}
 {{ versions(p) }}
 {% endif %}
 {% endblock %}

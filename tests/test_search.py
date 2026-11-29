@@ -237,3 +237,26 @@ def test_a_recipe_that_states_no_time_is_neither_quick_nor_slow(imported):
     assert untimed
     for q in ("time<10h", "time>=1m"):
         assert not untimed & {h.vid for h in S.search(imported, q, limit=1000).hits}, q
+
+
+def test_tags_include_ones_the_user_added_and_kinds_of_tags():
+    from feed_me import edit
+    from libs import kind, pie, user
+
+    ann = user("ann")
+    flour, pan = kind(ann, "ingredient", "Flour"), kind(ann, "equipment", "Pan")
+    a, b = pie(ann, flour, pan, "Apple tart"), pie(ann, flour, pan, "Leek soup")
+    for lid in (a, b):
+        ann.finalize(lid)
+    edit.add_attribute(ann, "tag", [edit.target(ann, a)], word="tart")
+    edit.add_attribute(ann, "tag", [edit.target(ann, b)], word="soup")
+    names = lambda q: sorted(h.name for h in S.search(ann, q).hits)  # noqa: E731
+    assert names("tag:tart") == ["Apple tart"] and names("tag:soup") == ["Leek soup"]
+    assert names("-tag:tart") == ["Leek soup"]
+    edit.add_attribute(ann, "tag_rel", [], tag="tart", isa="baked")
+    assert names("tag:baked") == ["Apple tart"], "a tag that is a kind of baked counts as baked"
+    assert names("-tag:baked") == ["Leek soup"]
+    edit.add_attribute(ann, "tag_rel", [], tag="baked", isa="food")
+    edit.add_attribute(ann, "tag_rel", [], tag="soup", isa="food")
+    assert names("tag:food") == ["Apple tart", "Leek soup"]
+    assert names("type:recipe tag:food -tag:soup") == ["Apple tart"]

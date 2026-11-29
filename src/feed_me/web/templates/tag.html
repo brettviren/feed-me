@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link %}
+{% block title %}tag {{ p.word }}{% endblock %}
+{% block body %}
+<h1><span class="tag">{{ p.word }}</span></h1>
+<p><a href="{{ url_for('search', q='tag:' + p.word) }}">search for it</a> <span class="muted">(finds{% if p.closure %} {{ p.closure|join(', ') }} too{% else %} what carries exactly this tag{% endif %})</span></p>
+<h2>Is a kind of</h2>
+<ul>{% for r in p.parents %}<li><a href="{{ url_for('tag', word=r.tag) }}">{{ r.tag }}</a>
+  <form class="inline" method="post" action="{{ url_for('attr_remove', attr_id=r.id) }}"><input type="hidden" name="next" value="{{ url_for('tag', word=p.word) }}"><button class="danger">remove</button></form></li>
+{% else %}<li class="muted">nothing</li>{% endfor %}</ul>
+<form method="post" action="{{ url_for('tag_isa', word=p.word) }}">{{ p.word }} is a kind of <input type="text" name="isa" size="14" placeholder="dessert"> <button>add</button></form>
+<h2>Kinds of it</h2>
+<ul>{% for r in p.children %}<li><a href="{{ url_for('tag', word=r.tag) }}">{{ r.tag }}</a>
+  <form class="inline" method="post" action="{{ url_for('attr_remove', attr_id=r.id) }}"><input type="hidden" name="next" value="{{ url_for('tag', word=p.word) }}"><button class="danger">remove</button></form></li>
+{% else %}<li class="muted">nothing</li>{% endfor %}</ul>
+<h2>Carried by {{ p.total }}</h2>
+<ul>{% for i in p.carriers %}<li>{{ link(i.type, i.lid, i.name) }} <span class="muted">{{ i.type }}</span></li>{% endfor %}</ul>
+{% endblock %}

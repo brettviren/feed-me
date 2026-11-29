@@ -221,12 +221,15 @@ def search(db, jsonl, user, limit, query):
 @click.option("--port", type=int, default=5000, show_default=True)
 @click.option("--debug", is_flag=True, help="Flask debug mode (reloads on change).")
 def web(db, jsonl, user, host, port, debug):
-    """Serve plain HTML views of a library: catalogs, folders, recipes, ingredients, equipment and search.
+    """Serve plain HTML views of a library: catalogs, folders, recipes, menus, dishes, ingredients, equipment and search.
 
-    These pages show the data and what search can do.  They only read the library."""
+    The pages show the data and what search can do, and let you make menus, record what you cooked, and add your own tags,
+    ratings, notes and links.  With --db the changes are kept in the file."""
     from .web import create_app
 
     lib = _open(db, jsonl, user)
+    if db is None:
+        click.echo("note: this library is in memory, so what you change is gone when the server stops (use --db FILE to keep it)", err=True)
     create_app(lib).run(host=host, port=port, debug=debug)
 
 

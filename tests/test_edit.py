@@ -2,7 +2,7 @@
 
 import pytest
 
-from feed_me import derive, edit
+from feed_me import edit
 from feed_me.edit import EditError
 from feed_me.env import Env
 from feed_me.library import Library, LibraryError
@@ -288,3 +288,15 @@ def test_tags_can_be_kinds_of_tags(cook):
         edit.add_attribute(ann, "tag_rel", [], tag="food", isa="food")
     with pytest.raises(EditError, match="which tag"):
         edit.add_attribute(ann, "tag_rel", [], tag="", isa="food")
+
+
+def test_a_menus_facts_include_its_recipes(cook):
+    from feed_me import search
+
+    ann = cook.ann
+    lid = edit.create_menu(ann, "Sunday", [(cook.pie, None), (cook.stew, None)], serve_minutes=10)
+    edit.publish(ann, lid)
+    f = search.search(ann, "type:menu sunday").hits[0].facts
+    assert f.total_time == 3600 + 600, "both recipes cook at once, then the menu's own step"
+    assert f.active_time == 600 * 2 + 600 and f.steps == 3 and f.total == 2, "ingredients and hands-on time of the members count"
+    assert f.diet == "unknown" and not f.diet_known, "its recipes' ingredients declare nothing, so the menu's diet is unknown too"

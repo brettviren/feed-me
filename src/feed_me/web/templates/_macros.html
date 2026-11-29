@@ -2,7 +2,7 @@
   {%- if lid -%}<a href="{{ url_for('item', type_=type, ref=lid, v=vid) }}">{{ name or lid }}</a>{%- else -%}{{ name or '?' }}{%- endif -%}
 {%- endmacro %}
 
-{% macro tags(list) -%}{% for t in list %}<a class="tag" href="{{ url_for('search', q='tag:' + t) }}">{{ t }}</a>{% endfor %}{%- endmacro %}
+{% macro tags(list, mine=False) -%}{% for t in list %}<a class="tag{{ ' mine' if mine }}" href="{{ url_for('tag', word=t) }}">{{ t }}</a>{% endfor %}{%- endmacro %}
 
 {% macro versions(p) %}
 <h2>Versions</h2>

@@ -233,7 +233,8 @@ def test_the_imported_library_can_be_browsed_by_tag_and_culture(imported):
     c = client(imported)
     assert "Almond Cakes" in text(c.get("/search?q=culture:japan"))
     first_tag = pages.home(imported)["tags"][0][0]
-    assert f"tag:{first_tag}" in " ".join(links(c.get("/")))
+    assert f"/tag/{first_tag}" in links(c.get("/"))
+    assert f"/search?q=tag:{first_tag}" in links(c.get(f"/tag/{first_tag}"))
 
 
 # ---- opening a library and the commands ---------------------------------------------------------------------------------------

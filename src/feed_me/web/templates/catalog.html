@@ -1,19 +1,36 @@
 {% extends "base.html" %}
 {% from "_macros.html" import link, tags %}
-{% block title %}{{ p.name }}{% endblock %}
+{% block title %}{{ p.folder.name if p.folder else p.name }}{% endblock %}
 {% macro show(nodes, top=False) %}
 <ul class="tree{{ ' top' if top }}">
 {% for n in nodes %}
   {% if n.kind == 'folder' %}
-  <li>&#128193; <strong>{{ n.name }}</strong>{{ show(n.children) }}</li>
+  <li>&#128193; <a href="{{ url_for('catalog', cref=p.slug, folders='/'.join(n.path)) }}"><strong>{{ n.name }}</strong></a> <span class="muted"><code>{{ n.slug }}</code></span>{{ show(n.children) }}</li>
   {% else %}
-  <li>{{ link(n.type, n.lid, n.name, n.vid) }} <span class="muted">{{ n.type }}{% if n.vid %}, pinned{% elif n.follow %}, follows{% else %}, current{% endif %}{% if n.state == 'adopted' %}, adopted{% endif %}</span></li>
+  <li>{{ link(n.type, n.lid, n.name, n.vid) }} <span class="muted">{{ n.type }}{% if n.vid %}, pinned{% elif n.follow %}, follows{% else %}, current{% endif %}{% if n.state == 'adopted' %}, adopted{% endif %}</span>
+    <form class="inline" method="post" action="{{ url_for('unfile', cref=p.slug, eid=n.eid) }}"><input type="hidden" name="here" value="{{ p.path|join('/') }}"><button title="take it out of this catalog">&times;</button></form></li>
   {% endif %}
 {% endfor %}
 </ul>
 {% endmacro %}
 {% block body %}
-<h1>{{ p.name }}</h1>
-<p class="muted">{{ p.total }} entries in {{ p.folders }} folders</p>
+<p class="muted"><a href="{{ url_for('home') }}">library</a> /
+  <a href="{{ url_for('catalog', cref=p.slug) }}">{{ p.name }}</a>{% for c in p.crumbs %} / <a href="{{ url_for('catalog', cref=p.slug, folders='/'.join(c.path)) }}">{{ c.name }}</a>{% endfor %}</p>
+<h1>{{ p.folder.name if p.folder else p.name }}</h1>
+<p class="muted">{{ p.total }} entries {{ 'in this folder (and below)' if p.folder else 'in ' ~ p.folders ~ ' folders' }} &middot; link <code>/catalog/{{ p.slug }}{% if p.path %}/{{ p.path|join('/') }}{% endif %}</code></p>
 {% if p.tree %}{{ show(p.tree, True) }}{% else %}<p class="muted">Empty.</p>{% endif %}
+
+<details><summary>change this {{ 'folder' if p.folder else 'catalog' }}</summary>
+<div class="edit">
+  <form method="post" action="{{ url_for('folder_new', cref=p.slug) }}">
+    <input type="hidden" name="here" value="{{ p.path|join('/') }}"><input type="hidden" name="parent" value="{{ p.folder.eid if p.folder else '' }}">
+    new folder here <input type="text" name="name" size="20"> <button>make</button>
+  </form>
+  <form method="post" action="{{ url_for('rename', cref=p.slug) }}">
+    <input type="hidden" name="here" value="{{ p.path|join('/') }}"><input type="hidden" name="eid" value="{{ p.folder.eid if p.folder else '' }}">
+    rename to <input type="text" name="name" value="{{ p.folder.name if p.folder else p.name }}" size="20"> <button>rename</button>
+    <span class="muted">The slug <code>{{ p.folder.slug if p.folder else p.slug }}</code> and so the link stay as they are.</span>
+  </form>
+</div>
+</details>
 {% endblock %}

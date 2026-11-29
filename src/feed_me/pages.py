@@ -8,7 +8,7 @@ pairs, never as URLs.
 import re
 from collections.abc import Mapping
 
-from . import reconcile, search
+from . import editpages, reconcile, search
 from .facts import DIETS, KindReader, facts_of
 from .library import Library
 from .refs import UUID, VID
@@ -83,21 +83,55 @@ def home(lib: Library) -> dict:
 
 def catalog_summary(lib: Library, cat: dict) -> dict:
     items = [i for i in cat.get("items", []) if not i.get("deleted")]
-    return {"id": cat["id"], "name": cat["name"], "entries": sum(i["kind"] == "entry" for i in items),
+    return {"id": cat["id"], "slug": lib.catalog_slug(cat), "name": cat["name"], "entries": sum(i["kind"] == "entry" for i in items),
             "folders": sum(i["kind"] == "folder" for i in items)}
 
 
-def catalog(lib: Library, catalog_id: str) -> dict | None:
-    """A catalog as a tree of folders and entries (each entry names what it points at and whether it follows or pins)."""
-    cat = next((c for c in lib.catalogs() if c["id"] == catalog_id), None)
+def catalog(lib: Library, ref: str, folders: tuple[str, ...] | list[str] = ()) -> dict | None:
+    """A catalog (by slug or ID), or a folder of it (by the slugs of the folders from the top), as a tree of folders and entries.
+    Each entry names what it points at and whether it follows or pins."""
+    cat = lib.catalog_by_ref(ref)
     if cat is None:
         return None
+    folder = None
+    if folders:
+        folder = lib.folder_at(cat["name"], list(folders))
+        if folder is None:
+            return None
 
     def count(nodes) -> int:
         return sum(count(n["children"]) if n["kind"] == "folder" else 1 for n in nodes)
 
+    def mark(nodes, path):
+        for n in nodes:
+            if n["kind"] == "folder":
+                n["path"] = [*path, n["slug"]]
+                mark(n["children"], n["path"])
+
     tree = lib.tree(cat["name"])
-    return {**catalog_summary(lib, cat), "tree": tree, "total": count(tree)}
+    mark(tree, [])
+    crumbs, here = [], tree
+    for i, slug in enumerate(folders):
+        node = next(n for n in here if n["kind"] == "folder" and n["slug"] == slug)
+        crumbs.append({"name": node["name"], "path": list(folders[:i + 1])})
+        here = node["children"]
+    return {**catalog_summary(lib, cat), "tree": here, "total": count(here), "path": list(folders), "crumbs": crumbs,
+            "folder": {"eid": folder["eid"], "name": folder["name"], "slug": lib.folder_slugs(cat["name"])[folder["eid"]]} if folder else None,
+            "all_folders": folder_choices(lib, cat["name"])}
+
+
+def folder_choices(lib: Library, catalog_name: str) -> list[dict]:
+    """Every folder of a catalog as ``{"eid", "label"}`` (``"Dessert / Cooked"``), for a menu to pick one."""
+    out = []
+
+    def walk(nodes, names):
+        for n in nodes:
+            if n["kind"] == "folder":
+                out.append({"eid": n["eid"], "label": " / ".join([*names, n["name"]])})
+                walk(n["children"], [*names, n["name"]])
+
+    walk(lib.tree(catalog_name), [])
+    return out
 
 
 # ---- recipes and other graphs -----------------------------------------------------------------------------------------
@@ -113,8 +147,11 @@ def _vid_link(lib: Library, vid: str) -> dict:
     return {**_who(lib, lid), "vid": vid} if lid else {"type": None, "lid": None, "name": None, "vid": vid}
 
 
-def item(lib: Library, type_: str, ref: str, vid: str | None = None) -> dict | None:
-    """The page of one recipe, menu, dish, meal, ingredient or equipment.  ``vid`` selects an older version (default: the current one)."""
+def item(lib: Library, type_: str, ref: str, vid: str | None = None, *, find: str = "") -> dict | None:
+    """The page of one recipe, menu, dish, meal, ingredient or equipment.  ``vid`` selects an older version (default: the current one).
+
+    A menu, dish or meal of mine with changes not yet finalized shows its working copy (``working`` says how it stands).
+    ``find`` words search for recipes to add to a menu."""
     lid = resolve_ref(lib, type_, ref)
     if lid is None:
         return None
@@ -123,30 +160,44 @@ def item(lib: Library, type_: str, ref: str, vid: str | None = None) -> dict | N
     if vid is not None and (not VID.match(vid) or store.lineage_of(vid) != lid):
         return None
     shown = vid or (heads[-1] if heads else None)
-    if shown is None:
+    working = editpages.working_copy(lib, lid, type_, heads) if vid is None else None
+    if shown is None and working is None:
         return {"type": type_, "lid": lid, "name": lib.name_of(lid), "slug": lib.slug_of(lid), "vid": None, "draft_only": True}
-    view = lib.view(shown)
-    if not view.readable:
-        return {"type": type_, "lid": lid, "name": "(newer than this software)", "vid": shown, "unreadable": True}
-    body = view.body
-    line = store.get_version(shown)
+    if working is not None:
+        body, state = working
+        view_vid, line = None, None
+    else:
+        state = None
+        view = lib.view(shown)
+        if not view.readable:
+            return {"type": type_, "lid": lid, "name": "(newer than this software)", "vid": shown, "unreadable": True}
+        body, view_vid, line = view.body, shown, store.get_version(shown)
     page = {
-        "type": type_, "lid": lid, "vid": shown, "name": body.get("name"), "title": body.get("title"),
-        "slug": lib.slug_of(lid), "body": body, "heads": heads, "is_head": shown in heads, "diverged": len(heads) > 1,
+        "type": type_, "lid": lid, "vid": view_vid, "name": body.get("name"), "title": body.get("title"),
+        "slug": lib.slug_of(lid), "body": body, "heads": heads, "is_head": shown in heads and working is None, "diverged": len(heads) > 1,
         "author": {"uid": body["author"], "handle": handle_of(lib, body["author"])}, "mine": body["author"] == lib.uid,
-        "finalized_at": (line.get("env") or {}).get("finalized_at"),
+        "finalized_at": ((line or {}).get("env") or {}).get("finalized_at"), "working": state,
+        "editable": body["author"] == lib.uid and type_ in editpages.EDIT_TYPES and (vid is None or shown in heads),
         "description": body.get("description"), "notes": body.get("notes"), "tags": body.get("tags", []),
         "links": body.get("links", []), "credits": body.get("credits", []),
-        "history": [{**h, "current": h["vid"] in heads, "shown": h["vid"] == shown} for h in lib.history(lid)],
+        "history": [{**h, "current": h["vid"] in heads, "shown": h["vid"] == view_vid} for h in lib.history(lid)],
         "derived_from": [_vid_link(lib, v) for v in lib.origin(lid)],
         "variants": _flatten_variants(lib, lib.variants(lid)),
         "filed": [{"catalog": e["catalog"], "path": _folder_path(lib, e["catalog"], e["eid"]), "pinned": e["target"].get("vid"),
                    "follow": bool(e.get("follow"))} for e in lib.entries(lid)],
-        "annotations": lib.attributes_for(shown),
-        "advisories": lib.advisories(shown),
+        "annotations": lib.attributes_for(view_vid) if view_vid else [],
+        "advisories": lib.advisories(view_vid) if view_vid else [],
+        "attributes": editpages.attributes(lib, lid, view_vid, body),
+        "filing": editpages.filing(lib, lid) if body["author"] == lib.uid else None,
     }
     if type_ in GRAPH_TYPES:
         page.update(_graph_page(lib, body))
+        page["cooked"] = editpages.cooked(lib, lid) if type_ in ("recipe", "menu") else []
+        if type_ in ("dish", "meal"):
+            page["extension"] = editpages.extension(lib, body)
+            page["record"] = editpages.record_form(lib, body)
+        if type_ == "menu" and page["editable"]:
+            page["editor"] = editpages.menu_editor(lib, lid, body, find)
     else:
         page.update(_kind_page(lib, lid, shown, body))
     return page
@@ -181,9 +232,11 @@ def _graph_page(lib: Library, body: dict) -> dict:
     foods = {x["pkey"]: x for x in body.get("foods", [])}
     uses = {u.food: u for u in f.ingredients}
 
+    member_names = _member_food_names(lib, body)
+
     def food_name(ref: str) -> str:
         if "." in ref:  # a menu member's food
-            return ref
+            return member_names.get(ref, ref)
         x = foods.get(ref, {})
         if ref in uses:
             return uses[ref].kind.name
@@ -209,8 +262,8 @@ def _graph_page(lib: Library, body: dict) -> dict:
     products = [{"name": x.get("name") or "(unnamed)", "qty": qty_text(x.get("qty")), "virtual": bool(x.get("virtual")),
                  "holds": x.get("holds", []), "max_hold": x.get("max_hold")}
                 for x in body.get("foods", []) if "ingredient" not in x and not _is_partition_output(body, x["pkey"])]
-    members = [{"mkey": m["mkey"], "scale": m.get("scale"), **_vid_link(lib, m["recipe"])} for m in body.get("members", [])
-               if isinstance(m.get("recipe"), str) and VID.match(m["recipe"])]
+    members = [{"mkey": m["mkey"], "scale": m.get("scale"), **(_vid_link(lib, m["recipe"]) if VID.match(m["recipe"]) else _who(lib, m["recipe"]))}
+               for m in body.get("members", []) if isinstance(m.get("recipe"), str)]
     of = None
     if "of" in body and isinstance(body["of"], str):
         of = _vid_link(lib, body["of"]) if VID.match(body["of"]) else _who(lib, body["of"])
@@ -228,6 +281,15 @@ def _graph_page(lib: Library, body: dict) -> dict:
         "ingredients": ingredients, "products": products, "steps": steps, "equipment": list(equipment.values()),
         "members": members, "of": of,
     }
+
+
+def _member_food_names(lib: Library, body: dict) -> dict[str, str]:
+    """``{"mkey.pkey": "Pie: Apple pie"}`` for the member foods a menu's steps mention."""
+    out = {}
+    for mkey, mb in KindReader(lib.store).member_bodies(body).items():
+        for f in mb.get("foods", []):
+            out[f"{mkey}.{f['pkey']}"] = f"{mb['name']}: {f.get('name') or '(unnamed)'}"
+    return out
 
 
 def _is_partition_output(body: dict, pkey: str) -> bool:

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link %}
+{% from "_record_form.html" import record_fields %}
+{% block title %}I cooked {{ p.name }}{% endblock %}
+{% block body %}
+<h1>I cooked {{ link(p.type, p.lid, p.name) }}</h1>
+<p class="muted">This records what really happened as a {{ p.of_type }}: the {{ p.type }}'s graph extended by a <em>prepare</em> step.  Every field is optional.  The {{ p.type }} itself does not change.</p>
+<form method="post" action="{{ url_for('cook', type_=p.type, ref=p.lid) }}">
+  <p><label>name <input type="text" name="name" size="40" placeholder="{{ p.name }} (cooked)"></label></p>
+  {{ record_fields(p.form) }}
+  <p><label>file it in <select name="where">{% for o in p.where %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}</select></label></p>
+  <button>record</button>
+</form>
+{% endblock %}

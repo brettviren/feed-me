@@ -1,0 +1,52 @@
+{% macro menu_editor(p) %}
+{% set e = p.editor %}
+<h2>Edit the menu</h2>
+<div class="edit">
+<h3>Recipes</h3>
+<table>
+{% for m in e.members %}
+  <tr>
+    <td>{% if m.lid %}<a href="{{ url_for('item', type_='recipe', ref=m.lid) }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}
+        {% if m.pinned %}<span class="muted">pinned</span>{% else %}<span class="muted">follows the current version</span>{% endif %}</td>
+    <td><form class="inline" method="post" action="{{ url_for('member_scale', ref=p.lid, mkey=m.mkey) }}">&times; <input type="text" name="scale" value="{{ m.scale }}" size="4" placeholder="1"> <button>set</button></form></td>
+    <td><form class="inline" method="post" action="{{ url_for('member_remove', ref=p.lid, mkey=m.mkey) }}"><button class="danger">remove</button></form></td>
+  </tr>
+  {% for f in m.foods %}<tr><td colspan="3" class="muted" style="padding-left:1.5rem">makes {{ f.name }} &mdash; {% if f.taken_by %}used by {{ f.taken_by }}{% else %}<strong>not used by any step</strong>{% endif %}</td></tr>{% endfor %}
+{% endfor %}
+</table>
+<form method="get" action="{{ url_for('item', type_='menu', ref=p.lid) }}"><label>find a recipe to add <input type="text" name="find" value="{{ e.find }}" size="20"></label> <button>find</button></form>
+{% if e.find and not e.choices %}<p class="muted">No recipe matches.</p>{% endif %}
+{% if e.choices %}
+<form method="post" action="{{ url_for('member_add', ref=p.lid) }}">
+  {% for c in e.choices %}<div><label><input type="radio" name="recipe" value="{{ c.lid }}"> {{ c.name }}</label> <span class="muted">{{ c.why|join('; ') }}</span></div>{% endfor %}
+  <label>&times; <input type="text" name="scale" size="4" placeholder="1"></label> <button>add this recipe</button>
+</form>
+{% endif %}
+
+<h3>Steps of the menu</h3>
+{% for s in e.steps %}
+<details {{ 'open' if loop.length < 4 }}><summary><strong>{{ s.name or 'Step' }}</strong> <span class="muted">{{ s.duration }}{{ ' min' if s.duration.isdigit() }}{% if s.consumes %}, takes {{ s.consumes|map(attribute='name')|join(', ') }}{% endif %}{% if s.makes %}, makes {{ s.makes|map(attribute='name')|join(', ') or '…' }}{% endif %}</span></summary>
+<form method="post" action="{{ url_for('step_update', ref=p.lid, pkey=s.pkey) }}">
+  <p>name <input type="text" name="name" value="{{ s.name }}" size="20"> takes <input type="text" name="duration" value="{{ s.duration }}" size="6"> <span class="muted">minutes, or 1h30m</span>
+     hands-on <input type="text" name="active" value="{{ s.active }}" size="6"></p>
+  <p>it uses:
+  {% for m in e.members %}{% for f in m.foods %}<label><input type="checkbox" name="consumes" value="{{ f.ref }}" {{ 'checked' if f.ref in s.consumes_refs }} {{ 'disabled' if f.taken_by and f.step != s.pkey }}> {{ m.name }}: {{ f.name }}</label>{% endfor %}{% endfor %}</p>
+  {% for o in s.makes %}<p>makes <input type="hidden" name="food" value="{{ o.pkey }}"><input type="text" name="food_name_{{ o.pkey }}" value="{{ o.name }}" size="20" placeholder="name"> <input type="text" name="food_qty_{{ o.pkey }}" value="{{ o.qty }}" size="10" placeholder="6 portion"></p>{% endfor %}
+  <p><textarea name="text" rows="3" placeholder="What is done">{{ s.text }}</textarea></p>
+  <button>save step</button>
+</form>
+<form method="post" action="{{ url_for('step_remove', ref=p.lid, pkey=s.pkey) }}"><button class="danger">remove step</button></form>
+</details>
+{% else %}<p class="muted">The menu has no steps; a menu needs at least one (for example, serving).</p>{% endfor %}
+<details {{ 'open' if not e.steps }}><summary>add a step</summary>
+<form method="post" action="{{ url_for('step_add', ref=p.lid) }}">
+  <p>name <input type="text" name="name" size="20" placeholder="Serve"> takes <input type="text" name="duration" size="6" value="5"> <span class="muted">minutes, or 1h30m</span> hands-on <input type="text" name="active" size="6"></p>
+  <p>it uses: {% for m in e.members %}{% for f in m.foods %}{% if not f.taken_by %}<label><input type="checkbox" name="consumes" value="{{ f.ref }}" checked> {{ m.name }}: {{ f.name }}</label>{% endif %}{% endfor %}{% endfor %}
+     {% if not e.unconsumed %}<span class="muted">every food of the recipes is already used</span>{% endif %}</p>
+  <p>makes <input type="text" name="makes" size="20" placeholder="what it produces"> <input type="text" name="makes_qty" size="10" placeholder="6 portion"></p>
+  <p><textarea name="text" rows="2" placeholder="What is done"></textarea></p>
+  <button>add step</button>
+</form>
+</details>
+</div>
+{% endmacro %}

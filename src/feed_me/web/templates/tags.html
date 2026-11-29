@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}tags{% endblock %}
+{% block body %}
+<h1>Tags</h1>
+<p class="muted">Every tag in use: written in a current version, or added by you.  A tag is itself something you can tag: say which tags are kinds of which, and a search for the broad one finds the narrow ones.</p>
+<p>{% for t, n in tags %}<a class="tag" href="{{ url_for('tag', word=t) }}">{{ t }} {{ n }}</a> {% else %}<span class="muted">None yet.</span>{% endfor %}</p>
+{% endblock %}

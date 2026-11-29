@@ -78,7 +78,7 @@ candidate set, which is fine for a personal library and not a design for a hundr
 | Path | Shows |
 |---|---|
 | `/` | the user's catalogs, counts of current versions by type, courses and tags as search links |
-| `/catalog/<id>` | the folder tree, folders first; each entry says whether it follows, is pinned, or is adopted |
+| `/catalog/<slug>` and `/catalog/<slug>/<folder>/...` | the folder tree (of the catalog, or of one folder), folders first; each entry says whether it follows, is pinned, or is adopted.  The catalog's ID also works. |
 | `/recipe/<lid or slug>` (also `menu`, `dish`, `meal`) | description, tags and course, derived facts, ingredients (linked, with amounts and notes), equipment (linked, with states), steps (inputs, outputs, equipment, text), foods made, credits, "derived from", variants, where filed, the viewer's own annotations, advisories, version history |
 | `?v=<vid>` | an older version, marked as older |
 | `/ingredient/...`, `/equipment/...` | properties, what the user's reconciliation treats as the same, and every current recipe that uses it with the amount |
@@ -104,5 +104,5 @@ link of Ben's library and checks each is a 200.
 
 - Vector/semantic search (separate roadmap item), ranking beyond bm25, stemming (only prefixes), spelling help, facets with counts other than tags.
 - Nutrition constraints (needs `grams_per`/density coverage first), cost, "can make with what I have" (needs the supply and shopping items).
-- Editing, finalizing or any write through the web pages; authentication; the config file and XDG handling the CLI conventions call for.
+- Authentication; the config file and XDG handling the CLI conventions call for.  (Writes through the pages came with `menus-and-editing.md`; this document describes the read side.)
 - Pagination (a limit only), sorting options, search inside a catalog's tree view.

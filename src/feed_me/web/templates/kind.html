@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import link, tags, versions %}
+{% from "_attributes.html" import attributes %}
+{% from "_filing.html" import filing %}
 {% block title %}{{ p.name }}{% endblock %}
 {% block body %}
 {% if p.draft_only %}<h1>{{ p.name }}</h1><p class="muted">Only a working copy exists.</p>
@@ -30,7 +32,8 @@
 {% if p.used_by %}
 <table>{% for u in p.used_by %}<tr><td>{{ link(u.type, u.lid, u.name) }}</td><td class="muted">{{ u.qty }}</td></tr>{% endfor %}</table>
 {% else %}<p class="muted">Nothing current uses it.</p>{% endif %}
-{% if p.filed %}<h2>Filed in</h2><ul>{% for f in p.filed %}<li>{{ f.catalog }}{% if f.path %} / {{ f.path.replace('/', ' / ') }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{{ filing(p) }}
+{{ attributes(p) }}
 {{ versions(p) }}
 {% endif %}
 {% endblock %}

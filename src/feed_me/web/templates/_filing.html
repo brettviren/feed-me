@@ -1,0 +1,13 @@
+{% macro filing(p) %}
+{% if p.filing %}
+<h2>Filed in</h2>
+{% if p.filing.here %}
+<ul>{% for f in p.filing.here %}<li><a href="{{ url_for('catalog', cref=f.catalog_slug) }}">{{ f.catalog }}</a>{% if f.path %} / {{ f.path.replace('/', ' / ') }}{% endif %}
+  {% if f.pinned %}<span class="muted">pinned to <code>{{ f.pinned[7:15] }}</code></span>{% elif f.follow %}<span class="muted">follows updates</span>{% endif %}
+  <form class="inline" method="post" action="{{ url_for('unfile_item', type_=p.type, ref=p.lid, eid=f.eid) }}"><button>take out</button></form></li>{% endfor %}</ul>
+{% else %}<p class="muted">In no catalog.</p>{% endif %}
+<form method="post" action="{{ url_for('file_item', type_=p.type, ref=p.lid) }}">
+  <label>file it in <select name="where">{% for o in p.filing.options %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}</select></label> <button>file</button>
+</form>
+{% endif %}
+{% endmacro %}

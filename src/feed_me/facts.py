@@ -83,6 +83,17 @@ class KindReader:
         self.store = store
         self._cache: dict[str, Kind] = {}
 
+    def member_bodies(self, body: dict) -> dict[str, dict]:
+        """``{mkey: the member recipe's body}`` of a menu (a working copy's floating member is read at its current head).  A
+        member this library cannot read is left out."""
+        out = {}
+        for m in body.get("members", []):
+            vid = m["recipe"] if isinstance(m["recipe"], str) and m["recipe"].startswith("sha256:") else (self.store.heads(m["recipe"]) or [None])[-1]
+            view = vid and self.store.read_view(vid)
+            if view and view.readable:
+                out[m["mkey"]] = view.body
+        return out
+
     def __call__(self, vid: str) -> Kind:
         if vid not in self._cache:
             view = self.store.read_view(vid)
@@ -96,24 +107,57 @@ class KindReader:
         return self._cache[vid]
 
 
-def total_time(body: dict) -> int:
-    """The longest chain of step durations: a step starts when everything it consumes has been produced."""
+def _finish_times(body: dict, outer: dict[str, int] | None = None) -> dict[str, int]:
+    """When each step of a graph is done: its duration after everything it consumes is ready.  ``outer`` says when a member's
+    food (``"mkey.pkey"``) is ready."""
     steps = body.get("steps", [])
     producer = {o: s["pkey"] for s in steps for o in s.get("out", [])}
     by_key = {s["pkey"]: s for s in steps}
+    outer = outer or {}
     finish: dict[str, int] = {}
 
     def done(key: str) -> int:
         if key not in finish:
             s = by_key[key]
-            finish[key] = s["duration"] + max((done(producer[i]) for i in s.get("in", []) if i in producer), default=0)
+            wait = max([done(producer[i]) for i in s.get("in", []) if i in producer] + [outer.get(i, 0) for i in s.get("in", [])], default=0)
+            finish[key] = s["duration"] + wait
         return finish[key]
 
-    return max((done(k) for k in by_key), default=0)
+    for k in by_key:
+        done(k)
+    return finish
+
+
+def total_time(body: dict, members: dict[str, dict] | None = None) -> int:
+    """The longest chain of step durations: a step starts when everything it consumes has been produced.  A menu's members are
+    cooked in parallel; a menu step waits for the member foods it consumes."""
+    outer: dict[str, int] = {}
+    longest = 0
+    for mkey, mbody in (members or {}).items():
+        done = _finish_times(mbody)
+        longest = max(longest, max(done.values(), default=0))
+        for s in mbody.get("steps", []):
+            for o in s.get("out", []):
+                outer[f"{mkey}.{o}"] = done[s["pkey"]]
+    return max(longest, max(_finish_times(body, outer).values(), default=0))
 
 
 def facts_of(body: dict, kinds: KindReader) -> Facts:
-    """The derived facts of a recipe (or any graph) body; ``kinds`` maps a pinned ingredient or equipment version to its :class:`Kind`."""
+    """The derived facts of a recipe (or any graph) body; ``kinds`` maps a pinned ingredient or equipment version to its :class:`Kind`.
+
+    A menu's facts include its members': their ingredients, equipment, diet and allergens, and the time of the whole meal."""
+    members = kinds.member_bodies(body)
+    own = _facts_of_graph(body, kinds)
+    if not members:
+        return own
+    subs = [_facts_of_graph(b, kinds) for b in members.values()]
+    return Facts(total_time(body, members), own.active_time + sum(f.active_time for f in subs), own.portions, own.steps + sum(f.steps for f in subs),
+                 [i for f in subs for i in f.ingredients], own.equipment + [e for f in subs for e in f.equipment],
+                 own.animals.union(*(f.animals for f in subs)), own.allergens.union(*(f.allergens for f in subs)),
+                 own.declared + sum(f.declared for f in subs), own.total + sum(f.total for f in subs))
+
+
+def _facts_of_graph(body: dict, kinds: KindReader) -> Facts:
     ingredients = [IngredientUse(f["pkey"], kinds(f["ingredient"]), f.get("qty"), f.get("description"))
                    for f in sorted(body.get("foods", []), key=lambda f: (f.get("seq", 0), f["pkey"]))
                    if isinstance(f.get("ingredient"), str)]

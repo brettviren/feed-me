@@ -20,7 +20,8 @@ Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =
 | =src/feed_me/sharing.py=         | the hub (publish, grant, visibility) and adoption                    |
 | =src/feed_me/importers/=         | read open-recipe-archive and AnyMeal (Meal-Master) recipes into JSONL |
 | =src/feed_me/search.py=          | keyword and constraint search; =facts.py= derived facts              |
-| =src/feed_me/pages.py=, =web/=   | page contents as data, and the plain Flask/Jinja views               |
+| =src/feed_me/pages.py=, =editpages.py=, =web/= | page contents as data, and the plain Flask/Jinja views and forms |
+| =src/feed_me/edit.py=            | what the forms change: menus, dishes and meals, annotations, filing  |
 | =tests/=                         | tests with valid and invalid examples; =tests/fodder/= sample catalogs|
 
 * Use

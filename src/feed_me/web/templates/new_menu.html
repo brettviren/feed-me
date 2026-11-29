@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link %}
+{% block title %}new menu{% endblock %}
+{% block body %}
+<h1>Start a menu</h1>
+<p class="muted">A menu serves several recipes together.  It begins as a working copy: nothing is final until you finalize it, and you can keep adding recipes and steps.</p>
+<form method="post" action="{{ url_for('menu_create') }}">
+  <p><label>name <input type="text" name="name" value="{{ p.form.get('name', '') }}" size="30"></label></p>
+  <p><label>description <input type="text" name="description" value="{{ p.form.get('description', '') }}" size="50"></label></p>
+  <fieldset><legend>recipes</legend>
+    <p><label>find <input type="text" name="find" value="{{ p.find }}" size="20"></label>
+       <button formmethod="get" formaction="{{ url_for('menu_new') }}">find recipes</button>
+       <span class="muted">{{ 'matching' if p.find else 'the first few by name; search to narrow' }}</span></p>
+    {% for c in p.choices %}<div><label><input type="checkbox" name="recipe" value="{{ c.lid }}"> {{ c.name }}</label> <span class="muted">{{ c.why|join('; ') }}</span></div>
+    {% else %}<p class="muted">No recipe matches.</p>{% endfor %}
+    <p><label>every recipe &times; <input type="text" name="scale" size="4" placeholder="1"></label> <span class="muted">(portions multiplier; set each one later)</span></p>
+  </fieldset>
+  <p><label><input type="text" name="serve" value="{{ p.form.get('serve', '5') }}" size="3"> minutes to serve everything together</label> <span class="muted">(makes a <em>Serve</em> step that uses what every recipe ends with; empty for none)</span></p>
+  <p><label>file it in <select name="where">{% for o in p.where %}<option value="{{ o.value }}">{{ o.label }}</option>{% endfor %}</select></label></p>
+  <button>start the menu</button>
+</form>
+{% endblock %}

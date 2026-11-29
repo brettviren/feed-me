@@ -5,7 +5,7 @@ A query is a handful of keywords plus constraints, written in one line or built 
     apple pie                                  keywords: recipes whose name, description or text have the words, or which use
                                                an ingredient or piece of equipment whose name has them
     "olive oil" -butter                        a phrase, and a word that must not match
-    tag:dessert course:main culture:japan      internal tags, course, origin
+    tag:dessert course:main culture:japan      tags (the recipe's own and yours; a tag you made a kind of another counts), course, origin
     ingredient:flour -ingredient:"brown sugar" uses / does not use (equivalent ingredients count as one)
     equipment:oven -equipment:microwave
     time<45m  time>=1h30m                      total time along the longest chain of steps (recipes that state no time never match)
@@ -249,6 +249,7 @@ class _Searcher:
         self.canon = {r["member"]: r["canonical"] for r in self.store.list_relations("equiv", scope=lib.uid)}
         self.warnings: list[str] = []
         self._members: dict[tuple[str, str], set[str]] = {}
+        self._closure: dict[str, set[str]] = {}
 
     def canonical(self, vid: str) -> str:
         return self.canon.get(vid, vid)
@@ -346,7 +347,7 @@ class _Searcher:
         types = [t for t in q.types if t in ("recipe", "menu")]
         pool = set(cands) if cands is not None else {v for t in types for v in self.store.head_vids(t)}
         for tag in q.tags:
-            pool &= self.store.vids_tagged(tag)
+            pool &= self.tagged(tag)
         for role, names in (("ingredient", q.ingredients), ("equipment", q.equipment)):
             for name in names:
                 pool &= self.store.vids_using(role, self.kind_members(role, name))
@@ -357,6 +358,19 @@ class _Searcher:
             pool = {v for v in pool if self.store.lineage_of(v) in lids}
         return {v: (cands or {}).get(v) or _Cand() for v in pool}
 
+    def closure(self, tag: str) -> set[str]:
+        if tag not in self._closure:
+            self._closure[tag] = self.lib.tag_closure(tag)
+        return self._closure[tag]
+
+    def tagged(self, tag: str) -> set[str]:
+        """Current versions with the tag, written in them or added by this user, or with a tag that is a kind of it."""
+        return self.lib.tagged_vids(tag) | {v for w in self.closure(tag) for v in self.store.vids_tagged(w)}
+
+    def has_tag(self, vid: str, body: dict, tags) -> bool:
+        have = set(body.get("tags", [])) | self.lib.external_tags(vid)
+        return any(self.closure(t) & have for t in tags)
+
     def check(self, q: Query, vid: str) -> Facts | None:
         """The facts of ``vid`` if it satisfies every remaining constraint, else ``None``."""
         body = self.store.read_view(vid).body
@@ -364,7 +378,7 @@ class _Searcher:
             return None
         if q.cultures and not set(q.cultures) & set(body.get("origin", {}).get("cultures", [])):
             return None
-        if q.not_tags and set(q.not_tags) & set(body.get("tags", [])):
+        if q.not_tags and self.has_tag(vid, body, q.not_tags):
             return None
         f = facts_of(body, self.kinds)
         used = {self.canonical(i.kind.vid) for i in f.ingredients}
@@ -457,10 +471,10 @@ def _kind_hits(s: _Searcher, q: Query) -> list[Hit]:
     else:
         pool = {v: _Cand() for t in kinds for v in s.store.head_vids(t)}
     for tag in q.tags:
-        pool = {v: c for v, c in pool.items() if v in s.store.vids_tagged(tag)}
+        pool = {v: c for v, c in pool.items() if v in s.tagged(tag)}
     out = []
     for vid, c in pool.items():
-        if q.not_tags and set(q.not_tags) & set(s.store.read_view(vid).body.get("tags", [])):
+        if q.not_tags and s.has_tag(vid, s.store.read_view(vid).body, q.not_tags):
             continue
         lid = s.store.lineage_of(vid)
         out.append(Hit(lid, vid, s.store.lineage(lid)["type"], s.kinds(vid).name, c.score, c.snippet, c.why))
