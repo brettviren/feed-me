@@ -7,7 +7,17 @@ const PREFIX = 'feed-me-shell-';
 const CACHE = PREFIX + BUILD;
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  // Fetch each file past the browser's HTTP cache: a static host may say "keep for 10 minutes", and a new worker must not install
+  // the old files.  One failure fails the install, so a build is never half cached.
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(FILES.map(async file => {
+      const request = new Request(file, { cache: 'reload' });
+      const response = await fetch(request);
+      if (!response.ok) throw new Error(`${file}: ${response.status}`);
+      await cache.put(file, response);
+    }));
+  })());
 });
 
 self.addEventListener('activate', event => {

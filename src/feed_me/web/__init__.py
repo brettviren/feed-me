@@ -17,11 +17,6 @@ from ..library import Library, LibraryError
 from ..store import StoreError
 from . import guard
 
-# What the PWA shell may do: its own scripts, styles and images, and talk to this server.  No inline script or style, no other origin.
-PWA_CSP = (
-    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; "
-    "manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-)
 ITEM_TYPES = "recipe,menu,dish,meal,ingredient,equipment"
 MINE_TYPES = "menu,dish,meal"
 
@@ -352,7 +347,7 @@ def create_app(lib: Library, hosts: set[str] | None = None) -> Flask:
         return Response(
             body,
             content_type=ctype,
-            headers={"Cache-Control": "no-cache", "Content-Security-Policy": PWA_CSP, "X-Content-Type-Options": "nosniff"},
+            headers={"Cache-Control": "no-cache", "Content-Security-Policy": pwa.CSP_HEADER, "X-Content-Type-Options": "nosniff"},
         )
 
     @app.errorhandler(404)

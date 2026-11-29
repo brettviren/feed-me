@@ -240,6 +240,24 @@ def web(db, jsonl, user, host, port, allow_host, debug):
 
 
 @cli.group(cls=Group, context_settings=CONTEXT)
+def pwa():
+    """The PWA shell (docs/design/pwa.md): what it is called, and a static copy to host elsewhere."""
+
+
+@pwa.command("export", context_settings=CONTEXT)
+@click.argument("dest", type=click.Path(file_okay=False, path_type=Path))
+def pwa_export(dest):
+    """Write the PWA as a static site into DEST, for a host with no backend (GitHub Pages, any web server).
+
+    The site is the same files `feed-me web` serves under /app/, with the service worker and build constants rendered; it runs in
+    stand-alone mode.  Set SOURCE_DATE_EPOCH to stamp a reproducible build date (a checkout's file times are not meaningful)."""
+    from . import pwa as shell
+
+    b = shell.Shell().export(dest)
+    click.echo(f"wrote {len(b.files) - 1} files to {dest}: feed-me {b.version} build {b.build} built {b.built}")
+
+
+@cli.group(cls=Group, context_settings=CONTEXT)
 def user():
     """Accounts, their devices and invitations, for the backend's database (docs/design/id-auth.md).
 

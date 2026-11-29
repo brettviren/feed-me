@@ -122,3 +122,60 @@ def test_the_page_reports_the_same_build_as_the_worker(client):
 def test_a_path_outside_the_shell_is_not_found(client):
     for url in ("/app/../pwa.py", "/app/..%2Fpwa.py", "/app/.secret", "/app/js/vendor/README.md", "/app/nothing"):
         assert client.get(url).status_code == 404, url
+
+
+# ---- hosting without the backend (GitHub Pages, any static server) ---------------------------------------------------------
+
+
+def test_the_page_carries_the_same_policy_the_backend_sends():
+    """A static host cannot send headers, so index.html repeats the policy (all but `frame-ancestors`, which a <meta> cannot carry)."""
+    page = (pwa.PACKAGED / "index.html").read_text()
+    meta = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">', page).group(1)
+    assert meta == pwa.CSP_META
+    assert pwa.CSP_HEADER == pwa.CSP_META + "; frame-ancestors 'none'"
+
+
+def test_every_address_in_the_shell_is_relative():
+    """So it works from any folder of any host: under /app/ here, under /<repo>/ on GitHub Pages."""
+    for name in pwa.Shell().files():
+        if name.startswith("js/vendor/") or not name.endswith((".js", ".html", ".css", ".webmanifest")):
+            continue
+        text = (pwa.PACKAGED / name).read_text()
+        for m in re.finditer(r"""(?:src|href|from|import\()\s*=?\s*["']([^"']+)["']""", text):
+            ref = m.group(1)
+            assert not ref.startswith(("/", "http:", "https:")), f"{name}: {ref}"
+
+
+def test_export_writes_a_static_site(tmp_path):
+    b = pwa.Shell().export(tmp_path / "site")
+    site = tmp_path / "site"
+    assert (site / "index.html").is_file() and (site / ".nojekyll").is_file()
+    assert (site / "js" / "app.js").is_file() and (site / "js" / "vendor" / "lit-html.js").is_file()
+    assert not (site / "js" / "vendor" / "README.md").exists()
+    assert f"'{b.build}'" in (site / "sw.js").read_text()
+    assert f'"{b.build}"' in (site / "js" / "build.js").read_text()
+    sw_files = json.loads(re.search(r"const FILES = (\[.*\]);", (site / "sw.js").read_text()).group(1))
+    for f in sw_files:  # everything the worker precaches is in the site
+        assert (site / ("index.html" if f == "./" else f)).is_file(), f
+
+
+def test_export_is_reproducible_with_a_source_date(tmp_path, monkeypatch):
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1767225600")  # 2026-01-01T00:00:00Z
+    a = pwa.Shell().export(tmp_path / "a")
+    b = pwa.Shell().export(tmp_path / "b")
+    assert a.built == b.built == "2026-01-01T00:00:00Z"
+    assert (tmp_path / "a" / "sw.js").read_bytes() == (tmp_path / "b" / "sw.js").read_bytes()
+
+
+def test_the_worker_fetches_past_the_http_cache():
+    """A static host may let the browser keep files for minutes; a new worker must not install the old ones."""
+    assert "cache: 'reload'" in (pwa.PACKAGED / "sw.js").read_text()
+
+
+def test_export_command(tmp_path):
+    from click.testing import CliRunner
+
+    from feed_me.cli import cli
+
+    r = CliRunner().invoke(cli, ["pwa", "export", str(tmp_path / "out")])
+    assert r.exit_code == 0 and "build" in r.output and (tmp_path / "out" / "sw.js").is_file()

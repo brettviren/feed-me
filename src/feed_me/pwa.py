@@ -15,6 +15,7 @@ The build id hashes every other shell file and the worker template; it does not 
 
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from importlib import metadata
@@ -24,6 +25,16 @@ PACKAGED = Path(__file__).parent / "pwa"
 RENDERED = {"sw.js", "js/build.js"}
 NOT_SHELL = {"js/vendor/README.md"}  # notes for developers, not served
 SCOPE_FILES = ["./"]  # the page itself, so a start offline finds it
+
+# What the shell may do: its own scripts, styles and images, and talk to its own origin.  No inline script or style, no other origin.
+# The backend sends it as a header; index.html repeats it (minus `frame-ancestors`, which a <meta> cannot carry) so that a static host
+# that cannot set headers, such as GitHub Pages, gets the same protection (docs/design/pwa.md 15.5).
+CSP_DIRECTIVES = (
+    "default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' data: blob:", "connect-src 'self'",
+    "manifest-src 'self'", "worker-src 'self'", "base-uri 'none'", "form-action 'none'",
+)
+CSP_HEADER = "; ".join(CSP_DIRECTIVES + ("frame-ancestors 'none'",))
+CSP_META = "; ".join(CSP_DIRECTIVES)
 
 
 def version() -> str:
@@ -74,6 +85,8 @@ class Shell:
                 h.update(f.encode() + b"\0")
                 h.update((self.root / f).read_bytes())
             newest = max((s.st_mtime for _, s in stats), default=0)
+            if os.environ.get("SOURCE_DATE_EPOCH", "").isdigit():  # a reproducible build (a checkout's file times are the checkout's)
+                newest = int(os.environ["SOURCE_DATE_EPOCH"])
             self._build = Build(
                 version=version(),
                 build=h.hexdigest()[:12],
@@ -101,6 +114,20 @@ class Shell:
             f"export const BUILD = {json.dumps(b.build)};\n"
             f"export const BUILT = {json.dumps(b.built)};\n"
         )
+
+    def export(self, dest: Path) -> Build:
+        """Write the shell as a static site: every file, the worker and ``build.js`` rendered, and ``.nojekyll`` (so GitHub Pages serves it as is).
+
+        The same files the backend serves under ``/app/``: every address in them is relative, so they work from any folder of any host.
+        """
+        dest = Path(dest)
+        for name in sorted(set(self.files()) | RENDERED):
+            body, _ = self.read(name)
+            target = dest / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(body)
+        (dest / ".nojekyll").write_bytes(b"")
+        return self.build()
 
     def read(self, name: str) -> tuple[bytes, str] | None:
         """The bytes and the media type of one served file, or ``None`` (never a path outside the shell)."""

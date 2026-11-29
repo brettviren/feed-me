@@ -17,7 +17,7 @@ Decisions that go beyond what you wrote are marked *new* and listed in section 2
 - **Cooking gets two modes and a tracking choice, and steps with waiting time get timers and alarms** (13.3).  This is the one substantial change: it adds the decisions
   P17 and P18 and one proposed schema amendment (a `wait` session event, 13.4).
 
-**Review 3:** P17, P18 and P19 are ratified, and with them the two schema amendments (P13 `barcode`, P18 `wait`), applied in `schema.md` (item 16), the JSON Schema and `tests/test_schema_pwa.py`.  Development continues with the local store (6) and the GitHub Pages build (15.5).
+**Review 3:** P17, P18 and P19 are ratified, and with them the two schema amendments (P13 `barcode`, P18 `wait`), applied in `schema.md` (item 16), the JSON Schema and `tests/test_schema_pwa.py`.  Development continues with the local store (6); a static build for GitHub Pages is specified in 15.4 and exported by `feed-me pwa export`.
 
 **Review 2:** running timers are one non-growing banner; the version, build and date are shown and updates are explicit (15.3, P19); the initial development may begin.
 
@@ -742,7 +742,25 @@ button the user presses.**  It follows `evolution.md` 13.1 and 13.2 and makes th
 - **App older than the backend** uses the same banner (*Server has newer data. Update the app*, `evolution.md` 13.7).  There is no rollback in version 1: a bad build is replaced by a
   newer one, and safe mode keeps the data readable and exportable.
 
-### 15.4 Storage
+### 15.4 Hosting: the backend, or a static site
+
+The same shell is served two ways, and the design keeps them one set of files:
+
+| | **From the backend** | **From a static host (GitHub Pages)** |
+|---|---|---|
+| Where | `feed-me web` serves `/app/` | `feed-me pwa export DIR` writes the site; a workflow publishes it at `https://<user>.github.io/<repo>/` |
+| Worker and build constants | rendered per request, so editing a file while the server runs makes a new build | rendered once by the export; `SOURCE_DATE_EPOCH` stamps a reproducible build date |
+| Security policy | `Content-Security-Policy` header | the same policy as a `<meta>` in `index.html` (a static host cannot set headers; `frame-ancestors` cannot be carried by a `<meta>`) |
+| Backend | the one it is served by, linkable (15.1) | **none**: stand-alone mode only (Welcome offers *Start here*; *Link to a backend* explains why it is unavailable) |
+| Updates | the same flow (15.3) | the same flow; the worker fetches each file past the HTTP cache (Pages lets browsers keep files for minutes) |
+
+What this asks of the code, all in force now: **every address is relative** (`./`, `sw.js`, `js/...`, hash routes), so the shell works from any folder; no feature may assume
+the page's origin is a backend; the worker's scope is its own folder; `connect-src 'self'` means a static copy can reach only its own origin.  Linking a static copy to someone's
+backend would need that backend to allow cross-origin requests and a policy that names it, which a static `<meta>` cannot do per user: so it is deliberately out of scope, and the
+static site is the way for anyone to **try the app stand-alone**.  Stand-alone needs data to try: the Welcome page offers the bundled starter catalog (15.1), which the static site
+must carry (a roadmap item, below).  `tests/e2e/static.mjs` serves the export from a sub-folder with a plain file server and checks that it installs and starts offline.
+
+### 15.5 Storage
 
 The app asks for persistent storage, shows usage against the quota, keeps the cache of *viewed* content under its cap and never evicts what is in a catalog, a draft, a list or
 a session.  *Settings > Data and versions* offers **Download my data** (JSONL), **Clear cached content** and **Rebuild search index**.
@@ -867,6 +885,9 @@ amendment.  Alternative: timers only in the PWA and never in the session, which 
 **P19.** *new, from review 2* **A running copy states its version, build and date; updates are checked on open, on foreground and on demand, offered in a banner and applied only by
 the user's press, never during cooking or unsaved editing; development may opt in to idle auto-apply** (15.3).  R: yes.  Alternative: apply on next launch without asking, which the prototype
 tried and `evolution.md` 13.2 rejected.
+
+**P20.** *new, from review 3* **One shell, two hosts: the backend and a static site (GitHub Pages) that runs stand-alone with no backend** (15.4).  Everything relative, the policy
+also in a `<meta>`, the worker fetching past the HTTP cache, `feed-me pwa export` to build the site.  R: yes.  Open: the publishing workflow, and the bundled starter catalog.
 
 ## 22. Questions for the mockup
 
