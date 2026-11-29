@@ -40,3 +40,9 @@ export function fmtDur(n) {
   const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
   return (h ? `${h}h` : '') + (m ? `${m}m` : '') + (s ? `${s}s` : '');
 }
+
+/** What a person typed as text a record may hold: NFC, no carriage returns, no trailing space on any line, none at either end.  '' when nothing is left. */
+export const cleanText = s => String(s).normalize('NFC').replace(/\r\n?/g, '\n').split('\n').map(l => l.replace(/[ \t]+$/, '')).join('\n').replace(/^\s+|\s+$/g, '');
+
+/** A tag as the schema writes one: lower case letters, digits, `-` and `_`, not starting with a symbol.  '' when nothing is left. */
+export const toWord = s => String(s).normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^[^a-z0-9]+|-+$/g, '');

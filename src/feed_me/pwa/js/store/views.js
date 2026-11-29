@@ -6,6 +6,7 @@ import { fmtDur } from '../core/text.js';
 import { GENERATION } from './layout.js';
 import { Searcher } from './search.js';
 import { loadReference } from './reference.js';
+import { yoursFor } from './yours.js';
 
 export const GRAPH_TYPES = ['recipe', 'menu', 'dish', 'meal'];
 export const KIND_TYPES = ['ingredient', 'equipment'];
@@ -65,7 +66,7 @@ export async function itemView(store, type, ref, vid = null) {
     description: body.description ?? null, notes: body.notes ?? null, tags: body.tags || [], links: body.links || [], credits: body.credits || [],
     history: history(versions).map(h => ({ ...h, current: heads.includes(h.vid), shown: h.vid === shown })),
     derivedFrom: await Promise.all(versions.filter(v => !v.prev.length).flatMap(v => JSON.parse(v.text).from || []).map(link)),
-    filed: filed(R, lid),
+    filed: filed(R, lid), yours: yoursFor(R, lid, shown),
   };
   if (GRAPH_TYPES.includes(type)) Object.assign(page, await graphPage(store, s, body, link, who));
   else Object.assign(page, await kindPage(store, s, R, lid, shown, body, link));

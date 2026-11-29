@@ -11,19 +11,13 @@
 import { canonicalString, vidOf, bidOf } from '../core/canon.js';
 import { GENERATION, DATA_STORES, LAYOUT } from './layout.js';
 import { indexVersion, unindexVersion, PostingWriter } from './indexing.js';
+import { makeEnv } from '../core/env.js';
+import { recordKey } from './records.js';
+export { recordKey };
 
 export const REASONS = ['own', 'adopted', 'viewed'];     // plus shared:<uid> and pinned-by:<vid>
 const LINEAGE_TYPES = ['recipe', 'menu', 'dish', 'meal', 'ingredient', 'equipment'];
 const VID = /^sha256:[0-9a-f]{64}$/;
-
-/** The key a class P record is stored under: its id, or for the three relations their natural key (as the backend's tables use). */
-export function recordKey(r) {
-  const part = (...fs) => (fs.every(f => typeof r[f] === 'string' && r[f]) ? [r.type, ...fs.map(f => r[f])].join('/') : null);
-  if (r.type === 'publication') return part('owner', 'vid');
-  if (r.type === 'equiv') return part('scope', 'member');
-  if (r.type === 'slug') return part('namespace', 'name');
-  return typeof r.id === 'string' && r.id ? r.id : null;
-}
 
 const sortName = name => String(name).normalize('NFC').toLowerCase();
 
@@ -45,6 +39,47 @@ export class Store {
   }
 
   async meta(key, fallback = null) { const r = await this.db.get('meta', key); return r ? r.value : fallback; }
+
+  // ---- my own records ---------------------------------------------------------------------------------------------------
+
+  /** The source of IDs, times and stamps for what this device writes.  The device ID is made once and kept. */
+  async environment() {
+    if (!this._env) {
+      let device = await this.meta('device');
+      if (!device) { device = crypto.randomUUID(); await this.db.put('meta', { key: 'device', value: device }); }
+      this._env = this.testEnv || makeEnv({ device, now: this.now });
+    }
+    return this._env;
+  }
+
+  /** Write a class P record (a user, an attribute, a kitchen, a session...).  A local edit is always the newest: the caller gives it a fresh stamp. */
+  async putRecord(rec) {
+    const rk = recordKey(rec);
+    if (!rk || rec.kind !== 'record' || typeof rec.type !== 'string') throw new Error('a record needs kind "record", a type and an id');
+    await this.db.put('records', { ...rec, rk });
+    this.revision++;
+    return rec;
+  }
+
+  getRecord(rk) { return this.db.get('records', rk); }
+
+  /** The `user` records here, newest information first. */
+  async users() { return (await this.db.scan('records', { index: 'type', lower: 'user', upper: 'user' })).filter(u => !u.deleted); }
+
+  /** Start here: make the person this device's owner, with a handle (the name others would see) and nothing else. */
+  async createUser(handle, displayName = null) {
+    const env = await this.environment();
+    const id = env.uuid();
+    const rec = { kind: 'record', type: 'user', id, owner: id, created: env.now(), stamp: env.stamp(), handle };
+    if (displayName) rec.display_name = displayName;
+    await this.putRecord(rec);
+    await this.db.put('meta', { key: 'uid', value: id });
+    this.revision++;
+    return rec;
+  }
+
+  /** Several people's data are here: say whose library this device shows. */
+  async chooseUser(uid) { await this.db.put('meta', { key: 'uid', value: uid }); this.revision++; }
 
   // ---- writing ------------------------------------------------------------------------------------------------------------
 

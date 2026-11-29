@@ -4,6 +4,7 @@ import { html } from '../vendor/lit-html.js';
 import { href } from './router.js';
 import { dietLabel } from './search-page.js';
 import { formatBuilt } from './label.js';
+import { RATING_DIMS } from '../store/yours.js';
 
 const KIND_LABEL = { recipe: 'Recipes', menu: 'Menus', dish: 'Dishes', meal: 'Meals', ingredient: 'Ingredients', equipment: 'Equipment' };
 /** A state of a piece of equipment: temp_c 200 reads "temp 200 °C". */
@@ -19,7 +20,7 @@ function banners(p) {
     ${p.diverged && p.isHead ? html`<div class="warnbox">This has ${p.heads.length} current versions (it was changed in two places).  The latest by ID is shown.</div>` : ''}`;
 }
 
-function layerOfVersion(p) {
+function layerOfVersion(p, ctx) {
   return html`
     <section class="layer"><h3>Part of this version <span title="Locked once finalized">🔒</span></h3>
       <div>${p.author.handle}${p.mine ? ' (you)' : ''} · <code title=${p.vid}>${p.vid.slice(7, 15)}</code>${p.finalizedAt ? html` · ${formatBuilt(p.finalizedAt)}` : ''}</div>
@@ -27,7 +28,23 @@ function layerOfVersion(p) {
       ${p.links.length ? html`<div class="muted">${p.links.map(l => html`<a href=${safeUrl(l.url)} rel="noopener noreferrer" target="_blank">${l.title || l.url}</a> `)}</div>` : ''}
       ${p.notes ? html`<p class="notes">${p.notes}</p>` : ''}
     </section>
-    <section class="layer yours"><h3>Yours</h3><div class="muted">Your tags, ratings and notes, private to you, arrive with editing.</div></section>`;
+    ${yours(p, ctx)}`;
+}
+
+const stars = (score, onPick) => [1, 2, 3, 4, 5].map(n => html`<button type="button" class=${n <= score ? 'star on' : 'star'} aria-label=${`${n} of 5`} aria-pressed=${n === score ? 'true' : 'false'} @click=${() => onPick(n)}>★</button>`);
+
+/** The second layer of every page: what I say about it, always editable, private (12.1). */
+function yours(p, ctx) {
+  const y = p.yours, h = ctx.yours;
+  if (!ctx.store.me) return html`<section class="layer yours"><h3>Yours</h3><div class="muted">Choose who you are on <a data-nochip href=${href('home')}>Home</a> to add your own tags, ratings and notes.</div></section>`;
+  return html`
+    <section class="layer yours"><h3>Yours <span class="muted note">Only you see this</span></h3>
+      <div class="tags">${y.tags.map(t => html`<span class="chip yours">${t.word}<button type="button" class="x" aria-label=${`Remove ${t.word}`} @click=${() => h.remove(t.id)}>×</button></span>`)}</div>
+      <form class="addtag" @submit=${h.addTag}><input name="tag" placeholder="add a tag" autocomplete="off" autocapitalize="off" aria-label="Add a tag"><button class="btn" type="submit">＋ Tag</button></form>
+      ${p.facts ? html`<div class="ratings">${RATING_DIMS.map(d => html`<div class="rating"><span class="dim">${d}</span><span class="stars">${stars(y.ratings[d] ? y.ratings[d].score : 0, n => h.rate(d, n))}</span></div>`)}</div>` : ''}
+      ${y.notes.map(n => html`<div class="note-row"><p class="notes">${n.text}</p><span class="muted">${formatBuilt(n.at)}</span> <button type="button" class="btn small" @click=${() => h.remove(n.id)}>Remove</button></div>`)}
+      <form class="addnote" @submit=${h.addNote}><textarea name="note" rows="2" placeholder="add a note" aria-label="Add a note"></textarea><button class="btn" type="submit">Save note</button></form>
+    </section>`;
 }
 
 /** Only web links are links; anything else (javascript:, data:) is shown as text by the browser being given nothing to follow. */
@@ -100,6 +117,6 @@ export function itemPage(ctx, route) {
     ${p.description ? html`<p class="desc">${p.description}</p>` : ''}
     ${p.facts ? graph(p) : kind(p)}
     ${filed(p)}
-    ${layerOfVersion(p)}
+    ${layerOfVersion(p, ctx)}
     ${history(p)}`;
 }

@@ -41,6 +41,7 @@ export function home(ctx) {
     <form role="search" class="searchbar" @submit=${ctx.homeSearch}><input type="search" name="q" placeholder="Search recipes, ingredients…" autocomplete="off" aria-label="Search"><button class="btn" type="submit">Search</button></form>
     <p class="muted">The shell is running and works offline.  Pages are built in the order of <code>docs/design/pwa.md</code>.</p>
     ${storeNote(ctx.store)}
+    ${ctx.store.status === 'ready' && !ctx.store.me ? welcome(ctx) : ''}
     <a class="tile" href=${href('browse')}><b>Browse</b><span class="muted">${ctx.store.counts ? countsLine(ctx.store.counts) : 'what is on this device'}</span></a>
     <a class="tile" href=${href('settings')}><b>Settings</b><span class="muted">version, updates, this device</span></a>
     <div class="status">${ctx.running ? html`<a href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;
@@ -167,4 +168,17 @@ export function data(ctx) {
     <h3>Remove</h3>
     <button class="btn" @click=${ctx.clearData} ?disabled=${st.status !== 'ready'}>Delete the data on this device…</button>
     <p class="muted">Removes everything held here.  Settings and the app itself stay.</p>`;
+}
+
+/** The first thing a person with an empty device sees: start here, or say which of the people in the data they are. */
+function welcome(ctx) {
+  const users = ctx.store.users || [];
+  if (!users.length) {
+    return html`<div class="card"><b>Start here</b>
+      <p class="muted">Pick a short name for yourself.  Your tags, ratings and notes, and later your kitchens and lists, are kept on this device under it.  Nothing is sent anywhere.</p>
+      <form class="searchbar" @submit=${ctx.startHere}><input name="handle" placeholder="a handle, like ann" autocomplete="off" autocapitalize="off" aria-label="Your handle" required><button class="btn pri" type="submit">Start</button></form></div>`;
+  }
+  return html`<div class="card"><b>Whose library is this?</b>
+    <p class="muted">The data on this device belongs to ${users.length} people.  Choose the one you are.</p>
+    <div class="actions">${users.map(u => html`<button class="btn" @click=${() => ctx.iAm(u.id)}>${u.handle || u.id.slice(0, 8)}</button>`)}</div></div>`;
 }

@@ -8,8 +8,11 @@ import * as prefs from './ui/prefs.js';
 import { openStore } from './store/open.js';
 import { search } from './store/search.js';
 import { itemView } from './store/views.js';
+import { whoAmI } from './store/reference.js';
+import * as mine from './store/yours.js';
 import { PAGE as SEARCH_PAGE, searchHref } from './ui/search-page.js';
 import { ITEM_TYPES, titleOf } from './ui/pages.js';
+import { toWord } from './core/text.js';
 import { LAYOUT, GENERATION } from './store/layout.js';
 
 const root = document.getElementById('app');
@@ -40,6 +43,9 @@ view.update = { ...updater.state };
 async function refreshStore() {
   if (!store) return;
   view.store.counts = await store.counts();
+  view.store.users = await store.users();
+  const uid = await whoAmI(store);
+  view.store.me = uid ? { uid, handle: (view.store.users.find(u => u.id === uid) || {}).handle || uid.slice(0, 8) } : null;
   try { const e = await navigator.storage.estimate(); view.store.usage = e.usage; view.store.quota = e.quota; } catch { /* not offered here */ }
   draw();
 }
@@ -103,6 +109,29 @@ async function loadBrowse() {
   draw();
 }
 
+/** Start here (a person with a handle), or say which of several people this device shows. */
+async function startHere(e) {
+  e.preventDefault();
+  const handle = toWord(new FormData(e.target).get('handle') || '');
+  if (!handle || !store) return;
+  await store.createUser(handle);
+  await refreshStore(); await loadRoute();
+}
+async function iAm(uid) { await store.chooseUser(uid); await refreshStore(); await loadRoute(); }
+
+/** Changes to my own tags, ratings and notes on the item shown: write, then show the page again. */
+async function reloadItem() {
+  const route = parse(location.hash);
+  view.item.page = await itemView(store, route.name, route.args[0] || '', route.query.v || null);
+  draw();
+}
+const yoursHandlers = {
+  async addTag(e) { e.preventDefault(); const f = e.target; await mine.addTag(store, view.item.page.lid, new FormData(f).get('tag') || ''); f.reset(); await reloadItem(); },
+  async addNote(e) { e.preventDefault(); const f = e.target; await mine.saveNote(store, view.item.page.lid, new FormData(f).get('note') || ''); f.reset(); await reloadItem(); },
+  async rate(dim, n) { await mine.setRating(store, view.item.page.lid, dim, n); await reloadItem(); },
+  async remove(id) { await mine.removeAnnotation(store, id); await reloadItem(); },
+};
+
 async function importFile(e) {
   const file = e.target.files && e.target.files[0];
   e.target.value = '';
@@ -154,7 +183,7 @@ function draw() {
   render(shell(route, {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
-    importFile, clearData,
+    importFile, clearData, startHere, iAm, yours: yoursHandlers,
     searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),
     apply: () => updater.apply(),

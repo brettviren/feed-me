@@ -544,6 +544,11 @@ component, because the model gives them the same shape.
 - **Media:** a photo is resized on the device (a 1600 px original and a 320 px thumbnail), stored in `blobs`, pushed when linked, and drawn lazily.  A type
   default placeholder shows when there is none (`initial-design.org`, Images).  User SVG is never drawn inline: it is an image or it is refused.
 
+**Built** (`js/store/yours.js`, `core/env.js`): on every item page the *Yours* layer lets a person add and remove tags, rate on four dimensions (tap the same star again to clear), and write, edit and remove notes.
+Each is an attribute record owned by me, private, on the lineage (so it follows revisions), written with a fresh stamp; removing writes a tombstone.  `tag:` in search sees a new tag at once.  The first time,
+an empty device offers **Start here** (a handle, which becomes a `user` record and this device's owner); a device holding several people's data asks *Whose library is this?*.  What the JavaScript writes is
+held to the Python schema and read back by the Python library (`tests/test_js_records.py`).  Not yet: tags and notes on a *part* of a recipe (a step, an ingredient line), links, covers, the scan of barcodes.
+
 ### 12.2 Identity header
 
 All types start with the same header: kind icon, name, **source badge** (*mine*, *from Ann*, *available*), **sharing badge** (14.1), **state chips**

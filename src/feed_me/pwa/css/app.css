@@ -77,3 +77,13 @@ dl.fields { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px
 .okbox { border: 1px solid var(--mine); border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
 .understood { margin: 8px 0 0; }
 .desc, .notes { white-space: pre-wrap; }
+.chip.yours { color: #7a4fa0; border-color: #7a4fa0; border-style: dashed; padding-right: 2px; }
+@media (prefers-color-scheme: dark) { .chip.yours { color: #c39be6; border-color: #c39be6; } }
+.chip .x { border: 0; background: none; color: inherit; font-size: 16px; min-width: 28px; min-height: 28px; cursor: pointer; }
+.layer .note { font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.addtag { display: flex; gap: 6px; margin: 8px 0; } .addtag input { flex: 1; min-width: 0; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 12px; font: inherit; }
+.addnote { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; } .addnote textarea { min-height: 64px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px 12px; font: inherit; }
+.rating { display: flex; align-items: center; gap: 8px; min-height: 44px; } .rating .dim { width: 84px; color: var(--muted); }
+.star { border: 0; background: none; font-size: 26px; min-width: 40px; min-height: 44px; color: var(--line); cursor: pointer; } .star.on { color: #d79a10; }
+.note-row { border-top: 1px solid var(--line); padding: 6px 0; } .note-row .notes { margin: 0 0 4px; }
+.btn.small { min-height: 32px; padding: 0 10px; font-size: 13px; }
