@@ -7,6 +7,7 @@ DevTools protocol and need `chromium` and Node 20+:
     node --experimental-websocket tests/e2e/store.mjs    # the adapter contract on real IndexedDB, persistence, measurements
     node --experimental-websocket tests/e2e/data.mjs     # the Data and Browse pages: load a file, browse, offline, delete
     node --experimental-websocket tests/e2e/yours.mjs    # Start here, and tags, ratings and notes, kept across a reload
+    node --experimental-websocket tests/e2e/cook.mjs     # cook mode: Guided and List, timers, an alarm that comes due, Finish
     node --experimental-websocket tests/e2e/pages.mjs    # Search, Recipe and Ingredient pages and the Back chip, over real IndexedDB
 
 `store.mjs` takes `SYNTH=n` (default 5000) for the size of the synthetic library.  `shell.mjs`, `store.mjs` and `data.mjs` start and stop

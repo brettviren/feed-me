@@ -13,6 +13,8 @@ import * as mine from './store/yours.js';
 import { PAGE as SEARCH_PAGE, searchHref } from './ui/search-page.js';
 import { ITEM_TYPES, titleOf } from './ui/pages.js';
 import { toWord } from './core/text.js';
+import { createCookController } from './ui/cook-controller.js';
+import { startSession, listSessions } from './store/sessions.js';
 import { LAYOUT, GENERATION } from './store/layout.js';
 
 const root = document.getElementById('app');
@@ -24,6 +26,7 @@ const view = {
   search: { text: '', result: null, loading: false, seq: 0 }, item: { status: 'loading', page: null, key: '' }, back: null,
 };
 let store = null;
+const cook = createCookController({ getStore: () => store, view, draw: () => draw() });
 
 const updater = createUpdater({
   container: 'serviceWorker' in navigator ? navigator.serviceWorker : null,
@@ -65,9 +68,26 @@ async function startStore() {
 /** Load what the current address needs (a window of a list, a search, an item). */
 async function loadRoute() {
   const route = parse(location.hash);
+  if (route.name !== 'cook') cook.actions.leave();
   if (route.name === 'browse') return loadBrowse();
   if (route.name === 'search') return runSearch(route);
   if (ITEM_TYPES.includes(route.name)) return loadItem(route);
+  if (route.name === 'cook') return route.args[0] ? cook.actions.open(route.args[0]) : loadSessions();
+  if (route.name === 'home') return loadSessions();
+}
+
+/** The sessions I am cooking, with what each is a session of. */
+async function loadSessions() {
+  if (!store) return;
+  const list = await listSessions(store, 'active');
+  view.sessions = await Promise.all(list.map(async s => ({ ...s, name: ((await store.getLineage(s.of.lid)) || {}).name || 'a recipe' })));
+  draw();
+}
+
+async function startCook(page) {
+  if (!store) return;
+  const s = await startSession(store, { lid: page.lid, vid: page.vid });
+  location.hash = '#/cook/' + s.id;
 }
 
 async function runSearch(route) {
@@ -183,7 +203,8 @@ function draw() {
   render(shell(route, {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
-    importFile, clearData, startHere, iAm, yours: yoursHandlers,
+    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook,
+    cookActions: cook.actions, cookDerived: cook.derived, cookTracked: cook.tracked,
     searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),
     apply: () => updater.apply(),

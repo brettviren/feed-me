@@ -25,7 +25,7 @@ def emitted() -> list[dict]:
 
 def test_what_the_pwa_writes_is_valid():
     records = emitted()
-    assert len(records) == 5   # a tag, a removed tag, a rating changed in place, another, and a note edited
+    assert len(records) == 7   # four attributes and a note (some changed in place), a kitchen, and a finished session with five events
     for r in records:
         assert [str(p) for p in validate_line(r)] == [], r
 
@@ -43,3 +43,17 @@ def test_the_python_library_reads_it_as_the_pwa_meant(tmp_path):
 
     hits = search.search(lib, "tag:weeknight-dinner")
     assert [h.name for h in hits.hits] == ["Apple pie"]
+
+
+def test_a_cooking_session_is_valid_and_python_reads_its_events(tmp_path):
+    records = emitted()
+    out = tmp_path / "pwa.jsonl"
+    out.write_text("\n".join(json.dumps(r) for r in records) + "\n")
+    lib = open_library(jsonl=[ANN, out])
+    session = next(r for r in records if r["type"] == "session")
+    got = lib.store.get_record(session["id"])
+    assert got["state"] == "finished" and got["scale"] == "2"
+    assert [e["kind"] for e in got["events"]] == ["start", "wait", "done", "skip", "start"]
+    wait = next(e for e in got["events"] if e["kind"] == "wait")
+    assert wait["until"] > wait["at"]
+    assert lib.store.get_record(got["kitchen"])["name"] == "Home"

@@ -3,11 +3,11 @@
 // Expand/contract: a store is never removed in the release that replaces it.  Before the first release the layout may be rewritten,
 // but every change still bumps the integer so a development browser upgrades cleanly.
 //
-// Layout 2 added the search index and a compact `ord` on every version; layout 3 keeps the word index as posting lists (`postings`).  The index stores (postings, uses, tags, facts) are DERIVED: they
+// Layout 2 added the search index and a compact `ord` on every version; layout 3 keeps the word index as posting lists (`postings`); layout 4 added `timers`.  The index stores (postings, uses, tags, facts) are DERIVED: they
 // hold rows only for the current (head) versions, are kept consistent by every write, and can be rebuilt from `versions` at any time
 // (migrations.js).  Stores still to come as their features arrive: outbox, sync, recent.
 
-export const LAYOUT = 3;
+export const LAYOUT = 4;
 export const GENERATION = 1;      // the highest schema generation this build reads and writes
 
 export const SCHEMA = {
@@ -24,6 +24,8 @@ export const SCHEMA = {
     // class P records, keyed by `rk`: the record's id, or for publication, equiv and slug their natural key (store.js recordKey)
     records: { keyPath: 'rk', indexes: { type: { keyPath: 'type' } } },
     blobs: { keyPath: 'bid', indexes: {} },
+    // cook timers that are not recorded in a session (the cook chose not to track): {session, step, until, label}.  This device only.
+    timers: { keyPath: ['session', 'step'], indexes: {} },
     // ---- derived, current versions only.  postings: one row per word and SEGMENT of 128 ords: {term, seg, docs: [[ord, type, [name, title, description, text counts]], ...]}
     // (a row per word per document would be 80 rows a recipe; this is a few)
     postings: { keyPath: ['term', 'seg'], indexes: {} },
@@ -40,4 +42,4 @@ export const SCHEMA = {
 /** Every store that holds user data (everything except `meta` and `migrations`). */
 export const DERIVED_STORES = ['postings', 'uses', 'tags', 'facts'];
 export const SEGMENT = 128;
-export const DATA_STORES = ['versions', 'held', 'lineages', 'drafts', 'records', 'blobs', ...DERIVED_STORES];
+export const DATA_STORES = ['versions', 'held', 'lineages', 'drafts', 'records', 'blobs', 'timers', ...DERIVED_STORES];

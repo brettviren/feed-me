@@ -670,6 +670,15 @@ device may be muted), and dismissing on one writes the `done` that quiets the ot
 - A session that has `participants` shows who is cooking; a guest participant ticks steps and notes, and their account shows the recipe while it runs
   (`kitchens.md` 7.3).
 
+**Built** (`core/cook.js`, `store/sessions.js`, `ui/cook-controller.js`, `ui/cook-page.js`): a **Cook** button on a recipe or menu I hold starts a session (a `session` record pinning the version, in my kitchen "Home", made the first time) and opens the cook screen;
+**Cook** in the toolbar lists the sessions in progress, and Home shows them.  The screen has the **List** and **Guided** layouts, the *Show checkboxes* switch (Guided always records), the grey-out on ticking, the
+**one-line timer banner** with a sheet for all timers (+5, cancel), and Done on a step with a wait starting its timer (`✓ Done · start 10:00 timer`) as a `wait` event with an absolute end.  Steps wait for what makes
+their inputs (looking through automatic partition steps): the cook is moved on to the next step they can do while the oven heats.  The **alarm** comes due from one scheduled wake-up (no polling; a one-second
+redraw only while a timer is on screen and the page is visible), rings (sound and vibration, up to two minutes, only after a tap has unlocked audio), and its panel names the step and the next one: *Go to step*
+records `done` at the moment the wait **ended**, *+5 min* and *Snooze* keep it waiting.  The screen is held awake while a timer runs.  With tracking off, timers are kept on this device only (`timers` store).
+Python validates every record this writes (`tests/test_js_records.py`).  Not yet: the plan page (kitchen, scale, cooks, *ready by*, the solver), two cooks, Web Push, *Start timers when I arrive*, *I'm behind*, notes
+and photos during cooking, recording the dish or meal at Finish, applying consumption to a kitchen's supply.
+
 ### 13.4 What cooking needs from the schema
 
 `session.events` has `kind: start|done|skip`, and a timer's absolute end time needs a field.  **Ratified and applied (P18):** a fourth kind **`wait`** with `until: ts`, required on a `wait` and forbidden on the others:

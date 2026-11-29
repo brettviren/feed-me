@@ -114,6 +114,7 @@ export function itemPage(ctx, route) {
     ${p.title && p.title !== p.name ? html`<div class="muted">${p.title}</div>` : ''}
     <div class="muted">${p.type !== 'recipe' ? html`<span class="chip">${p.type}</span>` : ''}${p.mine ? html`<span class="chip mine">mine</span>` : html`<span class="chip">by ${p.author.handle}</span>`}</div>
     ${banners(p)}
+    ${p.isHead && (p.type === 'recipe' || p.type === 'menu') && ctx.store.me ? html`<div class="actions"><button class="btn pri" @click=${() => ctx.startCook(p)}>🍳 Cook</button></div>` : ''}
     ${p.description ? html`<p class="desc">${p.description}</p>` : ''}
     ${p.facts ? graph(p) : kind(p)}
     ${filed(p)}

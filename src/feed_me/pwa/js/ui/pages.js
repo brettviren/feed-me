@@ -17,7 +17,7 @@ export const PAGES = {
   ingredient: { title: 'Ingredient', nav: 'browse', section: '9.2' },
   equipment: { title: 'Equipment', nav: 'browse',  section: '9.2' },
   draft:     { title: 'New',       nav: 'new',     section: '10.3' },
-  cook:      { title: 'Cook',      nav: 'cook',    section: '13' },
+  cook:      { title: 'Cook',      nav: 'cook' },
   kitchens:  { title: 'Kitchens',  nav: 'kitchen', section: '14.3' },
   kitchen:   { title: 'Kitchen',   nav: 'kitchen', section: '14.3' },
   inbox:     { title: 'Inbox',     nav: 'inbox',   section: '7.3' },
@@ -42,6 +42,7 @@ export function home(ctx) {
     <p class="muted">The shell is running and works offline.  Pages are built in the order of <code>docs/design/pwa.md</code>.</p>
     ${storeNote(ctx.store)}
     ${ctx.store.status === 'ready' && !ctx.store.me ? welcome(ctx) : ''}
+    ${(ctx.sessions || []).map(s => html`<a class="continue" href=${href('cook', s.id)}><div class="k">Cooking now</div><b>${s.name}</b><div class="sub muted">${s.events.length} things recorded</div></a>`)}
     <a class="tile" href=${href('browse')}><b>Browse</b><span class="muted">${ctx.store.counts ? countsLine(ctx.store.counts) : 'what is on this device'}</span></a>
     <a class="tile" href=${href('settings')}><b>Settings</b><span class="muted">version, updates, this device</span></a>
     <div class="status">${ctx.running ? html`<a href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;
