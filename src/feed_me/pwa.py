@@ -34,6 +34,14 @@ CSP_DIRECTIVES = (
     "manifest-src 'self'", "worker-src 'self'", "base-uri 'none'", "form-action 'none'",
 )
 CSP_HEADER = "; ".join(CSP_DIRECTIVES + ("frame-ancestors 'none'",))
+
+
+def csp_header(urls=()) -> str:
+    """The policy a backend sends with the shell: the page may reach its own origin and the other base URLs the backend lists in `ping`
+    (protocol.md 10.5), so a device's URL list can fail over from a backend-served page."""
+    extra = " ".join(u.rstrip("/") for u in urls)
+    directives = [f"connect-src 'self' {extra}" if d == "connect-src 'self'" and extra else d for d in CSP_DIRECTIVES]
+    return "; ".join(directives + ["frame-ancestors 'none'"])
 CSP_META = "; ".join(CSP_DIRECTIVES)
 
 

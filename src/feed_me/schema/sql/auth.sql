@@ -107,3 +107,37 @@ CREATE TABLE IF NOT EXISTS usage (
   n       INTEGER NOT NULL,
   PRIMARY KEY (account, name, day)
 ) WITHOUT ROWID;
+
+-- The change log the protocol's feeds are made from (docs/design/protocol.md 7.3).  Triggers append one row per write to a replicated
+-- table, so nothing in the store has to know about it.  A subscription reads the rows after its cursor and decides, for each, whether
+-- the account may see the thing now.  The log may be trimmed behind the oldest cursor anyone still holds; a cursor older than the
+-- trim answers `410 cursor-expired` and the device resyncs from null.
+CREATE TABLE IF NOT EXISTS change (
+  seq  INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL,                            -- version | blob | draft | record | equiv | slug | publication | advisory
+  key  TEXT NOT NULL                             -- the vid, bid, lid, record id, or `a/b` of the relation's key
+);
+CREATE INDEX IF NOT EXISTS change_by_kind ON change (kind, seq);
+
+CREATE TRIGGER IF NOT EXISTS change_version_i AFTER INSERT ON version BEGIN INSERT INTO change (kind, key) VALUES ('version', NEW.vid); END;
+CREATE TRIGGER IF NOT EXISTS change_blob_i AFTER INSERT ON blob BEGIN INSERT INTO change (kind, key) VALUES ('blob', NEW.bid); END;
+CREATE TRIGGER IF NOT EXISTS change_draft_i AFTER INSERT ON draft BEGIN INSERT INTO change (kind, key) VALUES ('draft', NEW.lid); END;
+CREATE TRIGGER IF NOT EXISTS change_draft_u AFTER UPDATE ON draft BEGIN INSERT INTO change (kind, key) VALUES ('draft', NEW.lid); END;
+CREATE TRIGGER IF NOT EXISTS change_record_i AFTER INSERT ON record BEGIN INSERT INTO change (kind, key) VALUES ('record', NEW.id); END;
+CREATE TRIGGER IF NOT EXISTS change_record_u AFTER UPDATE ON record BEGIN INSERT INTO change (kind, key) VALUES ('record', NEW.id); END;
+CREATE TRIGGER IF NOT EXISTS change_equiv_i AFTER INSERT ON equiv BEGIN INSERT INTO change (kind, key) VALUES ('equiv', NEW.scope || '/' || NEW.member); END;
+CREATE TRIGGER IF NOT EXISTS change_slug_i AFTER INSERT ON slug BEGIN INSERT INTO change (kind, key) VALUES ('slug', NEW.namespace || '/' || NEW.name); END;
+CREATE TRIGGER IF NOT EXISTS change_publication_i AFTER INSERT ON publication BEGIN INSERT INTO change (kind, key) VALUES ('publication', NEW.owner || '/' || NEW.vid); END;
+CREATE TRIGGER IF NOT EXISTS change_advisory_i AFTER INSERT ON advisory BEGIN INSERT INTO change (kind, key) VALUES ('advisory', NEW.id); END;
+
+-- What a repeated `FM-Request` must answer with (protocol 4.2): the stored response of a state-changing message.
+CREATE TABLE IF NOT EXISTS request_log (
+  account  TEXT NOT NULL,                        -- the account, or '-' before there is one
+  request  TEXT NOT NULL,                        -- the client's idempotency key
+  message  TEXT NOT NULL,
+  digest   TEXT NOT NULL,                        -- of the request body: the same key with another body is a conflict
+  status   INTEGER NOT NULL,
+  response TEXT NOT NULL,
+  at       TEXT NOT NULL,
+  PRIMARY KEY (account, request)
+) WITHOUT ROWID;
