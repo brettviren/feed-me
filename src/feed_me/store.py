@@ -12,6 +12,7 @@ derived indexes are rebuilt when the software gains a generation.
 import base64
 import json
 import sqlite3
+from collections.abc import Iterable
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -598,6 +599,66 @@ class Store:
             sql += " AND r.owner = ?"
             args.append(owner)
         return [self.get_record(r[0]) for r in self.db.execute(sql + " ORDER BY r.id", args)]
+
+    # ---- search support (over the derived indexes) ------------------------------------------------------------------
+
+    MARK_OPEN, MARK_CLOSE = "\x02", "\x03"  # around the matched words of a snippet; callers escape the text and turn them into markup
+
+    def head_vids(self, type: str | None = None) -> list[str]:
+        """The current version of every lineage (several for a diverged lineage), optionally of one type."""
+        sql, args = "SELECT h.vid FROM lineage_head h JOIN lineage l ON l.lid = h.lid", []
+        if type is not None:
+            sql += " WHERE l.type = ?"
+            args.append(type)
+        return [r[0] for r in self.db.execute(sql + " ORDER BY h.vid", args)]
+
+    def fts(self, match: str, *, types: Iterable[str] | None = None, limit: int = 500) -> list[dict]:
+        """Keyword search of the current versions: ``{"vid", "lid", "type", "score", "snippet"}``, best first.
+
+        ``match`` is FTS5 syntax (the caller builds it from user input; see :mod:`feed_me.search`).  Name counts most, then title,
+        description and text.  ``score`` is higher for a better match.  Raises ``StoreError`` for a query FTS5 refuses."""
+        sql = ("SELECT f.vid, h.lid, l.type, -bm25(version_fts, 0, 10, 5, 2, 1), snippet(version_fts, -1, ?, ?, '…', 14) "
+               "FROM version_fts f JOIN lineage_head h ON h.vid = f.vid JOIN lineage l ON l.lid = h.lid WHERE version_fts MATCH ?")
+        args: list = [self.MARK_OPEN, self.MARK_CLOSE, match]
+        if types is not None:
+            types = list(types)
+            sql += f" AND l.type IN ({','.join('?' * len(types))})"
+            args += types
+        sql += " ORDER BY 4 DESC, f.vid LIMIT ?"
+        try:
+            rows = self.db.execute(sql, [*args, limit]).fetchall()
+        except sqlite3.OperationalError as e:
+            raise StoreError(f"bad search expression {match!r}: {e}") from e
+        return [{"vid": r[0], "lid": r[1], "type": r[2], "score": r[3], "snippet": r[4]} for r in rows]
+
+    def vids_using(self, role: str, targets: Iterable[str]) -> set[str]:
+        """Versions of graphs that use any of the given ingredient (``role="ingredient"``) or equipment versions."""
+        table, col = {"ingredient": ("ingredient_use", "ingredient"), "equipment": ("equipment_use", "equipment")}[role]
+        out: set[str] = set()
+        targets = list(targets)
+        for i in range(0, len(targets), 500):
+            chunk = targets[i: i + 500]
+            out |= {r[0] for r in self.db.execute(
+                f"SELECT DISTINCT vid FROM {table} WHERE {col} IN ({','.join('?' * len(chunk))})", chunk)}
+        return out
+
+    def ingredient_qtys(self, graph_vid: str, targets: Iterable[str]) -> list[dict]:
+        """The amounts a graph version uses of any of the given ingredient versions: ``{"v", "u"}`` each."""
+        targets = list(targets)
+        if not targets:
+            return []
+        rows = self.db.execute(f"SELECT qty_v, qty_u FROM ingredient_use WHERE vid = ? AND ingredient IN ({','.join('?' * len(targets))})"
+                               " ORDER BY food", [graph_vid, *targets])
+        return [{"v": v, "u": u} for v, u in rows if v is not None]
+
+    def vids_tagged(self, tag: str) -> set[str]:
+        return {r[0] for r in self.db.execute("SELECT vid FROM version_tag WHERE tag = ?", (tag,))}
+
+    def tag_counts(self, type: str = "recipe") -> dict[str, int]:
+        """How many current versions of ``type`` carry each internal tag."""
+        rows = self.db.execute("SELECT t.tag, count(*) FROM version_tag t JOIN lineage_head h ON h.vid = t.vid "
+                               "JOIN lineage l ON l.lid = h.lid WHERE l.type = ? GROUP BY t.tag ORDER BY 2 DESC, 1", (type,))
+        return dict(rows.fetchall())
 
     def drop_empty_lineage(self, lid: str) -> bool:
         """Forget a lineage that has no version and no draft (a draft that was never finalized and was discarded)."""

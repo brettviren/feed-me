@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}feed-me{% endblock %}</title>
+<style>
+  body { font: 16px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 62rem; padding: 0 1rem 3rem; color: #222; }
+  header { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid #ccc; padding: .6rem 0; }
+  header form { margin-left: auto; }
+  a { color: #0645ad; } h1 { margin-bottom: .2rem; } .muted { color: #666; font-size: .9em; }
+  table { border-collapse: collapse; } td, th { padding: .15rem .6rem .15rem 0; vertical-align: top; text-align: left; }
+  ul.tree { list-style: none; padding-left: 1.2rem; } ul.tree.top { padding-left: 0; }
+  .tag { display: inline-block; border: 1px solid #aaa; border-radius: .6rem; padding: 0 .5rem; margin-right: .3rem; font-size: .85em; }
+  .warn { background: #fff4d6; padding: .3rem .6rem; } mark { background: #ffe58a; }
+  pre { background: #f5f5f5; padding: .6rem; overflow-x: auto; } fieldset { border: 1px solid #ccc; margin: .6rem 0; }
+  label { margin-right: 1rem; white-space: nowrap; } .step { border-left: 3px solid #ccc; padding-left: .8rem; margin: .8rem 0; }
+  .old { background: #fde8e8; padding: .3rem .6rem; }
+</style>
+</head>
+<body>
+<header>
+  <a href="{{ url_for('home') }}"><strong>feed-me</strong></a>
+  <a href="{{ url_for('search') }}">search</a>
+  <span class="muted">viewing as {{ viewer }}</span>
+  <form action="{{ url_for('search') }}" method="get"><input name="q" value="{{ q }}" size="30" placeholder="keywords, tag:dessert time&lt;45m ..."><button>search</button></form>
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

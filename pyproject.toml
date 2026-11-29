@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "click>=8.1",
+    "flask>=3.1.3",
     "jsonschema>=4.26.0",
 ]
 
@@ -23,7 +24,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-feed_me = ["schema/**/*"]
+feed_me = ["schema/**/*", "web/templates/*"]
 
 [dependency-groups]
 dev = [

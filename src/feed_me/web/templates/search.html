@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link %}
+{% block title %}search{% endblock %}
+{% block body %}
+<h1>Search</h1>
+<form method="get" action="{{ url_for('search') }}">
+  <p><input name="q" value="{{ p.form.get('q', '') }}" size="60" placeholder='apple pie  tag:dessert  -ingredient:butter  time<45m'>
+     <input type="hidden" name="go" value="1"> <button>search</button></p>
+  <fieldset><legend>or fill in constraints</legend>
+    <label>course <select name="course"><option value=""></option>{% for c in p.courses %}<option{{ ' selected' if p.form.get('course') == c }}>{{ c }}</option>{% endfor %}</select></label>
+    <label>diet <select name="diet"><option value=""></option>{% for d in p.diets %}<option{{ ' selected' if p.form.get('diet') == d }}>{{ d }}</option>{% endfor %}</select></label>
+    <label>at most <input name="max_minutes" value="{{ p.form.get('max_minutes', '') }}" size="4"> minutes</label>
+    <label>uses <input name="ingredient" value="{{ p.form.get('ingredient', '') }}" size="14" placeholder="flour, apple"></label>
+    <label>without <input name="exclude" value="{{ p.form.get('exclude', '') }}" size="14" placeholder="butter"></label>
+    <label>equipment <input name="equipment" value="{{ p.form.get('equipment', '') }}" size="10"></label>
+    <label>tag <input name="tag" value="{{ p.form.get('tag', '') }}" size="10"></label>
+    <label>return <select name="type"><option value=""></option>{% for t in p.types %}<option{{ ' selected' if p.form.get('type') == t }}>{{ t }}</option>{% endfor %}</select></label>
+  </fieldset>
+</form>
+{% for w in p.warnings %}<p class="warn">{{ w }}</p>{% endfor %}
+{% if p.searched %}
+<p class="muted">Understood as: {{ p.described|join('; ') }}.  One line: <code>{{ p.q }}</code></p>
+<h2>{{ p.total }} result{{ '' if p.total == 1 else 's' }}{% if p.total > p.hits|length %} <span class="muted">(showing {{ p.hits|length }})</span>{% endif %}</h2>
+{% if p.hits %}
+<table>
+{% for h in p.hits %}
+  <tr>
+    <td>{{ link(h.type, h.lid, h.name) }} <span class="muted">{{ h.type }}</span></td>
+    <td class="muted">{% if h.time %}{{ h.time }}{% endif %}{% if h.diet %} &middot; {{ h.diet }}{{ '' if h.diet_known else '?' }}{% endif %}</td>
+    <td class="muted">{{ h.why|join('; ') }}</td>
+  </tr>
+  {% if h.snippet %}<tr><td colspan="3" class="muted">&hellip; {% for text, hit in h.snippet %}{% if hit %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %} &hellip;</td></tr>{% endif %}
+{% endfor %}
+</table>
+{% else %}<p class="muted">Nothing matches.</p>{% endif %}
+{% else %}
+<p class="muted">Keywords match names, descriptions and instructions, and also the names of ingredients and equipment a recipe uses.  Constraints: <code>tag:</code> <code>course:</code> <code>culture:</code> <code>ingredient:</code> <code>-ingredient:</code> <code>equipment:</code> <code>time&lt;45m</code> <code>diet:vegetarian</code> <code>allergen:milk</code> <code>in:Catalog</code> <code>type:ingredient</code>.</p>
+{% endif %}
+{% endblock %}

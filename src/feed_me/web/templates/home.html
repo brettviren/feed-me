@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link, tags %}
+{% block body %}
+<h1>{{ p.handle }}'s library</h1>
+<p class="muted">{% for t, n in p.counts.items() %}{{ n }} {{ t }}{{ '' if n == 1 else 's' }}{{ ', ' if not loop.last }}{% endfor %} (current versions)</p>
+
+<h2>Catalogs</h2>
+{% if p.catalogs %}
+<ul>
+{% for c in p.catalogs %}
+  <li><a href="{{ url_for('catalog', cid=c.id) }}">{{ c.name }}</a> <span class="muted">{{ c.entries }} entries, {{ c.folders }} folders</span></li>
+{% endfor %}
+</ul>
+{% else %}<p class="muted">No catalogs.</p>{% endif %}
+
+<h2>Browse</h2>
+<p>
+  {% for t in ['recipe', 'menu', 'ingredient', 'equipment'] %}{% if t in p.counts %}<a href="{{ url_for('search', type=t, go=1) }}">all {{ t }}s</a> &middot; {% endif %}{% endfor %}
+  courses: {% for c in p.courses %}<a href="{{ url_for('search', q='course:' + c) }}">{{ c }}</a> {% endfor %}
+</p>
+{% if p.tags %}<p>tags: {% for tag, n in p.tags %}<a class="tag" href="{{ url_for('search', q='tag:' + tag) }}">{{ tag }} {{ n }}</a>{% endfor %}</p>{% endif %}
+{% endblock %}

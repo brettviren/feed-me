@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link, tags, versions %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block body %}
+{% if p.draft_only %}<h1>{{ p.name }}</h1><p class="muted">Only a working copy exists.</p>
+{% elif p.unreadable %}<h1>{{ p.name }}</h1><p class="warn">Newer than this software.</p>
+{% else %}
+<h1>{{ p.name }}</h1>
+<p class="muted">{{ p.type }} &middot; by {{ p.author.handle }}{{ ' (you)' if p.mine }} &middot; version <code>{{ p.vid[7:15] }}</code>
+  {% if p.slug %}&middot; <code>{{ p.slug }}</code>{% endif %} &middot; <a href="{{ url_for('raw', type_=p.type, ref=p.lid, v=p.vid) }}">raw JSON</a></p>
+{% if not p.is_head %}<p class="old">An older version.  <a href="{{ url_for('item', type_=p.type, ref=p.lid) }}">See the current one.</a></p>{% endif %}
+{% if p.description %}<p>{{ p.description }}</p>{% endif %}
+<p>{{ tags(p.tags) }}</p>
+
+<h2>Properties</h2>
+<table>
+{% for k, v in p.fields.items() %}
+  <tr><th>{{ k }}</th><td>{% if v is mapping or v is not string and v is iterable %}{{ v|tojson }}{% else %}{{ v }}{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% if p.nutrition %}<h3>Nutrition <span class="muted">per 100 g</span></h3><table>{% for k, v in p.nutrition.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>{% endif %}
+
+{% if p.equivalents or p.canonical %}
+<h2>Treated as the same</h2>
+<p class="muted">Your reconciliation table maps these together, so a search or shopping list counts them as one.</p>
+<ul>{% for e in p.equivalents %}<li>{{ link(e.type, e.lid, e.name, e.vid) }}{% if e.canonical %} <span class="muted">(canonical)</span>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Used in</h2>
+{% if p.used_by %}
+<table>{% for u in p.used_by %}<tr><td>{{ link(u.type, u.lid, u.name) }}</td><td class="muted">{{ u.qty }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">Nothing current uses it.</p>{% endif %}
+{% if p.filed %}<h2>Filed in</h2><ul>{% for f in p.filed %}<li>{{ f.catalog }}{% if f.path %} / {{ f.path.replace('/', ' / ') }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{{ versions(p) }}
+{% endif %}
+{% endblock %}

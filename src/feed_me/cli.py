@@ -173,5 +173,58 @@ def import_(fmt, paths, output, uid, handle, limit, skip):
         click.echo(f"... and {len(skipped) - 20} more skipped", err=True)
 
 
+def _library_options(f):
+    f = click.option("--user", help="Whose library to open: a handle or user ID (not needed when the store has one user).")(f)
+    f = click.option("--jsonl", "jsonl", multiple=True, type=click.Path(exists=True, dir_okay=False, path_type=Path),
+                     help="Load these JSONL files into memory (repeat the option for several).")(f)
+    return click.option("--db", type=click.Path(exists=True, dir_okay=False, path_type=Path), help="A database file.")(f)
+
+
+def _open(db, jsonl, user):
+    from .serve import OpenError, open_library
+
+    try:
+        return open_library(db, jsonl, user)
+    except OpenError as e:
+        raise click.UsageError(str(e)) from e
+
+
+@cli.command(context_settings=CONTEXT)
+@_library_options
+@click.option("--limit", type=int, default=20, show_default=True, help="At most this many results.")
+@click.argument("query", nargs=-1, required=True)
+def search(db, jsonl, user, limit, query):
+    """Search a library by keywords and constraints, e.g. `search apple tag:dessert time<1h -ingredient:butter`.
+
+    Constraints: tag: course: culture: ingredient: -ingredient: equipment: -equipment: time<45m diet:vegetarian allergen:milk
+    in:CATALOG type:ingredient.  Keywords also match the names of ingredients and equipment a recipe uses."""
+    from . import pages
+
+    lib = _open(db, jsonl, user)
+    page = pages.search_page(lib, {"q": " ".join(query), "limit": str(limit), "go": "1"})
+    for w in page["warnings"]:
+        click.echo(f"warning: {w}", err=True)
+    click.echo("; ".join(page["described"]), err=True)
+    for h in page["hits"]:
+        extra = "  ".join(x for x in (h["time"], h["diet"], "; ".join(h["why"])) if x)
+        click.echo(f"{h['type']:<10} {h['name']}  [{h['lid'][:8]}]  {extra}")
+    click.echo(f"{page['total']} result(s)", err=True)
+
+
+@cli.command(context_settings=CONTEXT)
+@_library_options
+@click.option("--host", default="127.0.0.1", show_default=True)
+@click.option("--port", type=int, default=5000, show_default=True)
+@click.option("--debug", is_flag=True, help="Flask debug mode (reloads on change).")
+def web(db, jsonl, user, host, port, debug):
+    """Serve plain HTML views of a library: catalogs, folders, recipes, ingredients, equipment and search.
+
+    These pages show the data and what search can do.  They only read the library."""
+    from .web import create_app
+
+    lib = _open(db, jsonl, user)
+    create_app(lib).run(host=host, port=port, debug=debug)
+
+
 def main() -> None:
     cli()

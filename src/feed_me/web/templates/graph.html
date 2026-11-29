@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link, tags, versions %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block body %}
+{% if p.draft_only %}<h1>{{ p.name }}</h1><p class="muted">Only a working copy exists: nothing has been finalized yet.</p>
+{% elif p.unreadable %}<h1>{{ p.name }}</h1><p class="warn">This version was written by newer software and is kept, not shown.</p>
+{% else %}
+<h1>{{ p.name }}</h1>
+{% if p.title %}<p><em>{{ p.title }}</em></p>{% endif %}
+<p class="muted">{{ p.type }} &middot; by {{ p.author.handle }}{{ ' (you)' if p.mine }} &middot; version <code>{{ p.vid[7:15] }}</code>
+  {% if p.slug %}&middot; <code>{{ p.slug }}</code>{% endif %} &middot; <a href="{{ url_for('raw', type_=p.type, ref=p.lid, v=p.vid) }}">raw JSON</a></p>
+{% if not p.is_head %}<p class="old">An older version.  <a href="{{ url_for('item', type_=p.type, ref=p.lid) }}">See the current one.</a></p>{% endif %}
+{% if p.diverged %}<p class="warn">This lineage has {{ p.heads|length }} current versions (diverged); the last is shown.</p>{% endif %}
+{% for a in p.advisories %}<p class="warn">Advisory from the author: {{ a.kind }}{% if a.note %} &mdash; {{ a.note }}{% endif %}</p>{% endfor %}
+
+{% if p.description %}<p>{{ p.description }}</p>{% endif %}
+<p>{{ tags(p.tags) }}
+  {% for c in p.course %}<a class="tag" href="{{ url_for('search', q='course:' + c) }}">course: {{ c }}</a>{% endfor %}
+  {% if p.origin and p.origin.cultures %}{% for c in p.origin.cultures %}<a class="tag" href="{{ url_for('search', q='culture:' + c) }}">culture: {{ c }}</a>{% endfor %}{% endif %}</p>
+
+<h2>At a glance <span class="muted">(derived, never stored)</span></h2>
+<table>
+  <tr><th>Total time</th><td>{{ p.facts.total_time_text }}{% if p.facts.active_time_text %} <span class="muted">({{ p.facts.active_time_text }} hands-on)</span>{% endif %}</td></tr>
+  {% if p.facts.portions %}<tr><th>Yield</th><td>{{ p.facts.portions }} portions</td></tr>{% endif %}
+  <tr><th>Steps</th><td>{{ p.facts.steps }}</td></tr>
+  <tr><th>Diet</th><td>{{ p.facts.diet }} <span class="muted">({{ p.facts.declared }} of {{ p.facts.ingredient_count }} ingredients declare an animal source{% if p.facts.animals %}: {{ p.facts.animals|join(', ') }}{% endif %})</span></td></tr>
+  <tr><th>Allergens</th><td>{{ p.facts.allergens|join(', ') or 'none declared' }}</td></tr>
+</table>
+
+{% if p.members %}
+<h2>Menu members</h2>
+<ul>{% for m in p.members %}<li>{{ link(m.type, m.lid, m.name, m.vid) }}{% if m.scale %} <span class="muted">&times; {{ m.scale }}</span>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+{% if p.of %}<p>Cooked from {{ link(p.of.type, p.of.lid, p.of.name, p.of.vid) }}.</p>{% endif %}
+
+<h2>Ingredients</h2>
+{% if p.ingredients %}
+<table>
+{% for i in p.ingredients %}
+  <tr><td>{{ i.qty }}</td><td>{{ link('ingredient', i.lid, i.name, i.vid) }}</td><td class="muted">{{ i.description or '' }}</td></tr>
+{% endfor %}
+</table>
+{% else %}<p class="muted">None.</p>{% endif %}
+
+{% if p.equipment %}
+<h2>Equipment</h2>
+<ul>{% for e in p.equipment %}<li>{{ link('equipment', e.lid, e.name, e.vid) }}{% for s in e.states %} <span class="muted">{% for k, v in s.items() %}{{ k }}={{ v }} {% endfor %}</span>{% endfor %}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Steps</h2>
+{% for s in p.steps %}
+<div class="step"{% if s.auto %} style="opacity:.6"{% endif %}>
+  <strong>{{ loop.index }}. {{ s.name or ('(partition)' if s.auto else 'Step') }}</strong>
+  <span class="muted">{{ s.duration_text }}{% if s.active_time %}{% endif %}{% if s.active_text %}, {{ s.active_text }} hands-on{% endif %}</span>
+  <div class="muted">in: {{ s.inputs|join(', ') or '—' }} &rarr; out: {{ s.outputs|join(', ') or '—' }}
+    {% if s.equipment %}&middot; with {% for e in s.equipment %}{{ link('equipment', e.lid, e.name, e.vid) }}{% if e.state %} @ {% for k, v in e.state.items() %}{{ k }}={{ v }}{% endfor %}{% endif %}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</div>
+  {% if s.text %}<div style="white-space: pre-wrap">{{ s.text }}</div>{% endif %}
+</div>
+{% endfor %}
+
+{% if p.products %}
+<h2>Foods made</h2>
+<ul>{% for f in p.products %}<li>{{ f.name }}{% if f.qty %} <span class="muted">{{ f.qty }}</span>{% endif %}{% if f.virtual %} <span class="muted">(virtual)</span>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if p.notes %}<h2>Notes</h2><div style="white-space: pre-wrap">{{ p.notes }}</div>{% endif %}
+{% if p.credits or p.links %}
+<h2>Credits</h2>
+<ul>{% for c in p.credits %}<li>{{ c.role }}: {% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</li>{% endfor %}
+{% for l in p.links %}<li><a href="{{ l.url }}">{{ l.title or l.url }}</a></li>{% endfor %}</ul>
+{% endif %}
+
+{% if p.derived_from %}<h2>Derived from</h2><ul>{% for o in p.derived_from %}<li>{{ link(o.type, o.lid, o.name, o.vid) }}</li>{% endfor %}</ul>{% endif %}
+{% if p.variants %}<h2>Variants</h2><ul>{% for v in p.variants %}<li style="margin-left: {{ v.depth * 1.2 }}rem">{{ link(v.type, v.lid, v.name) }}</li>{% endfor %}</ul>{% endif %}
+{% if p.filed %}<h2>Filed in</h2><ul>{% for f in p.filed %}<li>{{ f.catalog }}{% if f.path %} / {{ f.path.replace('/', ' / ') }}{% endif %}{% if f.pinned %} <span class="muted">pinned to <code>{{ f.pinned[7:15] }}</code></span>{% elif f.follow %} <span class="muted">follows updates</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if p.annotations %}<h2>Your annotations</h2><ul>{% for a in p.annotations %}<li>{{ a.attr }}: {{ a.value if a.value is string else a.value|tojson_pretty }} <span class="muted">({{ a.scope }})</span></li>{% endfor %}</ul>{% endif %}
+{{ versions(p) }}
+{% endif %}
+{% endblock %}

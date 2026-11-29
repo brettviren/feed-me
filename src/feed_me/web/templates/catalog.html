@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import link, tags %}
+{% block title %}{{ p.name }}{% endblock %}
+{% macro show(nodes, top=False) %}
+<ul class="tree{{ ' top' if top }}">
+{% for n in nodes %}
+  {% if n.kind == 'folder' %}
+  <li>&#128193; <strong>{{ n.name }}</strong>{{ show(n.children) }}</li>
+  {% else %}
+  <li>{{ link(n.type, n.lid, n.name, n.vid) }} <span class="muted">{{ n.type }}{% if n.vid %}, pinned{% elif n.follow %}, follows{% else %}, current{% endif %}{% if n.state == 'adopted' %}, adopted{% endif %}</span></li>
+  {% endif %}
+{% endfor %}
+</ul>
+{% endmacro %}
+{% block body %}
+<h1>{{ p.name }}</h1>
+<p class="muted">{{ p.total }} entries in {{ p.folders }} folders</p>
+{% if p.tree %}{{ show(p.tree, True) }}{% else %}<p class="muted">Empty.</p>{% endif %}
+{% endblock %}

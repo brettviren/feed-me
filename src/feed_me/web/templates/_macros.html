@@ -1,0 +1,16 @@
+{% macro link(type, lid, name, vid=None) -%}
+  {%- if lid -%}<a href="{{ url_for('item', type_=type, ref=lid, v=vid) }}">{{ name or lid }}</a>{%- else -%}{{ name or '?' }}{%- endif -%}
+{%- endmacro %}
+
+{% macro tags(list) -%}{% for t in list %}<a class="tag" href="{{ url_for('search', q='tag:' + t) }}">{{ t }}</a>{% endfor %}{%- endmacro %}
+
+{% macro versions(p) %}
+<h2>Versions</h2>
+<table>
+{% for h in p.history %}
+  <tr><td><code>{{ h.vid[7:15] }}</code></td>
+      <td>{% if h.shown %}<strong>shown</strong>{% else %}<a href="{{ url_for('item', type_=p.type, ref=p.lid, v=h.vid) }}">show</a>{% endif %}</td>
+      <td>{{ 'current' if h.current else '' }}</td><td class="muted">{{ h.name }}{% if h.prev %}, after {% for q in h.prev %}<code>{{ q[7:15] }}</code> {% endfor %}{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% endmacro %}
