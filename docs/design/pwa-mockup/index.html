@@ -137,6 +137,34 @@ details .body { padding: 0 0 10px; }
 .axis { grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); }
 .now { border: 2px solid var(--accent); border-radius: 14px; padding: 12px; margin: 10px 0; }
 .now .t { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: var(--chip); min-height: 44px; padding: 0 16px; color: var(--muted); cursor: pointer; font: inherit; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.cbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.cbar label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.cbar input { width: 24px; height: 24px; accent-color: var(--mine); }
+.tstrip { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 4px 0; }
+.titem { display: flex; gap: 8px; align-items: center; border: 2px solid var(--accent); border-radius: 12px; padding: 6px 10px; margin: 4px 0; background: var(--panel); }
+.titem .t { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.titem .nm { flex: 1; min-width: 0; font-size: 14px; }
+.titem .btn { min-height: 36px; padding: 0 10px; }
+.st { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 6px 0; background: var(--panel); }
+.st .no { font-weight: 700; width: 24px; flex: none; }
+.st .tx { flex: 1; min-width: 0; }
+.st .chips { margin-top: 4px; }
+.st.done { opacity: .5; background: transparent; } .st.done .tx b { text-decoration: line-through; }
+.st.skip { opacity: .5; } .st.waiting { border-style: dashed; border-color: var(--accent); }
+.st.blocked .tx { color: var(--muted); }
+.st.compact { padding: 4px 12px; margin: 3px 0; } .st.compact .chips { display: none; }
+.st.hl { outline: 3px solid var(--accent); }
+.st.cur { display: block; border: 2px solid var(--accent); border-radius: 14px; padding: 14px; margin: 12px 0; font-size: 20px; background: var(--panel); }
+.st.cur .no { display: inline; margin-right: 6px; }
+.st.cur .sub { font-size: 14px; }
+.st .check { margin-top: 2px; }
+.alarm { position: absolute; inset: 0; background: var(--bg); z-index: 8; display: none; flex-direction: column; justify-content: center; padding: 20px; gap: 10px; }
+.alarm.on { display: flex; }
+.alarm h2 { font-size: 26px; margin: 0; }
+.alarm .nx { border: 2px solid var(--accent); border-radius: 14px; padding: 12px; font-size: 20px; background: var(--panel); }
 .next { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
 .overlay { position: absolute; inset: 0; background: #0007; display: none; z-index: 5; }
 .overlay.on { display: block; }
@@ -181,7 +209,7 @@ details .body { padding: 0 0 10px; }
 
   <div class="home-grid"><div>
   <h3>Continue</h3>
-  <a class="continue" href="#/cook"><div class="k">Cooking now · <span class="chip kitchen">🏠 Home</span></div><b>Apple pie</b><div class="sub">Next: bake, 38 min left · due 18:10</div></a>
+  <a class="continue" href="#/cook"><div class="k">Cooking now · <span class="chip kitchen">🏠 Home</span></div><b>Apple pie</b><div class="sub">Next: place pie in oven · due 17:25</div></a>
   <a class="continue" href="#/draft" style="border-color:var(--line)"><div class="k" style="color:var(--muted)">Draft</div><b>Lemon tart</b> <span class="sub">2 problems · edited 12 min ago</span></a>
   <a class="continue" href="#/list" style="border-color:var(--line)"><div class="k" style="color:var(--muted)">Shopping · <span class="chip kitchen">🏠 Home</span></div><b>Groceries</b> <span class="sub">7 to get</span></a>
 
@@ -300,7 +328,9 @@ details .body { padding: 0 0 10px; }
     <div class="row"><span class="main"><b>2 Make dough</b><span class="sub block">flour, butter, sugar · 20m · active</span></span></div>
     <div class="row"><span class="main"><b>3 Slice apples</b><span class="sub block">apples · 10m · active</span></span></div>
     <div class="row"><span class="main"><b>4 Assemble</b><span class="sub block">pie pan · 10m · active</span></span></div>
-    <div class="row"><span class="main"><b>5 Bake</b><span class="sub block">hot oven · 50m · passive</span></span></div><div class="sub" style="padding-top:6px">Rail and Gantt need a plan: <a href="#/plan" style="text-decoration:underline">show timeline</a>.</div></div>
+    <div class="row"><span class="main"><b>5 Place pie in oven and bake for 30 minutes</b><span class="sub block">hot oven · 32m · 2m active, 30m wait</span></span></div>
+    <div class="row"><span class="main"><b>6 Remove pie from oven and let it cool for 20 minutes</b><span class="sub block">pie pan · 22m · 2m active, 20m wait</span></span></div>
+    <div class="sub" style="padding-top:6px">Rail and Gantt need a plan: <a href="#/plan" style="text-decoration:underline">show timeline</a>.</div></div>
   <div class="pane" id="v-rail"><svg viewBox="0 0 300 150" width="100%" aria-label="rail switch" role="img"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M40 10V140M90 30V50L130 80V140M200 10V70L130 80"/></g><g fill="var(--accent)"><circle cx="40" cy="20" r="6"/><circle cx="40" cy="60" r="6"/><circle cx="90" cy="35" r="6"/><circle cx="130" cy="80" r="6"/><circle cx="130" cy="125" r="6"/><circle cx="200" cy="30" r="6"/></g></svg><div class="sub">Sketch only: rails run down, steps are points, joins where foods merge.</div></div>
   <div class="pane" id="v-gantt"><div class="sub">Equipment against time: see the plan page.</div></div>
   <div class="pane" id="v-nut"><div class="sub">per portion: 310 kcal · 14 g fat · 41 g carbs (partial: 4 of 6 ingredients)</div></div>
@@ -391,7 +421,8 @@ details .body { padding: 0 0 10px; }
     <div class="row"><b style="width:56px">16:45</b><span class="main"><b>Make dough</b><span class="sub block">20m · Ben · bowl</span></span></div>
     <div class="row"><b style="width:56px">17:05</b><span class="main"><b>Slice apples</b><span class="sub block">10m · Ann</span></span></div>
     <div class="row"><b style="width:56px">17:15</b><span class="main"><b>Assemble</b><span class="sub block">10m · Ann · pie pan</span></span></div>
-    <div class="row"><b style="width:56px">17:25</b><span class="main"><b>Bake</b><span class="sub block">50m · passive · oven, ready 18:15, hold ≤ 30m</span></span></div>
+    <div class="row"><b style="width:56px">17:25</b><span class="main"><b>Bake</b><span class="sub block">32m · 2m active, 30m wait · oven</span></span></div>
+    <div class="row"><b style="width:56px">17:57</b><span class="main"><b>Cool</b><span class="sub block">22m · 2m active, 20m wait · ready 18:19, hold ≤ 30m</span></span></div>
   </div>
   <div class="pane" id="p-rail"><svg viewBox="0 0 300 170" width="100%" role="img" aria-label="rail switch"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M50 10V60M50 60V140M130 10V60L90 90M50 90H90V140M210 30V80L130 110V150"/></g><g fill="var(--accent)"><circle cx="50" cy="20" r="6"/><circle cx="130" cy="20" r="6"/><circle cx="50" cy="60" r="6"/><circle cx="90" cy="90" r="6"/><circle cx="130" cy="110" r="6"/><circle cx="210" cy="40" r="6"/></g></svg></div>
   <div class="pane" id="p-gantt">
@@ -409,13 +440,15 @@ details .body { padding: 0 0 10px; }
 <!-- ================= COOK ================= -->
 <section class="screen" id="s-cook" data-title="Cooking" data-nav="cook">
   <div class="crumbs"><a href="#/cook-pick">Cook</a><span class="sep"></span><span>Apple pie</span><span class="chip kitchen" style="margin-left:6px">🏠 Home</span></div><a class="back"></a>
-  <div class="sub">Screen stays on while you are here.  Ann and Ben are cooking.</div>
-  <div class="now"><div class="sub">NOW · Bake · step 5 of 5 · oven</div><div class="t">38:12</div><div>Bake at 200 °C until golden, about 50 minutes.</div><div class="sub">Ready ≈ 18:15 · must be served within 30 min</div>
-    <div class="actions"><button class="btn big pri">✓ Done</button><button class="btn big">Skip</button></div>
-    <div class="actions"><button class="btn">📝 Note</button><button class="btn">📷 Photo</button><button class="btn">⟳ I'm behind</button></div></div>
-  <div class="next"><div class="sub">NEXT · 18:15</div><b>Cool and serve</b><div class="sub">Ben takes this</div></div>
-  <details><summary>Later · 1</summary><div class="body">Wash up (Ann)</div></details>
-  <div class="status">Timers keep the right time if the page sleeps.  A sound plays only while this page is open.</div>
+  <div class="cbar">
+    <span class="seg" role="group" aria-label="Layout"><button id="ck-list" aria-pressed="false">List</button><button id="ck-guided" aria-pressed="true">Guided</button></span>
+    <label><input type="checkbox" id="ck-track" checked disabled> <span id="ck-track-l">Tracking on</span></label>
+  </div>
+  <div class="sub" id="ck-hint">Guided shows the current step large and always tracks.  Ann and Ben are cooking.</div>
+  <div class="tstrip" id="ck-timers" aria-live="polite"></div>
+  <div id="ck-steps"></div>
+  <div class="status" id="ck-note">Keep this page open: sound and vibration only work while it is.  Mockup: timers run at 1 s per minute.</div>
+  <div class="actions"><button class="btn" id="ck-reset">↺ Reset demo</button><button class="btn" id="ck-ring">🔔 Preview alarm</button></div>
   <div class="actions"><a class="btn" href="#/home">Leave (keeps cooking)</a><button class="btn pri">Finish and record</button></div>
 </section>
 
@@ -423,7 +456,7 @@ details .body { padding: 0 0 10px; }
   <div class="crumbs"><span>Cook</span></div><a class="back"></a>
   <h2>Cook</h2>
   <h3>Active</h3>
-  <a class="continue" href="#/cook"><div class="k">Cooking now · <span class="chip kitchen">🏠 Home</span></div><b>Apple pie</b><div class="sub">Next: bake · 38 min left</div></a>
+  <a class="continue" href="#/cook"><div class="k">Cooking now · <span class="chip kitchen">🏠 Home</span></div><b>Apple pie</b><div class="sub">Next: place pie in oven · due 17:25</div></a>
   <h3>Planned</h3>
   <a class="row" href="#/plan"><span class="main"><span class="name">Sunday dinner</span><span class="sub block">menu · <span class="chip kitchen">🏠 Home</span> · Sun 17:00</span></span>›</a>
   <h3>Start something</h3>
@@ -510,8 +543,9 @@ details .body { padding: 0 0 10px; }
   <a class="row" href="#/kitchens"><span class="main"><span class="name">Kitchens and roles</span><span class="sub block">Home owner · Cy's place guest until 4 Dec · Bistro Nord cook</span></span>›</a>
   <a class="row" href="#/settings"><span class="main"><span class="name">Devices and link</span><span class="sub block">This phone (full) · Kitchen tablet (cook, Home) · link ok</span></span>›</a>
   <h3>This device</h3>
-  <div class="row"><span class="main"><span class="name">Toolbar</span><span class="sub block">Home · Browse · [＋] · Cook · Kitchen  (choose four)</span></span>›</div>
+  <div class="row"><span class="main"><span class="name">Toolbar</span><span class="sub block">Home · Browse · [New] · Cook · Kitchen  (choose four)</span></span>›</div>
   <div class="row"><span class="main"><span class="name">Default kitchen</span><span class="sub block">🏠 Home (only preselects; nothing is hidden)</span></span>›</div>
+  <div class="row"><span class="main"><span class="name">Cooking</span><span class="sub block">Guided · checkboxes in List · sound and vibration · keep screen on while a timer runs · start timers on arrival: off</span></span>›</div>
   <div class="row"><span class="main"><span class="name">Units, text size, theme</span><span class="sub block">metric · normal · system</span></span>›</div>
   <div class="row"><span class="main"><span class="name">Data and versions</span><span class="sub block">app 0.1.0 · generation 1 · 0 items held · 38 MB used</span></span>›</div>
 </section>
@@ -520,7 +554,7 @@ details .body { padding: 0 0 10px; }
   <nav class="tool" id="toolbar" aria-label="Main">
     <a href="#/home" data-nav="home"><span class="g">⌂</span>Home</a>
     <a href="#/browse" data-nav="browse"><span class="g">▦</span>Browse</a>
-    <button class="plus" id="open-plus" aria-label="New or scan"><span class="g">＋</span><span class="lbl">New / Scan</span></button>
+    <button class="plus" id="open-plus" aria-label="New"><span class="g">＋</span><span class="lbl">New</span></button>
     <a href="#/cook-pick" data-nav="cook"><span class="g">🍳</span>Cook</a>
     <a href="#/kitchens" data-nav="kitchen"><span class="g">🏠</span>Kitchen</a>
     <a href="#/search" class="extra" data-nav="search"><span class="g">⌕</span>Search</a>
@@ -531,8 +565,17 @@ details .body { padding: 0 0 10px; }
   </nav>
   </div>
 
+  <!-- the alarm panel: shown over everything when a cook timer ends -->
+  <div class="alarm" id="ov-alarm" role="alertdialog" aria-labelledby="al-h">
+    <h2 id="al-h">⏰ Timer finished</h2>
+    <div id="al-what"></div>
+    <div class="nx"><div class="sub">NEXT</div><b id="al-next"></b></div>
+    <div class="actions"><button class="btn big pri" id="al-go">Go to step</button></div>
+    <div class="actions"><button class="btn" id="al-plus">＋5 min</button><button class="btn" id="al-snooze">Snooze 1 min</button></div>
+  </div>
+
   <!-- the sheet behind ＋ -->
-  <div class="overlay" id="ov-plus"><div class="sheet" role="dialog" aria-label="New or scan">
+  <div class="overlay" id="ov-plus"><div class="sheet" role="dialog" aria-label="New">
     <a class="row" href="#/scan"><span class="thumb">📷</span><span class="main"><span class="name">Scan</span><span class="sub block">invite, contact, barcode</span></span></a>
     <a class="row" href="#/draft"><span class="thumb">📝</span><span class="main"><span class="name">New recipe</span><span class="sub block">blank · derive · from menu · import</span></span></a>
     <a class="row" href="#/draft"><span class="thumb">🍱</span><span class="main"><span class="name">New menu</span><span class="sub block">combine recipes</span></span></a>
@@ -556,6 +599,7 @@ details .body { padding: 0 0 10px; }
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  var cookShow = () => {};
   const device = $('#device'), screens = $$('.screen'), stack = [];
   let scope = { mine: true, shared: false, avail: false };
   // preview hook: index.html?walk=home,recipe#/ingredient shows the page as if reached from those pages
@@ -581,6 +625,7 @@ details .body { padding: 0 0 10px; }
     }
     $$('nav.tool a').forEach(a => a.classList.toggle('on', a.dataset.nav === sc.dataset.nav));
     $('#main').scrollTop = 0;
+    if (name === 'cook') cookShow();
     $('#ov-plus').classList.remove('on'); $('#ov-menu').classList.remove('on');
     applyScope();
   }
@@ -613,6 +658,114 @@ details .body { padding: 0 0 10px; }
   $('#t-phone').onclick = () => mode(false); $('#t-wide').onclick = () => mode(true);
   $('#t-theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; };
   $('#t-reset').onclick = () => { stack.length = 0; location.hash = '#/home'; };
+
+  // ---- cook mode demo: List / Guided layouts, optional tracking, timers and alarms (pwa.md 13.3)
+  (() => {
+    const SPEED = 1000;                                   // demo: one real second stands for one minute
+    const fresh = () => [
+      { t: 'Preheat the oven to 200 °C', act: 1, wait: 15, st: 'done' },
+      { t: 'Make the dough', act: 20, wait: 0, st: 'done' },
+      { t: 'Slice the apples', act: 10, wait: 0, st: 'done' },
+      { t: 'Assemble the pie in the pan', act: 10, wait: 0, st: 'done' },
+      { t: 'Place pie in oven and bake for 30 minutes', act: 2, wait: 30, st: 'open' },
+      { t: 'Remove pie from oven and let it cool for 20 minutes', act: 2, wait: 20, st: 'open' },
+      { t: 'Serve', act: 5, wait: 0, st: 'open' },
+    ];
+    let steps = fresh(), guided = true, track = true, ringing = null, audio = null, tick = null;
+    const el = id => document.getElementById(id), esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const mmss = ms => { const m = Math.max(0, Math.ceil(ms / SPEED)); return String(Math.floor(m)).padStart(2, '0') + ':00'; };
+    const cur = () => steps.findIndex(x => x.st === 'open');
+    const chips = x => `<span class="chip">${x.act}m active</span>` + (x.wait ? `<span class="chip">${x.wait}m wait</span>` : '');
+    const waitingBefore = i => steps.slice(0, i).some(x => x.st === 'wait');
+
+    function beep() {
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        [0, .25, .5].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(); o.connect(g); g.connect(audio.destination);
+          o.frequency.value = 880; g.gain.value = .15; o.start(audio.currentTime + d); o.stop(audio.currentTime + d + .15); });
+      } catch (e) { /* no sound is fine in a mockup */ }
+      try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { }
+    }
+
+    function render() {
+      el('ck-list').setAttribute('aria-pressed', String(!guided)); el('ck-guided').setAttribute('aria-pressed', String(guided));
+      const tb = el('ck-track'); tb.checked = guided || track; tb.disabled = guided;
+      el('ck-track-l').textContent = guided ? 'Tracking on' : (track ? 'Show checkboxes (tracking on)' : 'Show checkboxes');
+      el('ck-hint').textContent = guided ? 'Guided shows the current step large and always tracks.  Ann and Ben are cooking.'
+        : track ? 'List with checkboxes: ticking greys a step out and records it.' : 'Plain list: nothing is recorded, timers still work on this device.';
+      // the pinned timer strip
+      el('ck-timers').innerHTML = steps.map((x, i) => x.until ? `<div class="titem"><span class="t">⏱ ${mmss(x.until - Date.now())}</span><span class="nm"><b>${esc(x.t)}</b><br><span class="sub">${x.local ? 'this device only' : 'recorded in the session'}</span></span>
+        <button class="btn" data-a="plus" data-i="${i}">+5</button><button class="btn" data-a="cancel" data-i="${i}">Cancel</button></div>` : '').join('');
+      const c = cur();
+      el('ck-steps').innerHTML = steps.map((x, i) => {
+        const tracked = guided || track, isCur = guided && i === c && !waitingBefore(i);
+        const label = x.wait && x.act && x.st !== 'wait' ? `✓ Done · start ${x.wait}:00 timer` : x.wait && !x.act ? `Start ${x.wait}:00 timer` : '✓ Done';
+        const state = x.st === 'wait' ? `<div class="sub">⏱ waiting · ${mmss(x.until - Date.now())} left</div>` : (x.until ? `<div class="sub">⏱ ${mmss(x.until - Date.now())} left (this device)</div>` : '');
+        const blocked = x.st === 'open' && !isCur && waitingBefore(i) ? '<div class="sub">after the timer</div>' : '';
+        if (isCur) return `<div class="st cur" id="st${i}"><span class="no">${i + 1}</span><b>${esc(x.t)}</b><div class="chips">${chips(x)}</div>
+          <div class="actions"><button class="btn big pri" data-a="done" data-i="${i}">${label}</button><button class="btn big" data-a="skip" data-i="${i}">Skip</button></div>
+          <div class="actions"><button class="btn">📝 Note</button><button class="btn">📷 Photo</button><button class="btn" id="ck-behind">⟳ I'm behind</button></div></div>`;
+        const box = tracked ? `<input type="checkbox" class="check" data-a="tick" data-i="${i}" ${x.st === 'done' || x.st === 'skip' || x.st === 'wait' ? 'checked' : ''} ${x.st === 'wait' ? 'disabled' : ''} aria-label="Step ${i + 1} done">` : '';
+        const act = !tracked && x.wait && !x.until ? `<button class="btn" data-a="local" data-i="${i}">⏱ ${x.wait} min timer</button>` : '';
+        return `<div class="st ${x.st === 'wait' ? 'waiting' : x.st}${blocked ? ' blocked' : ''}${guided && (x.st === 'done' || x.st === 'skip') ? ' compact' : ''}" id="st${i}">${box}<span class="no">${i + 1}</span><span class="tx"><b>${esc(x.t)}</b><div class="chips">${chips(x)}</div>${state}${blocked}</span>${act}</div>`;
+      }).join('');
+      if (!tick && steps.some(x => x.until)) tick = setInterval(frame, 1000);
+    }
+
+    function frame() {
+      const now = Date.now();
+      if (!steps.some(x => x.until)) { clearInterval(tick); tick = null; return; }
+      const due = steps.findIndex(x => x.until && x.until <= now);
+      if (due >= 0 && !ringing) ring(due);
+      render();
+    }
+
+    function ring(i) {
+      ringing = i;
+      el('al-what').innerHTML = `<b>${esc(steps[i].t)}</b><div class="sub">finished ${steps[i].wait} min wait</div>`;
+      const nx = steps.findIndex((x, k) => k > i && (x.st === 'open'));
+      el('al-next').textContent = nx >= 0 ? `${nx + 1}  ${steps[nx].t}` : 'Nothing: everything else is done';
+      el('ov-alarm').classList.add('on'); beep(); steps[i].ringTimer = setInterval(beep, 4000);
+    }
+    function silence() { if (ringing != null) { clearInterval(steps[ringing].ringTimer); } el('ov-alarm').classList.remove('on'); }
+
+    function start(i, local) { const x = steps[i]; x.until = Date.now() + x.wait * SPEED; x.local = !!local; if (!local) x.st = 'wait'; if (!tick) tick = setInterval(frame, 1000); try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
+    function finish(i) { steps[i].st = 'done'; steps[i].until = null; }
+    function go(i) { render(); const n = el('st' + i); if (n) { n.scrollIntoView({ block: 'center' }); n.classList.add('hl'); setTimeout(() => n.classList.remove('hl'), 2500); } }
+
+    el('ck-steps').addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i, x = steps[i];
+      if (b.dataset.a === 'done') { if (x.wait) start(i); else finish(i); }
+      if (b.dataset.a === 'skip') { x.st = 'skip'; }
+      if (b.dataset.a === 'local') start(i, true);
+      if (b.dataset.a === 'tick') {
+        if (b.checked) { if (x.wait && x.act) start(i); else if (x.wait) start(i); else finish(i); }
+        else { x.st = 'open'; x.until = null; }
+      }
+      render();
+    });
+    el('ck-timers').addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i, x = steps[i];
+      if (b.dataset.a === 'plus') x.until += 5 * SPEED;
+      if (b.dataset.a === 'cancel') { x.until = null; if (x.st === 'wait') x.st = 'open'; }
+      render();
+    });
+    el('ck-list').onclick = () => { guided = false; render(); };
+    el('ck-guided').onclick = () => { guided = true; render(); };
+    el('ck-track').onchange = e => { track = e.target.checked; render(); };
+    el('ck-reset').onclick = () => { steps.forEach(x => clearInterval(x.ringTimer)); silence(); ringing = null; steps = fresh(); render(); };
+    el('ck-ring').onclick = () => { const i = steps.findIndex(x => x.wait && x.st !== 'done'); if (i >= 0) { steps[i].until = Date.now() - 1; steps[i].st = guided || track ? 'wait' : steps[i].st; steps[i].local = !(guided || track); if (!tick) tick = setInterval(frame, 1000); frame(); } };
+    el('al-go').onclick = () => { const i = ringing; silence(); ringing = null; if (steps[i].local) steps[i].until = null; else finish(i); const nx = steps.findIndex(s => s.st === 'open'); render(); if (nx >= 0) go(nx); };
+    el('al-plus').onclick = () => { const i = ringing; silence(); ringing = null; steps[i].until = Date.now() + 5 * SPEED; render(); };
+    el('al-snooze').onclick = () => { const i = ringing; silence(); ringing = null; steps[i].until = Date.now() + 1 * SPEED; render(); };
+    // preview hook: ?cook=list (checkboxes), ?cook=plain (no tracking), ?cook=ring (alarm showing), ?cook=wait (timer running)
+    const q = new URLSearchParams(location.search).get('cook');
+    if (q === 'list' || q === 'plain') { guided = false; track = q === 'list'; }
+    if (q === 'ring' || q === 'wait') { steps[4].st = 'wait'; steps[4].until = Date.now() + (q === 'ring' ? -1 : 18 * SPEED); steps[3].st = 'done'; }
+    render(); if (q === 'ring') frame();
+    cookShow = () => { if (guided) { const n = el('st' + cur()); if (n) n.scrollIntoView({ block: 'center' }); } };
+    el('ck-guided').addEventListener('click', () => cookShow());
+  })();
   addEventListener('hashchange', route); route();
 })();
 </script>

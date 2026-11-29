@@ -2,13 +2,20 @@
 
 Status: **DRAFT for iteration.**  Written to be read beside the clickable mockup in `docs/design/pwa-mockup/` (open `index.html` in a
 browser; it is static and works offline; `?wide=1` shows the tablet layout and `?walk=home,recipe#/ingredient` shows a page as if reached from
-those pages).  Where the two disagree, this text is the intent and the mockup is the thing to change.
+those pages; `?cook=list|plain|wait|ring` opens the cook page with checkboxes, with no tracking, with a timer running, or with the alarm showing).  Where the two disagree, this text is the intent and the mockup is the thing to change.
 
 Inputs: your roadmap note on the PWA, `initial-design.org` (Presentation, Timeline, Shopping list, Sharing), `identity.md`, `schema.md`,
 `library.md`, `evolution.md` section 13, `id-auth.md`, `kitchens.md`, `search-and-views.md`, `menus-and-editing.md`, and the prototype's PWA
 (vanilla ES modules, 338 KB of JavaScript, no build step), whose lessons are in `redo-design-review.md` 4.1.
 
 Decisions that go beyond what you wrote are marked *new* and listed in section 21 with a recommendation (**R**).
+
+**Review 1** (your notes on the first draft and mockup), applied below:
+
+- The mockup and the layout are accepted.  The toolbar entry is labelled **New** (the ＋ sheet still offers Scan; 7.4).
+- **Breadcrumb and Back chip stay, both** (8).  **Inbox stays a bell, and approvals never interrupt** (7.3).  The rest of the first review questions (22) are settled as drawn.
+- **Cooking gets two modes and a tracking choice, and steps with waiting time get timers and alarms** (13.3).  This is the one substantial change: it adds the decisions
+  P17 and P18 and one proposed schema amendment (a `wait` session event, 13.4).
 
 ## 1. What this document settles, and what it leaves
 
@@ -32,7 +39,7 @@ elements and behavior ... IndexedDB schema evolution*.  Section 6 sketches stora
    from a URL, LLM requests and talking to other people.  Those things queue in an outbox and say so.
 4. **Three sources, chosen by the user, never mixed silently:** *mine*, *shared with me*, *available* (the backend's own, large catalog).  Search and
    browsing use the same selector.  The default is *mine* only.
-5. **Five destinations in a toolbar** (default: Home, Browse, Cook, Kitchen, and a **+** that opens New and Scan), a top bar with the menu, search and
+5. **Five destinations in a toolbar** (default: Home, Browse, Cook, Kitchen, and a **＋** labelled *New*, which opens New and Scan), a top bar with the menu, search and
    inbox, and a full menu of every entry.  The toolbar is user-configurable.
 6. **"Up" and "Back" are different things and both are shown.**  A breadcrumb says where something lives; a *Back to Apple pie* chip says how I came here.
 7. **Two layers of attributes on every page:** what is *part of this version* (locked once finalized) and *Yours* (tags, ratings, notes, links, photos,
@@ -104,7 +111,7 @@ not.
 | Start from the service worker cache to first useful screen | under 1 s |
 | JavaScript heap with 2,000 local recipes, browsing | under 60 MB |
 | Idle power | no timers, no network, no layout while hidden |
-| Cook mode | one 1 s tick while visible; wake lock held only while that screen is visible |
+| Cook mode | one scheduled wake-up for the earliest timer end, never polling; a 1 s display tick only while a timer is on screen and the page visible; wake lock held only while the cook screen is visible and a timer runs (13.3) |
 | Lists | at most 50 rows in the DOM, windowed, however long the result |
 | Images | thumbnails (320 px) decoded on view; full size only on tap |
 
@@ -158,6 +165,7 @@ Browser storage is IndexedDB, with the layout and migration rules of `evolution.
 | `outbox` | sequence | pending pushes and requests (import, LLM, share offers) | until acknowledged |
 | `sync` | subscription | cursors: own account, one per kitchen, shared, notices | no |
 | `recent` | `[type, lid]` | when and how I last looked | no (per device, 200 entries) |
+| `timers` | `[session, step]` | untracked cook timers: absolute end time, label | no (per device) |
 | `meta`, `auth` | key | layout, backend list and ID, device ID, credential, settings | no |
 
 Three things follow from content addressing:
@@ -188,7 +196,7 @@ Phone first.  One column, a top bar, a bottom toolbar, content in between.
 │          page content          │
 │                                │
 ├────────────────────────────────┤
-│  ⌂      ▦      ＋      🍳     🏠 │   toolbar: Home · Browse · New/Scan · Cook · Kitchen
+│  ⌂      ▦      ＋      🍳     🏠 │   toolbar: Home · Browse · New · Cook · Kitchen
 └────────────────────────────────┘
 ```
 
@@ -331,7 +339,7 @@ Routes are shown without the `#`.  *Offline* says what works with no network.
 | **Kitchen** | `/kitchen/<id>/<tab>` | Supply, Equipment, Lists, Cooking, People | add ingredient (scan or by hand), add equipment, new list, plan, invite | yes |
 | **Shopping list** | `/list/<id>` | shop mode (13.1) | check, add, edit, refresh, apply to supply | yes |
 | **Plan** | `/plan/<session>` | a solved timeline in four views (13.2) | change cooks, start time, scale; start cooking | yes |
-| **Cook mode** | `/cook/<session>` | Now, Next, Later with timers (13.3) | done, skip, note, photo, replan, finish | yes |
+| **Cook mode** | `/cook/<session>` | List or Guided layout, optional tracking, timers and alarms (13.3) | done, skip, note, photo, start or adjust a timer, replan, finish | yes |
 | **Finish** | `/cook/<session>/finish` | record the dish or meal | save, apply to supply (13.3) | yes |
 | **Share** | `/share/<type>/<ref>` | what is shared and with whom; change it (14.1) | offer, revoke, QR, link, export | offer needs the network |
 | **Inbox** | `/inbox` | approvals, offers, notices | approve, deny, accept, decline | cached; acting needs the network |
@@ -557,21 +565,86 @@ A timeline is a **plan**: for a recipe or menu, at a scale, against a kitchen, s
 
 ### 13.3 Cooking
 
-Starting a session makes it `active` (the plan is its snapshot).  **Cook mode** is a screen of its own:
+Starting a session makes it `active` (the plan is its snapshot; a cook who does not want a plan may *Cook without a plan*, which still names the kitchen and takes
+the steps in recipe order with their own durations).  **Cook mode** (`/cook/<session>`) is a screen of its own, with the screen kept awake, large type and 64 px
+targets.  Two choices shape it, and a cook makes them without leaving the page.
 
-- **Now / Next / Later**: *Now* is the step or steps in progress, big, with text, inputs and equipment; *Next* is what comes up and when; *Later* is a collapsed
-  list.  With two cooks, each sees their own lane and the other's *Now* in a line.
-- **Buttons** are large: *Done*, *Skip*, *Start*, *Note*, *Photo*.  Each writes a session event (`kitchens.md`, `session.events`) stamped with the device and
-  `by`.  Events merge as a union, so two phones in one session agree.
-- **Timers** are **absolute end times** stored in the event, never counted down by accumulation, so a suspended or closed page shows the right remaining
-  time on return.  One 1 s tick runs only while the screen is visible.  When one ends the page makes a sound and vibrates **if it is open**.  The PWA cannot
-  reliably alert from the background or with the page closed on every phone (Notification Triggers are not generally available).  Cook mode says so once,
-  holds the screen awake while open, and, when linked, can ask the backend to send a Web Push at the end time (optional, P10).
-- **Replan** ("I'm behind") re-solves from *now* with done steps fixed and shows what moved (`redo-design-review.md` 3.2).
-- **Finish** records the dish or meal (the *prepare* step: actual times from the events, cooks, notes, photos, ratings: `menus-and-editing.md` 3), offers to
+**Layout: List or Guided** (a two-way switch at the top; remembered per device, default in Settings > *Cooking*, changeable mid-cook).
+
+| | **List** | **Guided** |
+|---|---|---|
+| Shows | every step in order, plain: number, text, time and equipment chips | one **current step, large** (text, ingredients it uses, equipment, its timer button), with the steps before it (greyed) and after it in the same column |
+| Moving | scroll; nothing is current | the page scrolls to keep the current step centered; the earlier and later steps are reached by scrolling; tap any step to make it current |
+| Tracking | **optional**: *Show checkboxes* | **always on** (the current step is the tracking) |
+
+**Tracking** is the question of whether the app records what I did.  It is a per-session switch, not a mode of its own:
+
+- **Off** (List, no checkboxes): the page is a recipe card with timers.  It writes no session event; nothing is asked of the cook.
+- **On** (List with checkboxes, or Guided): ticking a step's box (or *Done* on the current step) **greys the entry out** and writes a `done` event; unticking
+  restores it.  Ticking a later step while earlier ones are open asks once, "mark the earlier steps done too?"  Switching tracking on mid-cook starts from the
+  first open step.  Switching it off keeps the events already written.
+
+What tracking buys and costs, said on the switch itself: **on** gives the actual times at *Finish* (the dish records what really happened), *I'm behind* (replan from now),
+a *Continue* card on Home that names the next step, and a second phone or cook seeing progress.  **Off** gives none of these: *Finish* files the dish with the plan's
+times and no actuals, and *Replan* is not offered.  Neither is better; a cook who finds clicking each step a chore turns it off and loses only those four things.
+
+**Now / Next / Later and two cooks.**  In Guided the *Now* step is mine; a **timer strip** pinned at the top lists steps that are waiting (below), so a cook can work on
+something else while the pie bakes.  With two cooks each sees their own lane's current step and the other's in one line.  Steps the plan blocks (their inputs are
+still waiting) are shown as *waiting for ...*, not hidden.
+
+**Buttons**: *Done*, *Skip*, *Note*, *Photo*, *I'm behind*.  Each tracked action writes a session event (`kitchens.md`, `session.events`) stamped with the device and
+`by`; events merge as a union, so two phones agree.  *Note* and *Photo* work with tracking off too (they go to the session's `notes`).
+
+**Timers and alarms.**  A step has hands-on time (`active`) and a *wait* (`duration − active`, scaled by the session's scale): the pie in the oven, dough resting, a
+sauce simmering.  A step with a wait gets a timer, and the cook's one tap does both things:
+
+1. The *Done* button on a step with a wait says what it will do: **✓ Done · start 30:00 timer**.  Tapping it finishes the hands-on part ("Place pie in oven") and
+   starts the wait.  A step with no hands-on time (*Let rest 20 min*) shows **Start 20:00 timer** instead.  The time can be adjusted before or during a run (±1, ±5,
+   typed); the plan's value is only the default.
+2. The step is now *waiting*: it moves to the timer strip with its remaining time, and the cook is free to do other things.  Following steps that depend on it show
+   *after the timer*.
+3. **When it ends** the page rings an **alarm** (a repeating sound and vibration, up to two minutes, then silent but still visible), and a panel names the step that
+   finished and **brings the cook to the next step**: "Pie is done baking: **next, remove pie from oven and let it cool 20 minutes**".  The panel offers *Go to
+   step*, *+5 min* (the wait was not enough) and *Snooze 1 min*.  When the cook acts on the panel the waiting step is marked done with its **end time**, so the recorded time is when it ended and not when
+   the cook noticed; *+5 min* and *Snooze* leave it waiting.  The next step is *blocked* ("after the timer") until then.  In Guided the next step becomes the large current step; in List the page scrolls to it and highlights it.
+4. If that next step also has a wait, *Done* on it starts the next timer in the same way ("remove pie ... for 20 minutes": the removal is the hands-on part and the
+   cooling is the wait).  A setting, *Start timers when I arrive at a waiting step*, lets a cook who wants fewer taps have the timer start the moment the alarm hands
+   over to a step with a wait (off by default, since the hands-on part comes first).
+
+Timers work in every layout and with tracking off.  Untracked timers belong to this device only (stored locally, so they survive reloading the page, but no other device
+knows about them); tracked timers are recorded in the session as a `wait` event and so appear on every device that has the session open (13.4).
+
+**What a web page can and cannot do.**  Timers are **absolute end times**, never counted down by accumulation, so a suspended or closed page shows the right remaining
+time on return, and an alarm that came due while the page was asleep shows at once as "rang 3 min ago".  The page schedules **one** wake-up for the earliest end time
+(no polling), plus a 1 s display tick only while a timer is on screen and the page visible.  Sound and vibration need the page open and a user gesture earlier in the
+session, and tapping *Start timer* is that gesture.  A phone may stop a page in the background, and notifications triggered at a time are not generally available, so
+the page says once, the first time a timer starts: **keep this page open**.  It holds the screen awake while a timer runs unless the cook turns that off (the wake lock
+is released when the screen is not visible).  When the device is linked to the backend, an optional **Web Push** at the end time can wake a closed page (P10), and
+that is the only way an alarm reaches a closed app.  On a kitchen tablet left open on the counter none of this matters.  Every device with the session open rings (a
+device may be muted), and dismissing on one writes the `done` that quiets the others at their next sync, so two phones may ring until then.
+
+**Other behavior.**
+
+- **Replan** ("I'm behind", tracked sessions) re-solves from *now* with done steps fixed and **running timers fixed** (they are facts), and shows what moved
+  (`redo-design-review.md` 3.2).  *Skip* on a waiting step cancels its timer.
+- **Leaving** the page keeps the session and its timers.  Home's *Continue* card shows the next alarm.
+- **Settings > Cooking**: layout (List or Guided), checkboxes in List (on or off), sound and vibration, wake lock, start-timers-on-arrival, default timer adjustments.
+- **Finish** records the dish or meal (the *prepare* step: actual times from the events when tracked, cooks, notes, photos, ratings: `menus-and-editing.md` 3), offers to
   **apply to supply** (what the recipe consumed, editable, for cooks and owners), and files the result.  Cancelling at any point keeps the events.
 - A session that has `participants` shows who is cooking; a guest participant ticks steps and notes, and their account shows the recipe while it runs
   (`kitchens.md` 7.3).
+
+### 13.4 What cooking needs from the schema
+
+`session.events` has `kind: start|done|skip`, and a timer's absolute end time needs a field.  **Proposed (P18):** a fourth kind **`wait`** with `until: ts`:
+
+```
+events: item{eid, step, kind: start|wait|done|skip, at: ts, by: uid, until?: ts, note?: text}
+```
+
+`wait` says "the hands-on part of `step` is finished at `at`; it is waiting until `until`".  Adjusting a timer writes a newer `wait` for the same step (the latest by `at`
+wins, as for any event merge).  A `done` follows when the cook acts on the alarm, with `at = until` (the time it ended).  This is additive, like `until` on grants and the
+`barcode` kind (P13): old events stay valid and old readers ignore `wait`.  Untracked timers are not in the schema; they are device state (6).
 
 ## 14. Sharing and kitchens in the PWA
 
@@ -711,6 +784,8 @@ Proposed for you to order (they are added to `docs/roadmap.org` as unchecked):
 2. **Implement them in Python** (backend, CLI `feed-me plan` and `feed-me list`) with tests against the fodder; the first to produce the vectors.
 3. **PWA spike** (4.3): shell, router, store, core canon and hash, three pages, measured against the budgets.  Its report ratifies or changes P1.
 4. The existing items *Formalize the protocol* and *Initial PWA implementation* gain the needs of section 19.
+5. **Two additive generation-1 schema amendments**, once ratified: the `barcode` attribute kind (P13) and the `wait` session event with `until` (P18).  Each touches
+   `schema.md`, the JSON Schema, the validator and the tests, like `until` on grants did.
 
 ## 21. Decisions to ratify
 
@@ -726,7 +801,8 @@ Proposed for you to order (they are added to `docs/roadmap.org` as unchecked):
 **P4.** **Source chips *Mine*, *Shared*, *Available*, any combination; *Mine* the default; *Available* remembered only within a session** (11.1).  R: yes.
 
 **P5.** **Entries** (7.3): Home, Browse, Cook, Kitchen and **＋** in the toolbar; Search as a persistent top-bar icon; Scan as an action in ＋; Recent in the menu with *In progress*;
-**Inbox** as a new bell; **Shop** a candidate for promotion.  R: yes, to be tested with users.
+**Inbox** as a new bell; **Shop** a candidate for promotion.  R: yes, to be tested with users.  *Review 1:* the toolbar entry is labelled **New**; the Inbox is a bell and
+**approvals never interrupt** (they wait there and in the badge).
 
 **P6.** **Up is a breadcrumb and Back is a named chip, kept in route state** (8).  R: yes.
 
@@ -753,14 +829,23 @@ code part of identity and shared by everyone.
 
 **P16.** *new* **Shell, routes and storage designed for installation on a phone and a kitchen tablet, the same code, different toolbar** (7.1, 14.3).  R: yes.
 
+**P17.** *new, from review 1* **Cook mode has two layouts, List and Guided, and tracking is a switch**: List is a plain step list with optional checkboxes (ticking greys the
+entry); Guided shows the current step large with the others scrollable; Guided always tracks; with tracking off no event is written and the dish is filed without actuals
+and without Replan (13.3).  R: yes.  Alternative: tracking always on (simpler, and the first draft); rejected because many cooks will not tap each step.
+
+**P18.** *new, from review 1* **Steps with a wait get a timer started by the cook's *Done*, an alarm when it ends that brings the cook to the next step, and a `wait` session
+event with an absolute `until`** (13.3, 13.4).  Timers work in every layout; untracked timers stay on the device.  R: yes, with the `wait` kind as an additive generation-1
+amendment.  Alternative: timers only in the PWA and never in the session, which cannot show a timer on a second device.
+
 ## 22. Questions for the mockup
 
-These are the things to look at, change and tell me about.
+**Settled in review 1:** the recipe page order, the five toolbar entries (labelled *New*, not *New / Scan*), breadcrumb with Back chip, the three source chips, the Inbox as a
+bell without interruptions, and the share badges.
 
-- Is the recipe page's order right (facts, actions, ingredients, steps, then the two attribute layers)?  Would you rather see ingredients and steps beside each other on a phone?
-- Toolbar: are Home, Browse, ＋, Cook, Kitchen the right five?  Does Shop deserve the slot?
-- Are the breadcrumb and the Back chip clear together, or does one of them make the other noise?
-- Do the three source chips read as a filter or as tabs?  Do you want Available's count shown before it is turned on?
-- Is *Now / Next / Later* the right cook screen?  What does a cook need on screen that is missing?
-- Does the Inbox as a bell feel right, or should approvals interrupt more?
-- Share badges: too many states on a row?
+**Open, for the cook screen** (the mockup's Cook page runs both layouts and a speeded-up timer; the Preview alarm button rings at once):
+
+- Is *Done · start 30:00 timer* the right single tap, or should arriving at a waiting step start its timer (the setting in 13.3)?
+- In Guided, is a pinned timer strip enough for steps waiting while the cook works on something else, or does a waiting step need to stay in the column?
+- Should the alarm panel take the whole screen, as drawn, or stay a banner over the current step?
+- Does *Show checkboxes* belong inside the List layout (as drawn), or as its own switch?
+- Is greying out the right look for a ticked step, or should ticked steps also collapse to one line?
