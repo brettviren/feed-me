@@ -1,6 +1,6 @@
 # The feed-me protocol, version 1
 
-Status: **DRAFT for ratification.**  Written in the style of the ZeroMQ RFCs (https://rfc.zeromq.org/spec/7/): a specification meant to be enough to reimplement either end.
+Status: **RATIFIED with the changes of review 1** (the protocol as drafted was accepted; the four open questions were answered and are folded in: one `base_path` for API and shell, a shared catalog carries the grantor's structure, *available* is loaded lazily with an explicit *Load all*, and the 7-day idempotency window stands: 6.5, 7.1, N16 to N18).  Written in the style of the ZeroMQ RFCs (https://rfc.zeromq.org/spec/7/): a specification meant to be enough to reimplement either end.
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119.
 
 Inputs: `initial-design.org` (Protocol: documented as message types and conversation flow; a newer frontend accepts an older backend and the reverse; the version negotiation
@@ -260,7 +260,8 @@ in `auth.py`, `sharing.py` or `kitchens.py`; **new** marks backend work this pro
 | `blob` (GET/PUT, 4.9) | view / full | | | bytes | `Store.get_blob`, `put_blob` |
 | `search` | view | | `q`, `scope[]`, `offset`, `limit` (6.4) | `{query, warnings[], total, hits[], next?}` | **new**: hub-level search |
 | `catalogs` | view | | `scope`, `offset`, `limit` | `{catalogs[], total}` | **new** |
-| `catalog` | view | | `id`, `path[]`, `offset`, `limit` | `{catalog, path, nodes[], total}` | **new** (tree of `Library.tree` over a public or granted catalog) |
+| `catalog` | view | | `id`, `path[]`, `offset`, `limit` | `{catalog, path, nodes[], total, below}`: one level (6.5) | **new** (tree of `Library.tree` over a public or granted catalog) |
+| `catalog-entries` | view | | `id`, `path[]`, `offset`, `limit` | `{entries[{type, lid, vid}], total, size}`: every entry at or below `path`, flat and paged (6.5) | **new** |
 
 ### 5.5 Sharing
 
@@ -302,7 +303,7 @@ merged item by item under the per-collection rules of `kitchens.md` 7 (a refused
 
 | Scope | May |
 |---|---|
-| `view` | `ping`, `me`, `get`, `blob` GET, `search`, `catalogs`, `catalog`, `notices`, and `sync` **pull** of `own` and `shared` |
+| `view` | `ping`, `me`, `get`, `blob` GET, `search`, `catalogs`, `catalog`, `catalog-entries`, `notices`, and `sync` **pull** of `own` and `shared` |
 | `cook` | everything of `view`, plus `sync` push and pull of **its one kitchen's** subscription, annotations (`attribute` records) and `kitchen-reconcile` in it |
 | `full` | everything the account may |
 
@@ -399,19 +400,41 @@ backend:  { query: "apple pie tag:dessert time<=59m59s", warnings: [...], total:
 - A frontend shows the count first and pages with `offset` (`pwa.md` 11.2: the first 10, then pages of 20).  It never requests the whole set.  The backend caps `limit` at `limits.search_page`.
 - `search` reveals nothing about the account to others and nothing the account could not browse.
 
-### 6.5 Browse, fetch and keep
+### 6.5 Browse, fetch, keep and load
 
 ```
 catalogs {scope:"available"}  ->  catalogs[ {id, name, owner, count, published} ]
-catalog  {id, path:["desserts","pies"], offset:0, limit:20}  ->  nodes[ folders first, then entries {type, lid, vid, name, follow?} ]
+catalog  {id, path:["desserts","pies"], offset:0, limit:20}
+         ->  nodes[ folders first, then entries {type, lid, vid, name, follow?} ],  total,
+             below: {entries: 412, folders: 9, bytes: 41200000}                     what is at or below THIS level
 get      {vids:[...], closure:true, have:[...up to 500 known vids]}  ->  lines (blobs, then versions, dependencies first), blobs[] stubs
+catalog-entries {id, path:["desserts"], offset:0, limit:200}  ->  entries[{type, lid, vid}], total, size
 ```
 
-- Viewing something *available* that is not on the device is a `get` whose lines the frontend stores as **viewed** (a cache, evictable: `pwa.md` 6).  **Keeping** it is a local act (it
-  writes pins and, for followed items, a catalog entry) followed by an ordinary push; the protocol has no special adopt message because adoption is local and copies immutable bytes.
-- `get` returns `denied[]` for versions the account may not read and `missing[]` for versions the backend does not have; it never fails the whole request for one of them.  `closure: true` adds
-  everything the versions depend on that the account may read; a dependency it may not read is reported in `denied`, so a frontend can show *this recipe needs an ingredient you cannot see*.
-- Blob stubs are `{bid, size, mime}`; fetch them lazily with 4.9.
+**Nothing is mirrored by default.**  A frontend loads *available* content only as the person asks for it:
+
+1. **On descent.**  Opening a catalog or folder is one `catalog` request for that level (a page of nodes with their names and types: *not* the recipes' bodies).  Opening an entry is a `get` of that
+   one version and its closure, stored as **viewed**.
+2. **From a search.**  A `search` hit is opened the same way; the hit already carries what the result row shows.
+3. **Load all.**  At any catalog or folder level the person may choose **Load all**: every entry **at or below the current level** is fetched and held.  The sequence is: `catalog` for the level, whose
+   `below` says how much that is (the frontend shows *412 recipes, 41 MB* and asks); `catalog-entries` pages through the entries at or below `path`; `get` fetches them in batches (`closure: true`, `have` set to
+   what the device already holds) and blobs follow lazily or, if the person asks for photos, by `blob`.  The batches are applied like any pull: IDs verified, dependencies first, resumable if interrupted.
+4. **How it is held.**  What *Load all* fetches is held with the reason **`mirrored:<catalog id>`**, not `viewed`: it is **not evicted** by the cache limit and is removed only when the person *unloads* that
+   catalog or folder.  It is a one-off fetch, **not a subscription**: nothing arrives by itself afterwards; the person presses *Load all* again to bring in what was added.  (Following changes to a
+   catalog is *keeping* with `follow`, a different and explicit act.)
+5. **Keep** is separate and local: it writes pins in the person's own catalog (and, for a followed item, an entry) and is then pushed in the ordinary way; the protocol has no adopt message because
+   adoption copies immutable bytes.  The person may reorganize what they keep as they like (6.5.1).
+
+`get` returns `denied[]` for versions the account may not read and `missing[]` for versions the backend does not have, and never fails the whole request for one of them.  `closure: true` adds everything
+the versions depend on that the account may read; a dependency it may not read is reported in `denied`, so a frontend can show *this recipe needs an ingredient you cannot see*.  Blob stubs are
+`{bid, size, mime}`; fetch them lazily with 4.9.  `catalog` and `catalog-entries` never reveal an entry the account may not read.
+
+#### 6.5.1 A shared catalog keeps the grantor's structure
+
+What *other people shared with me* (the `shared` subscription, 7.2) arrives **with the structure the grantor gave it**: the catalogs, folders (their names and order) and entries, as a tree in the `share`
+item (7.1).  The frontend shows *Shared with me* exactly as the grantor filed it, read-only, and keeps it current as the feed delivers changes.  The receiver is free to **reorganize**: *Keep* (at
+any level) copies the bytes and the dependency closure into the receiver's own library and files them in the receiver's own catalogs and folders, where they can be moved, renamed and tagged; the
+shared view is unaffected.  Revoking the grant removes the shared view and its un-adopted versions, never what was kept (6.8).
 
 ### 6.6 Joining and leaving a kitchen
 
@@ -470,7 +493,7 @@ A **line** is an object of `schema.md` 8 (`kind`: `version`, `blob`, `draft`, `r
 | `{"line": {...}}` | store (or, for a record or draft, replace by the receiver's rule) this line |
 | `{"blob": {"bid", "size", "mime"}}` | a blob exists; fetch it lazily (4.9) |
 | `{"drop": {"kind", "id", "reason"}}` | this thing is no longer visible through this subscription; `kind` `version`, `blob`, `record`, `draft`; `reason` `access-ended`, `withdrawn`, `deleted` |
-| `{"share": {...}}` | (`shared` only) a grant in effect: `{id, owner, handle, selector, accepted, follow_new}` with `roots: [{lid, vids?, path}]`, so a frontend can show *Shared with me* as the grantor filed it |
+| `{"share": {...}}` | (`shared` only) a grant in effect: `{id, owner, handle, selector, accepted, follow_new, tree}` where `tree` is the shared selection **as the grantor structured it**: nested nodes `{kind: folder, name, slug, children}` and `{kind: entry, lid, vids, name, type}` in the grantor's order (a grant of one recipe is a tree of one entry).  Replaced as a whole when it changes |
 | `{"ended": {"subscription", "reason"}}` | this subscription is over (6.6) |
 
 A receiver MUST ignore an item whose key it does not know and still advance the cursor (9).  A `drop` removes only what was held **for this subscription's reason**: the frontend's `held` labels
@@ -549,7 +572,7 @@ New:
 1. **The protocol layer** itself: routing, JSON, headers, CORS, gzip, error mapping (`AuthError` already carries status and reason), `base_path`, `urls`, limits, the request log.
 2. **Idempotency store**: `(account, request id) -> (status, body, at)` with retention.
 3. **The feed** (7.3): per-subscription ordered changes with opaque cursors, drops and `share` items, over `Hub.restore`, `kitchen_lines` and `visible`.
-4. **Hub-level search** over a scope (`shared`, `available`): the existing engine, run over the union of a visible set with the account's equivalence table; `catalogs` and `catalog`.
+4. **Hub-level search** over a scope (`shared`, `available`): the existing engine, run over the union of a visible set with the account's equivalence table; `catalogs`, `catalog` (one level, with the `below` totals) and `catalog-entries` (flat, paged, with the size of what is below); and the `tree` of each `share` item from the grantor's catalogs (`Hub.roots` already walks them).
 5. **`get` with closure and `denied`**, and the blob endpoints with stored sizes.
 6. **The request queue** and its workers (importers, the LLM), and `request-status`.
 7. **Web Push** delivery and `push-timer` (optional).
@@ -602,6 +625,13 @@ Pages-hosted app to a backend would need a policy naming user-chosen backends, w
 
 **N15.** **Extensibility by ignoring the unknown, with `x-` experiments** (9).  R: yes.
 
+**N16.** *from review 1* **A shared catalog arrives with the grantor's structure in the `share` item; the receiver may reorganize by keeping** (6.5.1, 7.1).  Ratified.
+
+**N17.** *from review 1* **Available content is loaded lazily: on descent, from a search, or by an explicit *Load all* at or below the current level, which is held as `mirrored:<catalog>`, never evicted by the cache and
+removed only by *unload*; it is a one-off fetch, not a subscription** (6.5).  Ratified.  Added: the `below` totals of `catalog` and the message `catalog-entries`.
+
+**N18.** *from review 1* **One `base_path` serves the API and the shell; the 7-day idempotency window stands** (2.2, 4.2).  Ratified.
+
 ## 14. Conformance and testing
 
 1. **Message schemas.**  Each request and response has a JSON Schema in `schema/protocol/v1/` (a roadmap item); both implementations validate against it in tests.
@@ -612,10 +642,10 @@ Pages-hosted app to a backend would need a policy naming user-chosen backends, w
 3. **The two halves share vectors**, as the canonical form and the search engine already do (`pwa.md` 5): a transcript is the contract.
 4. **Interoperability.**  A conforming frontend works against any conforming backend and the reverse; the transcripts are the only thing either needs to agree on.
 
-## 15. Open questions for you
+## 15. Questions answered in review 1
 
-- **Name of the base.**  `<base>/v1/<message>` and `<base>/app/` (the shell) share a prefix.  Is one `base_path` setting for both right, or should the API be on a different prefix from the shell?
-- **`shared` browsing.**  Should the `shared` subscription also carry the grantors' catalog structure (the `share.roots` paths), or only the versions and a flat listing?  The design above carries the
-  paths; the flat listing is cheaper but loses how the grantor organised it.
-- **How much of `available` may be mirrored?**  `get` caches viewed items; nothing mirrors the whole catalog.  Is a *subscribe to a public catalog* (a `public:<catalog>` subscription) wanted later?
-- **Is the 7-day idempotency window right** for a phone that may be offline for longer?  (After it, a repeat could duplicate an invite or grant; the cost is low, the window is a setting.)
+- **Base.**  One `base_path` for the API (`<base>/v1/...`) and the shell (`<base>/app/`): yes (N18).
+- **`shared` browsing.**  The grantor's structure is carried and the receiver may reorganize by keeping (N16).
+- **Mirroring *available*.**  Not wholesale by default; loaded on descent or from a search; *Load all* at or below the current level mirrors that subtree, held as `mirrored:<catalog>` (N17).  A subscription to a
+  public catalog is **not** wanted; following changes is *keep with follow*.
+- **Idempotency window.**  Seven days is right (N18).

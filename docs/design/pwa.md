@@ -160,7 +160,7 @@ Browser storage is IndexedDB, with the layout and migration rules of `evolution.
 | Store | Key | Holds | Replicated |
 |---|---|---|---|
 | `versions` | `vid` | canonical body text, `lid`, generation | content-addressed: any copy is the same copy |
-| `held` | `[vid, reason]` | why a version is here: `own`, `adopted`, `shared:<uid>`, `pinned-by:<vid>`, `viewed` (with last-used time) | no |
+| `held` | `[vid, reason]` | why a version is here: `own`, `adopted`, `shared:<uid>`, `pinned-by:<vid>`, `mirrored:<catalog>` (a *Load all*, never evicted), `viewed` (a cache, with last-used time) | no |
 | `lineages` | `lid` | type, author, heads | derived from versions |
 | `drafts` | `lid` | working copies | to the owner's account (`identity.md` 5.7) |
 | `records` | `rk`, index by `type` | class P: catalog, kitchen, shopping_list, session, attribute, contact, equiv, slug, store, user, publication, advisory.  `rk` is the record's `id`, or for publication, equiv and slug their natural key (`type/owner/vid`, `type/scope/member`, `type/namespace/name`) as the backend's tables use | per record rules (`kitchens.md` 11) |
@@ -506,10 +506,13 @@ filters as chips that edit the line, the equivalence table's review.
 Browse is the same chips applied to a tree.
 
 - **Mine**: my catalogs, as the backend shows them, plus *Tags*, *Ingredients*, *Equipment*.
-- **Shared**: grouped by person, then the shared catalogs, folders and recipes as granted; a *new since I last looked* marker; *Keep* at any level adopts it
-  (`library.md` 4: catalog, folder, recipe, only ingredients or only equipment).
-- **Available**: a list of the backend's catalogs (tile with a title, count and who published them); entering one pages through it; searching inside it
-  is the normal Search with `in:` set.  No flat list of everything exists.
+- **Shared**: grouped by person, then the shared catalogs, folders and recipes **as the grantor structured them** (the grantor's folder names and order arrive with the share, `protocol.md` 6.5.1); a *new
+  since I last looked* marker; *Keep* at any level copies it into my own catalogs, where I may reorganize it freely (`library.md` 4: catalog, folder, recipe, only ingredients or only equipment).  The shared view
+  itself stays as the grantor made it.
+- **Available**: a list of the backend's catalogs (tile with a title, count and who published them); **nothing is loaded until I go there**: descending a catalog or folder asks the backend for that one level,
+  opening a recipe fetches that recipe (kept as *viewed*, a cache), and a search result opens the same way.  At any level a **Load all** button mirrors everything **at or below** it, after showing what that is
+  (*412 recipes, 41 MB*); what it loads is held as *mirrored* (never evicted by the cache limit, removed by *Unload*) and is not refreshed by itself: press *Load all* again for what was added.  No flat list of
+  everything exists, and searching inside a catalog is the normal Search with `in:` set.
 
 Keeping is explicit and says what will be copied (*12 recipes, 40 ingredients, 9 equipment, 3.2 MB of photos*), with the reconciliation consequence shown
 if some of them would be treated as the same as mine.
