@@ -123,6 +123,103 @@ class Hub:
         report["published"] = self._publish_followed(actor, before)
         return report
 
+    def accept(self, actor: str, line: dict, base: str | None = None) -> dict:
+        """Take one line a device pushed (docs/design/protocol.md 6.3), on its own merits.  Returns
+        ``{"kind", "id", "applied", "refused": [{"reason", "detail"}], "conflict": {...} | None, "wanted": [bid, ...]}``; it never raises for a
+        line it will not take, because one refused recipe must not stop the others.
+
+        ``base`` is, for a draft, the stamp of the hub's copy the device last saw.  A version of a lineage the hub has never seen is taken
+        only from its author, so nobody can make a lineage that looks like someone else's (what holdings count as a person's own).
+        """
+        uids = self.uids(actor)
+        kind = line.get("kind")
+        out: dict = {"kind": kind, "id": line.get("id") or line.get("lid") or line.get("bid"), "applied": False, "refused": [], "conflict": None, "wanted": []}
+
+        def refuse(reason: str, detail: str):
+            out["refused"].append({"reason": reason, "detail": detail})
+            return out
+
+        try:
+            if kind == "blob":
+                out["applied"] = bool(self.store.put_blob(line))
+            elif kind == "version":
+                body = line.get("body") or {}
+                if self.store.lineage(body.get("lid")) is None and body.get("author") not in uids:
+                    return refuse("not-author", "a new lineage is taken only from its author")
+                out["applied"] = bool(self.store.put_version(line))
+                out["wanted"] = [b for b in self.store.blobs_of(line["id"]) if self.store.get_blob(b) is None]
+            elif kind == "draft":
+                return self._accept_draft(uids, line, base, out)
+            elif kind == "record":
+                return self._accept_record(uids, line, out)
+            else:
+                return refuse("unknown-kind", f"a line of kind {kind!r}")
+        except StoreError as e:
+            msg = str(e)
+            return refuse("id-mismatch" if "hash" in msg or "ID" in msg and "match" in msg else "invalid", msg)
+        return out
+
+    def _accept_draft(self, uids, line: dict, base: str | None, out: dict) -> dict:
+        body = line.get("body") or {}
+        if body.get("author") not in uids:
+            out["refused"].append({"reason": "not-author", "detail": "a draft is kept for its author only"})
+            return out
+        have = self.store.get_draft(line["lid"])
+        if have is not None and have["body"] != body:
+            if have["body"]["schema"] > body["schema"]:
+                out["refused"].append({"reason": "generation-older", "detail": "the hub has this draft at a newer generation"})
+                return out
+            if base != have.get("stamp"):  # the hub's copy moved since this device last saw it: a concurrent edit
+                loser, winner = sorted((have, line), key=lambda l: l.get("stamp", ""))
+                copy_lid = self._conflict_copy(loser)
+                out["conflict"] = {"lid": line["lid"], "copy": copy_lid, "kept": "this device" if winner is line else "hub"}
+                if winner is have:
+                    return out
+                line = winner
+        if have is not None and have["body"] == body and have.get("stamp") == line.get("stamp"):
+            return out  # unchanged
+        self.store.put_draft(line)
+        out["applied"] = True
+        return out
+
+    def _accept_record(self, uids, line: dict, out: dict) -> dict:
+        t, owned = line.get("type"), line.get("owner") in uids
+
+        def refuse(reason: str, detail: str) -> dict:
+            out["refused"].append({"reason": reason, "detail": detail})
+            return out
+
+        if t in kitchens.COLLABORATIVE:
+            rep = kitchens.merge(self.store, self.env, uids, line)
+            out["applied"] = rep.stored
+            out["refused"] += [{"reason": "access-ended" if "ended" in (r.get("why") or "") else "not-allowed", "detail": r.get("why", ""),
+                                **({"item": r["eid"]} if r.get("eid") else {})} for r in rep.rejected]
+        elif not owned:
+            return refuse("not-yours", "a record is taken only from its owner")
+        elif t in ("share_grant", "publication", "advisory"):
+            return refuse("made-through-hub", f"a {t} is made through its own message, not copied")
+        elif t == "contact":
+            edited = contacts.accept_edit(self.store, line)
+            if edited is None:
+                return refuse("not-allowed", "a contact is formed by an invitation or a scan, and a device edits only its own notes about one")
+            self.store.put_record(edited)
+            out["applied"] = True
+        elif t == "equiv" and line["scope"] not in uids:
+            return refuse("not-allowed", "a kitchen's equivalences are written through the kitchen")
+        elif t == "user" and not self._handle_free(line["id"], line["handle"]):
+            return refuse("handle-taken", "that handle belongs to another account")
+        else:
+            key = line.get("id")
+            if key is not None:
+                have = self.store.get_record(key)
+            else:  # a slug or an equivalence: keyed by its columns
+                cols = {"equiv": ("scope", "member"), "slug": ("namespace", "name")}.get(t)
+                have = self.store.get_relation(t, *(line[c] for c in cols)) if cols else None
+            if have is not None and have["stamp"] >= line["stamp"]:
+                return out  # what the hub already has, or newer: nothing to do, and nothing written to the change log
+            out["applied"] = self._replicate_record(line)
+        return out
+
     def _replicate_line(self, uids, line: dict, report: dict) -> None:
         t, owned = line["type"], line.get("owner") in uids
         who = {"kind": t, "id": line.get("id")}

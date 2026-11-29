@@ -111,3 +111,92 @@ class FakePwa:
     def do(self, name: str, **body) -> Reply:
         """A state-changing message with a fresh idempotency key."""
         return self.call(name, body)
+
+
+# ---- a device's local library and the sync conversations (protocol 6.2, 6.3) ------------------------------------------------------
+
+
+@dataclass
+class Synced:
+    """What one full run of a subscription (all its pages) did."""
+
+    pages: int = 0
+    applied: dict = field(default_factory=lambda: {"line": 0, "blob": 0, "drop": 0, "share": 0})
+    refused: list = field(default_factory=list)
+    conflicts: list = field(default_factory=list)
+    drops: list = field(default_factory=list)
+    shares: list = field(default_factory=list)
+    stubs: list = field(default_factory=list)
+    wanted: list = field(default_factory=list)
+    report: dict = field(default_factory=dict)
+    last: Reply | None = None
+
+
+def attach(pwa: FakePwa, lib) -> FakePwa:
+    """Give a fake PWA a local library (a Python `Library` standing in for IndexedDB)."""
+    pwa.lib = lib
+    pwa.dropped = []
+    pwa.shares = {}
+    return pwa
+
+
+def local_lines(pwa: FakePwa, only=None) -> list[dict]:
+    return [l for l in pwa.lib.store.export_lines() if only is None or only(l)]
+
+
+def apply_item(pwa: FakePwa, item: dict, out: Synced) -> None:
+    """What a frontend does with one pulled item: verify and store a line, remember a stub, drop, or note a share (protocol 7.1)."""
+    if "line" in item:
+        line, st = item["line"], pwa.lib.store
+        kind = line["kind"]
+        if kind == "version":
+            st.put_version(line)
+        elif kind == "blob":
+            st.put_blob(line)
+        elif kind == "draft":
+            st.put_draft(line)
+        else:
+            st.put_record(line)
+        out.applied["line"] += 1
+    elif "blob" in item:
+        out.stubs.append(item["blob"])
+        out.applied["blob"] += 1
+    elif "drop" in item:
+        pwa.dropped.append(item["drop"])
+        out.drops.append(item["drop"])
+        out.applied["drop"] += 1
+    elif "share" in item:
+        pwa.shares[item["share"]["id"]] = item["share"]
+        out.shares.append(item["share"])
+        out.applied["share"] += 1
+    # an item of a kind this frontend does not know is ignored, and the cursor still advances (protocol 9)
+
+
+def sync(pwa: FakePwa, sub: str = "own", *, push: list | None = None, limit: int = 200, from_null: bool = False) -> Synced:
+    """6.2 and 6.3: push (once, in the first request), then pull pages until `more` is false; remember the cursor."""
+    out = Synced()
+    cursor = None if from_null else pwa.cursors.get(sub)
+    batch = push
+    while True:
+        body = {"subscription": sub, "cursor": cursor, "limit": limit}
+        if batch:
+            body["push"] = batch
+        r = pwa.call("sync", body, request=None)
+        out.last = r
+        out.pages += 1
+        if not r.ok:
+            return out
+        b = r.body
+        out.refused += b["refused"]
+        out.conflicts += b["report"]["conflicts"]
+        out.wanted += b["wanted"]["blobs"]
+        for k, v in b["report"].items():
+            if isinstance(v, int):
+                out.report[k] = out.report.get(k, 0) + v
+        for item in b["pull"]:
+            apply_item(pwa, item, out)
+        cursor = b["cursor"]
+        pwa.cursors[sub] = cursor
+        batch = None
+        if not b["more"]:
+            return out

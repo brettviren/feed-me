@@ -21,12 +21,13 @@ class Limits:
 
     max_body: int = 4 * 1024 * 1024
     page_lines: int = 200
+    push_lines: int = 500
     page_bytes: int = 1024 * 1024
     inline_blob: int = 64 * 1024
     max_blob: int = 8 * 1024 * 1024
     search_page: int = 50
     request_retention_days: int = 7
-    blob_sizes: tuple = (320, 1024)
+    blob_sizes: tuple = ()  # the originals only until the backend makes smaller sizes
 
     def as_dict(self) -> dict:
         return {**self.__dict__, "blob_sizes": list(self.blob_sizes)}

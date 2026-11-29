@@ -14,6 +14,7 @@ from .errors import ProtocolError, from_exception
 from .registry import MESSAGES
 
 from . import handlers  # noqa: F401  (registers the messages)
+from .handlers import data as data_handlers
 
 CORS_HEADERS = "Authorization, Content-Type, FM-Request, FM-Client, FM-Generation"
 EXPOSE = "FM-Backend, FM-Time, FM-Replayed, Retry-After"
@@ -127,6 +128,8 @@ def create_app(backend: Backend, *, base_path: str = "") -> Flask:
                         raise ProtocolError(409, "request-reused", "that request ID was used for a different request")
                     return respond(stored[1], json.loads(stored[2]), replayed=True)
             result = msg.handler(ctx, body)
+            if isinstance(result, Response):
+                return result
             status, payload = result if isinstance(result, tuple) else (200, result)
             if msg.idem:
                 with backend.store.db:
@@ -140,6 +143,38 @@ def create_app(backend: Backend, *, base_path: str = "") -> Flask:
             if mapped.status == 500:
                 app.logger.exception("unexpected error in %s", name)
             raise mapped from e
+
+    def authed() -> Ctx:
+        ctx = Ctx(backend, address=request.remote_addr or "", headers=dict(request.headers))
+        auth = request.headers.get("Authorization", "")
+        ctx.token = auth[7:].strip() if auth[:7].lower() == "bearer " else None
+        ctx.principal = backend.auth.authenticate(ctx.token)
+        return ctx
+
+    @app.get(f"{base}/v<int:version>/blob/<bid>")
+    def blob_get(version: int, bid: str):
+        if version not in PROTOCOL_VERSIONS:
+            raise ProtocolError(426, "", "this server does not speak that protocol version")
+        try:
+            return data_handlers.get_blob(authed(), bid)
+        except ProtocolError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            raise from_exception(e) from e
+
+    @app.put(f"{base}/v<int:version>/blob/<bid>")
+    def blob_put(version: int, bid: str):
+        if version not in PROTOCOL_VERSIONS:
+            raise ProtocolError(426, "", "this server does not speak that protocol version")
+        try:
+            if request.content_length and request.content_length > backend.limits.max_blob:
+                raise ProtocolError(413, "blob", "that image is larger than the server accepts")
+            status, payload = data_handlers.put_blob(authed(), bid, request.get_data(), request.content_type or "application/octet-stream")
+            return respond(status, payload)
+        except ProtocolError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            raise from_exception(e) from e
 
     # the shell: the same files the HTML-view server offers, here under `<base>/app/` (pwa.md 15.4)
     @app.get(f"{base}/app/")

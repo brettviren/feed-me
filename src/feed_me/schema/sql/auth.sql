@@ -141,3 +141,11 @@ CREATE TABLE IF NOT EXISTS request_log (
   at       TEXT NOT NULL,
   PRIMARY KEY (account, request)
 ) WITHOUT ROWID;
+
+-- Who uploaded a blob, so the uploader can read it before any version they push refers to it (protocol 4.9).
+CREATE TABLE IF NOT EXISTS blob_owner (
+  bid     TEXT NOT NULL,
+  account TEXT NOT NULL,
+  at      TEXT NOT NULL,
+  PRIMARY KEY (bid, account)
+) WITHOUT ROWID;
