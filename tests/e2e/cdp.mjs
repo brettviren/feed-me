@@ -16,7 +16,7 @@ export function launch(chromePort) {
   const page = {
     kill: () => chrome.kill(),
     async connect() {
-      for (let i = 0; i < 50; i++) {
+      for (let i = 0; i < 150; i++) {
         try {
           const targets = await (await fetch(`http://127.0.0.1:${chromePort}/json`)).json();
           const t = targets.find(x => x.type === 'page');

@@ -14,6 +14,7 @@ import { PAGE as SEARCH_PAGE, searchHref } from './ui/search-page.js';
 import { ITEM_TYPES, titleOf } from './ui/pages.js';
 import { toWord } from './core/text.js';
 import { createCookController } from './ui/cook-controller.js';
+import { createNetController } from './ui/net-controller.js';
 import { startSession, listSessions } from './store/sessions.js';
 import { LAYOUT, GENERATION } from './store/layout.js';
 
@@ -27,6 +28,7 @@ const view = {
 };
 let store = null;
 const cook = createCookController({ getStore: () => store, view, draw: () => draw() });
+const net = createNetController({ getStore: () => store, view, draw: () => draw(), client: `feed-me-pwa/${APP_VERSION}+${BUILD}` });
 
 const updater = createUpdater({
   container: 'serviceWorker' in navigator ? navigator.serviceWorker : null,
@@ -62,7 +64,7 @@ async function startStore() {
   store = r.store;
   draw();
   if (r.status === 'migrating') { await store.migrate(); view.store.status = 'ready'; }
-  if (store) { await refreshStore(); await loadRoute(); }
+  if (store) { await refreshStore(); await loadRoute(); await net.start(); await loadRoute(); }
 }
 
 /** Load what the current address needs (a window of a list, a search, an item). */
@@ -70,6 +72,8 @@ async function loadRoute() {
   const route = parse(location.hash);
   if (route.name !== 'cook') cook.actions.leave();
   if (route.name === 'browse') return loadBrowse();
+  if (route.name === 'available') { const [id, ...path] = route.args.map(decodeURIComponent); return id ? net.loadLevel(id, path) : net.loadCatalogs('available'); }
+  if (route.name === 'shared') return net.refreshRemoteState().then(draw);
   if (route.name === 'search') return runSearch(route);
   if (ITEM_TYPES.includes(route.name)) return loadItem(route);
   if (route.name === 'cook') return route.args[0] ? cook.actions.open(route.args[0]) : loadSessions();
@@ -97,6 +101,7 @@ async function runSearch(route) {
   if (!text.trim() || !store) { s.result = null; s.loading = false; return draw(); }
   s.loading = true; draw();
   try {
+    net.searchRemote(text);
     const result = await search(store, text, { limit: SEARCH_PAGE, offset: Number(route.query.from) || 0 });
     if (seq === s.seq) { s.result = result; s.loading = false; }
   } catch (e) {
@@ -203,7 +208,7 @@ function draw() {
   render(shell(route, {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
-    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook,
+    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook, netActions: net, netLinked: net.linked,
     cookActions: cook.actions, cookDerived: cook.derived, cookTracked: cook.tracked,
     searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),
@@ -239,8 +244,8 @@ addEventListener('hashchange', () => {
 });
 addEventListener('popstate', () => { syncBack(); draw(); });
 // Check when the page opens (init) and when it returns to the foreground; there is no timer (pwa.md 15.3).
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updater.check(); });
-addEventListener('online', () => updater.check());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { updater.check(); net.wake(); } });
+addEventListener('online', () => { updater.check(); net.wake(); });
 
 root.replaceChildren();   // the "Starting…" text of index.html: lit-html adds to a container, it does not clear it
 syncBack();

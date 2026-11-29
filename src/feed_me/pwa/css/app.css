@@ -114,3 +114,10 @@ dl.fields { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px
 .alarm { position: fixed; inset: 0; background: var(--bg); z-index: 8; display: none; flex-direction: column; justify-content: center; padding: 20px; gap: 10px; max-width: 960px; margin: 0 auto; }
 .alarm.on { display: flex; } .alarm h2 { font-size: 26px; margin: 0; } .alarm .nx { border: 2px solid var(--accent); border-radius: 14px; padding: 12px; font-size: 20px; background: var(--panel); }
 .sub { font-size: 14px; }
+/* ---- the backend ---- */
+.stack { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.stack label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.stack input { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 12px; font: inherit; }
+.check4 { font-size: 40px; font-weight: 700; letter-spacing: .15em; font-variant-numeric: tabular-nums; margin: 6px 0; }
+.chip.shared { color: #3a5ea8; border-color: #3a5ea8; } .chip.available { color: #8a5a00; border-color: #8a5a00; }
+.sharefolder { margin-left: 6px; }

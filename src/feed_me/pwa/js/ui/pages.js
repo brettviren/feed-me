@@ -3,12 +3,17 @@ import { html } from '../vendor/lit-html.js';
 import { label, short, formatBuilt } from './label.js';
 import { PHASE } from './update.js';
 import { href } from './router.js';
+import { syncLabel } from './net-controller.js';
+import { sources } from './available-page.js';
 
 /** Titles, toolbar highlight and the design section for every page; unbuilt ones render as a stub that says so. */
 export const PAGES = {
   home:      { title: 'Home',      nav: 'home' },
   browse:    { title: 'Browse',    nav: 'browse' },
   data:      { title: 'Data',      nav: 'settings' },
+  backend:   { title: 'Backend',   nav: 'settings' },
+  available: { title: 'Available', nav: 'browse' },
+  shared:    { title: 'Shared',    nav: 'browse' },
   search:    { title: 'Search',    nav: 'search' },
   recipe:    { title: 'Recipe',    nav: 'browse',  section: '10.1' },
   menu:      { title: 'Menu',      nav: 'browse',  section: '10.1' },
@@ -45,7 +50,7 @@ export function home(ctx) {
     ${(ctx.sessions || []).map(s => html`<a class="continue" href=${href('cook', s.id)}><div class="k">Cooking now</div><b>${s.name}</b><div class="sub muted">${s.events.length} things recorded</div></a>`)}
     <a class="tile" href=${href('browse')}><b>Browse</b><span class="muted">${ctx.store.counts ? countsLine(ctx.store.counts) : 'what is on this device'}</span></a>
     <a class="tile" href=${href('settings')}><b>Settings</b><span class="muted">version, updates, this device</span></a>
-    <div class="status">${ctx.running ? html`<a href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;
+    <div class="status">${ctx.net ? html`<a href=${href('backend')}>${syncLabel(ctx.net)}</a> · ` : ''}${ctx.running ? html`<a href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;
 }
 
 export function stub(route) {
@@ -74,6 +79,7 @@ export function settings(ctx) {
   return html`
     <h2>Settings</h2>
     <h3>This device</h3>
+    <a class="tile" href=${href('backend')}><b>Backend</b><span class="muted">${ctx.net ? syncLabel(ctx.net) : 'stand-alone'}</span></a>
     <a class="tile" href=${href('data')}><b>Data and versions</b><span class="muted">what is stored here, load a file, remove it</span></a>
     <h3>About this app</h3>
     <div class="card">
@@ -129,6 +135,7 @@ export function browse(ctx, route) {
   const tabs = TYPE_ORDER.filter(t => (st.counts && st.counts.lineagesByType[t]) || t === type);
   return html`
     <h2>Browse</h2>
+    ${sources('mine')}
     ${storeNote(st)}
     <div class="tabs" role="tablist">
       ${tabs.map(t => html`<a role="tab" aria-selected=${t === type ? 'true' : 'false'} href=${href('browse') + '?type=' + t}>${TYPE_LABEL[t]}${st.counts && st.counts.lineagesByType[t] ? html` <span class="muted">${st.counts.lineagesByType[t]}</span>` : ''}</a>`)}

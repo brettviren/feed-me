@@ -786,6 +786,18 @@ button the user presses.**  It follows `evolution.md` 13.1 and 13.2 and makes th
 - **App older than the backend** uses the same banner (*Server has newer data. Update the app*, `evolution.md` 13.7).  There is no rollback in version 1: a bad build is replaced by a
   newer one, and safe mode keeps the data readable and exportable.
 
+**Built** (`js/net/`, `ui/net-controller.js`, `ui/backend-page.js`, `ui/available-page.js`): the protocol client (`client.js`: version choice, headers, idempotency keys, the `backend_id` rule, measured skew, the
+error model), the credential kept in a database of its own (`credentials.js`), linking (`link.js`: look, ask, enroll with a hash of a secret made on the device, wait for approval), the **outbox** (one row per
+changed thing; a refusal is kept apart and never resent), and the **sync engine** (`sync.js`: `me`, then for `own`, each kitchen and `shared`: push in chunks, pull pages, keep the cursor after each page; a
+cursor the backend cannot honor restarts that subscription; every pulled line is verified by `ingest`; `drop`s release what was held for that reason; a revoked credential is *link lost* with all data kept).
+It runs on open, on return to the foreground, when the network returns, five seconds after a local change, and on *Sync now*: no timer polls.  The **Backend** page (Settings) links and unlinks and shows the
+status line (`synced 10:42 · 3 changes waiting`, offline, link lost, waiting for approval); a library made stand-alone is queued at link time and sent by the first pass.  **Search** has live *Shared* and
+*Available* chips once linked (Available remembered for the session only): results below my own, grouped with their count (10 first, then 20 at a time); opening one fetches only that recipe (held as
+*viewed*).  **Browse > Available** lists catalogs and opens one level at a time; **Load all** at any level asks first (*3 recipes, about 2 KB*), fetches at or below it with progress and holds it as
+*mirrored* (never evicted, removed by *Unload*); **Browse > Shared** shows what was shared as the grantor structured it.  Tested against a fake backend that misbehaves on purpose, against the Python backend's
+recorded transcripts (`tests/vectors/protocol/`), and in two real browsers against the real hub (`tests/e2e/net.mjs`).  Not yet: *Keep* (copying a share into my own catalogs), the Inbox, Web Push, requests,
+resumable *Load all* across a reload, image display from the backend.
+
 ### 15.4 Hosting: the backend, or a static site
 
 The same shell is served two ways, and the design keeps them one set of files:

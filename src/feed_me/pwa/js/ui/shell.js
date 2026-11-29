@@ -5,6 +5,8 @@ import { pageOf, titleOf, home, stub, settings, banner, browse, data, ITEM_TYPES
 import { searchPage } from './search-page.js';
 import { itemPage } from './item-page.js';
 import { cookPage, cookPicker, alarmPanel } from './cook-page.js';
+import { backendPage } from './backend-page.js';
+import { availablePage, sharedPage } from './available-page.js';
 import { bannerVisible } from './update.js';
 
 const TOOLBAR = [
@@ -18,6 +20,9 @@ function body(route, ctx) {
   if (route.name === 'browse') return browse(ctx, route);
   if (route.name === 'data') return data(ctx);
   if (route.name === 'search') return searchPage(ctx, route);
+  if (route.name === 'backend') return backendPage(ctx);
+  if (route.name === 'available') return availablePage(ctx, route);
+  if (route.name === 'shared') return sharedPage(ctx);
   if (route.name === 'cook') return route.args[0] ? cookPage(ctx, route) : cookPicker(ctx);
   if (ITEM_TYPES.includes(route.name)) return itemPage(ctx, route);
   return stub(route);

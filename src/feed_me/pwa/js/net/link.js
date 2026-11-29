@@ -43,7 +43,7 @@ export async function enroll({ base, code, uid, handle = null, label = 'this dev
   b.backendId = info.backend_id;
   b.verified = true;                         // the ping just now is where the ID was learned
   const body = { code, uid, device_id: dev.deviceId, label, cred_hash: dev.credHash, ...(handle ? { handle } : {}) };
-  const r = await b.call('enroll', body, { request: null, auth: false });
+  const r = await b.call('enroll', body, { request: true, auth: false });   // a changing message: it carries an idempotency key (protocol 4.2)
   return linkFrom(b, info, dev, r, { uid, label });
 }
 

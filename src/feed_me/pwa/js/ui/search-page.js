@@ -48,8 +48,9 @@ export function searchPage(ctx, route) {
     </form>
     <div class="scope" role="group" aria-label="Where to look">
       <button class="chip on" aria-pressed="true" disabled>Mine</button>
-      <button class="chip" aria-pressed="false" disabled title="Needs a backend: this copy runs stand-alone">Shared</button>
-      <button class="chip" aria-pressed="false" disabled title="Needs a backend: this copy runs stand-alone">Available</button>
+      ${['shared', 'available'].map(w => (ctx.netLinked
+        ? html`<button class="chip" aria-pressed=${ctx.net.chips[w] ? 'true' : 'false'} @click=${() => ctx.netActions.toggleChip(w)}>${w === 'shared' ? 'Shared' : 'Available'}</button>`
+        : html`<button class="chip" aria-pressed="false" disabled title="Needs a backend: this copy runs stand-alone"><a data-nochip href=${href('backend')}>${w === 'shared' ? 'Shared' : 'Available'}</a></button>`))}
     </div>
     <div class="filters" role="group" aria-label="Add a filter">
       ${FILTERS.map(([tok, label]) => html`<a class="chip filter" data-nochip role="button" aria-pressed=${has(text, tok) ? 'true' : 'false'} href=${searchHref(toggleToken(text, tok))}>${label}</a>`)}
@@ -66,8 +67,39 @@ export function searchPage(ctx, route) {
       ${!r.total ? html`<p class="muted">Nothing on this device matches.</p>` : ''}
       ${r.relaxed.length ? html`<div class="card"><b>What each part finds on its own</b>
         <ul>${r.relaxed.map(([part, alone, rest]) => html`<li><a data-nochip href=${searchHref(part)}><code>${part}</code></a>: ${alone} on its own · ${rest} for everything else</li>`)}</ul></div>` : ''}
+      ${remoteGroups(ctx, text)}
       <div class="actions">
         ${from > 0 ? html`<a class="btn" data-nochip href=${searchHref(text, Math.max(0, from - PAGE))}>‹ Previous</a>` : ''}
         ${from + r.hits.length < r.total ? html`<a class="btn" data-nochip href=${searchHref(text, from + PAGE)}>Next ${Math.min(PAGE, r.total - from - r.hits.length)} ›</a>` : ''}
       </div>` : ''}`;
+}
+
+function remoteHit(ctx, h) {
+  const a = ctx.netActions, f = h.facts;
+  return html`
+    <a class="row hit" href=${href(h.type, h.lid)} @click=${e => { e.preventDefault(); a.openHit(h); }}>
+      <span class="main">
+        <span class="name">${h.name}</span>
+        <span class="meta muted"><span class="chip ${h.source}">${h.source}</span> by ${h.owner.handle || 'someone'}${h.type !== 'recipe' ? html` · <span class="chip">${h.type}</span>` : ''}${f && f.time ? html` · ⏱ ${fmtDur(f.time)}` : ''}${f && dietLabel({ diet: f.diet, dietKnown: f.dietKnown }) ? html` · ${dietLabel({ diet: f.diet, dietKnown: f.dietKnown })}` : ''}</span>
+        ${h.why.length ? html`<span class="why">${h.why.slice(0, 3).map(w => html`<span class="chip">${w}</span>`)}</span>` : ''}
+        ${h.snippet && h.snippet.length ? snippetView(h.snippet) : ''}
+        ${ctx.net.remote.opening === h.vid ? html`<span class="sub block muted">Fetching…</span>` : ''}
+      </span><span class="muted">›</span>
+    </a>`;
+}
+
+/** What the backend found in shared and available content, below my own results, each group with its count (pwa.md 11.2). */
+function remoteGroups(ctx, text) {
+  const r = ctx.net.remote;
+  if (!ctx.netLinked || !(ctx.net.chips.shared || ctx.net.chips.available)) return '';
+  return html`
+    ${r.loading ? html`<p class="muted">Asking the backend…</p>` : ''}
+    ${r.error ? html`<div class="warnbox">${r.error}</div>` : ''}
+    ${['shared', 'available'].filter(s => ctx.net.chips[s] && r.results[s]).map(scope => {
+      const g = r.results[scope];
+      return html`<h3>${scope === 'shared' ? 'Shared with me' : 'Available'} · ${g.total}${g.hits.length < g.total ? html` <span class="muted">showing ${g.hits.length}</span>` : ''}</h3>
+        ${g.warnings && g.warnings.length && !r.results.available ? '' : ''}
+        ${g.hits.map(h => remoteHit(ctx, h))}
+        ${g.hits.length + g.offset < g.total ? html`<div class="actions"><button class="btn" @click=${() => ctx.netActions.moreRemote(scope, text)}>Show ${Math.min(20, g.total - g.hits.length - g.offset)} more</button></div>` : ''}`;
+    })}`;
 }
