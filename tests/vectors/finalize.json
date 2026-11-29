@@ -1,0 +1,6587 @@
+[
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:eff2b65aa76352888a358bd76ea3276279d030f4a189deff787ae940b917e8e7",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:4d7bf21f5b16a0c0e4c23d25fcf77a71d1c080e42ab6f8e3b89236cd6f93aee5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "new",
+     "vid": "sha256:32d8d11af8435d11d2f000a9dd63253821bf27e97ee46f0d5fb968d5ecc1916d",
+     "reason": "first version",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "6f62e63a-1a53-46b5-9853-28b6be773448",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "6f62e63a-1a53-46b5-9853-28b6be773448",
+     "type": "dish",
+     "name": "Pie for Sunday",
+     "action": "revise",
+     "vid": "sha256:4d8cfda242641f8ffb8d44f7fb7b369cef99010d5854b263ca6308b2ca551ba7",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:eff2b65aa76352888a358bd76ea3276279d030f4a189deff787ae940b917e8e7",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "revise",
+     "vid": "sha256:51cd257849bb19573061975c2b0d687781345b5c8901c26578ee1656ab290a1d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:8c7386291e192488c93aa88603f59a229da8a8994b0d9c0e5cbaff2664d306fc",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:8c7386291e192488c93aa88603f59a229da8a8994b0d9c0e5cbaff2664d306fc",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:72cc41f758d328f0db09432d607b638f8c9d72a4faae8a9fe8bba4f3ff95b631",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "revise",
+     "vid": "sha256:51cd257849bb19573061975c2b0d687781345b5c8901c26578ee1656ab290a1d",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "revise",
+     "vid": "sha256:ca6521538b4cc9cd1f5f2628063ff35120d9035384b9effa5212a60a16fea2e1",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:e87429b9ab58d3f1e7023db030f05bfed619d4a63cb0b6dc3645162a3ae8750d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "revise",
+     "vid": "sha256:b61d0faa433fd0a322fec0690d9f838ad036ebf602486380313545678f69d5b3",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "revise",
+     "vid": "sha256:c0e31a00fc659a4b0dbebb2a9e2c87599fe8d2403509d067e8ad58a01b3d29c1",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "revise",
+     "vid": "sha256:c0e31a00fc659a4b0dbebb2a9e2c87599fe8d2403509d067e8ad58a01b3d29c1",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:8c7386291e192488c93aa88603f59a229da8a8994b0d9c0e5cbaff2664d306fc",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "new",
+     "vid": "sha256:990b476513a2ab006b1bffc5edd757069c6f17e5721d13933564255655d66628",
+     "reason": "first version",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "revise",
+     "vid": "sha256:39f845fb6a5f4e1ebd3ac411ab8794f552baed61a33da58a5f0618bea9329da6",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "revise",
+     "vid": "sha256:b61d0faa433fd0a322fec0690d9f838ad036ebf602486380313545678f69d5b3",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "revise",
+     "vid": "sha256:51cd257849bb19573061975c2b0d687781345b5c8901c26578ee1656ab290a1d",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "revise",
+     "vid": "sha256:27d673f7f31f588286f7fddfa285e95eddac4ee5b21826185a7488184632c0f3",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "revise",
+     "vid": "sha256:2c6d6f20798314661470e0e8e2d9ccad7858ee81ce463c3a8aeffac49bef07d1",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "revise",
+     "vid": "sha256:aee60bf2cb3f76e425298b09722d0b88e87b06f38a9ff46b0a81073ec86cab6a",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "revise",
+     "vid": "sha256:09bf27521da7ecdba6d12151ca9711d52d8c3ca587175a5c08191e266f2f3cc2",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "revise",
+     "vid": "sha256:c0e31a00fc659a4b0dbebb2a9e2c87599fe8d2403509d067e8ad58a01b3d29c1",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "revise",
+     "vid": "sha256:39f845fb6a5f4e1ebd3ac411ab8794f552baed61a33da58a5f0618bea9329da6",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:8c7386291e192488c93aa88603f59a229da8a8994b0d9c0e5cbaff2664d306fc",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:a1e92ea12fc0e423c8a88cca3addffc8ee37401dc32a6343335a1dce900cd72b",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "revise",
+     "vid": "sha256:840a1e51248d5f5e9eca748f0509d3e646a38fd8134ae2f1a95d369f79637f43",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "revise",
+     "vid": "sha256:4207d780b4c23737a9908c0e71eb26d27801657332c18e7f022c58afdfd1621a",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "revise",
+     "vid": "sha256:2252945305bd71561ce50e85c32bdbc9a9615c62aa5b67c24bc47fc8ea2c0226",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:286f3ab250d03b6360f0a5f60cc54258834780aae6a9b3f4e338b57dfe711a93",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:286f3ab250d03b6360f0a5f60cc54258834780aae6a9b3f4e338b57dfe711a93",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:bd745ec4f7abb8bb9f182053a10880a05a99eb0d80f4140f9dbea35e17762bbb",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "revise",
+     "vid": "sha256:2252945305bd71561ce50e85c32bdbc9a9615c62aa5b67c24bc47fc8ea2c0226",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "revise",
+     "vid": "sha256:8534e3a1e5c8ef7cdbe30e39a5815e95b8e6eafe432900924b664d00634321e9",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:ece8e57b0c7547d539595c730e563e077438acb39c0c559ebe8d35f2b8243dac",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "revise",
+     "vid": "sha256:9782d375e021cddf53c5c9f6699f8b0f455b6d1e78adf92e9d38e54270132b12",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "revise",
+     "vid": "sha256:714beb37dea90b76e320b9625b0caf0e53e5a8a3a4e55a653567168a48e9a8c2",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "revise",
+     "vid": "sha256:714beb37dea90b76e320b9625b0caf0e53e5a8a3a4e55a653567168a48e9a8c2",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:286f3ab250d03b6360f0a5f60cc54258834780aae6a9b3f4e338b57dfe711a93",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "new",
+     "vid": "sha256:1ab9f87a1b37a6273757c0d5fe50d8301ee6035d49c8e879f6941273206d8709",
+     "reason": "first version",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "revise",
+     "vid": "sha256:4341820f5e62a50ee4831a676d3377ee9a0a3917bd6eb199894b18af15bb38df",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "revise",
+     "vid": "sha256:9782d375e021cddf53c5c9f6699f8b0f455b6d1e78adf92e9d38e54270132b12",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "revise",
+     "vid": "sha256:2252945305bd71561ce50e85c32bdbc9a9615c62aa5b67c24bc47fc8ea2c0226",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "revise",
+     "vid": "sha256:a0fa2a9a9903890756a5b46315d009b672d2552efa374565d2616d3cab747d68",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "revise",
+     "vid": "sha256:6327999c99b56fe2e7f372d25033bedb747fe86f2cecf8edb9a784ac79238ad5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "revise",
+     "vid": "sha256:fd4a913d7e9b6ea49052d5ad4cfd2982e41523ad41a1ad3072b1f548f1a2ebff",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "revise",
+     "vid": "sha256:3ceaa9d1460b3ecd76834e578ddbe4c3216265ebcf13c8b49412305ec608a1a8",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "revise",
+     "vid": "sha256:714beb37dea90b76e320b9625b0caf0e53e5a8a3a4e55a653567168a48e9a8c2",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "revise",
+     "vid": "sha256:4341820f5e62a50ee4831a676d3377ee9a0a3917bd6eb199894b18af15bb38df",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "revise",
+     "vid": "sha256:286f3ab250d03b6360f0a5f60cc54258834780aae6a9b3f4e338b57dfe711a93",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:645ae4e1c854b53afd4b9365ae9005e9dc3c3409263645fe9c305cefe25c9100",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "revise",
+     "vid": "sha256:606e07feb849a07e17de7de08a5f60c13ba2fb18b6dba313be44983d6fe3af2d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "revise",
+     "vid": "sha256:17807dceca24685e9172269697f1cfc84102e42f745a92f7d473fec03fca4a3d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:13df53b802cb4ef0760344f2ddd9404283d007fe88547e075d9ca0dd2557827d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:03949e936f61652f2c48dc95bf6dfc8b267d705cb9b64c5ac61790e10f389eec",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:03949e936f61652f2c48dc95bf6dfc8b267d705cb9b64c5ac61790e10f389eec",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:48d8ea400fbe1876f7864395d8a011f7a0b3c61568cb6ecb1761d8cd59891c2f",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:13df53b802cb4ef0760344f2ddd9404283d007fe88547e075d9ca0dd2557827d",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "revise",
+     "vid": "sha256:2b9353990f77a6ebaff3d22241812b20bcef4da9276af4fc14d65881ebccde4c",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:019bccec9f28e640dd0745f227bdacbb49730dd866488633186bdddc4265bc7d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:7a2b3c0e9c3b92504999b541de4f049b13e4a61799fba3b2927d72e6748544f3",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:2ff4dfd9d0ffe2137c54dc00f7f11086c3107ec3b1efdfc433667558ff88bb74",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:2ff4dfd9d0ffe2137c54dc00f7f11086c3107ec3b1efdfc433667558ff88bb74",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:03949e936f61652f2c48dc95bf6dfc8b267d705cb9b64c5ac61790e10f389eec",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Renamed",
+     "action": "new",
+     "vid": "sha256:474cae59df2f7af7f033254fda18c669905fecdbe5f573bc6bd4dd0dba016683",
+     "reason": "first version",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:df7f8362604e99947cbf24839449effb9567c0e8ba7618002683e13f3be70b50",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:7a2b3c0e9c3b92504999b541de4f049b13e4a61799fba3b2927d72e6748544f3",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:13df53b802cb4ef0760344f2ddd9404283d007fe88547e075d9ca0dd2557827d",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:35dc9092e7595f90bee2d69637031662e53060e3a14baf6609b6a92f82c11111",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:577d52396ad32984f7e0d1697940472ed533ea9352360ae8ac1ffc835452716f",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:c861f59cfefc7bff52ef516f74f5d91957335b1ee0b176fd4bb9f2c4197f8f4a",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:f50ef7cd594f49628419ff31aef685cea5bdce4d19e9f58524fa0394ffe36df1",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:2ff4dfd9d0ffe2137c54dc00f7f11086c3107ec3b1efdfc433667558ff88bb74",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:df7f8362604e99947cbf24839449effb9567c0e8ba7618002683e13f3be70b50",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:03949e936f61652f2c48dc95bf6dfc8b267d705cb9b64c5ac61790e10f389eec",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:fdfdf86182fed883694d01401532887a9eea6513a056cb2c13a3d512a8f5d424",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:b457e8435e17745ac03e288373678f98acb8ca8f531fa1bb67a2bb0a468de2f9",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:5c5d55d58c94f3fcaa253ed71d8404226e80324d7eae04ac384dc72f14b23b79",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:eff2b65aa76352888a358bd76ea3276279d030f4a189deff787ae940b917e8e7",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:4d7bf21f5b16a0c0e4c23d25fcf77a71d1c080e42ab6f8e3b89236cd6f93aee5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Aloo gobi (conflict): ingredient of 5sb2glsh is unresolved ('mystery')"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Apple pie: ingredient of 7w2wav5b is unresolved ('mystery')"
+   ],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Aloo gobi: ingredient of 5sb2glsh is unresolved ('mystery')"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:eff2b65aa76352888a358bd76ea3276279d030f4a189deff787ae940b917e8e7",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:4d7bf21f5b16a0c0e4c23d25fcf77a71d1c080e42ab6f8e3b89236cd6f93aee5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "unknown lineage 99999999-9999-4999-8999-999999999999"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "unknown lineage 99999999-9999-4999-8999-999999999999"
+   ],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "unknown lineage 99999999-9999-4999-8999-999999999999"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:eff2b65aa76352888a358bd76ea3276279d030f4a189deff787ae940b917e8e7",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:4d7bf21f5b16a0c0e4c23d25fcf77a71d1c080e42ab6f8e3b89236cd6f93aee5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Aloo gobi (conflict): ingredient of 5sb2glsh pins sha256:aaaaaaaaaaaa\u2026, a version this library does not hold"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Apple pie: ingredient of 7w2wav5b pins sha256:aaaaaaaaaaaa\u2026, a version this library does not hold"
+   ],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Aloo gobi: ingredient of 5sb2glsh pins sha256:aaaaaaaaaaaa\u2026, a version this library does not hold"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "revise",
+     "vid": "sha256:eff2b65aa76352888a358bd76ea3276279d030f4a189deff787ae940b917e8e7",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "type": "menu",
+     "name": "Dinner",
+     "action": "revise",
+     "vid": "sha256:4d7bf21f5b16a0c0e4c23d25fcf77a71d1c080e42ab6f8e3b89236cd6f93aee5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "type": "ingredient",
+     "name": "Cauliflower",
+     "action": "unchanged",
+     "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "dependency cycle through 5a8f638f-4818-4520-b326-b0246dac1d3c"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "dependency cycle through 5a8f638f-4818-4520-b326-b0246dac1d3c",
+    "Apple pie: ingredient of 7w2wav5b must be a ingredient, not a recipe"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "type": "ingredient",
+     "name": "Sugar",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+     "type": "equipment",
+     "name": "Oven",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "type": "recipe",
+     "name": "Apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "type": "ingredient",
+     "name": "Apple",
+     "action": "unchanged",
+     "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+     "type": "equipment",
+     "name": "Pie pan",
+     "action": "unchanged",
+     "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "dependency cycle through 5a8f638f-4818-4520-b326-b0246dac1d3c",
+    "Aloo gobi: ingredient of 5sb2glsh must be a ingredient, not a recipe"
+   ],
+   "items": [
+    {
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "type": "ingredient",
+     "name": "Potato",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+     "type": "equipment",
+     "name": "Skillet",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "5a8f638f-4818-4520-b326-b0246dac1d3c",
+     "type": "recipe",
+     "name": "Aloo gobi (conflict)",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "type": "recipe",
+     "name": "Aloo gobi",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "type": "ingredient",
+     "name": "Butter",
+     "action": "unchanged",
+     "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ann",
+  "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "type": "ingredient",
+     "name": "Neutral oil",
+     "action": "unchanged",
+     "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "unchanged",
+     "vid": "sha256:ebf9ad202b07153b3e596bf42b421c8fb534f7d5101980cdcc07d0530a33e2a1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "unchanged",
+     "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "unchanged",
+     "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "revise",
+     "vid": "sha256:3f14867739149141864f155c3115bb21864546258b6f18485375f640f41f9b2f",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "revise",
+     "vid": "sha256:d7a8584caa6459800a6427c20d5b6cf87e1f368b905cb6080408f1c403c8f8a5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "revise",
+     "vid": "sha256:d7a8584caa6459800a6427c20d5b6cf87e1f368b905cb6080408f1c403c8f8a5",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "revise",
+     "vid": "sha256:b350da008699ce357503eb4874cbaea3d641bbb2515d1c0623127a9b05c630f1",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "revise",
+     "vid": "sha256:501ca8d2c1240bd1623546f0cacf9e1bdb88e001806ff93f86e822ce1479148f",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "revise",
+     "vid": "sha256:7e6e257a4ec1d5ee0133e79196b4e2c59856aef49f0bb0cc9ab79c2700b914a5",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "revise",
+     "vid": "sha256:4bfb1cf227a679e70fa62eaa22ed1582f00facf713f90b32c3c6a4bf08ee2e05",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "set",
+    {
+     "description": "Changed."
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "revise",
+     "vid": "sha256:dd66b63f07b47682f6884be02bf676418a109cc37297fa975aa0b1c66da5a7a9",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "revise",
+     "vid": "sha256:2dfc728dd78a4002a00764a527e5bb85ea632c29425603af42094ea6da579b81",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "revise",
+     "vid": "sha256:277ea25c6de62e238a2e9a220a5eae4f52bee7e07a35ec0ee7fd35c32115d9f0",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "revise",
+     "vid": "sha256:277ea25c6de62e238a2e9a220a5eae4f52bee7e07a35ec0ee7fd35c32115d9f0",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "revise",
+     "vid": "sha256:ea9f38b0dddc01e024dce55071c83d56ecb956ad6042c016b09655bb930b772c",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "revise",
+     "vid": "sha256:e944d77bf35c19eb6876af4731c0ca315cc87d1010d28302ec953539672d41d7",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "revise",
+     "vid": "sha256:4cba902eb93e1ddbbffc4fdcf738fcd8315a74ac546a3ec25679db712d0abd7e",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "revise",
+     "vid": "sha256:8580a52d14971abfceecbcc7902333a543113f8cebe92c549b56a53eee0ecaa0",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "set",
+    {
+     "tags": [
+      "zzz",
+      "aaa"
+     ]
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "revise",
+     "vid": "sha256:8df380df742130742d76fdf58a0d2d36a87e01b58064bc46ff4dff3d320d8826",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:e46dc873291c35715e016e7a4a017e6262e2dcbca4666d48ae5260e735dbf79a",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:f48b3e9f27f2da2dfa1a7e1c92e954229ee10d8fe331d1481e191442f08529e1",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:f48b3e9f27f2da2dfa1a7e1c92e954229ee10d8fe331d1481e191442f08529e1",
+     "reason": "changed; finalized because something that depends on it is being finalized",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:c417059425e230fae96b32d3ff21026f9096b7fd9f67b355fcfb18a7b2fb5e4a",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    },
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:1eb1c8cc420c35190566beeea3526eff3336bcbbb6b86a7ab4217fb87564c456",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:63b4ffa80f704d7ee9eee6b46b19d8d45fc5418ee542c0366fd468943ed579a2",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:5856faa04e3f2dc65cb3206fdcf38c45ebff53d4e2cce1dbff2a6161c384327d",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "set",
+    {
+     "name": "Renamed"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Renamed",
+     "action": "revise",
+     "vid": "sha256:870ff33f2249d2c19cafe52713bf9e63dd46bda957a20e907f85340cd4da610c",
+     "reason": "changed",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "unchanged",
+     "vid": "sha256:ebf9ad202b07153b3e596bf42b421c8fb534f7d5101980cdcc07d0530a33e2a1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Dutch apple pie: ingredient of ulixl42x is unresolved ('mystery')"
+   ],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Vegan apple pie: ingredient of 7w2wav5b is unresolved ('mystery')"
+   ],
+   "items": [
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "retarget_first",
+    {
+     "unresolved": "mystery"
+    }
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "unchanged",
+     "vid": "sha256:ebf9ad202b07153b3e596bf42b421c8fb534f7d5101980cdcc07d0530a33e2a1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "unknown lineage 99999999-9999-4999-8999-999999999999"
+   ],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "unknown lineage 99999999-9999-4999-8999-999999999999"
+   ],
+   "items": [
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "retarget_first",
+    "99999999-9999-4999-8999-999999999999"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "unchanged",
+     "vid": "sha256:ebf9ad202b07153b3e596bf42b421c8fb534f7d5101980cdcc07d0530a33e2a1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Dutch apple pie: ingredient of ulixl42x pins sha256:aaaaaaaaaaaa\u2026, a version this library does not hold"
+   ],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "Vegan apple pie: ingredient of 7w2wav5b pins sha256:aaaaaaaaaaaa\u2026, a version this library does not hold"
+   ],
+   "items": [
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "retarget_first",
+    "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "0925e474-9b57-4bd1-b653-f8dd9b1f282e",
+     "type": "ingredient",
+     "name": "Plain flour",
+     "action": "unchanged",
+     "vid": "sha256:ebf9ad202b07153b3e596bf42b421c8fb534f7d5101980cdcc07d0530a33e2a1",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "dependency cycle through 82523e86-feac-4eb7-9c38-f519b91751da"
+   ],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": false,
+   "problems": [
+    "dependency cycle through 82523e86-feac-4eb7-9c38-f519b91751da",
+    "Vegan apple pie: ingredient of 7w2wav5b must be a ingredient, not a recipe"
+   ],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "type": "ingredient",
+     "name": "Flour",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+     "type": "recipe",
+     "name": "Dutch apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    },
+    {
+     "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+     "type": "recipe",
+     "name": "Vegan apple pie",
+     "action": "unchanged",
+     "vid": null,
+     "reason": "blocked by problems",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cdbd47d3-64be-4049-a372-db8f6e405d93",
+     "type": "equipment",
+     "name": "Pie Pan",
+     "action": "unchanged",
+     "vid": "sha256:61db746335e68d5ce37e7fa8b16f6f020a74418844dc92f80e96c132d6044657",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "type": "ingredient",
+     "name": "Apples",
+     "action": "unchanged",
+     "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ },
+ {
+  "lib": "ben",
+  "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+  "edits": [
+   [
+    "retarget_first",
+    "$recipe"
+   ]
+  ],
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "items": [
+    {
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "type": "ingredient",
+     "name": "Margarine",
+     "action": "unchanged",
+     "vid": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "reason": "no changes",
+     "own": true
+    }
+   ]
+  }
+ }
+]

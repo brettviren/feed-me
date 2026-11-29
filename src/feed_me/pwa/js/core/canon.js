@@ -6,7 +6,6 @@
 // and hashes as 1.  Python's parser keeps 1.0 a float and refuses it.  A real float (1.5) is refused by both.  The backend
 // checks every body it receives, so this cannot put a wrong ID in the world.
 //
-// Not here yet: `normalize` (sorting the unordered collections of a draft, which needs canon.json's rules): it arrives with finalize.
 
 export class CanonError extends Error {}
 
@@ -23,7 +22,7 @@ export function checkText(s) {
   return null;
 }
 
-const pointer = path => path.map(p => '/' + String(p).replaceAll('~', '~0').replaceAll('/', '~1')).join('');
+export const pointer = path => path.map(p => '/' + String(p).replaceAll('~', '~0').replaceAll('/', '~1')).join('');
 
 /** Level 2 problems that stop `body` having a canonical form: `[{path, message}]`. */
 export function checkCanonical(body) {
@@ -89,3 +88,30 @@ export const vidOf = body => sha256(canonicalBytes(body));
 
 /** The blob ID of media bytes. */
 export const bidOf = bytes => sha256(bytes);
+
+/**
+ * A copy of `body` with every unordered collection sorted, as a finalized body must be.  `rules` are the generation's `canon.json`: which lists of strings
+ * (`sorted_string_sets`) and which lists of objects (`sorted_object_sets`, keyed by the field they sort on) are unordered.  Order that carries meaning (`seq`,
+ * media, links, credits, `cooks`) is left alone.  Sorting is by UTF-16 code unit, as the canonical form requires.
+ */
+export function normalize(body, rules) {
+  const strings = new Set(rules.sorted_string_sets), objects = rules.sorted_object_sets;
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  const walk = v => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') {
+      const out = {};
+      for (const [k, x0] of Object.entries(v)) {
+        let x = walk(x0);
+        if (Array.isArray(x)) {
+          if (strings.has(k) && x.every(e => typeof e === 'string')) x = [...x].sort(cmp);
+          else if (k in objects && x.every(e => e && typeof e === 'object' && !Array.isArray(e))) x = [...x].sort((a, b) => cmp(String(a[objects[k]] ?? ''), String(b[objects[k]] ?? '')));
+        }
+        out[k] = x;
+      }
+      return out;
+    }
+    return v;
+  };
+  return walk(body);
+}

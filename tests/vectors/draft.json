@@ -1,0 +1,4563 @@
+[
+ {
+  "name": "a small recipe",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "b",
+      "a"
+     ]
+    }
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "250 g"
+    ],
+    "kwargs": {},
+    "as": "flour"
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000002",
+     "125 g"
+    ],
+    "kwargs": {},
+    "as": "butter"
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {
+     "name": "dough"
+    },
+    "as": "dough"
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {
+     "name": "Shortbread",
+     "amount": "12 portion"
+    },
+    "as": "done"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "Mix",
+     "duration": 600,
+     "active": 600,
+     "ins": [
+      "$flour",
+      "$butter"
+     ],
+     "outs": [
+      "$dough"
+     ],
+     "text": "Rub together."
+    },
+    "as": "mix"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "Bake",
+     "duration": 1500,
+     "ins": [
+      "$dough"
+     ],
+     "outs": [
+      "$done"
+     ]
+    },
+    "as": "bake"
+   },
+   {
+    "op": "add_alloc",
+    "args": [
+     "$bake",
+     "22222222-2222-4222-8222-000000000001"
+    ],
+    "kwargs": {
+     "load": 1
+    },
+    "as": "a_oven"
+   },
+   {
+    "op": "add_alloc",
+    "args": [
+     "$mix",
+     "22222222-2222-4222-8222-000000000002"
+    ],
+    "kwargs": {
+     "count": 1,
+     "state": {
+      "temp_c": "180"
+     }
+    },
+    "as": "a_pan"
+   },
+   {
+    "op": "hold",
+    "args": [
+     "$dough",
+     "$a_pan"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "load",
+    "args": [
+     "$bake",
+     "$a_oven",
+     2
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 600,
+       "seq": 1,
+       "name": "Mix",
+       "active": 600,
+       "text": "Rub together.",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223",
+        "22222224"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 600,
+       "seq": 1,
+       "name": "Mix",
+       "active": 600,
+       "text": "Rub together.",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223",
+        "22222224"
+       ]
+      },
+      {
+       "pkey": "2222222a",
+       "duration": 1500,
+       "seq": 2,
+       "name": "Bake",
+       "out": [
+        "22222226"
+       ],
+       "in": [
+        "22222225"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 600,
+       "seq": 1,
+       "name": "Mix",
+       "active": 600,
+       "text": "Rub together.",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223",
+        "22222224"
+       ]
+      },
+      {
+       "pkey": "2222222a",
+       "duration": 1500,
+       "seq": 2,
+       "name": "Bake",
+       "out": [
+        "22222226"
+       ],
+       "in": [
+        "22222225"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222b",
+         "equipment": "22222222-2222-4222-8222-000000000001",
+         "load": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 600,
+       "seq": 1,
+       "name": "Mix",
+       "active": 600,
+       "text": "Rub together.",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223",
+        "22222224"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222c",
+         "equipment": "22222222-2222-4222-8222-000000000002",
+         "count": 1,
+         "state": {
+          "temp_c": "180"
+         }
+        }
+       ]
+      },
+      {
+       "pkey": "2222222a",
+       "duration": 1500,
+       "seq": 2,
+       "name": "Bake",
+       "out": [
+        "22222226"
+       ],
+       "in": [
+        "22222225"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222b",
+         "equipment": "22222222-2222-4222-8222-000000000001",
+         "load": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough",
+       "holds": [
+        "2222222c"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 600,
+       "seq": 1,
+       "name": "Mix",
+       "active": 600,
+       "text": "Rub together.",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223",
+        "22222224"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222c",
+         "equipment": "22222222-2222-4222-8222-000000000002",
+         "count": 1,
+         "state": {
+          "temp_c": "180"
+         }
+        }
+       ]
+      },
+      {
+       "pkey": "2222222a",
+       "duration": 1500,
+       "seq": 2,
+       "name": "Bake",
+       "out": [
+        "22222226"
+       ],
+       "in": [
+        "22222225"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222b",
+         "equipment": "22222222-2222-4222-8222-000000000001",
+         "load": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "description": "Crumbly.",
+     "course": [
+      "dessert"
+     ],
+     "tags": [
+      "a",
+      "b"
+     ],
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "250",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "125",
+        "u": "g"
+       },
+       "seq": 2
+      },
+      {
+       "pkey": "22222225",
+       "name": "dough",
+       "holds": [
+        "2222222c"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "name": "Shortbread",
+       "qty": {
+        "v": "12",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 600,
+       "seq": 1,
+       "name": "Mix",
+       "active": 600,
+       "text": "Rub together.",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223",
+        "22222224"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222c",
+         "equipment": "22222222-2222-4222-8222-000000000002",
+         "count": 1,
+         "state": {
+          "temp_c": "180"
+         }
+        }
+       ]
+      },
+      {
+       "pkey": "2222222a",
+       "duration": 1500,
+       "seq": 2,
+       "name": "Bake",
+       "out": [
+        "22222226"
+       ],
+       "in": [
+        "22222225"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222b",
+         "equipment": "22222222-2222-4222-8222-000000000001",
+         "load": 1
+        }
+       ],
+       "loads": {
+        "2222222b": 2
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    1,
+    "/steps/0/equipment/0/equipment",
+    "'22222222-2222-4222-8222-000000000002' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ],
+   [
+    1,
+    "/steps/1/equipment/0/equipment",
+    "'22222222-2222-4222-8222-000000000001' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ],
+   [
+    1,
+    "/foods/0/ingredient",
+    "'11111111-1111-4111-8111-000000000001' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ],
+   [
+    1,
+    "/foods/1/ingredient",
+    "'11111111-1111-4111-8111-000000000002' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ]
+  ]
+ },
+ {
+  "name": "one food eaten by two steps is partitioned, and a third extends the partition",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "500 g"
+    ],
+    "kwargs": {},
+    "as": "flour"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    },
+    "as": "a"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "B",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    },
+    "as": "b"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "C",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    },
+    "as": "c"
+   },
+   {
+    "op": "consume",
+    "args": [
+     "$a",
+     "$flour"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "in": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      },
+      {
+       "pkey": "2222222a"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A",
+       "in": [
+        "22222227"
+       ]
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B",
+       "in": [
+        "2222222a"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "duration": 0,
+       "auto": true,
+       "in": [
+        "22222223"
+       ],
+       "out": [
+        "22222227",
+        "2222222a"
+       ],
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      },
+      {
+       "pkey": "2222222a"
+      },
+      {
+       "pkey": "2222222c"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A",
+       "in": [
+        "22222227"
+       ]
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B",
+       "in": [
+        "2222222a"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "duration": 0,
+       "auto": true,
+       "in": [
+        "22222223"
+       ],
+       "out": [
+        "22222227",
+        "2222222a",
+        "2222222c"
+       ],
+       "seq": 1
+      },
+      {
+       "pkey": "2222222b",
+       "duration": 60,
+       "seq": 4,
+       "name": "C",
+       "in": [
+        "2222222c"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      },
+      {
+       "pkey": "2222222a"
+      },
+      {
+       "pkey": "2222222c"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A",
+       "in": [
+        "22222227"
+       ]
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B",
+       "in": [
+        "2222222a"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "duration": 0,
+       "auto": true,
+       "in": [
+        "22222223"
+       ],
+       "out": [
+        "22222227",
+        "2222222a",
+        "2222222c"
+       ],
+       "seq": 1
+      },
+      {
+       "pkey": "2222222b",
+       "duration": 60,
+       "seq": 4,
+       "name": "C",
+       "in": [
+        "2222222c"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    1,
+    "/foods/0/ingredient",
+    "'11111111-1111-4111-8111-000000000001' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ]
+  ]
+ },
+ {
+  "name": "taking a consumer away collapses the partition",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "500 g"
+    ],
+    "kwargs": {},
+    "as": "flour"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    },
+    "as": "a"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "B",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    },
+    "as": "b"
+   },
+   {
+    "op": "unconsume",
+    "args": [
+     "$b",
+     "$flour"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "unconsume",
+    "args": [
+     "$a",
+     "$flour"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "unconsume",
+    "args": [
+     "$a",
+     "$flour"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "in": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      },
+      {
+       "pkey": "2222222a"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A",
+       "in": [
+        "22222227"
+       ]
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B",
+       "in": [
+        "2222222a"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "duration": 0,
+       "auto": true,
+       "in": [
+        "22222223"
+       ],
+       "out": [
+        "22222227",
+        "2222222a"
+       ],
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A",
+       "in": [
+        "22222223"
+       ]
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B"
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    1,
+    "/foods/0/ingredient",
+    "'11111111-1111-4111-8111-000000000001' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ]
+  ]
+ },
+ {
+  "name": "removing steps and foods leaves no dangling edge",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "500 g"
+    ],
+    "kwargs": {},
+    "as": "flour"
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {
+     "name": "dough"
+    },
+    "as": "dough"
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {},
+    "as": "anon"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "Mix",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ],
+     "outs": [
+      "$dough",
+      "$anon"
+     ]
+    },
+    "as": "mix"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "Eat",
+     "duration": 60,
+     "ins": [
+      "$anon"
+     ]
+    },
+    "as": "eat"
+   },
+   {
+    "op": "add_alloc",
+    "args": [
+     "$mix",
+     "22222222-2222-4222-8222-000000000001"
+    ],
+    "kwargs": {},
+    "as": "ak"
+   },
+   {
+    "op": "hold",
+    "args": [
+     "$dough",
+     "$ak"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove",
+    "args": [
+     "$mix"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove",
+    "args": [
+     "nothing"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove",
+    "args": [
+     "$flour"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222225"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222225"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 60,
+       "seq": 1,
+       "name": "Mix",
+       "out": [
+        "22222224",
+        "22222225"
+       ],
+       "in": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222225"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 60,
+       "seq": 1,
+       "name": "Mix",
+       "out": [
+        "22222224",
+        "22222225"
+       ],
+       "in": [
+        "22222223"
+       ]
+      },
+      {
+       "pkey": "22222227",
+       "duration": 60,
+       "seq": 2,
+       "name": "Eat",
+       "in": [
+        "22222225"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      },
+      {
+       "pkey": "22222225"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 60,
+       "seq": 1,
+       "name": "Mix",
+       "out": [
+        "22222224",
+        "22222225"
+       ],
+       "in": [
+        "22222223"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222a",
+         "equipment": "22222222-2222-4222-8222-000000000001"
+        }
+       ]
+      },
+      {
+       "pkey": "22222227",
+       "duration": 60,
+       "seq": 2,
+       "name": "Eat",
+       "in": [
+        "22222225"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough",
+       "holds": [
+        "2222222a"
+       ]
+      },
+      {
+       "pkey": "22222225"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 60,
+       "seq": 1,
+       "name": "Mix",
+       "out": [
+        "22222224",
+        "22222225"
+       ],
+       "in": [
+        "22222223"
+       ],
+       "equipment": [
+        {
+         "akey": "2222222a",
+         "equipment": "22222222-2222-4222-8222-000000000001"
+        }
+       ]
+      },
+      {
+       "pkey": "22222227",
+       "duration": 60,
+       "seq": 2,
+       "name": "Eat",
+       "in": [
+        "22222225"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 60,
+       "seq": 2,
+       "name": "Eat"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 60,
+       "seq": 2,
+       "name": "Eat"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222224",
+       "name": "dough"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222227",
+       "duration": 60,
+       "seq": 2,
+       "name": "Eat"
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    2,
+    "/foods/0",
+    "an initial food must be bound to an ingredient or be virtual"
+   ],
+   [
+    2,
+    "",
+    "the graph is not connected (2 separate parts)"
+   ]
+  ]
+ },
+ {
+  "name": "removing a partitioned food takes the partition with it",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "500 g"
+    ],
+    "kwargs": {},
+    "as": "flour"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    }
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "B",
+     "duration": 60,
+     "ins": [
+      "$flour"
+     ]
+    }
+   },
+   {
+    "op": "remove",
+    "args": [
+     "$flour"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "in": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "500",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      },
+      {
+       "pkey": "2222222a"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A",
+       "in": [
+        "22222227"
+       ]
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B",
+       "in": [
+        "2222222a"
+       ]
+      },
+      {
+       "pkey": "22222226",
+       "duration": 0,
+       "auto": true,
+       "in": [
+        "22222223"
+       ],
+       "out": [
+        "22222227",
+        "2222222a"
+       ],
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "A"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 60,
+       "seq": 3,
+       "name": "B"
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    2,
+    "/foods",
+    "a recipe needs at least one final (unconsumed, non-virtual) food"
+   ],
+   [
+    2,
+    "",
+    "the graph is not connected (2 separate parts)"
+   ]
+  ]
+ },
+ {
+  "name": "refusals",
+  "type": "recipe",
+  "used": [
+   "zzzzzzzz"
+  ],
+  "ops": [
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60
+    },
+    "as": "a"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "B",
+     "duration": 60
+    },
+    "as": "b"
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {
+     "name": "x"
+    },
+    "as": "x"
+   },
+   {
+    "op": "produce",
+    "args": [
+     "$a",
+     "$x"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "produce",
+    "args": [
+     "$b",
+     "$x"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "consume",
+    "args": [
+     "$a",
+     "nope"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "consume",
+    "args": [
+     "nope",
+     "$x"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "unconsume",
+    "args": [
+     "$a",
+     "$x"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "lid": "other"
+    }
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "prev": []
+    }
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "type": "menu"
+    }
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "lots"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "-2 g"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "2.50 kg"
+    ],
+    "kwargs": {},
+    "as": "f"
+   },
+   {
+    "op": "retarget",
+    "args": [
+     "$x",
+     "11111111-1111-4111-8111-000000000001"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "retarget",
+    "args": [
+     "$f",
+     "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove",
+    "args": [
+     "A"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60
+    }
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60
+    }
+   },
+   {
+    "op": "consume",
+    "args": [
+     "A",
+     "x"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222225"
+       ]
+      },
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      },
+      {
+       "pkey": "2222222b",
+       "duration": 60,
+       "seq": 3,
+       "name": "A"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      },
+      {
+       "pkey": "2222222b",
+       "duration": 60,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "2222222c",
+       "duration": 60,
+       "seq": 4,
+       "name": "A"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 2,
+       "name": "B"
+      },
+      {
+       "pkey": "2222222b",
+       "duration": 60,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "2222222c",
+       "duration": 60,
+       "seq": 4,
+       "name": "A"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "x"
+      },
+      {
+       "pkey": "2222222a",
+       "ingredient": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "qty": {
+        "v": "2.5",
+        "u": "kg"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    2,
+    "/foods/0",
+    "an initial food must be bound to an ingredient or be virtual"
+   ],
+   [
+    2,
+    "",
+    "the graph is not connected (5 separate parts)"
+   ]
+  ]
+ },
+ {
+  "name": "keys the lineage has used are not used again",
+  "type": "recipe",
+  "used": [
+   "22222223",
+   "22222224",
+   "22222225"
+  ],
+  "ops": [
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "1 g"
+    ],
+    "kwargs": {},
+    "as": "f"
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {},
+    "as": "g"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "duration": 1,
+     "ins": [
+      "$f"
+     ],
+     "outs": [
+      "$g"
+     ]
+    }
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222226",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "1",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222226",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "1",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222226",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "1",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "2222222a",
+       "duration": 1,
+       "seq": 1,
+       "out": [
+        "22222227"
+       ],
+       "in": [
+        "22222226"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    1,
+    "/foods/0/ingredient",
+    "'11111111-1111-4111-8111-000000000001' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ]
+  ]
+ },
+ {
+  "name": "order",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 1
+    },
+    "as": "a"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "B",
+     "duration": 1
+    },
+    "as": "b"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "C",
+     "duration": 1
+    },
+    "as": "c"
+   },
+   {
+    "op": "move_step",
+    "args": [
+     "$c",
+     1
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "move_step",
+    "args": [
+     "$a",
+     99
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "move_step",
+    "args": [
+     "$b",
+     0
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "renumber",
+    "args": [],
+    "kwargs": {}
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000001",
+     "1 g"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "add_ingredient",
+    "args": [
+     "11111111-1111-4111-8111-000000000002",
+     "1 g"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 1,
+       "name": "A"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 1,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 2,
+       "name": "B"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 1,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 2,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 3,
+       "name": "C"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 2,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 3,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 1,
+       "name": "C"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 2,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 1,
+       "name": "C"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 1,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 2,
+       "name": "C"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 1,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 2,
+       "name": "C"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 1,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 2,
+       "name": "C"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222226",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "1",
+        "u": "g"
+       },
+       "seq": 1
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "steps": [
+      {
+       "pkey": "22222223",
+       "duration": 1,
+       "seq": 3,
+       "name": "A"
+      },
+      {
+       "pkey": "22222224",
+       "duration": 1,
+       "seq": 1,
+       "name": "B"
+      },
+      {
+       "pkey": "22222225",
+       "duration": 1,
+       "seq": 2,
+       "name": "C"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222226",
+       "ingredient": "11111111-1111-4111-8111-000000000001",
+       "qty": {
+        "v": "1",
+        "u": "g"
+       },
+       "seq": 1
+      },
+      {
+       "pkey": "22222227",
+       "ingredient": "11111111-1111-4111-8111-000000000002",
+       "qty": {
+        "v": "1",
+        "u": "g"
+       },
+       "seq": 2
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    1,
+    "/foods/0/ingredient",
+    "'11111111-1111-4111-8111-000000000001' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ],
+   [
+    1,
+    "/foods/1/ingredient",
+    "'11111111-1111-4111-8111-000000000002' does not match '^sha256:[0-9a-f]{64}(?![\\\\s\\\\S])'"
+   ]
+  ]
+ },
+ {
+  "name": "an emptied list is no list",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "tags": [
+      "x"
+     ]
+    }
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "tags": []
+    }
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "course": [],
+     "notes": "n"
+    }
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "notes": null
+    }
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "tags": [
+      "x"
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing"
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "notes": "n"
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing"
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    2,
+    "/steps",
+    "a graph needs at least one step"
+   ]
+  ]
+ },
+ {
+  "name": "a menu",
+  "type": "menu",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_member",
+    "args": [
+     "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "kwargs": {},
+    "as": "m1"
+   },
+   {
+    "op": "add_member",
+    "args": [
+     "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "2"
+    ],
+    "kwargs": {},
+    "as": "m2"
+   },
+   {
+    "op": "set_member",
+    "args": [
+     "$m2",
+     "3"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "set_member",
+    "args": [
+     "$m1",
+     null
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "set_member",
+    "args": [
+     "zzzzzzzz",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {
+     "name": "Dinner",
+     "amount": "6 portion"
+    },
+    "as": "meal"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "Serve",
+     "duration": 300,
+     "outs": [
+      "$meal"
+     ]
+    },
+    "as": "serve"
+   },
+   {
+    "op": "consume_member_food",
+    "args": [
+     "$serve",
+     "$m1",
+     "pkeypkey"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "consume_member_food",
+    "args": [
+     "$serve",
+     "$m1",
+     "pkeypkey"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "consume_member_food",
+    "args": [
+     "$serve",
+     "$m2",
+     "otherkey"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "unconsume_member_food",
+    "args": [
+     "$serve",
+     "$m2",
+     "otherkey"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "unconsume_member_food",
+    "args": [
+     "$serve",
+     "$m2",
+     "otherkey"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove_member",
+    "args": [
+     "$m1"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "2"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223.pkeypkey"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223.pkeypkey"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223.pkeypkey",
+        "22222224.otherkey"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223.pkeypkey"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": true,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "in": [
+        "22222223.pkeypkey"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "menu",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "members": [
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "scale": "3"
+      }
+     ],
+     "foods": [
+      {
+       "pkey": "22222225",
+       "name": "Dinner",
+       "qty": {
+        "v": "6",
+        "u": "portion"
+       }
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222226",
+       "duration": 300,
+       "seq": 1,
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": [
+   [
+    2,
+    "",
+    "the graph is not connected (2 separate parts)"
+   ]
+  ]
+ },
+ {
+  "name": "an ingredient and an equipment",
+  "type": "ingredient",
+  "used": [],
+  "ops": [
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "aisle": "baking",
+     "grams_per": {
+      "cup": "120"
+     },
+     "animal": "none"
+    }
+   },
+   {
+    "op": "set",
+    "args": [],
+    "kwargs": {
+     "aisle": null
+    }
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "ingredient",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "aisle": "baking",
+     "grams_per": {
+      "cup": "120"
+     },
+     "animal": "none"
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "ingredient",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "grams_per": {
+      "cup": "120"
+     },
+     "animal": "none"
+    }
+   }
+  ],
+  "draft": [
+   [
+    1,
+    "",
+    "'aisle' is a required property"
+   ]
+  ],
+  "final": [
+   [
+    1,
+    "",
+    "'aisle' is a required property"
+   ]
+  ]
+ },
+ {
+  "name": "removing an allocation",
+  "type": "recipe",
+  "used": [],
+  "ops": [
+   {
+    "op": "add_food",
+    "args": [],
+    "kwargs": {
+     "name": "x"
+    },
+    "as": "x"
+   },
+   {
+    "op": "add_step",
+    "args": [],
+    "kwargs": {
+     "name": "A",
+     "duration": 60,
+     "outs": [
+      "$x"
+     ]
+    },
+    "as": "a"
+   },
+   {
+    "op": "add_alloc",
+    "args": [
+     "$a",
+     "22222222-2222-4222-8222-000000000001"
+    ],
+    "kwargs": {},
+    "as": "ak"
+   },
+   {
+    "op": "hold",
+    "args": [
+     "$x",
+     "$ak"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "load",
+    "args": [
+     "$a",
+     "$ak",
+     1
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove_alloc",
+    "args": [
+     "$a",
+     "$ak"
+    ],
+    "kwargs": {}
+   },
+   {
+    "op": "remove_alloc",
+    "args": [
+     "$a",
+     "$ak"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "steps": [
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x"
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222223"
+       ],
+       "equipment": [
+        {
+         "akey": "22222225",
+         "equipment": "22222222-2222-4222-8222-000000000001"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x",
+       "holds": [
+        "22222225"
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222223"
+       ],
+       "equipment": [
+        {
+         "akey": "22222225",
+         "equipment": "22222222-2222-4222-8222-000000000001"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x",
+       "holds": [
+        "22222225"
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222223"
+       ],
+       "equipment": [
+        {
+         "akey": "22222225",
+         "equipment": "22222222-2222-4222-8222-000000000001"
+        }
+       ],
+       "loads": {
+        "22222225": 1
+       }
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "error": false,
+    "snapshot": {
+     "type": "recipe",
+     "schema": 1,
+     "lid": "33333333-3333-4333-8333-333333333333",
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "name": "Thing",
+     "foods": [
+      {
+       "pkey": "22222223",
+       "name": "x"
+      }
+     ],
+     "steps": [
+      {
+       "pkey": "22222224",
+       "duration": 60,
+       "seq": 1,
+       "name": "A",
+       "out": [
+        "22222223"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "draft": [],
+  "final": []
+ }
+]

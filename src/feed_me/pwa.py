@@ -22,6 +22,9 @@ from importlib import metadata
 from pathlib import Path
 
 PACKAGED = Path(__file__).parent / "pwa"
+SCHEMA = Path(__file__).parent / "schema"
+# The schema documents the editor validates against are the backend's own files, served under `schema/` (one copy, so the two cannot drift).
+SCHEMA_SERVED = ["g1/json/body.json", "g1/json/defs.json", "g1/json/draft.json", "g1/json/final.json", "g1/json/graph.json", "g1/canon.json", "g1/units.json"]
 RENDERED = {"sw.js", "js/build.js"}
 NOT_SHELL = {"js/vendor/README.md"}  # notes for developers, not served
 SCOPE_FILES = ["./"]  # the page itself, so a start offline finds it
@@ -65,6 +68,7 @@ class Shell:
 
     def __init__(self, root: Path | None = None):
         self.root = Path(root) if root else PACKAGED
+        self.schema = [f"schema/{f}" for f in SCHEMA_SERVED] if root is None else []   # a shell in another folder (a test's) is just its folder
         self._sig = None
         self._build = None
 
@@ -78,11 +82,14 @@ class Shell:
             if rel.endswith(("~", ".map", ".pyc")) or rel in NOT_SHELL or "__pycache__" in rel:
                 continue
             out.append(rel)
-        return out
+        return out + self.schema
+
+    def _path(self, rel: str) -> Path:
+        return SCHEMA / rel[len("schema/"):] if rel.startswith("schema/") else self.root / rel
 
     def build(self) -> Build:
         files = [f for f in self.files() if f not in RENDERED]
-        stats = [(f, (self.root / f).stat()) for f in files]
+        stats = [(f, self._path(f).stat()) for f in files]
         template = self.root / "sw.js"
         if template.exists():
             stats.append(("sw.js", template.stat()))
@@ -91,7 +98,7 @@ class Shell:
             h = hashlib.sha256()
             for f, _ in stats:
                 h.update(f.encode() + b"\0")
-                h.update((self.root / f).read_bytes())
+                h.update(self._path(f).read_bytes())
             newest = max((s.st_mtime for _, s in stats), default=0)
             if os.environ.get("SOURCE_DATE_EPOCH", "").isdigit():  # a reproducible build (a checkout's file times are the checkout's)
                 newest = int(os.environ["SOURCE_DATE_EPOCH"])
@@ -147,7 +154,7 @@ class Shell:
             return self.service_worker().encode(), "text/javascript; charset=utf-8"
         if name == "js/build.js":
             return self.build_js().encode(), "text/javascript; charset=utf-8"
-        return (self.root / name).read_bytes(), media_type(name)
+        return self._path(name).read_bytes(), media_type(name)
 
 
 MEDIA = {

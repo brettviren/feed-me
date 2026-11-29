@@ -179,3 +179,13 @@ def test_export_command(tmp_path):
 
     r = CliRunner().invoke(cli, ["pwa", "export", str(tmp_path / "out")])
     assert r.exit_code == 0 and "build" in r.output and (tmp_path / "out" / "sw.js").is_file()
+
+
+def test_the_shell_serves_the_backends_schema_documents_for_the_editor():
+    from feed_me import pwa
+
+    shell = pwa.Shell()
+    for name in pwa.SCHEMA_SERVED:
+        body, kind = shell.read(f"schema/{name}")
+        assert kind.startswith("application/json") and body == (pwa.SCHEMA / name).read_bytes()
+    assert all(f"schema/{n}" in shell.build().files for n in pwa.SCHEMA_SERVED), "the worker precaches them, so the editor works offline"

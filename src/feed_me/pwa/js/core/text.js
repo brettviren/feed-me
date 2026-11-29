@@ -49,3 +49,27 @@ export const toWord = s => String(s).normalize('NFKD').replace(/[^\x00-\x7f]/g, 
 
 /** A slug for a title, as the backend makes one (feed_me.env.slugify): accents folded, lower case, words joined by hyphens; "untitled" if nothing is left. */
 export const slugName = name => String(name).normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'untitled';
+
+const WORD = /^[a-z0-9][a-z0-9_-]*$/;
+const DEC_IN = /^-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/;
+
+export class TextError extends Error {}
+
+/** The normalized decimal string for author-written decimal text (`0.50` -> `0.5`, `.5` -> `0.5`, `007` -> `7`); throws TextError if it is not a decimal. */
+export function normDec(s) {
+  if (!DEC_IN.test(s)) throw new TextError(`not a decimal number: '${s}'`);
+  const neg = s.startsWith('-');
+  let [int, frac = ''] = (neg ? s.slice(1) : s).split('.');
+  int = int.replace(/^0+(?=\d)/, '');
+  frac = frac.replace(/0+$/, '');
+  if (/^0*$/.test(int) && !frac) return '0';
+  return (neg ? '-' : '') + (int || '0') + (frac ? '.' + frac : '');
+}
+
+/** "250 g" -> {v: "250", u: "g"} (feed_me.textcodec.parse_qty). */
+export function parseQty(s) {
+  const parts = String(s).trim().split(/\s+/);
+  if (parts.length !== 2 || !WORD.test(parts[1])) throw new TextError(`a quantity is '<number> <unit>', not '${s}'`);
+  if (parts[0].startsWith('-')) throw new TextError('a quantity cannot be negative');
+  return { v: normDec(parts[0]), u: parts[1] };
+}

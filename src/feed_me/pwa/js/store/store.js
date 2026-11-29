@@ -218,6 +218,17 @@ export class Store {
   async getSync(sub) { return (await this.db.get('sync', sub)) || { sub, cursor: null, at: null, status: 'new' }; }
   async setSync(sub, patch) { await this.db.put('sync', { ...(await this.getSync(sub)), ...patch, sub }); }
   async syncStates() { return this.db.scan('sync'); }
+  /** Throw a working copy away, here: it is no longer pushed, and its record of what the backend last held goes (a later working copy starts afresh). */
+  async deleteDraft(lid) {
+    await this.db.tx(['drafts', 'outbox'], 'readwrite', async t => {
+      await t.delete('drafts', lid);
+      await t.delete('outbox', ['own', 'draft', lid]);
+    });
+    const bases = await this.draftBases();
+    if (lid in bases) { delete bases[lid]; await this.setDraftBases(bases); }
+    this.revision++;
+  }
+
   /** For each draft, the stamp of the backend's copy this device last saw: what a push says it was based on (protocol 6.3 rule 3). */
   async draftBases() { return this.meta('draftBases', {}); }
   async setDraftBases(map) { await this.db.put('meta', { key: 'draftBases', value: map }); }
