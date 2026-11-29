@@ -15,6 +15,7 @@ export const PAGES = {
   available: { title: 'Available', nav: 'browse' },
   shared:    { title: 'Shared',    nav: 'browse' },
   search:    { title: 'Search',    nav: 'search' },
+  catalog:   { title: 'Catalogs',  nav: 'browse' },
   recipe:    { title: 'Recipe',    nav: 'browse',  section: '10.1' },
   menu:      { title: 'Menu',      nav: 'browse',  section: '10.1' },
   dish:      { title: 'Dish',      nav: 'browse',  section: '10.1' },
@@ -137,6 +138,7 @@ export function browse(ctx, route) {
     <h2>Browse</h2>
     ${sources('mine')}
     ${storeNote(st)}
+    <div class="actions"><a class="btn" href=${href('catalog')}>Catalogs…</a></div>
     <div class="tabs" role="tablist">
       ${tabs.map(t => html`<a role="tab" aria-selected=${t === type ? 'true' : 'false'} href=${href('browse') + '?type=' + t}>${TYPE_LABEL[t]}${st.counts && st.counts.lineagesByType[t] ? html` <span class="muted">${st.counts.lineagesByType[t]}</span>` : ''}</a>`)}
     </div>

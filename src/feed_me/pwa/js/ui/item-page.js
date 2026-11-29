@@ -1,6 +1,7 @@
 // The item pages (pwa.md 10.1, 9.2): recipe, menu, dish and meal, and ingredient and equipment.  Read-only for now: the action row,
 // scaling, the Yours layer and the timeline views arrive with the features they need.
 import { keepCard } from './keep-card.js';
+import { fileSection } from './catalog-page.js';
 import { html } from '../vendor/lit-html.js';
 import { href } from './router.js';
 import { dietLabel } from './search-page.js';
@@ -58,9 +59,6 @@ function history(p) {
       <span class="muted"> ${h.current ? 'current · ' : ''}${h.vid.slice(7, 15)}</span></span></div>`)}</div></details>`;
 }
 
-function filed(p) {
-  return p.filed.length ? html`<div class="muted">Filed in ${p.filed.map(f => html`<span class="chip">${f.catalog}${f.path ? ` / ${f.path}` : ''}</span>`)}</div>` : '';
-}
 
 function graph(p) {
   const f = p.facts;
@@ -120,7 +118,7 @@ export function itemPage(ctx, route) {
     ${p.isHead && (p.type === 'recipe' || p.type === 'menu') && ctx.store.me ? html`<div class="actions"><button class="btn pri" @click=${() => ctx.startCook(p)}>🍳 Cook</button></div>` : ''}
     ${p.description ? html`<p class="desc">${p.description}</p>` : ''}
     ${p.facts ? graph(p) : kind(p)}
-    ${filed(p)}
+    ${fileSection(ctx, p)}
     ${layerOfVersion(p, ctx)}
     ${history(p)}`;
 }

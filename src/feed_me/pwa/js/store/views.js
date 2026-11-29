@@ -97,7 +97,7 @@ function filed(R, lid) {
       if (i.kind !== 'entry' || !i.target || i.target.lid !== lid) continue;
       const path = [];
       for (let p = i.parent ? byEid.get(i.parent) : null; p; p = p.parent ? byEid.get(p.parent) : null) path.unshift(p.name);
-      out.push({ catalog: cat.name, path: path.join('/'), pinned: i.target.vid ?? null, follow: !!i.follow });
+      out.push({ catalog: cat.name, eid: i.eid, path: path.join('/'), pinned: i.target.vid ?? null, follow: !!i.follow });
     }
   }
   return out;

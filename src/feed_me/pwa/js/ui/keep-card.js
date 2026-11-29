@@ -9,7 +9,7 @@ export function keepCard(ctx) {
   const k = ctx.keep, a = ctx.keepActions;
   if (!k) return '';
   if (k.result) {
-    return html`<div class="okbox" role="status"><b>Kept ${k.label}.</b>  ${plural(k.result.entries, 'entry', 'entries')} filed in <a href=${href('browse')}>Mine</a>${k.result.mapped ? `; ${plural(k.result.mapped, 'ingredient or tool')} matched up with yours` : ''}.
+    return html`<div class="okbox" role="status"><b>Kept ${k.label}.</b>  ${plural(k.result.entries, 'entry', 'entries')} filed in <a href=${href('catalog')}>Mine</a>${k.result.mapped ? `; ${plural(k.result.mapped, 'ingredient or tool')} matched up with yours` : ''}.
       It is yours now: if the share is taken back, it stays.<div class="actions"><button class="btn" @click=${a.cancel}>Done</button></div></div>`;
   }
   const p = k.plan;

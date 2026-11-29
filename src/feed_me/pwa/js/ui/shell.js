@@ -8,6 +8,7 @@ import { cookPage, cookPicker, alarmPanel } from './cook-page.js';
 import { backendPage } from './backend-page.js';
 import { availablePage, sharedPage } from './available-page.js';
 import { inboxPage } from './inbox-page.js';
+import { catalogPage } from './catalog-page.js';
 import { bannerVisible } from './update.js';
 
 const TOOLBAR = [
@@ -25,6 +26,7 @@ function body(route, ctx) {
   if (route.name === 'available') return availablePage(ctx, route);
   if (route.name === 'shared') return sharedPage(ctx);
   if (route.name === 'inbox') return inboxPage(ctx);
+  if (route.name === 'catalog') return catalogPage(ctx, route);
   if (route.name === 'cook') return route.args[0] ? cookPage(ctx, route) : cookPicker(ctx);
   if (ITEM_TYPES.includes(route.name)) return itemPage(ctx, route);
   return stub(route);

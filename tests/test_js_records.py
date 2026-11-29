@@ -80,3 +80,41 @@ def test_keeping_a_share_writes_what_the_python_library_reads_as_an_adoption(tmp
     from feed_me import search
 
     assert [h.name for h in search.search(lib, "in:Pies").hits] == ["Apple pie"]
+
+
+def test_catalog_edits_in_the_pwa_and_the_library_make_the_same_catalog():
+    """The same sequence of edits (folders, slugs, a move, a rename, a removal, a second catalog) in both implementations."""
+    from libs import user
+
+    done = subprocess.run(["node", str(HERE / "js" / "emit-catalog.mjs")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    js = json.loads(done.stdout)
+
+    lib = user("cy", seed=5)
+    L = lambda n: f"11111111-1111-4111-8111-{n:012d}"  # noqa: E731
+    V = "sha256:" + "a" * 64
+    desserts = lib.add_folder("Desserts")
+    pies = lib.add_folder("Pies", desserts)
+    pies_top = lib.add_folder("Pies")
+    pies2 = lib.add_folder("Pies", desserts)
+    lib.add_entry({"lid": L(1)}, pies)
+    lib.add_entry({"lid": L(2)}, pies)
+    pin = lib.add_entry({"lid": L(3), "vid": V}, desserts, follow=True)
+    lib.add_entry({"lid": L(4)})
+    lib.move(pies2, None)
+    lib.rename_folder(desserts, "Sweet things")
+    lib.set_follow(pin, False)
+    lib.remove_item(pies_top)
+    lib.add_folder("Soups", catalog="Weeknight")
+    lib.rename_catalog("weeknight", "Quick dinners")
+    lib.move(pies, desserts)
+
+    py = {}
+    for c in lib.catalogs():
+        items = c.get("items", [])
+        index = {i["eid"]: n for n, i in enumerate(items)}
+        py[c["name"]] = {"slug": lib.catalog_slug(c), "items": [
+            {"kind": i["kind"], "name": i.get("name"), "slug": i.get("slug"), "parent": index.get(i["parent"]) if i.get("parent") else None,
+             "target": {"lid": i["target"]["lid"], **({"vid": "pin"} if "vid" in i["target"] else {})} if i.get("target") else None,
+             "follow": bool(i.get("follow")), "deleted": bool(i.get("deleted"))} for i in items]}
+    assert js == py
