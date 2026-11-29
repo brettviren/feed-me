@@ -115,6 +115,7 @@ export function itemPage(ctx, route) {
     ${banners(p)}
     ${ctx.keep && ctx.keep.picks.length === 1 && ctx.keep.picks[0].lid === p.lid ? keepCard(ctx) : ''}
     ${p.mine && p.isHead && ['recipe', 'ingredient', 'equipment'].includes(p.type) && ctx.store.me ? html`<div class="actions">${p.hasDraft ? html`<a class="btn" href=${href('edit', p.lid)}>Continue editing</a>` : html`<button class="btn" @click=${() => ctx.editActions.revise(p.lid)}>Revise…</button>`}</div>` : ''}
+    ${ctx.store.me && ['recipe', 'ingredient', 'equipment'].includes(p.type) && !p.unreadable ? html`<div class="actions"><button class="btn" title="Make a copy of this that you can change; it cites the original" @click=${() => ctx.editActions.fork(p.vid, p.name)}>Fork…</button></div>` : ''}
     ${!p.mine && !p.filed.length && p.isHead && ctx.store.me && !ctx.keep ? html`<div class="actions"><button class="btn" @click=${() => ctx.keepActions.keepItem(p)}>Keep…</button></div>` : ''}
     ${p.isHead && (p.type === 'recipe' || p.type === 'menu') && ctx.store.me ? html`<div class="actions"><button class="btn pri" @click=${() => ctx.startCook(p)}>🍳 Cook</button></div>` : ''}
     ${p.description ? html`<p class="desc">${p.description}</p>` : ''}

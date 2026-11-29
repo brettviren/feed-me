@@ -459,6 +459,19 @@ there is a backend.
   (`identity.md` 5.7) and appears in *In progress* with that explanation.
 - Dragging nodes and drawing edges is a possible later feature and is **not** needed for the model.
 
+**Built** (`core/draft.js`, `core/graph.js`, `core/validate.js`, `core/refs.js`, `store/drafts.js`, `ui/edit-controller.js`, `ui/edit-page.js`): the editor for **recipes, ingredients and equipment**.  *New* (the
+toolbar's ＋, `#/draft`) starts one by kind and name and lists the working copies; a recipe's page offers *Revise…* (or *Continue editing* when a working copy is left, which it is after finalizing: it
+floats on its references and its *base* moves to the new version), and *Fork…* (a copy of mine or of someone else's, citing it in `from` and keeping its pins).  The editor page (`#/edit/<lid>`) has the
+checker line, then *Recipe* (name, title, description, notes, course, tags), *Ingredients* (found by name among what is held, or made on the spot; each with its amount) and *Steps* as cards: name, how long
+it takes and how much of that is hands-on, instructions, **Uses** (a checkbox for every food it can read; a food two steps read is partitioned for you), **Makes** (named foods with amounts, the last
+step's being the dish in portions) and **Equipment**; steps move up and down and are removed.  Ingredients and equipment have their own few fields (aisle, where it comes from, allergens; capacity).  Every
+change is made on a copy, refused in words if it cannot be made (*a quantity is '<number> <unit>', not 'lots'*), and otherwise kept at once: there is no Save.  The checker shows the draft's problems, or
+the finalize plan's: the same words Python's `plan_finalize` gives, because the plan is a port of it.  *Finalize…* shows what it will make (a recipe and the new things it needs are finalized together) and
+makes it.  Everything is held to the backend: the validator runs the backend's own schema documents (served to the shell under `schema/`, one copy) with a vendored validator and agrees with Python on
+1,847 damaged bodies; draft editing agrees on 12 scripts; the finalize plan on 169 cases of the fodder; and what the editor makes is accepted by the Python validator, the library and the hub
+(`tests/test_js_records.py`).  Not yet: menus, dishes and meals; the text format; allocation counts, loads and retention (holds); step scaling; photos; discarding a working copy on the other devices of
+the account (the protocol has no delete for a draft: a re-linked device gets it back); *Delete*.
+
 ### 10.4 Browse and the people view
 
 Browse's root is the library; the **People** branch groups *Shared* content by the person who shared it, and *Available* is one clearly labelled catalog
@@ -785,6 +798,10 @@ button the user presses.**  It follows `evolution.md` 13.1 and 13.2 and makes th
   unsaved edit.  It is a convenience for the iterations to come and never the default.
 - **App older than the backend** uses the same banner (*Server has newer data. Update the app*, `evolution.md` 13.7).  There is no rollback in version 1: a bad build is replaced by a
   newer one, and safe mode keeps the data readable and exportable.
+
+**Catalogs** (`store/catalogs.js`, `ui/catalog-page.js`): *Browse > Catalogs…* lists my catalogs, opens one and its folders by their slugs (`#/catalog/mine/dessert`), and changes them: new catalog, new
+folder, rename (the slug stays, so addresses keep working), move an entry or folder, remove (never deletes a version), follow updates of a pin; on an item's page *File in…* files it under a path of folders (made
+if new) and each place it is filed has a × to take it out.  A port of the library's catalog code, held to it by the same sequence of edits run in both (`tests/test_js_records.py`).
 
 **Built** (`js/net/`, `ui/net-controller.js`, `ui/backend-page.js`, `ui/available-page.js`): the protocol client (`client.js`: version choice, headers, idempotency keys, the `backend_id` rule, measured skew, the
 error model), the credential kept in a database of its own (`credentials.js`), linking (`link.js`: look, ask, enroll with a hash of a secret made on the device, wait for approval), the **outbox** (one row per

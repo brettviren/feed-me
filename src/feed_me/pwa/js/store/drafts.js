@@ -138,6 +138,25 @@ export async function listDrafts(store) {
   return out.filter(d => d.author === R.uid);
 }
 
+/**
+ * A new lineage of mine that starts as a copy of a version (mine or someone else's) and cites it in `from`.  The original is untouched; references inside the copy stay
+ * pinned to the exact versions the original used (feed_me/derive.py `fork`).
+ */
+export async function forkDraft(store, vid, schemas, { name = null, slug = null } = {}) {
+  const uid = await me(store), row = await store.db.get('versions', vid);
+  if (!row) throw new LibraryError('that version is not on this device');
+  const body = JSON.parse(row.text);
+  if (body.schema > schemas.current) throw new LibraryError(`generation ${body.schema} is newer than this software understands; it cannot be forked`);
+  const env = await store.environment();
+  delete body.prev;
+  Object.assign(body, { lid: env.uuid(), author: uid, from: [vid] });
+  if (name) body.name = name;
+  const d = new Draft(body, { keygen: env.key, normalize: schemas.normalize });
+  await saveDraft(store, d);
+  await store.putRecord(await slugRow(store, slug ? `${body.type}:${slug}` : await uniqueSlug(store, body.type, body.name), body.lid));
+  return d;
+}
+
 // ---- finalizing -------------------------------------------------------------------------------------------------------------------------
 
 /** The final body for a draft: every lineage reference replaced by its pinned version, `prev` set, collections sorted.  Throws on an unresolved reference or a lineage with no pin. */

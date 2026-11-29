@@ -671,6 +671,8 @@ The backend side is implemented in `src/feed_me/api/` (`feed-me hub --db FILE` s
 - **Limits.**  `ping.limits` gained `push_lines` (500).  `blob_sizes` is empty: the backend serves originals, and `size` is ignored, until it makes smaller ones.
 - **Requests are served one at a time.**  The hub holds one SQLite connection; two threads on it interleaved rows (a `500` on `grant-list` while a sync ran).  The app takes a lock around every `/v1/` message
   and blob; a test hammers it from eight threads.  A server with a connection per thread could lift this.
+- **A discarded working copy is not told to the backend.**  The editor can throw a draft away on a device (`Library.discard`), but `sync` has no message that deletes one, so the backend
+  keeps its last copy and a device linked afterwards receives it again.  Decide before the editor is used across devices: a `{drop: draft}` push, or a tombstone line for a draft.
 - **Not offered yet** (their capability is off in `ping` and each answers `403 capability`): `request`, `request-status`, the Web Push messages, `barcode-lookup`.
 - **Not yet built**: JSON Schemas for each message (the transcripts are the contract for now), a general per-address rate limiter (enrollment and redemption are limited, as before), purging
   of the idempotency log after its retention, and the configuration file for the policy (flags `--registration` and `--url` stand in).

@@ -50,6 +50,7 @@ export function home(ctx) {
     ${storeNote(ctx.store)}
     ${ctx.store.status === 'ready' && !ctx.store.me ? welcome(ctx) : ''}
     ${(ctx.sessions || []).map(s => html`<a class="continue" href=${href('cook', s.id)}><div class="k">Cooking now</div><b>${s.name}</b><div class="sub muted">${s.events.length} things recorded</div></a>`)}
+    ${(ctx.drafts || []).slice(0, 3).map(d => html`<a class="continue" href=${href('edit', d.lid)}><div class="k">Editing</div><b>${d.name}</b><div class="sub muted">${d.type}${d.base ? '' : ' · never finalized'}</div></a>`)}
     <a class="tile" href=${href('browse')}><b>Browse</b><span class="muted">${ctx.store.counts ? countsLine(ctx.store.counts) : 'what is on this device'}</span></a>
     <a class="tile" href=${href('settings')}><b>Settings</b><span class="muted">version, updates, this device</span></a>
     <div class="status">${ctx.net ? html`<a class="synclink" href=${href('backend')}>${syncLabel(ctx.net)}</a> · ` : ''}${ctx.running ? html`<a class="verlink" href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;

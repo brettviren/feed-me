@@ -129,14 +129,16 @@ def test_what_the_editor_makes_is_valid_and_the_library_agrees_it_is_final():
     for line in lines:
         assert [str(p) for p in validate_line(line)] == [], line
     versions = [l for l in lines if l["kind"] == "version"]
-    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe"} and len(versions) == 4
+    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe"} and len(versions) == 5
     out = Path(__import__("tempfile").mkdtemp()) / "edit.jsonl"
     out.write_text("\n".join(json.dumps(l) for l in lines) + "\n")
     lib = open_library(jsonl=[out], user="cy")
-    recipe = next(l for l in lib.own_lineages("recipe"))
+    recipes = {lib.name_of(l["lid"]): l for l in lib.own_lineages("recipe")}
+    copy, recipe = recipes["Shortbread (copy)"], recipes["Shortbread"]
+    assert lib.store.get_version(lib.store.heads(copy["lid"])[0])["body"]["from"] == [lib.store.heads(recipe["lid"])[0]], "a fork cites what it copied"
     plan = lib.plan_finalize(recipe["lid"])
     assert plan.ok and [i.action for i in plan.items][-1] == "unchanged", plan.problems
-    assert plan.vid == next(v["id"] for v in versions if v["body"]["type"] == "recipe")
+    assert plan.vid == lib.store.heads(recipe["lid"])[0]
     body = lib.draft(recipe["lid"]).snapshot()
     assert sum(1 for s in body["steps"] if s.get("auto")) == 1, "the second user of the dough got a partition"
 
@@ -155,4 +157,4 @@ def test_the_backend_accepts_everything_the_editor_makes(tmp_path):
     phone = srv.person("cy", lib=lib)
     result = sync(phone, push=[{"line": l} for l in lib.store.export_lines()])
     assert result.refused == [], result.refused
-    assert result.report["versions"] == 4 and result.report["drafts"] >= 1
+    assert result.report["versions"] == 5 and result.report["drafts"] >= 1

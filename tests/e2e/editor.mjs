@@ -112,6 +112,16 @@ try {
   log('--- it all survives a reload; a refusal of a bad time; discard');
   await page.reload();
   check(await waitFor(`document.querySelector('main h2')?.textContent === 'Shortbread'`), 'the editor comes back to the same working copy');
+  log('--- fork');
+  await ev(`location.hash = '#/recipe/' + ${JSON.stringify(lid)}`);
+  await waitFor(`[...document.querySelectorAll('main .btn')].some(b => b.textContent.includes('Fork'))`);
+  await clickText('main .btn', 'Fork');
+  check(await waitFor(`document.querySelector('main h2')?.textContent === 'Shortbread (copy)' && !!document.querySelector('textarea')`), 'Fork opens a copy to change, named as a copy');
+  check(await waitFor(`/Ready to finalize/.test(document.body.textContent)`), 'which is a new thing, ready to finalize as it stands', (await main()).slice(0, 200));
+  await ev(`window.confirm = () => true`);
+  await clickText('.checker .btn', 'Discard');
+  await waitFor(`location.hash === '#/draft'`);
+
   await ev(`location.hash = '#/draft'`);
   await setVal('select[name=type]', 'ingredient', 'change'); await setVal('input[name=name]', 'Cardamom', 'input'); await submit('form.stack');
   check(await waitFor(`document.querySelector('main h2')?.textContent === 'Cardamom' && !!document.querySelector('select')`), 'an ingredient has its own fields (aisle, where it comes from)');

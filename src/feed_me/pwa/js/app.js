@@ -87,7 +87,7 @@ async function loadRoute() {
   if (route.name === 'search') return runSearch(route);
   if (ITEM_TYPES.includes(route.name)) { catalogCtl.load(null); return loadItem(route); }
   if (route.name === 'cook') return route.args[0] ? cook.actions.open(route.args[0]) : loadSessions();
-  if (route.name === 'home') return loadSessions();
+  if (route.name === 'home') { editCtl.loadDrafts(); return loadSessions(); }
 }
 
 /** The sessions I am cooking, with what each is a session of. */

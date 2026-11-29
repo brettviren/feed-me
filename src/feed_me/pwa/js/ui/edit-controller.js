@@ -83,7 +83,7 @@ export function createEditController({ getStore, view, draw, changed }) {
     get state() { return s(); },
 
     /** The working copies, for the New page. */
-    async loadDrafts() { view.drafts = await D.listDrafts(getStore()); draw(); },
+    async loadDrafts() { if (!getStore()) return; view.drafts = await D.listDrafts(getStore()); draw(); },
 
     /** Start a new thing and open it. */
     async create(type, name) {
@@ -104,6 +104,16 @@ export function createEditController({ getStore, view, draw, changed }) {
         await D.reviseDraft(getStore(), lid, schemas);
         await changed();
         location.hash = href('edit', lid);
+      } catch (e) { view.edit = { ...fresh(), status: 'error', error: e.message }; draw(); }
+    },
+
+    /** From an item's page: a new working copy of mine that starts as a copy of this version, citing it. */
+    async fork(vid, name) {
+      try {
+        const schemas = await getSchemas();
+        const d = await D.forkDraft(getStore(), vid, schemas, { name: `${name} (copy)` });
+        await changed();
+        location.hash = href('edit', d.lid);
       } catch (e) { view.edit = { ...fresh(), status: 'error', error: e.message }; draw(); }
     },
 

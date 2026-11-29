@@ -9,7 +9,7 @@ import { openMemory } from '../../src/feed_me/pwa/js/store/memory.js';
 import { SCHEMA } from '../../src/feed_me/pwa/js/store/layout.js';
 import { Store } from '../../src/feed_me/pwa/js/store/store.js';
 import { testEnv } from '../../src/feed_me/pwa/js/core/env.js';
-import { loadDraft, saveDraft, reviseDraft, planFinalize, finalize, listDrafts, createDraft, discardDraft, lineageInfo } from '../../src/feed_me/pwa/js/store/drafts.js';
+import { forkDraft, loadDraft, saveDraft, reviseDraft, planFinalize, finalize, listDrafts, createDraft, discardDraft, lineageInfo } from '../../src/feed_me/pwa/js/store/drafts.js';
 import { schemas } from './schemas.mjs';
 
 const TESTS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -128,4 +128,20 @@ test('only the author keeps a working copy, and nothing is made without a person
   const blank = new Store(await openMemory(SCHEMA)); blank.testEnv = testEnv();
   await assert.rejects(createDraft(blank, 'recipe', 'X', schemas), /who you are/);
   await assert.rejects(createDraft(s, 'pie', 'X', schemas), /unknown entity type/);
+});
+
+test('a fork is a new lineage of mine that cites what it copies, keeps its pins, and leaves the original alone', async () => {
+  const s = await open('ben');
+  const uid = await s.meta('uid');
+  const theirs = (await s.db.scan('lineages', { index: 'type', lower: 'recipe', upper: 'recipe' })).find(l => l.author !== uid);
+  const vid = theirs.heads[0], original = await s.getVersion(vid);
+  const d = await forkDraft(s, vid, schemas, { name: 'Mine, adapted' });
+  assert.notEqual(d.lid, theirs.lid);
+  assert.deepEqual([d.body.author, d.body.from, d.body.name, 'prev' in d.body], [uid, [vid], 'Mine, adapted', false]);
+  assert.deepEqual(d.body.foods.filter(f => f.ingredient).map(f => f.ingredient).sort(), original.body.foods.filter(f => f.ingredient).map(f => f.ingredient).sort(), 'the copy keeps the exact versions the original used');
+  const plan = await planFinalize(s, d.lid, schemas);
+  assert.deepEqual([plan.problems, plan.items.at(-1).action], [[], 'new']);
+  await finalize(s, d.lid, schemas);
+  assert.equal((await s.getVersion(vid)).vid, vid, 'the original is untouched');
+  await assert.rejects(forkDraft(s, 'sha256:' + 'c'.repeat(64), schemas), /not on this device/);
 });

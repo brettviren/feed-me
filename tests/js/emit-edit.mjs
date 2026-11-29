@@ -24,6 +24,11 @@ await D.saveDraft(s, r);
 const plan = await D.planFinalize(s, r.lid, schemas);
 if (plan.problems.length) { console.error(plan.problems.join('\n')); process.exit(1); }
 await D.finalize(s, r.lid, schemas);
+const copy = await D.forkDraft(s, (await D.planFinalize(s, r.lid, schemas)).items.at(-1).vid, schemas, { name: 'Shortbread (copy)' });
+copy.set({ description: 'Mine now.' });
+await D.saveDraft(s, copy);
+if ((await D.planFinalize(s, copy.lid, schemas)).problems.length) { console.error('fork does not plan'); process.exit(1); }
+await D.finalize(s, copy.lid, schemas);
 const lines = [];
 for (const v of (await s.db.scan('versions')).sort((a, b) => a.ord - b.ord)) lines.push({ kind: 'version', id: v.vid, body: JSON.parse(v.text), ...(v.env ? { env: v.env } : {}) });
 for (const d of await s.db.scan('drafts')) lines.push(d);
