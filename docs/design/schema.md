@@ -359,7 +359,8 @@ shopping_list := name, kitchen?: id, store?: id, sources: [item{eid, target: pin
 
 session   := of: pin, kitchen: id, scale?: dec, state: planned|active|finished|abandoned, participants?: [uid],
              plan?: [{step: pkey|"mkey.pkey", start: dur, duration: dur}],        solved timeline snapshot; replanning replaces it
-             events: [item{eid, step, kind: start|done|skip, at: ts, by: uid, note?: text}],       append-only: merges as a union
+             events: [item{eid, step, kind: start|wait|done|skip, at: ts, by: uid, until?: ts, note?: text}],   append-only: merges as a union
+             #   `wait`: the hands-on part of `step` ended at `at`; it waits until `until` (required for `wait`, forbidden on the others), pwa.md 13.4
              notes?: [item{eid, text, media?: [media], at: ts, by: uid}]
              result?: pin                                             the dish/meal made at finish
 
@@ -368,7 +369,7 @@ share_grant := grantor (= owner), grantee: uid | "*", selector, follow_new?: tru
                selector := {lineage: lid} | {folder: eid} | {catalog: id} | {kinds_of: selector, types: [ingredient|equipment]}
 publication := vid, lid, at: ts, withdrawn?: ts                            owner marks a version visible to grants (identity 5.7)
 
-attribute := targets: [target], kind: tag|rating|note|link|cover|tag_rel, value (by kind), visibility?: private|shared
+attribute := targets: [target], kind: tag|rating|note|link|cover|tag_rel|barcode, value (by kind), visibility?: private|shared
              target := {lid|vid: ..., pkey?: key} | {tag: word}
              tag:     value = word
              rating:  value = {dim: ease|enjoyment|taste|repeat, score: int 1..5}
@@ -376,6 +377,7 @@ attribute := targets: [target], kind: tag|rating|note|link|cover|tag_rel, value 
              link:    value = link
              cover:   value = media           a user photo replacing a placeholder
              tag_rel: value = {isa: word}     target {tag: X}: "X is-a Y"
+             barcode: value = text            the code as scanned (printable ASCII, 4 to 64, no spaces); targets an ingredient or equipment lineage; pwa.md 14.4
 
 advisory  := target: vid, kind: superseded|retracted|unsafe, by?: vid (successor), reason: text
 
@@ -579,4 +581,6 @@ they make something exact that this document left loose.  The files are authorit
     record becomes invalid and no version ID changes.  The frozen corpus is untouched.
 15. **Backend-only state is not in the layouts.**  `account`, `device`, `invite`, `approval`, `notice` and the rate-limit, scan and usage tables live in
     `schema/sql/auth.sql`, which is idempotent and runs every time a store opens.  They are never exported, so they have no JSON Schema and no generation.
-16. **A grant's state is derived**, not stored: offered (no `accepted`), active (`accepted`, no `revoked`), revoked.  A grantee declining records `revoked`.
+16. **Generation 1 was amended a third time** for `docs/design/pwa.md` (ratified as P13 and P18): the attribute kind `barcode` and the session event kind `wait` with its
+    `until`.  Both are additive: no existing record becomes invalid and no version ID changes.  The frozen corpus is untouched.
+17. **A grant's state is derived**, not stored: offered (no `accepted`), active (`accepted`, no `revoked`), revoked.  A grantee declining records `revoked`.

@@ -17,6 +17,8 @@ Decisions that go beyond what you wrote are marked *new* and listed in section 2
 - **Cooking gets two modes and a tracking choice, and steps with waiting time get timers and alarms** (13.3).  This is the one substantial change: it adds the decisions
   P17 and P18 and one proposed schema amendment (a `wait` session event, 13.4).
 
+**Review 3:** P17, P18 and P19 are ratified, and with them the two schema amendments (P13 `barcode`, P18 `wait`), applied in `schema.md` (item 16), the JSON Schema and `tests/test_schema_pwa.py`.  Development continues with the local store (6) and the GitHub Pages build (15.5).
+
 **Review 2:** running timers are one non-growing banner; the version, build and date are shown and updates are explicit (15.3, P19); the initial development may begin.
 
 ## 1. What this document settles, and what it leaves
@@ -638,7 +640,7 @@ device may be muted), and dismissing on one writes the `done` that quiets the ot
 
 ### 13.4 What cooking needs from the schema
 
-`session.events` has `kind: start|done|skip`, and a timer's absolute end time needs a field.  **Proposed (P18):** a fourth kind **`wait`** with `until: ts`:
+`session.events` has `kind: start|done|skip`, and a timer's absolute end time needs a field.  **Ratified and applied (P18):** a fourth kind **`wait`** with `until: ts`, required on a `wait` and forbidden on the others:
 
 ```
 events: item{eid, step, kind: start|wait|done|skip, at: ts, by: uid, until?: ts, note?: text}
@@ -693,7 +695,7 @@ Scanning a barcode needs somewhere to say "this code is Butter".  The schema has
 targeting an ingredient or equipment kind, owned by the person who scanned it: each user teaches their own scanner, nothing is shared by accident, and a
 shared code can later be an advisory.  Looking up an *unknown* code in a public database is optional and **only from the backend** (privacy, and browsers
 block most such requests); it proposes a new kind for review, never creates one.  This changes `schema.md` 7 (a new attribute `kind`, optional, an additive
-amendment of generation 1 like `until` was) and so is flagged for ratification (P13).
+amendment of generation 1 like `until` was), ratified as P13 and applied (value: the code as scanned, 4 to 64 printable ASCII characters).
 
 ## 15. Offline, sync and states
 
@@ -809,7 +811,7 @@ Proposed for you to order (they are added to `docs/roadmap.org` as unchecked):
 2. **Implement them in Python** (backend, CLI `feed-me plan` and `feed-me list`) with tests against the fodder; the first to produce the vectors.
 3. **PWA spike** (4.3): shell, router, store, core canon and hash, three pages, measured against the budgets.  Its report ratifies or changes P1.
 4. The existing items *Formalize the protocol* and *Initial PWA implementation* gain the needs of section 19.
-5. **Two additive generation-1 schema amendments**, once ratified: the `barcode` attribute kind (P13) and the `wait` session event with `until` (P18).  Each touches
+5. **Two additive generation-1 schema amendments** (ratified and applied): the `barcode` attribute kind (P13) and the `wait` session event with `until` (P18).  Each touches
    `schema.md`, the JSON Schema, the validator and the tests, like `until` on grants did.
 
 ## 21. Decisions to ratify

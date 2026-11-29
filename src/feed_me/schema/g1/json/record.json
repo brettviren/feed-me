@@ -571,6 +571,7 @@
                       "kind": {
                         "enum": [
                           "start",
+                          "wait",
                           "done",
                           "skip"
                         ]
@@ -583,6 +584,9 @@
                       },
                       "note": {
                         "$ref": "defs.json#/$defs/text"
+                      },
+                      "until": {
+                        "$ref": "defs.json#/$defs/ts"
                       }
                     },
                     "required": [
@@ -590,6 +594,48 @@
                       "kind",
                       "at",
                       "by"
+                    ],
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "kind": {
+                              "const": "wait"
+                            }
+                          },
+                          "required": [
+                            "kind"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "until"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "start",
+                                "done",
+                                "skip"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kind"
+                          ]
+                        },
+                        "then": {
+                          "not": {
+                            "required": [
+                              "until"
+                            ]
+                          }
+                        }
+                      }
                     ]
                   }
                 ],
@@ -912,7 +958,8 @@
                 "note",
                 "link",
                 "cover",
-                "tag_rel"
+                "tag_rel",
+                "barcode"
               ]
             },
             "value": {},
@@ -1082,6 +1129,25 @@
                       "isa"
                     ],
                     "additionalProperties": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "attr": {
+                    "const": "barcode"
+                  }
+                },
+                "required": [
+                  "attr"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "$ref": "defs.json#/$defs/barcode"
                   }
                 }
               }
