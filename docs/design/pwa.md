@@ -1,0 +1,766 @@
+# feed-me PWA: structure, navigation, pages and behavior
+
+Status: **DRAFT for iteration.**  Written to be read beside the clickable mockup in `docs/design/pwa-mockup/` (open `index.html` in a
+browser; it is static and works offline; `?wide=1` shows the tablet layout and `?walk=home,recipe#/ingredient` shows a page as if reached from
+those pages).  Where the two disagree, this text is the intent and the mockup is the thing to change.
+
+Inputs: your roadmap note on the PWA, `initial-design.org` (Presentation, Timeline, Shopping list, Sharing), `identity.md`, `schema.md`,
+`library.md`, `evolution.md` section 13, `id-auth.md`, `kitchens.md`, `search-and-views.md`, `menus-and-editing.md`, and the prototype's PWA
+(vanilla ES modules, 338 KB of JavaScript, no build step), whose lessons are in `redo-design-review.md` 4.1.
+
+Decisions that go beyond what you wrote are marked *new* and listed in section 21 with a recommendation (**R**).
+
+## 1. What this document settles, and what it leaves
+
+Settles: the stance on frameworks and weight (4); which logic runs in the PWA (5); what the PWA stores (6); the shape of the app (7 to 10);
+search and the user / shared / available choice (11); the common treatment of attributes (12); timelines and shopping lists as users meet them
+(13); sharing and kitchens as users meet them (14); offline and sync behavior (15); what the PWA needs from the protocol (19).
+
+Leaves: colors, type and icons (the mockup is deliberately plain); the wire format (the protocol item); the timeline solver and the shopping
+list derivation as algorithms (a spec of their own, proposed in 20); the detailed IndexedDB layout, which is the later roadmap item *Design PWA UI
+elements and behavior ... IndexedDB schema evolution*.  Section 6 sketches storage only far enough that the pages make sense.
+
+## 2. Summary of the answers
+
+1. **Pages are described independently of any framework** (7 to 10).  A framework changes only how a page is drawn and how its state is held, so
+   section 4 lists exactly what would change.  The design does not depend on the choice.
+2. **No framework in the core, a very small one for drawing, no build step.**  Everything that is not drawing (hashing, validation, search, facts,
+   shopping, timeline, merge) is plain, DOM-free JavaScript that runs in the page, a worker and Node.  Drawing uses `lit-html` (about 5 KB, no virtual
+   tree, escapes text by default), vendored.  A one-week **spike** proves the weight budgets before anything else is built (4.3).  If it fails, the
+   fallback is the prototype's plain DOM code, not a heavier framework.
+3. **Offline is the normal state.**  Once the shell is cached nothing needs the network except sync, the backend's catalog (*available*), importing
+   from a URL, LLM requests and talking to other people.  Those things queue in an outbox and say so.
+4. **Three sources, chosen by the user, never mixed silently:** *mine*, *shared with me*, *available* (the backend's own, large catalog).  Search and
+   browsing use the same selector.  The default is *mine* only.
+5. **Five destinations in a toolbar** (default: Home, Browse, Cook, Kitchen, and a **+** that opens New and Scan), a top bar with the menu, search and
+   inbox, and a full menu of every entry.  The toolbar is user-configurable.
+6. **"Up" and "Back" are different things and both are shown.**  A breadcrumb says where something lives; a *Back to Apple pie* chip says how I came here.
+7. **Two layers of attributes on every page:** what is *part of this version* (locked once finalized) and *Yours* (tags, ratings, notes, links, photos,
+   always editable, never shared by accident).  One component draws them for every type of thing.
+8. **There is no current kitchen.**  A screen that depends on a kitchen shows a kitchen chip, so the context is visible and cannot be got wrong by
+   forgetting a mode (`kitchens.md` 4).
+9. **Timelines and shopping lists are derived in the PWA**, offline, by one specified algorithm shared with the backend through golden test vectors,
+   and stored where `kitchens.md` already put them (`session.plan`, `shopping_list`).
+
+## 3. Principles and constraints
+
+1. **Local first.**  The default answer to any question comes from the device.  Reaching the backend or other people is a visible choice.
+2. **Light.**  Memory and power are budgets (4.3), checked in the spike and in CI.  No polling timers, no animation loops, no work while hidden.
+3. **Messy hands.**  Cooking and shopping happen one-handed with a phone propped on a counter.  Targets are large (48 px minimum, 64 px in cook
+   mode), the screen stays on only while the cook screen is in view, and nothing interrupts a cook (`evolution.md` 13.2).
+4. **Never lose work.**  Drafts are saved as you type.  A refused write says why and keeps what you typed.
+5. **Say what the data says.**  Sharing state, source, version, held-for-update and unsaved state are visible on the thing they describe.
+6. **Everything has an address.**  Each page has a URL, so back works, links work and a cook can bookmark a session.
+7. **Nothing the user did not ask for.**  No auto-redeeming a link, no downloading the backend's catalog, no notifications they did not enable.
+8. **Same words as the backend.**  Page paths, the query language, slugs and states are the ones the backend's HTML views already use, so the PWA is
+   their superset (section 9.3).
+
+## 4. Framework and build
+
+### 4.1 What is asked of it
+
+Work offline from a service worker; start fast and stay small on a low-end phone; draw lists of thousands without holding them all in memory;
+escape hostile shared text by construction; survive upgrades (`evolution.md` 13); be testable without a browser; not make the Python-first project
+depend on a JavaScript toolchain to run or release.
+
+### 4.2 Options
+
+| Option | Size at runtime | For | Against |
+|---|---|---|---|
+| **Plain DOM, ES modules** (the prototype) | 0 | no dependency; proven here; no build | every page hand-rolls update and escaping; 338 KB grew ad hoc; easy to write an `innerHTML` hole |
+| **lit-html**, vendored, no build | about 5 KB | templates, targeted DOM updates (no virtual tree to hold in memory), text escaped by default, plain functions as components | no router or state (we write 100 lines) |
+| **Preact + htm**, vendored, no build | about 5 KB | familiar component model; large ecosystem | keeps a virtual tree; its model invites state in components, which fights offline-first stores |
+| **Svelte (compiled)** | about 3 KB runtime, but each component compiles to code | smallest output, no runtime diff, best battery | needs Node at build time and a bundler in the release path; the build becomes part of the Python package |
+| **React, Vue, Angular** | 40 KB and up, plus a heavy tree | | memory and startup on the target phones; far more than this app needs |
+| **SQLite compiled to WebAssembly** (for storage) | about 1 MB plus its page cache | same SQL and FTS5 as the backend, so no second search engine | memory and startup cost; a worker and OPFS everywhere; would replace the ratified IndexedDB layout of `evolution.md` 13.3 |
+
+### 4.3 Recommendation (P1)
+
+**Core in plain modules, views in `lit-html`, no bundler.**  The layers:
+
+```
+core/    DOM-free, pure functions and classes.  Runs in a page, a worker and Node.
+         canon+hash (WebCrypto), validate, graph and draft operations, facts, query (parse, write, run), reconcile,
+         shopping, timeline, merge, units, sync planning, text sanitizing
+store/   IndexedDB: versions, records, drafts, indexes, outbox (6); the only code that touches storage
+net/     the protocol client: ping, enroll, sync, search, blobs, notices (the protocol item)
+ui/      lit-html templates as functions of plain state, a 100-line router, a tiny event/state store; no other dependency
+sw.js    precache of the shell, versioned, update on consent (`evolution.md` 13.2)
+```
+
+Rules that keep the framework choice reversible: `core/` and `store/` never import `ui/`; a page is a function `(route, state) -> template`; all text
+goes into the DOM through template bindings (never `innerHTML`); all user actions are calls into `core/`.  If lit-html disappears or a Svelte move
+is wanted later, `ui/` is the only directory rewritten and every test below it stands.
+
+**What would change with another framework:** component granularity and local state (a Svelte rewrite would turn each page function into a
+component), form handling, and the build (a bundler step in the release).  Routes, stores, storage, sync, derived logic, page contents and tests do
+not.
+
+**Budgets** (targets, to be measured in the spike on a mid-range phone, not promises):
+
+| Budget | Target |
+|---|---|
+| Shell: JavaScript + CSS, gzipped, excluding the solver worker and images | at most 150 KB |
+| Start from the service worker cache to first useful screen | under 1 s |
+| JavaScript heap with 2,000 local recipes, browsing | under 60 MB |
+| Idle power | no timers, no network, no layout while hidden |
+| Cook mode | one 1 s tick while visible; wake lock held only while that screen is visible |
+| Lists | at most 50 rows in the DOM, windowed, however long the result |
+| Images | thumbnails (320 px) decoded on view; full size only on tap |
+
+**Spike (first work item after ratification, about a week):** the shell, router, `core/` canon+hash against the frozen corpus, a local store loaded
+with the import fodder (about 700 recipes) plus a synthetic 5,000, Home, Browse, Recipe, Search, the service worker and an install on one phone.  It
+measures the budgets above.  It decides P1.  Measuring comes before building because a framework decision made on taste is the expensive kind.
+
+**Tooling:** Node 20 or later for tests only (`node --test`, no packages); JSDoc types checked with `tsc --checkJs` as a dev tool; a Python script
+(`feed-me` command) hashes the shell files into `sw.js`, as the prototype's `serve` did.  Nothing needs Node to run or install the product.
+
+## 5. What runs where
+
+The prototype's chief recurring cost was writing the same logic in Python and JavaScript (`redo-design-review.md` 4.1).  Here the split is
+decided up front and the shared parts are pinned by **golden vectors**: files produced by the Python code and consumed by the JavaScript tests (and
+the reverse where the JS is the first implementation).
+
+| Capability | PWA (offline) | Backend | How the two are kept equal |
+|---|:---:|:---:|---|
+| canonical form, hash, version IDs | yes | yes | the frozen corpus `tests/corpus/g1/world.jsonl`: every `vid` must reproduce |
+| structural validation (levels 1 and 2) | yes | yes (the backend never trusts a device) | the same corpus plus the invalid examples |
+| draft editing, finalize plan and commit | yes | yes | `library.py` behavior as vectors: the plan, the new body, the new `vid` |
+| facts (time, active time, yield, diet, allergens) | yes | yes | vectors over the fodder |
+| query language: parse, write, run, "understood as" | yes | yes | `Query` round trip and result sets over the fodder |
+| local keyword search, constraints | yes (the user's and held data) | yes | as above |
+| search of the whole catalog (*available*) | no, asks | yes | the PWA sends a `Query` |
+| reconciliation table, equivalence | yes (own table, kitchen tables) | yes | `reconcile.py` vectors |
+| shopping list derivation | yes | yes | a spec and vectors (20) |
+| timeline solving | yes (worker) | yes | a spec and checked properties, not byte equality (20) |
+| merge of class P records | yes (to apply what it pulls) | yes (authoritative, with access rules) | `kitchens.merge` vectors |
+| access rules, grants, auth | no (shown, not enforced) | yes | n/a: the backend is the authority |
+| import from URL or free text; LLM | no, queues a request | yes | n/a |
+| PDF render | no | yes | n/a |
+| the text authoring format | **not in v1** | yes | the PWA edits structure; text editing needs the backend (*Edit as text* when linked) |
+
+Consequences: the PWA is a full offline editor and cook's tool for the user's own data; it is **not** a second backend (it enforces no access
+rule); and the Python and JavaScript code for the shared rows are tested against one set of files.
+
+## 6. What the PWA stores
+
+Browser storage is IndexedDB, with the layout and migration rules of `evolution.md` 13.3.  Sketch (names illustrative):
+
+| Store | Key | Holds | Replicated |
+|---|---|---|---|
+| `versions` | `vid` | canonical body text, `lid`, generation | content-addressed: any copy is the same copy |
+| `held` | `[vid, reason]` | why a version is here: `own`, `adopted`, `shared:<uid>`, `pinned-by:<vid>`, `viewed` (with last-used time) | no |
+| `lineages` | `lid` | type, author, heads | derived from versions |
+| `drafts` | `lid` | working copies | to the owner's account (`identity.md` 5.7) |
+| `records` | `id`, index by `type` | class P: catalog, kitchen, shopping_list, session, attribute, contact, equiv, slug, store, user | per record rules (`kitchens.md` 11) |
+| `blobs` | `bid` | image bytes, mime, size, thumbnail | pulled on demand; own blobs pushed |
+| `facts`, `terms`, `uses` | `vid`, `[term, field, vid]`, `[kind, vid]` | derived: facts, the inverted index, ingredient and equipment use | no; rebuilt when `indexed_generation` is behind |
+| `outbox` | sequence | pending pushes and requests (import, LLM, share offers) | until acknowledged |
+| `sync` | subscription | cursors: own account, one per kitchen, shared, notices | no |
+| `recent` | `[type, lid]` | when and how I last looked | no (per device, 200 entries) |
+| `meta`, `auth` | key | layout, backend list and ID, device ID, credential, settings | no |
+
+Three things follow from content addressing:
+
+- **The three sources are labels, not copies.**  A version is stored once.  `held` says why it is on the device: mine (own or adopted, in my catalogs),
+  shared with me by someone, or just looked at (**viewed**, a cache).  Eviction deletes only what is held for no reason except `viewed`, oldest first,
+  down to a size cap (default 100 MB, shown in Settings).  Anything in a catalog, pinned by a draft, a list, a session or a dish is never evicted.
+- **Viewing *available* content offline** works for what was viewed before.  Anything else says "not on this device".
+- **Adopting** (`library.md` 4) is writing `own`/`adopted` pins; it copies nothing that is already here.
+
+Search never loads the library into memory.  Keyword lookups are index range reads in `terms`; constraints read `uses` and `facts`; results are
+windowed.  The ratified rules of `search-and-views.md` (words reach recipes through the kinds they use; declared diet and allergens with coverage;
+untimed recipes match no time constraint) are the same code.
+
+## 7. The shape of the app
+
+### 7.1 Layout
+
+Phone first.  One column, a top bar, a bottom toolbar, content in between.
+
+```
+┌────────────────────────────────┐   top bar
+│ ☰   Apple pie              ⌕ 🔔│   ☰ menu · where I am (crumbs below it) · search · inbox
+├────────────────────────────────┤
+│ Library › Mine › Desserts      │   breadcrumb: where this lives  (UP)
+│ ← Back to Dinner menu          │   back chip: how I got here     (BACK), only when I came from somewhere
+│                                │
+│          page content          │
+│                                │
+├────────────────────────────────┤
+│  ⌂      ▦      ＋      🍳     🏠 │   toolbar: Home · Browse · New/Scan · Cook · Kitchen
+└────────────────────────────────┘
+```
+
+- **Tablet, desktop and the kitchen tablet:** a left rail replaces the toolbar and shows every entry (no hamburger); content gets a main column, and
+  where useful a second pane: a recipe beside its timeline, a list beside the recipe it came from.  Cook mode uses the whole screen with larger type.
+- **Sheets, not modals.**  Picking (a list, a kitchen, a folder) and confirming use a sheet from the bottom that never covers the page's only
+  way out.  No state lives in a modal; closing one is Back.
+- **Dark and light** follow the system (dark saves power on OLED), plus a text size setting per device.
+
+### 7.2 Landing page: Home
+
+In order:
+
+1. **Search box** with the scope chips (11).  Typing opens Search.
+2. **Continue**, only when it applies: active cook sessions (with the next step and the time it is due), planned sessions for today, drafts being edited,
+   queued requests that came back (an import to review), and shopping lists with open items for kitchens I belong to.  This is what a person returning to
+   the phone needs most, so it comes before browsing.
+3. **Recent recipes** (viewed or edited): a horizontal strip of cards, six, then *See all*.
+4. **Recent preparations** (dishes and meals I made): a strip, six, then *See all*.
+5. **Collections:** one tile per catalog of mine with its count, then *Shared with me (3)* and *Browse available...* if a backend is linked.  A tile opens
+   Browse at that catalog.
+6. **Footer line:** sync status (*synced 10:42*, *3 changes waiting*, *offline*, *link lost: relink*) and app version.
+
+Home has no feeds, recommendations or counts that nudge.  Search is the first thing; what you were doing is the second.
+
+### 7.3 Entry pages (answering your list)
+
+| Entry | Page type | Toolbar default | Notes and changes from your list |
+|---|---|:---:|---|
+| **Home** | landing (7.2) | yes | as you described, plus *Continue* |
+| **Browse** | catalogs with the source chips | yes | entry to catalogs, folders, tags, ingredients, equipment, people (9) |
+| **Search** | search page | no | **also a persistent ⌕ in the top bar**, reachable from every page, so it needs no toolbar slot; the page is the full query builder (11) |
+| **Recent** | recent page | no | four tabs: *Viewed*, *Edited*, *Made*, **In progress** (drafts, planned and active sessions, queued requests).  Home shows the top of each; this page is *See all* |
+| **Scan** | a **camera action**, not a page | in **＋** | opens the camera over the current page and dispatches by what it reads (10.2); also offered inline wherever scanning makes sense (add ingredient, join, introduce) |
+| **New** | chooser page | in **＋** | recipe (blank, derive, from menu, import), menu, ingredient, equipment, catalog, kitchen, shopping list (9.2).  Most things are also created from their own context (*Add ingredient* on a kitchen) |
+| **Kitchen** | kitchens list, then one kitchen | yes | *no current kitchen*: the list shows all my kitchens with role and sharing; a kitchen has tabs Supply, Equipment, Lists, Cooking, People |
+| **Cook** | cook picker, plan, cook mode | yes | active sessions first; then start a new one: choose a recipe or menu, a kitchen and a scale (13.2) |
+| **Settings** | settings index | no (menu) | sharing status, devices and link, toolbar, units, data and versions, appearance, about |
+
+Additions I recommend (*new*):
+
+- **Inbox** (the 🔔 in the top bar, a badge with a count): the things other people and devices ask of me, in one place.  Items: a device waiting for my
+  approval, someone joining a kitchen, a contact formed or removed, a grant *offered* to me to accept, a kitchen access ended, an advisory on something I
+  hold, a finished import.  `id-auth.md` made all of these approvals or notices; they need one home or they get missed.  It is a page, reached from the bell
+  or the menu, not a toolbar entry.
+- **Shop** (*candidate for the toolbar*): shopping happens in a store, one-handed, often with poor signal.  It is the most time-critical thing the app
+  does outside cooking.  By default it lives in Home's *Continue* and in each kitchen's *Lists* tab, and in the menu; the user may promote it to the toolbar.
+  Which of Kitchen and Shop earns the fifth default slot is the first thing to learn from users.
+- **Relegated:** *Settings* and *Recent* live in the menu, not the toolbar, as you suspected.
+
+### 7.4 Toolbar and menu
+
+- **Toolbar** (phone): four destinations and the **＋** in the middle.  Default: Home, Browse, [＋], Cook, Kitchen.  Settings > *Toolbar* lets the user pick
+  any four from Home, Browse, Search, Recent, Cook, Kitchen, Shop, Inbox, Settings, and order them; ＋ is fixed.  The choice is per device.
+- **Menu** (☰): every entry, grouped *Find* (Home, Browse, Search, Recent), *Make* (New, Scan, Cook, Shop), *My places* (Kitchen, each kitchen by name),
+  *People* (Inbox, Sharing), *App* (Settings, Data and versions, Help).  Each kitchen appears by name so a person can go straight to one.
+- **＋** opens a sheet: *Scan*, *New recipe*, *New menu*, *Add ingredient to a kitchen*, *Import*.  Five rows, no more.
+- **Rail** (wide): the same entries as the menu, always open.
+
+## 8. Navigation conventions
+
+1. **URLs are hash routes that mirror the backend's paths**: `#/recipe/apple-pie`, `#/catalog/mine/dinner/mains`, `#/ingredient/butter`, `#/search?q=...`.
+   A hash keeps one shell for every path (no server rewrites, no base-path trouble behind a proxy, `id-auth.md` 9.2 already puts invite payloads in the
+   fragment).  Slugs are used where the backend has them, IDs otherwise.
+2. **Up is structural: the breadcrumb.**  Where the thing lives in the taxonomy (section 9), always shown, each crumb a link:
+   `Library › Mine › Dinner › Mains › Apple pie`.  On a narrow screen only the last two crumbs show, and an ellipsis opens the rest.
+3. **Back is historical: the back chip.**  When I arrive from another page, a chip *← Back to Apple pie* names the page I came from.  It is the same as
+   the system back gesture but says where it goes.  A deep link, a bookmark or a reload has no chip, only the breadcrumb.  The previous page is kept in
+   `history.state`, never in the URL.
+4. **Going to an ingredient from a recipe** therefore gives the crumbs `Library › Ingredients › Butter` and the chip *← Back to Apple pie*.  Going
+   from that ingredient to another recipe that uses it, and so on, the chip always names the previous page, and the system back unwinds the whole walk.
+5. **The system back button is always honored and never traps.**  Unsaved edits are not a reason to block it: a draft is saved continuously, so
+   leaving is safe, and a form that is not yet a draft (a new list's name) keeps its text.
+6. **Tapping the toolbar item for the page you are on goes to that section's top** (and scrolls to the top if already there).  The toolbar does not keep
+   a separate history per tab (it costs memory and surprises); each tab remembers only its last *route*.
+7. **A kitchen is shown, not selected.**  Pages that depend on one show its chip (*🏠 Home* in the kitchen's color) at the top and it links to the kitchen.
+8. **Actions are reachable from where they make sense** (your note on *add ingredient* from a kitchen): each page has a small fixed action row of the
+   verbs that apply to it, and the same verbs are the entry pages' content.  Section 10 lists them.
+9. **Every list has the same row** (thumbnail or type icon, name, one line of facts, source badge, sharing badge, state chip) so results look the same
+   in Browse, Search, Recent and a menu's members.
+10. **No dead ends offline.**  A link to something not on the device opens a page that says so, with *Fetch when online* (puts it in the outbox) and the
+    breadcrumb still working.
+
+## 9. The taxonomy and its pages
+
+### 9.1 The tree
+
+What lives under what, and so what the breadcrumbs say.  Types are those of `schema.md`; arrows show what may reference what (`identity.md` 4.2).
+
+```
+Home
+├── Library ............................... scope chips: Mine · Shared · Available
+│   ├── Catalogs
+│   │   └── Catalog ── Folder ── Folder ... ── Recipe │ Menu │ Dish │ Meal
+│   ├── Tags ── Tag ── (kinds of tag) ── what carries it
+│   ├── Ingredients ── Ingredient ── recipes that use it
+│   ├── Equipment ── Equipment ── recipes that use it
+│   └── People ── Person ── what they share with me
+├── Kitchens
+│   └── Kitchen ── Supply ── supply item ───────────► Ingredient
+│       │      ├── Equipment ── equipment item ──────► Equipment
+│       │      ├── Lists ── Shopping list ── list item ► Ingredient, and the Recipe it came from
+│       │      ├── Cooking ── Session (planned │ active │ finished) ── Plan ── Step
+│       │      └── People ── member (role, until)
+├── Recipe ── Ingredients, Steps, Equipment, Timeline, Nutrition, History, Variants, Cooked
+│      │         (a food node ► Ingredient;  a step's equipment ► Equipment)
+│      └── Dish ── "made from" ► Recipe              Menu ── members ► Recipes ── ...   Meal ── "made from" ► Menu
+├── Inbox
+└── Settings ── Sharing ── Devices and link ── Data and versions ── Toolbar ── Units
+```
+
+Rules the diagram stands for:
+
+- **A page has one structural home (its crumbs) and any number of links in and out.**  A recipe's home is the folder that holds it (or *Library ›
+  Recipes* when it is in none); an ingredient's is *Library › Ingredients*; a session's is its kitchen.  If something is in several places, the crumbs
+  show the one I came through (carried in the route's `from`), else the first.
+- **Descending is drilling in, ascending is a crumb.**  From a recipe the way down is its parts and what they reference; the way up is the folder.
+- **Cross-links change `from`, not `home`.**  Ingredient to recipe to ingredient: the back chip remembers the last hop; the crumbs stay structural.
+
+### 9.2 Page types
+
+Routes are shown without the `#`.  *Offline* says what works with no network.
+
+| Page | Route | Purpose | Main actions | Offline |
+|---|---|---|---|---|
+| **Home** | `/` | landing (7.2) | search, continue, open | yes |
+| **Library** | `/library` | the sources and kinds of things | choose scope, open | mine yes; shared as cached; available needs a link |
+| **Catalog or folder** | `/catalog/<slug>/<folders...>` | folder tree, entries | open, file, new folder, move, share, keep (adopt) | yes |
+| **Search** | `/search?q=...&in=mine,shared` | query builder and results (11) | refine, open, keep | mine and shared yes |
+| **Recent** | `/recent/<tab>` | viewed, edited, made, in progress | open, resume, discard draft | yes |
+| **Recipe, menu, dish, meal** | `/recipe/<ref>`, `/menu/`, `/dish/`, `/meal/` (`?v=<vid>` for an older version) | the graph and everything about it (10.1) | cook, add to list, add to menu, revise, fork, share, finalize | yes |
+| **Ingredient, equipment** | `/ingredient/<ref>`, `/equipment/<ref>` | properties, what is treated as the same, uses | add to kitchen or list, edit, tag | yes |
+| **Tag** | `/tag/<word>` | what carries it, what it is a kind of | add, is-a | yes |
+| **Draft editor** | `/edit/<lid>` | edit a working copy (10.3) | add, connect, move, remove, check, finalize, discard | yes |
+| **History and compare** | `/history/<lid>`, `/compare/<a>/<b>` | versions, what changed | open, compare, revise from | yes |
+| **New** | `/new` | chooser: recipe (blank, derive, combine, import), menu, ingredient, equipment, catalog, kitchen, list | choose | partly: import needs the backend |
+| **Import** | `/new/import` | paste text or a URL, send, review the result in *For Review* | send, review | queues |
+| **Scan** | camera over any page | read a code and dispatch (10.2) | confirm, cancel | camera yes; join needs the network |
+| **Kitchens** | `/kitchens` | all my kitchens, roles, status | open, create, join | yes |
+| **Kitchen** | `/kitchen/<id>/<tab>` | Supply, Equipment, Lists, Cooking, People | add ingredient (scan or by hand), add equipment, new list, plan, invite | yes |
+| **Shopping list** | `/list/<id>` | shop mode (13.1) | check, add, edit, refresh, apply to supply | yes |
+| **Plan** | `/plan/<session>` | a solved timeline in four views (13.2) | change cooks, start time, scale; start cooking | yes |
+| **Cook mode** | `/cook/<session>` | Now, Next, Later with timers (13.3) | done, skip, note, photo, replan, finish | yes |
+| **Finish** | `/cook/<session>/finish` | record the dish or meal | save, apply to supply (13.3) | yes |
+| **Share** | `/share/<type>/<ref>` | what is shared and with whom; change it (14.1) | offer, revoke, QR, link, export | offer needs the network |
+| **Inbox** | `/inbox` | approvals, offers, notices | approve, deny, accept, decline | cached; acting needs the network |
+| **Person** | `/person/<uid>` | a contact: what they share, trust, petname | share, remove | yes |
+| **Settings** and subpages | `/settings/...` | sharing status, devices, toolbar, units, data and versions, appearance | | yes |
+| **Link a backend, join** | `/join?p=...` | enroll this device or accept an invite (id-auth 9.2) | join, cancel | needs the network |
+| **Welcome** | `/welcome` (first run) | start here or link; the starter catalog | start, link, restore a file | yes |
+| **Not on this device** | any | a link to something not held | fetch when online | yes |
+
+### 9.3 Relation to the backend's HTML views
+
+`feed-me web` is the demonstration, and the PWA is a superset by construction.
+
+| Backend page | PWA page | Added in the PWA |
+|---|---|---|
+| `/` | Home | continue, recents, scope chips, inbox |
+| `/catalog/...` | Catalog or folder | scopes, file, move, keep, offline |
+| `/recipe/...` (also menu, dish, meal) | Recipe page | edit recipes (it could not), cook, plan, lists, rail and Gantt views |
+| `/ingredient/...`, `/equipment/...` | Ingredient, Equipment | add to kitchen or list; barcode |
+| `/search?q=` | Search | source choice, filter builder, offline |
+| `/tag/...` | Tag | same |
+| `/menus/new`, dishes, forms | New, Draft editor, Finish | the same operations (`edit.py`), in place |
+| `/raw/...`, `/version/...` | History, *View JSON* in the page's menu | |
+
+## 10. The pages in detail
+
+### 10.1 The recipe page (and menu, dish, meal)
+
+One page serves all four, as in the backend; the *kind* changes a few labels and which sections show.
+
+```
+┌────────────────────────────────┐
+│ ☰  Apple pie            ⌕  🔔 │
+│ Library › Mine › Desserts      │  crumbs
+│ ← Back to Sunday menu          │  back chip
+├────────────────────────────────┤
+│ [photo or placeholder]         │
+│ Apple pie            ★ 4.5 you │  name, your rating
+│ dessert · american  ▣ mine     │  tags, origin; source badge; sharing badge
+│ ⏱ 1h 45m · 25m hands-on · 8    │  facts (derived)
+│ ✓ vegetarian (4 of 6 declare)  │  diet with coverage
+│ [🍳 Cook] [＋ List] [⋯ More]   │  action row
+├────────────────────────────────┤
+│ Portions  − 8 +   (scale)      │  a view parameter, not a change
+│ Ingredients  ▸ 6               │  linked to ingredient pages, amounts scaled
+│ Equipment    ▸ oven, pie pan   │
+│ Steps        ▸ 5               │  inputs, outputs, equipment, text
+│ Views   Steps | Rail | Gantt | Nutrition │
+│ Part of this version ▸         │  12.1: locked layer
+│ Yours ▸ tags, rating, notes    │  12.1: your layer
+│ Cooked 3 times ▸  History ▸    │
+└────────────────────────────────┘
+```
+
+- Sections are collapsed lists on a phone, panes on a tablet.  They are the same data the backend page prints.
+- **Scale** is a view parameter: amounts, the shopping list and a timeline use it, and the recipe never changes (`redo-design-review.md` 3.2).
+- **The action row** differs by state.  A finalized recipe I own: *Cook, Add to list, Add to menu, Revise, Share*, and in ⋯: *Fork, History, View JSON,
+  Edit as text (linked), File in..., Delete*.  Someone else's: *Cook, Add to list, Keep, Fork*.  A draft: *Continue editing, Finalize, Discard* replace Revise.
+- **A held version** (`evolution.md` 13.5) shows the title and a banner, and disables each action with its reason.
+- **A menu** adds *Members* (each a recipe with its portion multiplier and the foods it offers) and its own steps; **a dish or meal** shows the recipe
+  graph extended by its *prepare* step with the time, cooks, notes and photos; its recipe is a link.
+- **Views** are the presentation of the initial design: **Steps** (the list), **Rail** (rails and joins, vertical, natural on a phone), **Gantt** (rows
+  of equipment against time, horizontal scroll, pinch to zoom) and **Nutrition** (per portion).  Rail and Gantt need a plan, so they appear when one is
+  solved (13.2); before that the page offers *Show timeline*.
+
+### 10.2 Scan
+
+The camera opens over the current page and **dispatches by what it reads**.  A reader accepts only the kinds the current context allows
+(`id-auth.md` 9.3: a device code in a contact screen is refused).
+
+| It reads | Becomes |
+|---|---|
+| a feed-me link or QR with purpose `device`, `introduction`, `kitchen`, `register` | the Join page for that purpose, naming the backend, the issuer and what will happen, with *Join* (never automatic) |
+| a contact QR (`uid`, handle, fingerprint) shown by a person | the in-person scan of `id-auth.md` 7.4: my screen then shows mine, both are needed for *verified* |
+| a **barcode** (EAN or UPC) | an ingredient or equipment kind: found by my own barcode attributes (14.4); else a new-kind form with the code attached; *add to which kitchen's supply or list* is asked |
+| a recipe QR (later: PWA to PWA, the roadmap's possible future) | not in v1 |
+| anything else | "Nothing feed-me understands in this code", with the text selectable |
+
+Camera support differs by browser (`id-auth.md` 9.4): the platform scanner where it exists, a small decoder library otherwise, the typed code always.  Scanning
+is an accelerator and never the only way.
+
+### 10.3 The draft editor
+
+Editing a graph in a phone is the hard UI.  v1 edits **structure through forms, step by step**, and offers *Edit as text* (the existing format) where
+there is a backend.
+
+- A draft shows its steps as a vertical list of cards.  A step card: name, what it uses (from earlier foods or the ingredient list), what it makes, equipment,
+  duration, hands-on share, text.  Tap to edit in place.
+- **Add** (a step, an ingredient, equipment) is a row at the end of the relevant section.  Connections are chosen from a list of what is available at that
+  point (what is not yet used), never drawn: partitions are inserted automatically (`library.md` 3).
+- **The checker** is a persistent line (*2 problems*) that expands to the same messages `plan_finalize` gives.  *Finalize* shows the plan (what versions it
+  will make) and is disabled while there are problems.
+- **Autosave** on every change, to `drafts`; and replication to the account when linked.  A draft that two devices changed is kept both ways as a *conflict copy*
+  (`identity.md` 5.7) and appears in *In progress* with that explanation.
+- Dragging nodes and drawing edges is a possible later feature and is **not** needed for the model.
+
+### 10.4 Browse and the people view
+
+Browse's root is the library; the **People** branch groups *Shared* content by the person who shared it, and *Available* is one clearly labelled catalog
+tile per backend catalog (11.3).  Inside a catalog the tree behaves identically for every source; only the badge and the actions differ (*Keep* instead
+of *File* on content that is not mine).
+
+## 11. Search and the three sources
+
+### 11.1 The selector
+
+Three chips, any combination: **Mine**, **Shared**, **Available**.  The same control on Home, Search, Browse and the pickers.
+
+- **Mine**: what is in my catalogs, drafts, adopted items and the kinds they use.  Always local.
+- **Shared**: what other people offered and I accepted (`id-auth.md` 7.5).  Local if the shared items were replicated; else asks when online.
+- **Available**: the backend's own catalog, readable by everyone on it (public `*` shares, `id-auth.md` 7.8), potentially 10,000 recipes or many more.
+  Always asks the backend; needs a link and the network.
+
+Defaults and persistence (**P4**): **Mine** is on at every launch.  *Shared* is remembered per device.  *Available* is remembered **within a session only**
+and is off at the next launch, because you asked that the user choose to be exposed to the full set.  Changing it is one tap.  When offline, Available is
+dimmed with the reason; Shared shows its cached part marked *as of 10:42*.
+
+### 11.2 Search
+
+- **One query language** (`search-and-views.md` 2): words, `-word`, `tag:`, `course:`, `culture:`, `ingredient:`, `equipment:`, `time<`, `diet:`, `allergen:`,
+  `in:`, `type:`.  The page builds it from chips (course, diet, time, ingredient, equipment, tag) and shows *Understood as ...* as text the user can edit.
+  Warnings (an unknown diet, a time that is not a duration) are shown, not raised.
+- **Results are grouped by source** in this order: *Mine*, *Shared (by person)*, *Available*.  Mine and Shared show up to 20 each with *more*.  **Available
+  shows the count and the first 10 only**, then *show more* in pages of 20, so a large catalog is never a wall.  A hit says why (*name has it*, *uses
+  ingredient Butter*) and has a source badge.
+- **Search while typing** is debounced (200 ms) and cancelled when the text changes; local search is instant, Available waits for a pause of 500 ms or Enter.
+- **Searching type kinds**: `type:ingredient`, and the *ingredient* and *equipment* pickers use the same engine, scoped to kinds.
+- **Offline**: Available is skipped and the results say *Available not searched: offline*.
+- **Held items** that need a newer app are listed as *Not searched: 3 items need an update* (`evolution.md` 13.6).
+
+### 11.3 Browsing the three
+
+Browse is the same chips applied to a tree.
+
+- **Mine**: my catalogs, as the backend shows them, plus *Tags*, *Ingredients*, *Equipment*.
+- **Shared**: grouped by person, then the shared catalogs, folders and recipes as granted; a *new since I last looked* marker; *Keep* at any level adopts it
+  (`library.md` 4: catalog, folder, recipe, only ingredients or only equipment).
+- **Available**: a list of the backend's catalogs (tile with a title, count and who published them); entering one pages through it; searching inside it
+  is the normal Search with `in:` set.  No flat list of everything exists.
+
+Keeping is explicit and says what will be copied (*12 recipes, 40 ingredients, 9 equipment, 3.2 MB of photos*), with the reconciliation consequence shown
+if some of them would be treated as the same as mine.
+
+## 12. Attributes
+
+### 12.1 Two layers, one component
+
+Every taxon (recipe, menu, dish, meal, ingredient, equipment, catalog, folder, kitchen, tag, list, session, person) shows the same attribute sets through one
+component, because the model gives them the same shape.
+
+| Set | Internal (part of the version) | External (**Yours**) |
+|---|---|---|
+| name, title | yes, locked once finalized | no (a petname for people) |
+| description | yes | a **note** |
+| tags | the recipe's own tags | your tags (dashed chips), searched together with the internal ones |
+| photos and media | the author's | **cover**: your own photo replacing a placeholder |
+| links | the author's credits and links | your links |
+| ratings | no | yes (ease, enjoyment, taste, repeat) |
+| origin, culture, author | yes | no |
+| notes | the recipe's notes | yours, on the item, a version, or one step or food |
+| sharing | no | the sharing state, drawn here |
+
+- **Internal** is drawn under *Part of this version*.  On a finalized version it shows a lock and *Revise to change* (which makes a working copy).  On a draft
+  it is editable in place.
+- **Yours** is always editable, immediately, no draft, no finalize; it is private (`identity.md` 7.3), and the section says so (*Only you see this*).
+- **Per-section editing.**  Each group has its own small *edit* control, not one global edit mode, so changing a tag does not open a form for everything.
+  An edit saves when the field loses focus or on *Done*; the page never shows both a read and an edit version of the same group at once.
+- **Pickers are shared:** tag chips with a type-ahead from my tags and the tag tree, a star control for ratings, a note field with a photo attach, a
+  link row with URL, title and kind.  A note, rating or tag can be aimed at *the whole item* (follows revisions), *this version* or *one step or food*; the control
+  states the target in words (*on all versions of Apple pie*).
+- **Media:** a photo is resized on the device (a 1600 px original and a 320 px thumbnail), stored in `blobs`, pushed when linked, and drawn lazily.  A type
+  default placeholder shows when there is none (`initial-design.org`, Images).  User SVG is never drawn inline: it is an image or it is refused.
+
+### 12.2 Identity header
+
+All types start with the same header: kind icon, name, **source badge** (*mine*, *from Ann*, *available*), **sharing badge** (14.1), **state chips**
+(*draft*, *older version*, *held: needs app update*, *conflict copy*, *advisory*), and the action row.  The facts line depends on the type.
+
+## 13. Shopping lists and timelines
+
+The derivation algorithms are their own spec (20).  This section is what a person sees and what is stored.
+
+### 13.1 Shopping lists
+
+A shopping list is a class P record bound to a kitchen (`kitchens.md` 5), with `sources` (recipes and menus with a scale), derived and manual `items`, a
+`store`, and `applied_at`.
+
+- **Make one:** *Add to list* on a recipe or menu (sheet: *Home › groceries*, *Ben's kitchen › weekend*, *New list...*; every row shows its kitchen chip), from a
+  plan (*What do I need?*), or *New* in a kitchen's *Lists* tab.
+- **What it contains:** each source's initial ingredients at its scale, matched through the kitchen's equivalences first, then mine; units combined where
+  they can be (density when weight and volume meet); **minus what the kitchen's supply has**; grouped by the store's aisles, front of the store first;
+  staples noted.  A line says what it is *for* (*Apple pie ×2, Tart*).  A held or missing recipe is listed as skipped (`evolution.md` 13.6), never silently
+  omitted.
+- **Shop mode** is the list page: aisle headers, big check targets, a progress count, add and edit at the top.  It works offline; two shoppers tick items
+  and the per-item merge settles it (`kitchens.md` 7.3); the name of who ticked an item and when is shown.  Checked items sink and can be unchecked.
+- **Editing** a derived item (quantity, note) turns it into a manual item that refresh will not touch; removing a derived item hides it and stays hidden.
+  *Refresh* recomputes derived items from sources and supply and **shows the difference** (what would be added, changed, dropped) before applying.
+- **Applying** (*Done shopping*): a review step lists each checked item with the amount to add to supply (default the list's amount, editable); the owner or
+  cook of the kitchen confirms; supply gains items with `acquired`; the list records `applied_at`.  A **guest** sees the list and ticks and adds items but cannot apply
+  (`kitchens.md` K4); the page says so and offers *Ask a cook* (a notice).
+
+### 13.2 Timelines
+
+A timeline is a **plan**: for a recipe or menu, at a scale, against a kitchen, solved into `session.plan` (`kitchens.md` 5).
+
+- **Make one:** *Plan* on a recipe or menu, from *Cook*, or from a kitchen's *Cooking* tab.  The plan page asks only: **kitchen** (chip, required), **scale**,
+  **cooks** (default the kitchen's), and **time** (*start now*, *start at ...*, or **ready by 18:30**, scheduled backwards).  It is solved at once and **shown with
+  diagnostics**, never hidden:
+  - *Missing equipment*: "Home has no stand mixer" with *use a substitute*, *do it by hand* (note) or *ignore*.
+  - *Not enough supply*: with *Add missing to a list* (13.1).
+  - *Holds*: a food that must be served within its `max_hold` and is not.
+  - *Too many cooks needed* at some moment, and what it costs to fix (an extra cook, or a longer time).
+- **Four views** on one plan:
+  | View | Shows |
+  |---|---|
+  | **Agenda** | the steps in time order, with start, duration, who and what equipment; the default on a phone |
+  | **Rail** | the rail-switch picture of the initial design: rails vertically, steps as points in time order, joins at merging steps |
+  | **Gantt** | equipment rows against time, blocks colored by recipe when a menu |
+  | **Cooks** | one lane per cook (active time) with the idle waits visible |
+- **A plan is a draft until I start.**  *Save plan* writes a `planned` session (private to me unless I name participants).  Changing the kitchen re-solves.
+  A plan for a kitchen I am not in (a hotel planning dinner for home) is an ordinary plan against that kitchen's read access (`kitchens.md` S4); it changes nothing there.
+- **Menus** are plans too: the members cook in parallel, constrained by the same equipment and cooks.
+
+### 13.3 Cooking
+
+Starting a session makes it `active` (the plan is its snapshot).  **Cook mode** is a screen of its own:
+
+- **Now / Next / Later**: *Now* is the step or steps in progress, big, with text, inputs and equipment; *Next* is what comes up and when; *Later* is a collapsed
+  list.  With two cooks, each sees their own lane and the other's *Now* in a line.
+- **Buttons** are large: *Done*, *Skip*, *Start*, *Note*, *Photo*.  Each writes a session event (`kitchens.md`, `session.events`) stamped with the device and
+  `by`.  Events merge as a union, so two phones in one session agree.
+- **Timers** are **absolute end times** stored in the event, never counted down by accumulation, so a suspended or closed page shows the right remaining
+  time on return.  One 1 s tick runs only while the screen is visible.  When one ends the page makes a sound and vibrates **if it is open**.  The PWA cannot
+  reliably alert from the background or with the page closed on every phone (Notification Triggers are not generally available).  Cook mode says so once,
+  holds the screen awake while open, and, when linked, can ask the backend to send a Web Push at the end time (optional, P10).
+- **Replan** ("I'm behind") re-solves from *now* with done steps fixed and shows what moved (`redo-design-review.md` 3.2).
+- **Finish** records the dish or meal (the *prepare* step: actual times from the events, cooks, notes, photos, ratings: `menus-and-editing.md` 3), offers to
+  **apply to supply** (what the recipe consumed, editable, for cooks and owners), and files the result.  Cancelling at any point keeps the events.
+- A session that has `participants` shows who is cooking; a guest participant ticks steps and notes, and their account shows the recipe while it runs
+  (`kitchens.md` 7.3).
+
+## 14. Sharing and kitchens in the PWA
+
+### 14.1 Share state is visible everywhere
+
+Every taxon page, row and the header (12.2) carries a **sharing badge**:
+
+| Badge | Means |
+|---|---|
+| *private* | only me |
+| *shared with Ann, Ben* | active grants; a tap opens the Share page |
+| *offered to Cy (waiting)* | the grant is offered and not accepted |
+| *public* | a `*` grant on this backend |
+| *from Ann* | it is Ann's; I can read it; *Keep* to adopt |
+| *in kitchen Home* | bound to a kitchen (a list or session) or a member of it |
+| *draft: not shareable* | working copies are never shared (`identity.md` 5.7) |
+
+**Share** (button on every shareable page, in the action row) opens the Share page: *what* (this item, the folder, the catalog, only its ingredients, only its
+equipment), *with whom* (my contacts, or *everyone on this backend* if allowed), *follow new versions?*, a plain summary of the **closure** that will be
+carried (*Apple pie, 6 ingredients, 3 equipment, 4 photos*), and *Finalize first* if there is a draft.  Sending makes an offer (`id-auth.md` 7.5); the page then shows it
+as *waiting*.  *Revoke* is on the same page and says what it does not undo (copies already adopted).
+
+### 14.2 People and the Settings view
+
+Settings > **Sharing** is the status: *Contacts* (with the verified and trusted marks), *Offers waiting for me*, *What I share* (every grant, grouped by person and by
+item, with revoke), *Kitchens* (membership and role, with the end date), *Devices*.  It is the one place that answers *who can see what of mine*.  Inbox is where the
+requests arrive.
+
+### 14.3 Kitchens
+
+- **Kitchens page**: one card per kitchen: name, my role, until-date if any, who else, whether a list or session is active, and the sync state.  *Create* and *Join*
+  (scan or typed code).  There is a per-device default kitchen (a setting, `kitchens.md` 5) that only chooses the preselected chip; nothing is hidden by it.
+- **Kitchen page** tabs: **Supply** (items with quantity and where; *Add ingredient*), **Equipment**, **Lists**, **Cooking**, **People**.  *Add ingredient* offers *Scan a
+  barcode*, *Search my ingredients*, *New ingredient*.  A guest sees Supply and Equipment read-only, with the reason.
+- **Visiting** (`kitchens.md` S2): the friend's invitation arrives as a code or QR; Join shows the kitchen name, my role and end date; the owner approves; the kitchen appears
+  in Kitchens as a separate subscription (its own sync state); when the membership ends, the page says *Access ended*, offers to purge the local copy, and my own lists
+  and sessions stay readable (`kitchens.md` K10).
+- **A kitchen tablet** is a device enrolled as `cook` bound to one kitchen (`id-auth.md` 10.2).  Its toolbar is fixed to that kitchen's Cook, Lists and Supply and it has no
+  Settings beyond the link; there is nothing to pick wrongly.
+
+### 14.4 Barcodes (*new*, a schema gap)
+
+Scanning a barcode needs somewhere to say "this code is Butter".  The schema has no field for it.  **R:** an external attribute kind `barcode` (value: the code)
+targeting an ingredient or equipment kind, owned by the person who scanned it: each user teaches their own scanner, nothing is shared by accident, and a
+shared code can later be an advisory.  Looking up an *unknown* code in a public database is optional and **only from the backend** (privacy, and browsers
+block most such requests); it proposes a new kind for review, never creates one.  This changes `schema.md` 7 (a new attribute `kind`, optional, an additive
+amendment of generation 1 like `until` was) and so is flagged for ratification (P13).
+
+## 15. Offline, sync and states
+
+### 15.1 First run
+
+The **Welcome** page offers three things: **Start here** (standalone; loads a small bundled starter catalog the user may decline), **Link to a backend** (scan or
+type an invite, `id-auth.md` 5.1) and **Restore from a file**.  It says plainly that standalone data lives only in this browser, asks for persistent storage
+(`navigator.storage.persist()`) and shows how to export.  Linking later is always possible: a standalone `uid` is added to the account (`id-auth.md` 6.3).
+
+### 15.2 Sync
+
+- **Triggers**: app open, return to foreground, the `online` event, a local change (after 5 s, coalesced), and a *Sync now* button.  **No timer polls.**  The
+  notices cursor is read with each sync.
+- **What syncs**: the account's own data; one subscription per kitchen; shared content the user accepted; notices; blobs on demand.  Each has its own cursor and
+  status in *Settings > Data and versions* (`evolution.md` 13.8).
+- **The outbox** holds pushes and requests (an import, an LLM request, a share offer, a fetch of a link not held).  The Home footer and the page that made the request
+  show *waiting*, and a request's result arrives as an Inbox item and, for an import, a page in *For Review*.
+- **Status chip** (one line, in Home and Settings): *synced 10:42*, *3 changes waiting*, *offline*, *syncing*, *link lost, relink* (401: all local data kept,
+  `id-auth.md` 5.5), *server newer: update the app*, *waiting for server update: 4 items*.
+- **Conflicts** never block: concurrent drafts become conflict copies; list and session items merge; a refused item (access ended, not allowed) is reported with its reason
+  and kept locally until the user decides.
+- **Evolution**: held cards and disabled actions, the update banner that never interrupts a cook, the migrating screen and safe mode are exactly `evolution.md` 13.
+
+### 15.3 Storage
+
+The app asks for persistent storage, shows usage against the quota, keeps the cache of *viewed* content under its cap and never evicts what is in a catalog, a draft, a list or
+a session.  *Settings > Data and versions* offers **Download my data** (JSONL), **Clear cached content** and **Rebuild search index**.
+
+## 16. Security touchpoints in the PWA
+
+Everything is specified in `id-auth.md`; for the PWA specifically:
+
+- A strict **Content-Security-Policy** on the shell: no inline script, scripts only from the app's own origin, `connect-src` only the configured backends.
+- **All content is text.**  Shared and imported strings reach the DOM only through template bindings; links are checked for scheme (http, https, mailto) before
+  they become `href`; SVG is never inlined; the backend's own HTML views are not embedded.
+- **The credential** is in IndexedDB (a separate small database, so *Clear cached content* never touches it) and is sent only to a URL whose `ping` returns the stored
+  `backend_id` (`id-auth.md` 5.3).
+- **Join links** are read from the fragment, removed from the address bar at once, never redeemed without a tap, and checked against the purpose of the screen
+  that scanned them (9.3 of `id-auth.md`).
+- **Kitchen access ending** purges the local copy of that kitchen's records when told, as a request the browser can honor and the backend cannot enforce.
+
+## 17. Accessibility, language and kitchen ergonomics
+
+- Touch targets 48 px, 64 px in cook mode; a contrast ratio of at least 4.5:1 and a *large text* setting that scales type and rows; focus order that follows reading order;
+  every icon has a text label (visible in the menu and rail, available to screen readers in the toolbar).
+- Works with a keyboard on a desktop: the same routes, `/` focuses search, `g` then a letter goes to an entry, `Esc` is Back from a sheet.
+- `prefers-reduced-motion` removes all transitions; there are no animation loops.
+- Units follow the user's `units` setting (metric or US) with a per-page toggle; times and dates follow the locale; the language is English in v1 and strings are kept
+  in one table so translation is possible later.
+- **Cook mode** keeps the screen awake while visible, uses large type, high contrast and no gestures that need precision.
+
+## 18. Testing
+
+1. **`core/` in Node**, no browser: the golden vectors of section 5 (canon and hash against the frozen corpus; query, facts, shopping and timeline properties;
+   merge), and the future-generation fixture (`evolution.md` 13.9).
+2. **Store tests in Node** with an IndexedDB shim, including migration interrupted and resumed.
+3. **End-to-end in a headless browser** against `feed-me web` with the protocol on, on the fodder: install and work offline, search with each source chip, the walk Recipe >
+   Ingredient > *Back to recipe*, plan and cook with two sessions on two pages, shopping with two tickers, join a kitchen and lose it, the update banner.  (Which runner
+   is a tooling decision for the implementation item; Playwright is the likely one and is dev-only.)
+4. **Budgets** (4.3) are tests: a size check on the shell and a heap and start-time measurement on the synthetic 5,000-recipe store, run in CI where possible and by hand on a
+   phone otherwise.
+5. **Accessibility checks** (axe) on every page type in the mockup-derived fixtures.
+
+## 19. What the PWA needs from the backend (input to the protocol spec)
+
+Existing (`id-auth.md` 11): `ping`, `enroll`, `me`, device, invite, approval, contact, kitchen and grant messages, notices.  The PWA adds:
+
+| Need | Message | Backend work |
+|---|---|---|
+| sync of one's own data and of one kitchen, with cursors | `sync { subscription, cursor, push[] }` returning `pull[]`, new cursor, per-item refusals | wrap `Hub.replicate`, `restore`, `kitchen_lines`, `merge_records` |
+| search of the *available* set and of the shared set | `search { query, scope, page }` returning hits with *why* and source | **new:** a hub-level search over what an account may see (`search-and-views.md` Q5 said search reads one library); the `Query` is the wire form |
+| browse of available catalogs | `catalogs { scope }`, then the normal catalog tree | **new:** list the `*`-shared catalogs and their trees, paged |
+| fetch an item and its closure | `get { vid, closure? }` | `Hub.visible` plus bundle export |
+| blobs | `blob-get { bid, size }`, `blob-put` | resize on the device; the backend serves the stored sizes |
+| a request that needs the backend | `request { kind: import-text | import-url | llm, payload }`, `request-status` | **new:** the queue of `initial-design.org` (LLM), run by the importers |
+| optional Web Push | `push-subscribe { endpoint, keys }`, a timer at an end time | per device; a capability (`id-auth.md` 11.2.6) |
+| optional barcode proposal | `barcode-lookup { code }` | optional; backend only (14.4) |
+| the shell | `GET /`, `sw.js`, `manifest.webmanifest`, versioned assets, a `base_path` | the Deployment item |
+
+The protocol must keep: idempotent pushes (an outbox retry is safe), per-item refusals (not whole-request failure), a version hello with the generation (`evolution.md` 12), and
+cursors per subscription.
+
+## 20. New roadmap items this implies
+
+Proposed for you to order (they are added to `docs/roadmap.org` as unchecked):
+
+1. **Specify the timeline solver and the shopping-list derivation** (`docs/design/derived-plans.md`): inputs, the deterministic list-scheduling algorithm and its tie rules, the
+   constraints of the initial design (DAG order, equipment capacity and state, cooks, `max_hold`, scale, ready-by, replan from now), the diagnostics, the units and
+   equivalence rules for lists; with golden vectors and the checked properties.  It precedes both implementations.
+2. **Implement them in Python** (backend, CLI `feed-me plan` and `feed-me list`) with tests against the fodder; the first to produce the vectors.
+3. **PWA spike** (4.3): shell, router, store, core canon and hash, three pages, measured against the budgets.  Its report ratifies or changes P1.
+4. The existing items *Formalize the protocol* and *Initial PWA implementation* gain the needs of section 19.
+
+## 21. Decisions to ratify
+
+**R** marks my recommendation.  The mockup is the place to challenge the ones about appearance.
+
+**P1.** *new* **Core in plain DOM-free modules, drawing with vendored lit-html, no bundler, proven by a spike against stated budgets** (4).  R: yes.  Alternatives: plain DOM again; Svelte
+(smaller output, but a build in the release); Preact (a virtual tree in memory).
+
+**P2.** **Hash routes that mirror the backend's paths** (8.1).  R: yes.  Alternative: History API routes, which need server rewrites and base-path care.
+
+**P3.** **The PWA is a full offline editor and cook's tool for the user's own data and not a backend**; the split of 5, with golden vectors.  R: yes.
+
+**P4.** **Source chips *Mine*, *Shared*, *Available*, any combination; *Mine* the default; *Available* remembered only within a session** (11.1).  R: yes.
+
+**P5.** **Entries** (7.3): Home, Browse, Cook, Kitchen and **＋** in the toolbar; Search as a persistent top-bar icon; Scan as an action in ＋; Recent in the menu with *In progress*;
+**Inbox** as a new bell; **Shop** a candidate for promotion.  R: yes, to be tested with users.
+
+**P6.** **Up is a breadcrumb and Back is a named chip, kept in route state** (8).  R: yes.
+
+**P7.** **Two attribute layers, *Part of this version* and *Yours*, with per-section editing** (12).  R: yes.
+
+**P8.** **Local search reads an IndexedDB index and never loads the library into memory** (6).  R: yes.  Alternative: an in-memory index (faster, simple, and 5,000 recipes would cost
+tens of megabytes).
+
+**P9.** **`held` reasons and a size-capped cache of viewed content**; nothing in a catalog, draft, list, session or dish is ever evicted (6).  R: yes.
+
+**P10.** **Timers are absolute and honest about background limits; Web Push is optional and needs the backend** (13.3).  R: yes.
+
+**P11.** **One timeline and list algorithm, specified once, implemented twice, tied by vectors and properties** (5, 20).  R: yes.  Alternative: a stronger solver (CP-SAT) in the
+backend and a simple one in the PWA, which is what the prototype did and had to keep reconciling.
+
+**P12.** **No current kitchen: a kitchen chip on every screen that depends on one, and a per-device default that only preselects** (8.7, 14.3).  R: yes.
+
+**P13.** *new* **A `barcode` external attribute kind**, an additive generation-1 amendment (14.4).  R: yes.  Alternative: a field on ingredient and equipment versions, which makes the
+code part of identity and shared by everyone.
+
+**P14.** *new* **Importing from text or a URL is a backend request that queues when offline; the PWA has no importer and no text-format editor in v1** (5).  R: yes.
+
+**P15.** *new* **Editing derived list items turns them into manual ones; refresh shows the difference first** (13.1).  R: yes.  Alternative: an `edited` flag in the schema.
+
+**P16.** *new* **Shell, routes and storage designed for installation on a phone and a kitchen tablet, the same code, different toolbar** (7.1, 14.3).  R: yes.
+
+## 22. Questions for the mockup
+
+These are the things to look at, change and tell me about.
+
+- Is the recipe page's order right (facts, actions, ingredients, steps, then the two attribute layers)?  Would you rather see ingredients and steps beside each other on a phone?
+- Toolbar: are Home, Browse, ＋, Cook, Kitchen the right five?  Does Shop deserve the slot?
+- Are the breadcrumb and the Back chip clear together, or does one of them make the other noise?
+- Do the three source chips read as a filter or as tabs?  Do you want Available's count shown before it is turned on?
+- Is *Now / Next / Later* the right cook screen?  What does a cook need on screen that is missing?
+- Does the Inbox as a bell feel right, or should approvals interrupt more?
+- Share badges: too many states on a row?

@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feed-me PWA mockup</title>
+<!--
+  Clickable wireframe for docs/design/pwa.md.  Static: no framework, no network, no build.  The content is made up
+  (it follows the test fodder).  Nothing here is the implementation; it exists to be looked at, clicked and changed.
+-->
+<style>
+:root {
+  --bg: #f4f1ea; --panel: #ffffff; --ink: #231f1a; --muted: #6d655a; --line: #ddd5c6;
+  --accent: #b5471f; --accent-ink: #ffffff; --mine: #2f6f4f; --shared: #3a5ea8; --avail: #8a5a00;
+  --warn: #a4261a; --chip: #ece6d8; --yours: #7a4fa0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14110e; --panel: #1e1a16; --ink: #efe9df; --muted: #a39a8c; --line: #3a342c;
+    --accent: #e4784c; --accent-ink: #14110e; --mine: #6cc79b; --shared: #8fb0f0; --avail: #e2b04d;
+    --warn: #ff8d80; --chip: #2c2620; --yours: #c39be6;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14110e; --panel: #1e1a16; --ink: #efe9df; --muted: #a39a8c; --line: #3a342c;
+  --accent: #e4784c; --accent-ink: #14110e; --mine: #6cc79b; --shared: #8fb0f0; --avail: #e2b04d;
+  --warn: #ff8d80; --chip: #2c2620; --yours: #c39be6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+
+/* ---- the harness around the device (not part of the design) ---- */
+.harness { max-width: 980px; margin: 0 auto; padding: 12px 16px 40px; }
+.harness h1 { font-size: 15px; margin: 4px 0; }
+.harness p { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tools button { background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+.tools button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.index { font-size: 12px; color: var(--muted); margin-top: 14px; }
+.index a { text-decoration: underline; margin-right: 8px; }
+
+/* ---- the device ---- */
+.device { margin: 0 auto; width: 390px; height: 780px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.device.wide { width: 920px; height: 640px; }
+.topbar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); min-height: 52px; }
+.topbar .title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: none; border: 0; cursor: pointer; font-size: 20px; position: relative; }
+.icon:hover { background: var(--chip); }
+.badge { position: absolute; top: 4px; right: 2px; background: var(--warn); color: #fff; font-size: 11px; border-radius: 9px; padding: 0 5px; }
+.frame { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.device.wide .frame { flex-direction: row; }
+main { flex: 1; overflow: auto; padding: 0 14px 18px; min-height: 0; order: 1; }
+nav.tool { order: 2; display: flex; border-top: 1px solid var(--line); background: var(--panel); }
+nav.tool a, nav.tool button { flex: 1; display: grid; place-items: center; gap: 0; padding: 6px 2px; font-size: 11px; color: var(--muted); background: none; border: 0; cursor: pointer; min-height: 56px; }
+nav.tool .g { font-size: 20px; line-height: 1.1; }
+nav.tool a.on { color: var(--accent); font-weight: 600; }
+nav.tool .plus { color: var(--muted); }
+nav.tool .plus .g { background: var(--accent); width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; font-size: 26px; margin-top: -14px; box-shadow: 0 2px 6px #0004; }
+.device.wide nav.tool { order: 0; flex-direction: column; width: 170px; border-top: 0; border-right: 1px solid var(--line); padding: 8px 0; overflow: auto; }
+.device.wide nav.tool a, .device.wide nav.tool button { display: flex; justify-content: flex-start; gap: 10px; font-size: 14px; padding: 10px 16px; min-height: 44px; flex: 0 0 auto; }
+.device.wide nav.tool .plus .g { margin-top: 0; width: 28px; height: 28px; font-size: 18px; border-radius: 14px; }
+.device.wide nav.tool .extra { display: flex; }
+nav.tool .extra { display: none; }
+.device.wide .menu-btn { display: none; }
+
+.screen { display: none; }
+.screen.on { display: block; }
+.crumbs { font-size: 12.5px; color: var(--muted); padding: 8px 0 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.crumbs a { text-decoration: underline; text-decoration-color: var(--line); }
+.crumbs span.sep::before { content: "›"; margin-right: 4px; }
+.back { display: none; margin: 6px 0 0; font-size: 13px; background: var(--chip); border: 1px solid var(--line); border-radius: 14px; padding: 3px 10px; cursor: pointer; }
+.back.on { display: inline-block; }
+
+h2 { font-size: 20px; margin: 10px 0 4px; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
+.row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+.row .main { flex: 1; min-width: 0; }
+.block { display: block; }
+.row .name { font-weight: 600; }
+.row .sub { font-size: 13px; color: var(--muted); }
+.thumb { width: 44px; height: 44px; border-radius: 8px; background: var(--chip); display: grid; place-items: center; font-size: 22px; flex: none; }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--chip); border: 1px solid var(--line); margin: 0 4px 2px 0; white-space: nowrap; }
+.chip.mine { color: var(--mine); border-color: var(--mine); }
+.chip.shared { color: var(--shared); border-color: var(--shared); }
+.chip.avail { color: var(--avail); border-color: var(--avail); }
+.chip.yours { color: var(--yours); border-color: var(--yours); border-style: dashed; }
+.chip.warn { color: var(--warn); border-color: var(--warn); }
+.chip.kitchen { background: #2f6f4f22; border-color: var(--mine); color: var(--mine); }
+.chip.kitchen.alt { background: #3a5ea822; border-color: var(--shared); color: var(--shared); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--chip); cursor: pointer; }
+.btn.pri { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn.big { min-height: 64px; font-size: 18px; flex: 1; }
+.actions { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.search { display: flex; gap: 6px; margin: 12px 0 6px; }
+.search input { flex: 1; min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 12px; font: inherit; }
+.scope { display: flex; gap: 6px; margin: 4px 0 8px; align-items: center; flex-wrap: wrap; }
+.scope .lbl { font-size: 12px; color: var(--muted); }
+.scope button { border: 1px solid var(--line); background: var(--chip); border-radius: 16px; min-height: 36px; padding: 0 12px; cursor: pointer; }
+.scope button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.scope .avail[aria-pressed="true"] { background: var(--avail); color: #fff; border-color: var(--avail); }
+.strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.card { flex: none; width: 128px; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+.card .pic { height: 70px; border-radius: 8px; background: var(--chip); display: grid; place-items: center; font-size: 30px; margin-bottom: 6px; }
+.card .name { font-size: 14px; font-weight: 600; line-height: 1.2; }
+.card .sub { font-size: 12px; color: var(--muted); }
+.tile { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: block; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile .n { font-size: 12px; color: var(--muted); }
+.continue { border: 1px solid var(--accent); border-radius: 12px; padding: 10px 12px; margin: 8px 0; display: block; }
+.continue .k { font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+.layer { border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px 10px; margin: 10px 0; }
+.layer.yours { border-style: dashed; border-color: var(--yours); }
+.layer h3 { margin-top: 8px; display: flex; justify-content: space-between; }
+.layer .note { font-size: 12.5px; color: var(--muted); }
+details { border-bottom: 1px solid var(--line); }
+summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+details .body { padding: 0 0 10px; }
+.facts { font-size: 14px; color: var(--muted); margin: 4px 0; }
+.photo { height: 150px; border-radius: 12px; margin-top: 8px; background: repeating-linear-gradient(45deg, var(--chip), var(--chip) 12px, var(--bg) 12px, var(--bg) 24px); display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 8px 0; overflow-x: auto; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; min-height: 44px; padding: 0 12px; cursor: pointer; color: var(--muted); white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.pane { display: none; } .pane.on { display: block; }
+.status { font-size: 12px; color: var(--muted); padding: 14px 0 0; text-align: center; }
+.check { width: 28px; height: 28px; accent-color: var(--mine); flex: none; }
+.row.done .name { text-decoration: line-through; color: var(--muted); }
+.warnbox { border: 1px solid var(--warn); border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+.okbox { border: 1px solid var(--mine); border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+.gantt { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; font-size: 12px; margin: 8px 0; }
+.gantt .lane { position: relative; height: 28px; background: repeating-linear-gradient(90deg, transparent 0 24.5%, var(--line) 24.5% 25%); border-radius: 4px; }
+.bar { position: absolute; top: 3px; height: 22px; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-size: 11px; padding: 2px 4px; overflow: hidden; white-space: nowrap; }
+.bar.p { background: var(--shared); }
+.axis { grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); }
+.now { border: 2px solid var(--accent); border-radius: 14px; padding: 12px; margin: 10px 0; }
+.now .t { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.next { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+.overlay { position: absolute; inset: 0; background: #0007; display: none; z-index: 5; }
+.overlay.on { display: block; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--panel); border-radius: 18px 18px 0 0; padding: 8px 14px 16px; border-top: 1px solid var(--line); }
+.sheet .row { cursor: pointer; }
+.drawer { position: absolute; left: 0; top: 0; bottom: 0; width: 82%; background: var(--panel); padding: 8px 6px; overflow: auto; border-right: 1px solid var(--line); }
+.drawer .grp { font-size: 12px; color: var(--muted); text-transform: uppercase; padding: 12px 12px 2px; }
+.drawer a { display: block; padding: 11px 12px; border-radius: 8px; min-height: 44px; }
+.drawer a:hover { background: var(--chip); }
+.view { background: #101010; color: #fff; border-radius: 12px; height: 250px; margin: 12px 0; display: grid; place-items: center; text-align: center; position: relative; }
+.view .frame-box { width: 150px; height: 150px; border: 3px solid #fff8; border-radius: 12px; }
+.device.wide .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+@media (max-width: 460px) { .device { width: 100%; height: 100vh; border-radius: 0; border: 0; } .harness { padding: 0; } .harness > :not(.device):not(.index) { display: none; } }
+</style>
+</head>
+<body>
+<div class="harness">
+  <h1>feed-me PWA: mockup of docs/design/pwa.md</h1>
+  <p>Click through it.  The back chip names the page you came from; the breadcrumb says where the page lives.  Nothing is saved.  Made-up content.</p>
+  <div class="tools">
+    <button id="t-phone" aria-pressed="true">Phone</button>
+    <button id="t-wide" aria-pressed="false">Tablet / kitchen</button>
+    <button id="t-theme" aria-pressed="false">Toggle dark</button>
+    <button id="t-reset">Back to Home</button>
+  </div>
+
+<div class="device" id="device">
+  <div class="topbar">
+    <button class="icon menu-btn" id="open-menu" aria-label="Menu">☰</button>
+    <div class="title" id="top-title">Home</div>
+    <a class="icon" href="#/search" aria-label="Search">⌕</a>
+    <a class="icon" href="#/inbox" aria-label="Inbox">🔔<span class="badge">3</span></a>
+  </div>
+  <div class="frame">
+  <main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="screen" id="s-home" data-title="Home" data-nav="home">
+  <div class="search"><input placeholder="Search recipes, ingredients..." aria-label="Search" onfocus="location.hash='#/search'"></div>
+  <div class="scope" data-scope><span class="lbl">Look in</span>
+    <button aria-pressed="true" data-k="mine">Mine</button><button aria-pressed="false" data-k="shared">Shared</button><button aria-pressed="false" class="avail" data-k="avail">Available</button></div>
+
+  <div class="home-grid"><div>
+  <h3>Continue</h3>
+  <a class="continue" href="#/cook"><div class="k">Cooking now · <span class="chip kitchen">🏠 Home</span></div><b>Apple pie</b><div class="sub">Next: bake, 38 min left · due 18:10</div></a>
+  <a class="continue" href="#/draft" style="border-color:var(--line)"><div class="k" style="color:var(--muted)">Draft</div><b>Lemon tart</b> <span class="sub">2 problems · edited 12 min ago</span></a>
+  <a class="continue" href="#/list" style="border-color:var(--line)"><div class="k" style="color:var(--muted)">Shopping · <span class="chip kitchen">🏠 Home</span></div><b>Groceries</b> <span class="sub">7 to get</span></a>
+
+  <h3>Recent recipes</h3>
+  <div class="strip">
+    <a class="card" href="#/recipe"><div class="pic">🥧</div><div class="name">Apple pie</div><div class="sub">1h 45m</div></a>
+    <a class="card" href="#/recipe"><div class="pic">🥔</div><div class="name">Aloo gobi</div><div class="sub">30m</div></a>
+    <a class="card" href="#/recipe"><div class="pic">🍋</div><div class="name">Lemon tart</div><div class="sub">draft</div></a>
+    <a class="card" href="#/recipe"><div class="pic">🍜</div><div class="name">Miso soup</div><div class="sub">15m · from Ben</div></a>
+  </div>
+  <a class="sub" href="#/recent" style="text-decoration:underline;font-size:13px">See all recent</a>
+  </div><div>
+  <h3>Recent preparations</h3>
+  <div class="strip">
+    <a class="card" href="#/recipe"><div class="pic">🍽</div><div class="name">Apple pie</div><div class="sub">Sun · ★★★★</div></a>
+    <a class="card" href="#/recipe"><div class="pic">🍽</div><div class="name">Sunday dinner</div><div class="sub">meal · 28 Nov</div></a>
+    <a class="card" href="#/recipe"><div class="pic">🍽</div><div class="name">Aloo gobi</div><div class="sub">22 Nov · ★★★</div></a>
+  </div>
+  <h3>Collections</h3>
+  <div class="tiles">
+    <a class="tile" href="#/browse"><b>Mine</b><div class="n">24 recipes · 3 menus</div></a>
+    <a class="tile" href="#/browse"><b>Desserts</b><div class="n">6 recipes</div></a>
+    <a class="tile" href="#/browse"><b>Shared with me</b><div class="n">3 people · 2 new</div></a>
+    <a class="tile" href="#/browse"><b>Available</b><div class="n">backend catalog</div></a>
+  </div></div>
+  <div class="status">✓ synced 10:42 · app 0.1.0 (built 2026-11-29)</div>
+</section>
+
+<!-- ================= BROWSE ================= -->
+<section class="screen" id="s-browse" data-title="Browse" data-nav="browse">
+  <div class="crumbs"><span>Library</span></div><a class="back"></a>
+  <h2>Library</h2>
+  <div class="scope" data-scope><span class="lbl">Look in</span>
+    <button aria-pressed="true" data-k="mine">Mine</button><button aria-pressed="false" data-k="shared">Shared</button><button aria-pressed="false" class="avail" data-k="avail">Available</button></div>
+  <div data-show="mine">
+    <h3>My catalogs <span class="chip mine">mine</span></h3>
+    <a class="row" href="#/catalog"><span class="thumb">📁</span><span class="main"><span class="name">Mine</span><span class="sub block">24 recipes · 3 menus · 4 folders</span></span>›</a>
+    <a class="row" href="#/catalog"><span class="thumb">📁</span><span class="main"><span class="name">For Review</span><span class="sub block">2 imported, waiting</span></span>›</a>
+    <h3>Kinds of things</h3>
+    <a class="row" href="#/search"><span class="thumb">🏷</span><span class="main"><span class="name">Tags</span><span class="sub block">18 tags</span></span>›</a>
+    <a class="row" href="#/ingredient"><span class="thumb">🧈</span><span class="main"><span class="name">Ingredients</span><span class="sub block">61 kinds</span></span>›</a>
+    <a class="row" href="#/ingredient"><span class="thumb">🍳</span><span class="main"><span class="name">Equipment</span><span class="sub block">14 kinds</span></span>›</a>
+  </div>
+  <div data-show="shared" hidden>
+    <h3>Shared with me <span class="chip shared">from people</span></h3>
+    <a class="row" href="#/catalog"><span class="thumb">👤</span><span class="main"><span class="name">Ben</span><span class="sub block">3 recipes, 1 folder · <b>2 new</b></span></span>›</a>
+    <a class="row" href="#/catalog"><span class="thumb">👤</span><span class="main"><span class="name">Cy</span><span class="sub block">1 catalog · offered, not yet accepted</span></span>›</a>
+  </div>
+  <div data-show="avail" hidden>
+    <h3>Available on this backend <span class="chip avail">backend</span></h3>
+    <a class="row" href="#/catalog"><span class="thumb">📚</span><span class="main"><span class="name">Open Recipe Archive · Japanese kitchen</span><span class="sub block">412 recipes · public</span></span>›</a>
+    <a class="row" href="#/catalog"><span class="thumb">📚</span><span class="main"><span class="name">AnyMeal collection</span><span class="sub block">5,080 recipes · public</span></span>›</a>
+    <div class="sub" style="padding:8px 0">Catalogs only.  Open one to page through it, or search with <b>Available</b> on.</div>
+  </div>
+</section>
+
+<!-- ================= CATALOG ================= -->
+<section class="screen" id="s-catalog" data-title="Desserts" data-nav="browse">
+  <div class="crumbs"><a href="#/browse">Library</a><span class="sep"></span><a href="#/browse">Mine</a><span class="sep"></span><span>Desserts</span></div><a class="back"></a>
+  <h2>Desserts</h2>
+  <div class="facts">6 recipes · <span class="chip mine">mine</span><span class="chip">private</span></div>
+  <div class="actions"><a class="btn" href="#/share">Share</a><button class="btn">New folder</button><button class="btn">File here</button></div>
+  <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Apple pie</span><span class="sub block">1h 45m · vegetarian? · dessert</span><span class="chip mine">mine</span><span class="chip">private</span></span>›</a>
+  <a class="row" href="#/recipe"><span class="thumb">🍋</span><span class="main"><span class="name">Lemon tart</span><span class="sub block">1h 10m</span><span class="chip warn">draft</span></span>›</a>
+  <a class="row" href="#/recipe"><span class="thumb">🍮</span><span class="main"><span class="name">Flan</span><span class="sub block">50m · from Ben</span><span class="chip shared">from Ben</span></span>›</a>
+</section>
+
+<!-- ================= SEARCH ================= -->
+<section class="screen" id="s-search" data-title="Search" data-nav="search">
+  <div class="crumbs"><span>Search</span></div><a class="back"></a>
+  <div class="search"><input value="apple -butter time<2h" aria-label="Query"><button class="btn pri">Go</button></div>
+  <div class="scope" data-scope><span class="lbl">Look in</span>
+    <button aria-pressed="true" data-k="mine">Mine</button><button aria-pressed="false" data-k="shared">Shared</button><button aria-pressed="false" class="avail" data-k="avail">Available</button></div>
+  <div class="facts">Understood as: <b>apple</b>, not <b>butter</b>, total time under 2h</div>
+  <div><span class="chip">+ course</span><span class="chip">+ diet</span><span class="chip">+ ingredient</span><span class="chip">+ equipment</span><span class="chip">+ tag</span></div>
+  <div data-show="mine">
+    <h3>Mine · 2</h3>
+    <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Apple salad</span><span class="sub block">name has it · 15m</span></span><span class="chip mine">mine</span></a>
+    <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Baked apples</span><span class="sub block">uses ingredient Apple · 1h</span></span><span class="chip mine">mine</span></a>
+  </div>
+  <div data-show="shared" hidden>
+    <h3>Shared · from Ben · 1</h3>
+    <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Apple crumble</span><span class="sub block">name has it · 55m</span></span><span class="chip shared">from Ben</span></a>
+  </div>
+  <div data-show="avail" hidden>
+    <h3>Available · 184 results, showing 10</h3>
+    <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Apple compote</span><span class="sub block">text has it · 25m</span></span><span class="chip avail">available</span></a>
+    <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Apple miso glaze</span><span class="sub block">name has it · 20m</span></span><span class="chip avail">available</span></a>
+    <button class="btn" style="width:100%">Show 20 more</button>
+  </div>
+  <div class="status" data-show="avail-off">Available is off.  Turn it on to include the backend's catalog.</div>
+</section>
+
+<!-- ================= RECIPE ================= -->
+<section class="screen" id="s-recipe" data-title="Apple pie" data-nav="browse">
+  <div class="crumbs"><a href="#/browse">Library</a><span class="sep"></span><a href="#/catalog">Mine</a><span class="sep"></span><a href="#/catalog">Desserts</a></div><a class="back"></a>
+  <div class="photo">placeholder: dessert</div>
+  <h2>Apple pie</h2>
+  <div><span class="chip mine">mine</span><span class="chip">private</span><span class="chip yours">favorite</span><span class="chip">dessert</span><span class="chip">american</span></div>
+  <div class="facts">⏱ 1h 45m · 25m hands-on · 8 portions · 5 steps</div>
+  <div class="facts">✓ vegetarian? <span class="sub">(4 of 6 ingredients declare)</span> · ★ 4.5 yours</div>
+  <div class="actions"><a class="btn pri" href="#/plan">🍳 Cook</a><a class="btn" href="#/list">＋ List</a><a class="btn" href="#/share">Share</a><button class="btn">⋯ More</button></div>
+  <div class="row" style="border:0;padding:0"><span>Portions</span><span class="btn" style="min-height:36px">−</span><b>8</b><span class="btn" style="min-height:36px">＋</span><span class="sub">scale: a view, not a change</span></div>
+  <details open><summary>Ingredients · 6</summary><div class="body">
+    <a class="row" href="#/ingredient"><span class="main">Apple</span><span class="sub">4 each</span></a>
+    <a class="row" href="#/ingredient"><span class="main">Flour</span><span class="sub">250 g</span></a>
+    <a class="row" href="#/ingredient"><span class="main">Butter</span><span class="sub">125 g</span></a>
+    <a class="row" href="#/ingredient"><span class="main">Sugar</span><span class="sub">100 g</span></a>
+  </div></details>
+  <details><summary>Equipment · oven (200 °C), pie pan</summary><div class="body">
+    <a class="row" href="#/ingredient"><span class="main">Oven</span><span class="sub">200 °C</span></a>
+    <a class="row" href="#/ingredient"><span class="main">Pie pan</span></a></div></details>
+  <div class="tabs" role="tablist" data-tabs><button aria-selected="true" data-p="v-steps">Steps</button><button aria-selected="false" data-p="v-rail">Rail</button><button aria-selected="false" data-p="v-gantt">Gantt</button><button aria-selected="false" data-p="v-nut">Nutrition</button></div>
+  <div class="pane on" id="v-steps">
+    <div class="row"><span class="main"><b>1 Preheat</b><span class="sub block">oven · 15m · passive</span></span></div>
+    <div class="row"><span class="main"><b>2 Make dough</b><span class="sub block">flour, butter, sugar · 20m · active</span></span></div>
+    <div class="row"><span class="main"><b>3 Slice apples</b><span class="sub block">apples · 10m · active</span></span></div>
+    <div class="row"><span class="main"><b>4 Assemble</b><span class="sub block">pie pan · 10m · active</span></span></div>
+    <div class="row"><span class="main"><b>5 Bake</b><span class="sub block">hot oven · 50m · passive</span></span></div><div class="sub" style="padding-top:6px">Rail and Gantt need a plan: <a href="#/plan" style="text-decoration:underline">show timeline</a>.</div></div>
+  <div class="pane" id="v-rail"><svg viewBox="0 0 300 150" width="100%" aria-label="rail switch" role="img"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M40 10V140M90 30V50L130 80V140M200 10V70L130 80"/></g><g fill="var(--accent)"><circle cx="40" cy="20" r="6"/><circle cx="40" cy="60" r="6"/><circle cx="90" cy="35" r="6"/><circle cx="130" cy="80" r="6"/><circle cx="130" cy="125" r="6"/><circle cx="200" cy="30" r="6"/></g></svg><div class="sub">Sketch only: rails run down, steps are points, joins where foods merge.</div></div>
+  <div class="pane" id="v-gantt"><div class="sub">Equipment against time: see the plan page.</div></div>
+  <div class="pane" id="v-nut"><div class="sub">per portion: 310 kcal · 14 g fat · 41 g carbs (partial: 4 of 6 ingredients)</div></div>
+
+  <div class="layer"><h3>Part of this version <span>🔒</span></h3>
+    <div class="note">Finalized.  <a href="#/draft" style="text-decoration:underline">Revise</a> to change name, description, steps or origin.</div>
+    <div>American · by Ann · v3 · 2026-11-20</div></div>
+  <div class="layer yours"><h3>Yours <span class="note">Only you see this</span></h3>
+    <div><span class="chip yours">favorite</span><span class="chip yours">sunday</span><button class="chip">＋ tag</button></div>
+    <div>★★★★☆ enjoyment <span class="note">on all versions of Apple pie</span></div>
+    <div class="note">Note: use less sugar with tart apples.  <button class="chip">edit</button></div>
+    <button class="chip">＋ photo</button><button class="chip">＋ link</button></div>
+  <a class="row" href="#/recent"><span class="main">Cooked 3 times</span>›</a>
+  <a class="row" href="#/recent"><span class="main">History · 3 versions</span>›</a>
+</section>
+
+<!-- ================= INGREDIENT ================= -->
+<section class="screen" id="s-ingredient" data-title="Butter" data-nav="browse">
+  <div class="crumbs"><a href="#/browse">Library</a><span class="sep"></span><a href="#/browse">Ingredients</a><span class="sep"></span><span>Butter</span></div><a class="back"></a>
+  <h2>Butter</h2>
+  <div><span class="chip mine">mine</span><span class="chip">private</span><span class="chip">dairy</span></div>
+  <div class="facts">aisle dairy · animal source: dairy · allergens: milk</div>
+  <div class="actions"><button class="btn pri">＋ Add to a kitchen</button><a class="btn" href="#/list">＋ List</a><button class="btn">📷 Scan barcode</button></div>
+  <div class="okbox">Treated as the same as: <b>Butter, unsalted</b> (Ben's) <span class="sub">· via your table</span></div>
+  <h3>Used by · 2 recipes</h3>
+  <a class="row" href="#/recipe"><span class="thumb">🥧</span><span class="main"><span class="name">Apple pie</span><span class="sub block">125 g</span></span>›</a>
+  <a class="row" href="#/recipe"><span class="thumb">🍋</span><span class="main"><span class="name">Lemon tart</span><span class="sub block">100 g</span></span>›</a>
+  <div class="layer yours"><h3>Yours <span class="note">Only you see this</span></h3>
+    <div><span class="chip yours">staple</span><button class="chip">＋ tag</button></div>
+    <div class="note">Barcodes you scanned: 5000112637922</div></div>
+</section>
+
+<!-- ================= KITCHENS ================= -->
+<section class="screen" id="s-kitchens" data-title="Kitchens" data-nav="kitchen">
+  <div class="crumbs"><span>Kitchens</span></div><a class="back"></a>
+  <h2>My kitchens</h2>
+  <div class="sub">No "current" kitchen.  Each thing you do names its kitchen.</div>
+  <a class="row" href="#/kitchen"><span class="thumb">🏠</span><span class="main"><span class="name">Home</span><span class="sub block">owner · with Ben · cooking now</span><span class="chip kitchen">🏠 Home</span></span>›</a>
+  <a class="row" href="#/kitchen"><span class="thumb">🏡</span><span class="main"><span class="name">Cy's place</span><span class="sub block">guest until Fri 4 Dec · 1 list</span><span class="chip kitchen alt">🏡 Cy's place</span><span class="chip warn">ends in 5 days</span></span>›</a>
+  <a class="row" href="#/kitchen"><span class="thumb">🍴</span><span class="main"><span class="name">Bistro Nord</span><span class="sub block">cook · 6 people</span></span>›</a>
+  <div class="actions"><button class="btn">＋ Create</button><a class="btn" href="#/scan">Join (scan or code)</a></div>
+</section>
+
+<section class="screen" id="s-kitchen" data-title="Home" data-nav="kitchen">
+  <div class="crumbs"><a href="#/kitchens">Kitchens</a><span class="sep"></span><span>Home</span></div><a class="back"></a>
+  <h2>🏠 Home <span class="chip kitchen">owner</span></h2>
+  <div class="tabs" data-tabs><button aria-selected="true" data-p="k-supply">Supply</button><button aria-selected="false" data-p="k-equip">Equipment</button><button aria-selected="false" data-p="k-lists">Lists</button><button aria-selected="false" data-p="k-cook">Cooking</button><button aria-selected="false" data-p="k-people">People</button></div>
+  <div class="pane on" id="k-supply">
+    <div class="actions"><button class="btn pri">＋ Add ingredient</button><a class="btn" href="#/scan">📷 Scan</a></div>
+    <a class="row" href="#/ingredient"><span class="main"><span class="name">Flour</span><span class="sub block">1.2 kg · pantry</span></span></a>
+    <a class="row" href="#/ingredient"><span class="main"><span class="name">Butter</span><span class="sub block">250 g · fridge</span></span></a>
+    <a class="row" href="#/ingredient"><span class="main"><span class="name">Sugar</span><span class="sub block">800 g · pantry</span></span></a>
+    <a class="row" href="#/ingredient"><span class="main"><span class="name">Apple</span><span class="sub block">2 each · counter</span></span></a>
+  </div>
+  <div class="pane" id="k-equip"><a class="row" href="#/ingredient"><span class="main"><span class="name">Oven</span><span class="sub block">2 sheets</span></span></a><a class="row" href="#/ingredient"><span class="main"><span class="name">Skillet</span></span></a><a class="row" href="#/ingredient"><span class="main"><span class="name">Pie pan</span></span></a></div>
+  <div class="pane" id="k-lists"><a class="row" href="#/list"><span class="main"><span class="name">Groceries</span><span class="sub block">7 to get · Ben ticked 2</span></span>›</a></div>
+  <div class="pane" id="k-cook"><a class="row" href="#/cook"><span class="main"><span class="name">Apple pie</span><span class="sub block">active · started 17:05</span></span>›</a><a class="row" href="#/plan"><span class="main"><span class="name">Sunday dinner</span><span class="sub block">planned for Sun</span></span>›</a></div>
+  <div class="pane" id="k-people"><div class="row"><span class="main">Ann (you) · owner</span></div><div class="row"><span class="main">Ben · owner</span></div><div class="row"><span class="main">Cy · guest until Fri 4 Dec</span></div><button class="btn">＋ Invite</button></div>
+</section>
+
+<!-- ================= LIST ================= -->
+<section class="screen" id="s-list" data-title="Groceries" data-nav="kitchen">
+  <div class="crumbs"><a href="#/kitchens">Kitchens</a><span class="sep"></span><a href="#/kitchen">Home</a><span class="sep"></span><span>Groceries</span></div><a class="back"></a>
+  <h2>Groceries <span class="chip kitchen">🏠 Home</span></h2>
+  <div class="facts">For Apple pie ×1, Sunday dinner · minus Home's supply · store: Corner Market · 7 to get</div>
+  <div class="actions"><button class="btn">＋ Add</button><button class="btn">⟳ Refresh</button><button class="btn pri">Done shopping</button></div>
+  <h3>Produce</h3>
+  <label class="row"><input type="checkbox" class="check"><span class="main"><span class="name">Apple</span><span class="sub block">2 each · for Apple pie</span></span></label>
+  <label class="row"><input type="checkbox" class="check"><span class="main"><span class="name">Lemon</span><span class="sub block">4 each · for Lemon tart</span></span></label>
+  <h3>Dairy</h3>
+  <label class="row done"><input type="checkbox" class="check" checked><span class="main"><span class="name">Butter</span><span class="sub block">250 g · ticked by Ben 16:58</span></span></label>
+  <label class="row"><input type="checkbox" class="check"><span class="main"><span class="name">Cream</span><span class="sub block">1 cup · for Sunday dinner</span></span></label>
+  <h3>Baking</h3>
+  <label class="row"><input type="checkbox" class="check"><span class="main"><span class="name">Capers</span><span class="sub block">1 jar · added by Cy (guest)</span></span></label>
+  <div class="warnbox">1 recipe skipped: <b>Miso soup</b> needs a newer app version.</div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="screen" id="s-plan" data-title="Plan" data-nav="cook">
+  <div class="crumbs"><a href="#/cook">Cook</a><span class="sep"></span><span>Plan: Apple pie</span></div><a class="back"></a>
+  <h2>Plan: Apple pie</h2>
+  <div class="row" style="min-height:0"><span class="main">Kitchen <span class="chip kitchen">🏠 Home ▾</span> · Portions 8 · Cooks 2 · <b>Ready by 18:30</b> (starts 16:45)</span></div>
+  <div class="okbox">Fits in 1h 45m.  Cook efficiency 62%.</div>
+  <div class="warnbox">Home has no <b>pastry blender</b>: <u>use a fork</u> · <u>ignore</u>.  Supply is short of <b>1 apple</b>: <a href="#/list" style="text-decoration:underline">add to Groceries</a>.</div>
+  <div class="tabs" data-tabs><button aria-selected="true" data-p="p-agenda">Agenda</button><button aria-selected="false" data-p="p-rail">Rail</button><button aria-selected="false" data-p="p-gantt">Gantt</button><button aria-selected="false" data-p="p-cooks">Cooks</button></div>
+  <div class="pane on" id="p-agenda">
+    <div class="row"><b style="width:56px">16:45</b><span class="main"><b>Preheat oven</b><span class="sub block">15m · Ann · oven</span></span></div>
+    <div class="row"><b style="width:56px">16:45</b><span class="main"><b>Make dough</b><span class="sub block">20m · Ben · bowl</span></span></div>
+    <div class="row"><b style="width:56px">17:05</b><span class="main"><b>Slice apples</b><span class="sub block">10m · Ann</span></span></div>
+    <div class="row"><b style="width:56px">17:15</b><span class="main"><b>Assemble</b><span class="sub block">10m · Ann · pie pan</span></span></div>
+    <div class="row"><b style="width:56px">17:25</b><span class="main"><b>Bake</b><span class="sub block">50m · passive · oven, ready 18:15, hold ≤ 30m</span></span></div>
+  </div>
+  <div class="pane" id="p-rail"><svg viewBox="0 0 300 170" width="100%" role="img" aria-label="rail switch"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M50 10V60M50 60V140M130 10V60L90 90M50 90H90V140M210 30V80L130 110V150"/></g><g fill="var(--accent)"><circle cx="50" cy="20" r="6"/><circle cx="130" cy="20" r="6"/><circle cx="50" cy="60" r="6"/><circle cx="90" cy="90" r="6"/><circle cx="130" cy="110" r="6"/><circle cx="210" cy="40" r="6"/></g></svg></div>
+  <div class="pane" id="p-gantt">
+    <div class="gantt">
+      <span>Oven</span><div class="lane"><span class="bar" style="left:0;width:15%">preheat</span><span class="bar p" style="left:40%;width:50%">bake</span></div>
+      <span>Bowl</span><div class="lane"><span class="bar" style="left:0;width:20%">dough</span></div>
+      <span>Pie pan</span><div class="lane"><span class="bar" style="left:30%;width:60%">assemble → bake</span></div>
+      <span>Ann</span><div class="lane"><span class="bar" style="left:0;width:15%">preheat</span><span class="bar" style="left:20%;width:20%">slice, assemble</span></div>
+      <span>Ben</span><div class="lane"><span class="bar" style="left:0;width:20%">dough</span></div>
+      <div class="axis"><span>16:45</span><span>17:30</span><span>18:15</span></div></div></div>
+  <div class="pane" id="p-cooks"><div class="sub">One lane per cook, idle waits shown.  Ann 3 active blocks, Ben 1.</div></div>
+  <div class="actions"><button class="btn">Save plan</button><a class="btn pri" href="#/cook">Start cooking</a></div>
+</section>
+
+<!-- ================= COOK ================= -->
+<section class="screen" id="s-cook" data-title="Cooking" data-nav="cook">
+  <div class="crumbs"><a href="#/cook-pick">Cook</a><span class="sep"></span><span>Apple pie</span><span class="chip kitchen" style="margin-left:6px">🏠 Home</span></div><a class="back"></a>
+  <div class="sub">Screen stays on while you are here.  Ann and Ben are cooking.</div>
+  <div class="now"><div class="sub">NOW · Bake · step 5 of 5 · oven</div><div class="t">38:12</div><div>Bake at 200 °C until golden, about 50 minutes.</div><div class="sub">Ready ≈ 18:15 · must be served within 30 min</div>
+    <div class="actions"><button class="btn big pri">✓ Done</button><button class="btn big">Skip</button></div>
+    <div class="actions"><button class="btn">📝 Note</button><button class="btn">📷 Photo</button><button class="btn">⟳ I'm behind</button></div></div>
+  <div class="next"><div class="sub">NEXT · 18:15</div><b>Cool and serve</b><div class="sub">Ben takes this</div></div>
+  <details><summary>Later · 1</summary><div class="body">Wash up (Ann)</div></details>
+  <div class="status">Timers keep the right time if the page sleeps.  A sound plays only while this page is open.</div>
+  <div class="actions"><a class="btn" href="#/home">Leave (keeps cooking)</a><button class="btn pri">Finish and record</button></div>
+</section>
+
+<section class="screen" id="s-cook-pick" data-title="Cook" data-nav="cook">
+  <div class="crumbs"><span>Cook</span></div><a class="back"></a>
+  <h2>Cook</h2>
+  <h3>Active</h3>
+  <a class="continue" href="#/cook"><div class="k">Cooking now · <span class="chip kitchen">🏠 Home</span></div><b>Apple pie</b><div class="sub">Next: bake · 38 min left</div></a>
+  <h3>Planned</h3>
+  <a class="row" href="#/plan"><span class="main"><span class="name">Sunday dinner</span><span class="sub block">menu · <span class="chip kitchen">🏠 Home</span> · Sun 17:00</span></span>›</a>
+  <h3>Start something</h3>
+  <div class="search"><input placeholder="Pick a recipe or menu" onfocus="location.hash='#/search'"></div>
+  <div class="sub">Then choose the kitchen, portions and cooks.</div>
+</section>
+
+<!-- ================= DRAFT ================= -->
+<section class="screen" id="s-draft" data-title="Lemon tart" data-nav="browse">
+  <div class="crumbs"><a href="#/browse">Library</a><span class="sep"></span><a href="#/catalog">Desserts</a><span class="sep"></span><span>Lemon tart (draft)</span></div><a class="back"></a>
+  <h2>Lemon tart <span class="chip warn">draft</span></h2>
+  <div class="warnbox">2 problems: step 3 needs an input · ingredient "lemon curd" is not resolved. <u>Show</u></div>
+  <div class="actions"><button class="btn pri" disabled style="opacity:.5">Finalize…</button><button class="btn">Discard changes</button><button class="btn">Edit as text</button></div>
+  <div class="sub">Saved as you type · 12:40 · on this device and your account.</div>
+  <h3>Steps</h3>
+  <div class="row"><span class="main"><b>1 Make crust</b><span class="sub block">flour, butter → crust · 20m · bowl</span></span><button class="chip">edit</button></div>
+  <div class="row"><span class="main"><b>2 Blind bake</b><span class="sub block">crust → baked crust · 15m passive · oven</span></span><button class="chip">edit</button></div>
+  <div class="row"><span class="main" style="color:var(--warn)"><b>3 Fill</b><span class="sub block">needs: lemon curd? · 10m</span></span><button class="chip">edit</button></div>
+  <button class="btn" style="width:100%;margin-top:8px">＋ Add step</button>
+  <h3>Ingredients</h3><button class="btn" style="width:100%">＋ Add ingredient</button>
+</section>
+
+<!-- ================= SHARE ================= -->
+<section class="screen" id="s-share" data-title="Share" data-nav="browse">
+  <div class="crumbs"><a href="#/browse">Library</a><span class="sep"></span><a href="#/catalog">Desserts</a><span class="sep"></span><a href="#/recipe">Apple pie</a><span class="sep"></span><span>Share</span></div><a class="back"></a>
+  <h2>Share Apple pie</h2>
+  <div class="facts">Now: <span class="chip">shared with Ben</span><span class="chip warn">offered to Cy (waiting)</span></div>
+  <h3>What</h3>
+  <label class="row"><input type="radio" name="w" class="check" checked><span class="main">This recipe</span></label>
+  <label class="row"><input type="radio" name="w" class="check"><span class="main">The folder Desserts (6)</span></label>
+  <label class="row"><input type="radio" name="w" class="check"><span class="main">Only its ingredients and equipment</span></label>
+  <div class="okbox">Will carry: Apple pie, 6 ingredients, 3 equipment, 2 photos.  Not your ratings or notes.</div>
+  <h3>With whom</h3>
+  <label class="row"><input type="checkbox" class="check" checked><span class="main">Ben <span class="chip">verified</span><span class="chip">trusted</span></span></label>
+  <label class="row"><input type="checkbox" class="check"><span class="main">Cy</span></label>
+  <label class="row"><input type="checkbox" class="check"><span class="main">Everyone on this backend <span class="sub">(public)</span></span></label>
+  <label class="row"><input type="checkbox" class="check"><span class="main">Follow new versions</span></label>
+  <div class="actions"><button class="btn pri">Offer</button><button class="btn">Show QR</button><button class="btn">Export file</button></div>
+  <div class="sub">Revoking stops new access; copies already kept stay with the person who kept them.</div>
+</section>
+
+<!-- ================= INBOX ================= -->
+<section class="screen" id="s-inbox" data-title="Inbox" data-nav="inbox">
+  <div class="crumbs"><span>Inbox</span></div><a class="back"></a>
+  <h2>Inbox</h2>
+  <div class="row" style="align-items:flex-start"><span class="main"><span class="name">Pixel 7 wants to join your account</span><span class="sub block">check string 4821 · from 192.168.1.20 · just now</span></span><button class="btn pri">Approve</button><button class="btn">Deny</button></div>
+  <div class="row" style="align-items:flex-start"><span class="main"><span class="name">Cy wants to join Home as guest until Fri 4 Dec</span><span class="sub block">check string 2937</span></span><button class="btn pri">Approve</button><button class="btn">Deny</button></div>
+  <div class="row" style="align-items:flex-start"><span class="main"><span class="name">Ben offered you "Flan"</span><span class="sub block">1 recipe, 4 ingredients</span></span><button class="btn pri">Accept</button><button class="btn">Decline</button></div>
+  <h3>Earlier</h3>
+  <div class="row"><span class="main"><span class="name">Your import "Tonkatsu" is ready</span><span class="sub block">in For Review</span></span>›</div>
+</section>
+
+<!-- ================= SCAN ================= -->
+<section class="screen" id="s-scan" data-title="Scan" data-nav="scan">
+  <div class="crumbs"><span>Scan</span></div><a class="back"></a>
+  <div class="view"><div><div class="frame-box"></div><div style="margin-top:8px;font-size:13px">Point at a code</div></div></div>
+  <div class="okbox"><b>Read:</b> a feed-me invitation.  Purpose: <b>join a kitchen</b>.<br>Backend: <b>kitchen.example.net</b> (a backend you already use)<br>From: <b>Cy</b> · role <b>guest</b> until <b>Fri 4 Dec</b><div class="actions"><button class="btn pri">Join</button><button class="btn">Cancel</button></div></div>
+  <div class="sub">Also reads: a barcode (an ingredient or equipment), a person's contact code.  A code for something this screen was not opened for is refused.  Type a code instead: <u>enter code</u>.</div>
+</section>
+
+<!-- ================= RECENT ================= -->
+<section class="screen" id="s-recent" data-title="Recent" data-nav="recent">
+  <div class="crumbs"><span>Recent</span></div><a class="back"></a>
+  <div class="tabs" data-tabs><button aria-selected="true" data-p="r-prog">In progress</button><button aria-selected="false" data-p="r-view">Viewed</button><button aria-selected="false" data-p="r-edit">Edited</button><button aria-selected="false" data-p="r-made">Made</button></div>
+  <div class="pane on" id="r-prog">
+    <a class="row" href="#/cook"><span class="main"><span class="name">Apple pie</span><span class="sub block">cooking now · Home</span></span>›</a>
+    <a class="row" href="#/draft"><span class="main"><span class="name">Lemon tart</span><span class="sub block">draft · 2 problems</span></span>›</a>
+    <a class="row" href="#/draft"><span class="main"><span class="name">Aloo gobi (conflict from Pixel 7)</span><span class="sub block">two devices changed it; compare and keep one</span></span><span class="chip warn">conflict copy</span></a>
+    <div class="row"><span class="main"><span class="name">Import: tonkatsu.example.com</span><span class="sub block">waiting for the network</span></span><span class="chip">queued</span></div>
+  </div>
+  <div class="pane" id="r-view"><a class="row" href="#/recipe"><span class="main">Apple pie</span><span class="sub">today</span></a><a class="row" href="#/recipe"><span class="main">Miso soup</span><span class="sub">today</span></a><a class="row" href="#/ingredient"><span class="main">Butter</span><span class="sub">today</span></a></div>
+  <div class="pane" id="r-edit"><a class="row" href="#/draft"><span class="main">Lemon tart</span><span class="sub">12 min ago</span></a></div>
+  <div class="pane" id="r-made"><a class="row" href="#/recipe"><span class="main">Apple pie</span><span class="sub">Sun · ★★★★</span></a><a class="row" href="#/recipe"><span class="main">Sunday dinner</span><span class="sub">28 Nov</span></a></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="screen" id="s-settings" data-title="Settings" data-nav="settings">
+  <div class="crumbs"><span>Settings</span></div><a class="back"></a>
+  <h2>Settings</h2>
+  <h3>Sharing</h3>
+  <div class="okbox">You share <b>4</b> things with <b>2</b> people · <b>1</b> offer waiting · member of <b>3</b> kitchens</div>
+  <a class="row" href="#/settings"><span class="main"><span class="name">Contacts</span><span class="sub block">Ben (verified, trusted) · Cy</span></span>›</a>
+  <a class="row" href="#/share"><span class="main"><span class="name">What I share</span><span class="sub block">Apple pie → Ben · Desserts → Ben, Cy (offered) · …</span></span>›</a>
+  <a class="row" href="#/kitchens"><span class="main"><span class="name">Kitchens and roles</span><span class="sub block">Home owner · Cy's place guest until 4 Dec · Bistro Nord cook</span></span>›</a>
+  <a class="row" href="#/settings"><span class="main"><span class="name">Devices and link</span><span class="sub block">This phone (full) · Kitchen tablet (cook, Home) · link ok</span></span>›</a>
+  <h3>This device</h3>
+  <div class="row"><span class="main"><span class="name">Toolbar</span><span class="sub block">Home · Browse · [＋] · Cook · Kitchen  (choose four)</span></span>›</div>
+  <div class="row"><span class="main"><span class="name">Default kitchen</span><span class="sub block">🏠 Home (only preselects; nothing is hidden)</span></span>›</div>
+  <div class="row"><span class="main"><span class="name">Units, text size, theme</span><span class="sub block">metric · normal · system</span></span>›</div>
+  <div class="row"><span class="main"><span class="name">Data and versions</span><span class="sub block">app 0.1.0 · generation 1 · 0 items held · 38 MB used</span></span>›</div>
+</section>
+
+  </main>
+  <nav class="tool" id="toolbar" aria-label="Main">
+    <a href="#/home" data-nav="home"><span class="g">⌂</span>Home</a>
+    <a href="#/browse" data-nav="browse"><span class="g">▦</span>Browse</a>
+    <button class="plus" id="open-plus" aria-label="New or scan"><span class="g">＋</span><span class="lbl">New / Scan</span></button>
+    <a href="#/cook-pick" data-nav="cook"><span class="g">🍳</span>Cook</a>
+    <a href="#/kitchens" data-nav="kitchen"><span class="g">🏠</span>Kitchen</a>
+    <a href="#/search" class="extra" data-nav="search"><span class="g">⌕</span>Search</a>
+    <a href="#/recent" class="extra" data-nav="recent"><span class="g">⏲</span>Recent</a>
+    <a href="#/list" class="extra" data-nav="shop"><span class="g">🛒</span>Shop</a>
+    <a href="#/inbox" class="extra" data-nav="inbox"><span class="g">🔔</span>Inbox</a>
+    <a href="#/settings" class="extra" data-nav="settings"><span class="g">⚙</span>Settings</a>
+  </nav>
+  </div>
+
+  <!-- the sheet behind ＋ -->
+  <div class="overlay" id="ov-plus"><div class="sheet" role="dialog" aria-label="New or scan">
+    <a class="row" href="#/scan"><span class="thumb">📷</span><span class="main"><span class="name">Scan</span><span class="sub block">invite, contact, barcode</span></span></a>
+    <a class="row" href="#/draft"><span class="thumb">📝</span><span class="main"><span class="name">New recipe</span><span class="sub block">blank · derive · from menu · import</span></span></a>
+    <a class="row" href="#/draft"><span class="thumb">🍱</span><span class="main"><span class="name">New menu</span><span class="sub block">combine recipes</span></span></a>
+    <a class="row" href="#/kitchen"><span class="thumb">🥫</span><span class="main"><span class="name">Add ingredient to a kitchen</span></span></a>
+    <a class="row" href="#/draft"><span class="thumb">🌐</span><span class="main"><span class="name">Import from text or a web page</span><span class="sub block">queues when offline</span></span></a>
+  </div></div>
+
+  <!-- the menu -->
+  <div class="overlay" id="ov-menu"><div class="drawer" role="dialog" aria-label="Menu">
+    <div class="grp">Find</div><a href="#/home">Home</a><a href="#/browse">Browse</a><a href="#/search">Search</a><a href="#/recent">Recent</a>
+    <div class="grp">Make</div><a href="#/draft">New</a><a href="#/scan">Scan</a><a href="#/cook-pick">Cook</a><a href="#/list">Shop</a>
+    <div class="grp">My places</div><a href="#/kitchens">Kitchens</a><a href="#/kitchen">🏠 Home</a><a href="#/kitchen">🏡 Cy's place</a><a href="#/kitchen">🍴 Bistro Nord</a>
+    <div class="grp">People</div><a href="#/inbox">Inbox (3)</a><a href="#/settings">Sharing</a>
+    <div class="grp">App</div><a href="#/settings">Settings</a><a href="#/settings">Data and versions</a>
+  </div></div>
+</div>
+
+  <div class="index">Pages: <a href="#/home">home</a><a href="#/browse">browse</a><a href="#/catalog">catalog</a><a href="#/search">search</a><a href="#/recipe">recipe</a><a href="#/ingredient">ingredient</a><a href="#/draft">draft</a><a href="#/kitchens">kitchens</a><a href="#/kitchen">kitchen</a><a href="#/list">list</a><a href="#/plan">plan</a><a href="#/cook-pick">cook picker</a><a href="#/cook">cook mode</a><a href="#/share">share</a><a href="#/inbox">inbox</a><a href="#/scan">scan</a><a href="#/recent">recent</a><a href="#/settings">settings</a></div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const device = $('#device'), screens = $$('.screen'), stack = [];
+  let scope = { mine: true, shared: false, avail: false };
+  // preview hook: index.html?walk=home,recipe#/ingredient shows the page as if reached from those pages
+  const walk = new URLSearchParams(location.search).get('walk'); if (walk) stack.push(...walk.split(','));
+
+  function route() {
+    const name = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
+    const sc = $('#s-' + name) || $('#s-home');
+    const cur = sc.id.slice(2);
+    if (stack.length > 1 && stack[stack.length - 2] === cur) stack.pop();      // the system Back button
+    else if (stack[stack.length - 1] !== cur) stack.push(cur);
+    screens.forEach(s => s.classList.toggle('on', s === sc));
+    $('#top-title').textContent = sc.dataset.title;
+    // the back chip names the page I came from (hidden when there is none or it is this page)
+    let i = stack.length - 2; while (i >= 0 && stack[i] === cur) i--;
+    const prev = i >= 0 ? $('#s-' + stack[i]) : null;
+    $$('.back').forEach(b => b.classList.remove('on'));
+    const chip = $('.back', sc);
+    if (prev && chip && cur !== 'home') {
+      chip.textContent = '← Back to ' + prev.dataset.title;
+      chip.classList.add('on');
+      chip.onclick = () => { stack.length = i + 1; location.hash = '#/' + stack[i]; };
+    }
+    $$('nav.tool a').forEach(a => a.classList.toggle('on', a.dataset.nav === sc.dataset.nav));
+    $('#main').scrollTop = 0;
+    $('#ov-plus').classList.remove('on'); $('#ov-menu').classList.remove('on');
+    applyScope();
+  }
+
+  function applyScope() {
+    $$('[data-scope]').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(scope[b.dataset.k]))));
+    $$('[data-show]').forEach(el => {
+      const k = el.dataset.show;
+      el.hidden = k === 'avail-off' ? scope.avail : !scope[k];
+    });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-scope] button'); if (!b) return;
+    scope[b.dataset.k] = !scope[b.dataset.k];
+    if (!scope.mine && !scope.shared && !scope.avail) scope.mine = true;
+    applyScope();
+  });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tabs] button'); if (!t) return;
+    const root = t.closest('section') || document;
+    $$('button', t.parentNode).forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    const wanted = t.dataset.p, group = $$('button', t.parentNode).map(x => x.dataset.p);
+    group.forEach(id => $('#' + id).classList.toggle('on', id === wanted));
+  });
+  $('#open-plus').onclick = () => $('#ov-plus').classList.add('on');
+  $('#open-menu').onclick = () => $('#ov-menu').classList.add('on');
+  $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('on'); }));
+  const mode = w => { device.classList.toggle('wide', w); $('#t-phone').setAttribute('aria-pressed', String(!w)); $('#t-wide').setAttribute('aria-pressed', String(w)); };
+  if (new URLSearchParams(location.search).has('wide')) mode(true);
+  $('#t-phone').onclick = () => mode(false); $('#t-wide').onclick = () => mode(true);
+  $('#t-theme').onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; };
+  $('#t-reset').onclick = () => { stack.length = 0; location.hash = '#/home'; };
+  addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>
