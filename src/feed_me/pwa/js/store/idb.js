@@ -4,7 +4,7 @@
 //   db.get / put / delete / count / scan                         one-store shorthands
 //
 // A transaction commits as soon as nothing is pending, so work that waits on anything but `t.*` (hashing, a fetch) must be done
-// before `tx` is called.  A range is `{index?, lower?, upper?, lowerOpen?, upperOpen?}`; `scan` adds `dir` ('next'|'prev') and `limit`.
+// before `tx` is called.  Requests may be issued together and awaited together (`Promise.all`): that is much faster than one at a time.  A range is `{index?, lower?, upper?, lowerOpen?, upperOpen?}`; `scan` adds `dir` ('next'|'prev') and `limit`.
 
 export class LayoutNewer extends Error {
   constructor(name, have, want) { super(`the database ${name} is layout ${have}, newer than this app's ${want}`); this.have = have; this.want = want; }
@@ -40,6 +40,7 @@ class IdbDb {
       const api = {
         get: (s, k) => asRequest(store(s).get(k)),
         put: (s, v) => asRequest(store(s).put(v)),
+        getMany: (s, keys) => Promise.all(keys.map(k => asRequest(store(s).get(k)))),
         delete: (s, k) => asRequest(store(s).delete(k)),
         clear: s => asRequest(store(s).clear()),
         count: (s, o = {}) => asRequest((o.index ? store(s).index(o.index) : store(s)).count(toRange(o))),
@@ -60,6 +61,7 @@ class IdbDb {
   }
 
   get(store, key) { return this.tx([store], 'readonly', t => t.get(store, key)); }
+  getMany(store, keys) { return this.tx([store], 'readonly', t => t.getMany(store, keys)); }
   put(store, value) { return this.tx([store], 'readwrite', t => t.put(store, value)); }
   delete(store, key) { return this.tx([store], 'readwrite', t => t.delete(store, key)); }
   count(store, o) { return this.tx([store], 'readonly', t => t.count(store, o)); }

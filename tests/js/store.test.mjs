@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openMemory } from '../../src/feed_me/pwa/js/store/memory.js';
-import { SCHEMA, GENERATION } from '../../src/feed_me/pwa/js/store/layout.js';
+import { SCHEMA, GENERATION, LAYOUT } from '../../src/feed_me/pwa/js/store/layout.js';
 import { Store } from '../../src/feed_me/pwa/js/store/store.js';
 import { openStore } from '../../src/feed_me/pwa/js/store/open.js';
 import { runMigrations, pendingMigrations } from '../../src/feed_me/pwa/js/store/migrate.js';
@@ -153,7 +153,7 @@ test('clear removes the data and keeps the settings', async () => {
   await s.clear();
   const c = await s.counts();
   assert.equal(c.versions + c.drafts + c.records + c.blobs + c.held + c.lineages, 0);
-  assert.equal(await s.meta('layout'), 1);
+  assert.equal(await s.meta('layout'), LAYOUT);
 });
 
 // ---- the boot gate and migrations -----------------------------------------------------------------------------------------
@@ -161,13 +161,13 @@ test('clear removes the data and keeps the settings', async () => {
 test('boot gate: a fresh database is ready and remembers its layout', async () => {
   const r = await openStore({ open: openMemory });
   assert.equal(r.status, 'ready');
-  assert.equal(await r.store.meta('layout'), 1); assert.equal(await r.store.meta('generation'), GENERATION);
+  assert.equal(await r.store.meta('layout'), LAYOUT); assert.equal(await r.store.meta('generation'), GENERATION);
 });
 
 test('boot gate: data from a newer layout is not touched, and the page is told to update', async () => {
   const r = await openStore({ open: async schema => { throw new LayoutNewer('feed-me', schema.version + 1, schema.version); } });
   assert.equal(r.status, 'newer-layout'); assert.equal(r.store, null);
-  assert.equal(r.error.have, 2);
+  assert.equal(r.error.have, LAYOUT + 1);
 });
 
 test('boot gate: storage that is missing or broken is a state, not a crash', async () => {
@@ -176,10 +176,14 @@ test('boot gate: storage that is missing or broken is a state, not a crash', asy
   assert.equal(blocked.status, 'blocked');
 });
 
-test('boot gate: pending migrations say so; running them to the end makes it ready', async () => {
+test('boot gate: a new database has nothing to migrate; an older one with pending work says so, and running it makes it ready', async () => {
   const done = [];
   const migrations = [{ name: 'contrived', step: async (db, cursor) => { done.push(cursor); return { cursor: (cursor || 0) + 1, done: (cursor || 0) + 1 >= 3 }; } }];
-  const r = await openStore({ open: openMemory, migrations });
+  const db = await openMemory(SCHEMA);
+  const first = await openStore({ open: async () => db, migrations });
+  assert.equal(first.status, 'ready');                                   // made just now: every migration counts as done
+  await db.put('migrations', { name: 'contrived', cursor: null, done: false });   // "a database from before this migration existed"
+  const r = await openStore({ open: async () => db, migrations });
   assert.equal(r.status, 'migrating'); assert.deepEqual(r.pending, ['contrived']);
   const progress = [];
   assert.deepEqual(await r.store.migrate({ onProgress: (n, c, d) => progress.push([n, c, d]) }), { pending: false });

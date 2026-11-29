@@ -6,6 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch, check, log, sleep, sh, failures } from './cdp.mjs';
 import { fodderLines, syntheticRecipes } from '../js/synth.mjs';
+import { canonicalString } from '../../src/feed_me/pwa/js/core/canon.js';
+import { LAYOUT } from '../../src/feed_me/pwa/js/store/layout.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERVE_SH = path.join(HERE, 'serve.sh');
@@ -70,8 +72,74 @@ try {
     const w = await o.store.listLineages({ type: 'recipe', limit: 50 });
     return { status: o.status, ms: performance.now() - t0, versions: counts.versions, rows: w.rows.length, layout: await o.store.meta('layout') };
   })()`);
-  check(r2.status === 'ready' && r2.versions === 174 && r2.rows === 22 && r2.layout === 1, 'data persists, the layout is remembered', JSON.stringify(r2));
+  check(r2.status === 'ready' && r2.versions === 174 && r2.rows === 22 && r2.layout === LAYOUT, 'data persists, the layout is remembered', JSON.stringify(r2));
   log(`      cold open + counts + first window: ${r2.ms.toFixed(0)} ms`);
+
+  log('--- search on real IndexedDB');
+  const q = await ev(`(async () => {
+    const { search } = await import('./js/store/search.js');
+    const { openStore } = await import('./js/store/open.js');
+    window.__store = (await openStore()).store;
+    const out = {};
+    for (const text of ['apple', 'salt', 'ingredient:flour', 'time<30m', 'type:ingredient salt', 'equipment:oven -ingredient:egg']) {
+      const r = await search(window.__store, text, { limit: 5 });
+      out[text] = { total: r.total, first: r.hits[0] && r.hits[0].name, why: r.hits[0] && r.hits[0].why, snippet: r.hits[0] && r.hits[0].snippet && r.hits[0].snippet.map(p => p.mark ? '[' + p.text + ']' : p.text).join('') };
+    }
+    return out;
+  })()`);
+  check(q['salt'].total === 12 && q['ingredient:flour'].total > 0 && q['type:ingredient salt'].total === 3, 'the fodder answers as Python does (12 recipes for salt, 3 salt ingredients)', JSON.stringify([q['salt'].total, q['type:ingredient salt'].total]));
+  check(/\[/.test(q['salt'].snippet || ''), 'a hit carries a snippet with the matched word marked', q['salt'].snippet);
+
+  log('--- a database from layout 1 upgrades and its data is indexed by the migrations');
+  const legacy = [];
+  const lineagesOf = new Map();
+  for (const l of fodder.filter(x => x.kind === 'version')) {
+    const b = l.body;
+    legacy.push({ vid: l.id, lid: b.lid, type: b.type, generation: b.schema || 1, name: b.name || '', author: b.author, prev: b.prev || [], text: canonicalString(b), env: l.env });
+    lineagesOf.set(b.lid, { lid: b.lid, type: b.type, author: b.author, heads: [l.id], name: b.name || '', sortName: (b.name || '').toLowerCase() });
+  }
+  const up = await ev(`(async () => {
+    const { openStore } = await import('./js/store/open.js');
+    const { deleteIdb } = await import('./js/store/idb.js');
+    await deleteIdb('feed-me-upgrade');
+    // what the app at layout 1 would have left behind: no ords, no derived stores
+    await new Promise((res, rej) => {
+      const q = indexedDB.open('feed-me-upgrade', 1);
+      q.onupgradeneeded = () => {
+        const d = q.result;
+        const v = d.createObjectStore('versions', { keyPath: 'vid' }); v.createIndex('lid', 'lid'); v.createIndex('prev', 'prev', { multiEntry: true }); v.createIndex('type', 'type');
+        const h = d.createObjectStore('held', { keyPath: ['vid', 'reason'] }); h.createIndex('vid', 'vid'); h.createIndex('reason', 'reason');
+        const l = d.createObjectStore('lineages', { keyPath: 'lid' }); l.createIndex('browse', ['type', 'sortName', 'lid']); l.createIndex('type', 'type');
+        d.createObjectStore('drafts', { keyPath: 'lid' });
+        const r = d.createObjectStore('records', { keyPath: 'rk' }); r.createIndex('type', 'type');
+        d.createObjectStore('blobs', { keyPath: 'bid' }); d.createObjectStore('meta', { keyPath: 'key' }); d.createObjectStore('migrations', { keyPath: 'name' });
+        v.transaction.objectStore('meta').put({ key: 'layout', value: 1 });
+      };
+      q.onsuccess = () => {
+        const tx = q.result.transaction(['versions', 'lineages'], 'readwrite');
+        for (const row of ${JSON.stringify(legacy)}) tx.objectStore('versions').put(row);
+        for (const l of ${JSON.stringify([...lineagesOf.values()])}) tx.objectStore('lineages').put(l);
+        tx.oncomplete = () => { q.result.close(); res(); }; tx.onerror = () => rej(tx.error);
+      };
+      q.onerror = () => rej(q.error);
+    });
+    const o = await openStore({ name: 'feed-me-upgrade' });
+    const before = o.status;
+    const t0 = performance.now();
+    const progress = [];
+    await o.store.migrate({ onProgress: (n, c, d) => progress.push(n + (d ? ' done' : '')) });
+    const ms = performance.now() - t0;
+    const { search } = await import('./js/store/search.js');
+    const r = await search(o.store, 'type:ingredient salt');
+    const w = await search(o.store, 'salt');
+    const c = await o.store.counts();
+    const layout = await o.store.meta('layout');
+    o.store.db.close(); await deleteIdb('feed-me-upgrade');
+    return { before, ms, progress, ingredients: r.total, recipes: w.total, versions: c.versions, layout };
+  })()`);
+  check(up.before === 'migrating' && up.layout === LAYOUT, 'opening layout-1 data at the current layout says migrating, and the layout is then recorded', JSON.stringify(up));
+  check(up.ingredients === 3 && up.recipes === 12, 'after the migrations the data is searchable, with the answers a fresh load gives', JSON.stringify(up));
+  log(`      migrations over ${up.versions} versions: ${up.ms.toFixed(0)} ms`);
 
   log('--- layouts and tabs');
   const r3 = await ev(`(async () => {
@@ -85,7 +153,7 @@ try {
     let told = false;
     await deleteIdb('feed-me-tab');
     const mine = await openStore({ name: 'feed-me-tab', onVersionChange: () => { told = true; } });
-    await new Promise((res, rej) => { const q = indexedDB.open('feed-me-tab', 2); q.onupgradeneeded = () => {}; q.onsuccess = () => { q.result.close(); res(); }; q.onerror = () => rej(q.error); });
+    await new Promise((res, rej) => { const q = indexedDB.open('feed-me-tab', ${LAYOUT + 1}); q.onupgradeneeded = () => {}; q.onsuccess = () => { q.result.close(); res(); }; q.onerror = () => rej(q.error); });
     let closed = false; try { await mine.store.counts(); } catch { closed = true; }
     await deleteIdb('feed-me-newer'); await deleteIdb('feed-me-tab');
     return { newer: newer.status, have: newer.error && newer.error.have, told, closed };
@@ -99,6 +167,7 @@ try {
   const m = await ev(`(async () => {
     const { openStore } = await import('./js/store/open.js');
     const o = await openStore(); const s = o.store;
+    const { search } = await import('./js/store/search.js');
     const heap = () => performance.memory ? performance.memory.usedJSHeapSize / 1048576 : null;
     const lines = ${JSON.stringify(synth)};
     const h0 = heap();
@@ -111,13 +180,19 @@ try {
     const mid = (await s.listLineages({ type: 'recipe', limit: 2500 })).next;
     const deep = await time(() => s.listLineages({ type: 'recipe', after: mid, limit: 50 }));
     const counts = await time(() => s.counts());
+    const sq = {};
+    for (const text of ['apple', 'salt', 'ingredient:flour', 'time<30m', 'diet:vegan', 'type:ingredient salt', 'chicken -ingredient:egg', 'equipment:oven tag:untimed']) {
+      const a = await time(() => search(s, text, { limit: 50 })); const r = await search(s, text, { limit: 1 });
+      sq[text] = { ms: a.slice(1).sort((x, y) => x - y)[Math.floor(a.length / 2)], total: r.total };
+    }
     const c = await s.counts();
     const est = navigator.storage && navigator.storage.estimate ? (await navigator.storage.estimate()).usage / 1048576 : null;
-    return { sum: { versions: sum.versions, rejected: sum.rejected.length }, load, h0, h1, first, deep, counts, recipes: c.lineagesByType.recipe, est };
+    return { sum: { versions: sum.versions, rejected: sum.rejected.length }, load, h0, h1, first, deep, counts, sq, recipes: c.lineagesByType.recipe, est };
   })()`);
   check(m.sum.versions === SYNTH && m.sum.rejected === 0 && m.recipes === 22 + SYNTH, `${SYNTH} synthetic recipes load with correct IDs`, JSON.stringify(m.sum));
   log(`      load ${SYNTH} versions: ${m.load.toFixed(0)} ms (${(m.load / SYNTH * 1000).toFixed(0)} ms per 1000), including hashing each body`);
   log(`      first window of 50 (median of 15): ${median(m.first).toFixed(1)} ms;  window at row 2500: ${median(m.deep).toFixed(1)} ms;  counts: ${median(m.counts).toFixed(1)} ms`);
+  for (const [text, r] of Object.entries(m.sq)) log(`      search ${JSON.stringify(text)}: ${r.ms.toFixed(0)} ms, ${r.total} matches`);
   log(`      JS heap before ${m.h0 && m.h0.toFixed(1)} MB, after the load ${m.h1 && m.h1.toFixed(1)} MB (the line array is still referenced by this page);  IndexedDB usage ${m.est && m.est.toFixed(1)} MB`);
 
   log('--- heap while only browsing (a fresh page, nothing loaded in it)');

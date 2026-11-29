@@ -45,6 +45,7 @@ export class MemoryDb {
     const need = s => { if (!allowed.has(s)) throw new Error(`store ${s} is not in this transaction`); return this.stores[s]; };
     const t = {
       get: async (s, k) => { const v = need(s).get(JSON.stringify(k)); return v === undefined ? v : structuredClone(v); },
+      getMany: async (s, keys) => keys.map(k => { const v = need(s).get(JSON.stringify(k)); return v === undefined ? v : structuredClone(v); }),
       put: async (s, v) => {
         if (mode !== 'readwrite') throw new Error('read-only transaction');
         need(s).set(JSON.stringify(pick(v, this.schema.stores[s].keyPath)), structuredClone(v));
@@ -64,6 +65,7 @@ export class MemoryDb {
   }
 
   get(store, key) { return this.tx([store], 'readonly', t => t.get(store, key)); }
+  getMany(store, keys) { return this.tx([store], 'readonly', t => t.getMany(store, keys)); }
   put(store, value) { return this.tx([store], 'readwrite', t => t.put(store, value)); }
   delete(store, key) { return this.tx([store], 'readwrite', t => t.delete(store, key)); }
   count(store, o) { return this.tx([store], 'readonly', t => t.count(store, o)); }

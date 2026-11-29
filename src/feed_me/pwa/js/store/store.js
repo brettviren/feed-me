@@ -10,6 +10,7 @@
 
 import { canonicalString, vidOf, bidOf } from '../core/canon.js';
 import { GENERATION, DATA_STORES, LAYOUT } from './layout.js';
+import { indexVersion, unindexVersion, PostingWriter } from './indexing.js';
 
 export const REASONS = ['own', 'adopted', 'viewed'];     // plus shared:<uid> and pinned-by:<vid>
 const LINEAGE_TYPES = ['recipe', 'menu', 'dish', 'meal', 'ingredient', 'equipment'];
@@ -35,7 +36,7 @@ function unbase64(text) {
 
 export class Store {
   /** @param {object} db the adapter  @param {{now?: () => Date}} [o] */
-  constructor(db, { now = () => new Date() } = {}) { this.db = db; this.now = now; }
+  constructor(db, { now = () => new Date() } = {}) { this.db = db; this.now = now; this.revision = 0; }
 
   /** Write what the boot gate checks next time: the layout and generation this store was last opened by. */
   async stamp() {
@@ -59,7 +60,15 @@ export class Store {
     for (let i = 0; i < lines.length; i += batch) {
       const prepared = await Promise.all(lines.slice(i, i + batch).map((l, j) => this.#prepare(l, i + j + 1, reason, sum)));
       const ready = prepared.filter(Boolean);
-      if (ready.length) await this.db.tx(DATA_STORES, 'readwrite', async t => { for (const p of ready) await p(t, sum); });
+      if (ready.length) {
+        await this.db.tx([...DATA_STORES, 'meta'], 'readwrite', async t => {
+          const ctx = { next: ((await t.get('meta', 'nextOrd')) || { value: 1 }).value, writer: new PostingWriter(t) };
+          for (const p of ready) await p(t, sum, ctx);
+          await ctx.writer.flush();
+          await t.put('meta', { key: 'nextOrd', value: ctx.next });
+        });
+        this.revision++;
+      }
       if (onProgress) onProgress(Math.min(i + batch, lines.length), lines.length);
     }
     sum.rejected.sort((a, b) => a.line - b.line);   // checked concurrently, reported in line order
@@ -81,7 +90,7 @@ export class Store {
         if (typeof b.lid !== 'string' || typeof b.type !== 'string') return refuse('a body needs a lid and a type');
         const row = { vid, lid: b.lid, type: b.type, generation: Number.isInteger(b.schema) ? b.schema : 1, name: typeof b.name === 'string' ? b.name : '',
           author: b.author, prev: Array.isArray(b.prev) ? b.prev : [], text, env: line.env };
-        return (t, s) => this.#putVersion(t, row, reason, s);
+        return (t, s, ctx) => this.#putVersion(t, row, line.body, reason, s, ctx);
       }
       case 'draft':
         if (typeof line.lid !== 'string' || !line.body) return refuse('a draft needs a lid and a body');
@@ -112,19 +121,27 @@ export class Store {
     }
   }
 
-  async #putVersion(t, row, reason, sum) {
+  async #putVersion(t, row, body, reason, sum, ctx) {
     if (row.generation > GENERATION) sum.newer++;
     const held = { vid: row.vid, reason, at: this.now().toISOString() };
     if (await t.get('versions', row.vid)) { sum.duplicates++; await t.put('held', held); return; }
+    row.ord = ctx.next++;
     await t.put('versions', row);
     await t.put('held', held);
     sum.versions++;
     // heads: a version is a head unless some stored version names it in `prev`
     const old = await t.get('lineages', row.lid);
-    let heads = old ? old.heads.filter(h => !row.prev.includes(h)) : [];
+    const before = old ? old.heads : [];
+    const heads = before.filter(h => !row.prev.includes(h));
     const superseded = await t.count('versions', { index: 'prev', lower: row.vid, upper: row.vid });
     if (!superseded && !heads.includes(row.vid)) heads.push(row.vid);
     heads.sort();
+    // the derived index follows the heads: successors replace their predecessors' rows, a head newly arrived gets rows
+    for (const gone of before.filter(h => !heads.includes(h))) {
+      const g = await t.get('versions', gone);
+      if (g && g.ord !== undefined) await unindexVersion(t, g, ctx.writer);
+    }
+    if (heads.includes(row.vid)) await indexVersion(t, row, body, ctx.writer);
     // the name to list it by is the first head's
     const shown = heads[0] === row.vid ? row : await t.get('versions', heads[0]);
     await t.put('lineages', {
@@ -178,5 +195,6 @@ export class Store {
   /** Delete everything held on this device (the user asked; nothing else deletes user data). */
   async clear() {
     await this.db.tx(DATA_STORES, 'readwrite', async t => { for (const s of DATA_STORES) await t.clear(s); });
+    this.revision++;
   }
 }

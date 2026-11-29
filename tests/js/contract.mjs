@@ -30,6 +30,14 @@ export function contract(open, assert) {
     assert.equal(await db.get('things', 'x'), undefined);
   });
 
+  test('getMany reads several keys in one transaction, in order, undefined for a missing one', async () => {
+    const db = await open(SCHEMA);
+    await db.put('things', thing('a', 'k', 'A')); await db.put('things', thing('c', 'k', 'C'));
+    const r = await db.getMany('things', ['c', 'b', 'a']);
+    assert.deepEqual([r[0] && r[0].id, r[1], r[2] && r[2].id], ['c', undefined, 'a']);
+    assert.deepEqual(await db.getMany('things', []), []);
+  });
+
   test('array keys', async () => {
     const db = await open(SCHEMA);
     await db.put('pairs', { a: 'v1', b: 'own' });

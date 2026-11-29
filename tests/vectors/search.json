@@ -1,0 +1,7236 @@
+{
+ "libraries": {
+  "ann": {
+   "cases": [
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "",
+     "relaxed": [],
+     "total": 2,
+     "understood": "",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apple",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "name has it",
+        "uses ingredient Apple"
+       ]
+      }
+     ],
+     "parts": [
+      "apple"
+     ],
+     "query": "apple",
+     "relaxed": [],
+     "total": 1,
+     "understood": "apple",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apple pie",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "name has it",
+        "uses equipment Pie pan",
+        "uses ingredient Apple"
+       ]
+      }
+     ],
+     "parts": [
+      "apple pie"
+     ],
+     "query": "apple pie",
+     "relaxed": [],
+     "total": 1,
+     "understood": "apple pie",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: pie",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "name has it",
+        "uses equipment Pie pan"
+       ]
+      }
+     ],
+     "parts": [
+      "pie"
+     ],
+     "query": "pie",
+     "relaxed": [],
+     "total": 1,
+     "understood": "pie",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: \"olive oil\"",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "\"olive oil\""
+     ],
+     "query": "\"olive oil\"",
+     "relaxed": [],
+     "total": 0,
+     "understood": "\"olive oil\"",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: butter",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "uses ingredient Butter"
+       ]
+      }
+     ],
+     "parts": [
+      "butter"
+     ],
+     "query": "butter",
+     "relaxed": [],
+     "total": 1,
+     "understood": "butter",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: butter pan",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "uses equipment Pie pan",
+        "uses ingredient Butter"
+       ]
+      }
+     ],
+     "parts": [
+      "butter pan"
+     ],
+     "query": "butter pan",
+     "relaxed": [],
+     "total": 1,
+     "understood": "butter pan",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: -butter",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "-butter"
+     ],
+     "query": "-butter",
+     "relaxed": [],
+     "total": 1,
+     "understood": "-butter",
+     "warnings": [
+      "only excluded words given: showing everything else"
+     ]
+    },
+    {
+     "describe": [
+      "keywords: apple -butter",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "apple -butter"
+     ],
+     "query": "apple -butter",
+     "relaxed": [],
+     "total": 0,
+     "understood": "apple -butter",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: flour sugar",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "uses ingredient Flour",
+        "uses ingredient Sugar"
+       ]
+      }
+     ],
+     "parts": [
+      "flour sugar"
+     ],
+     "query": "flour sugar",
+     "relaxed": [],
+     "total": 1,
+     "understood": "flour sugar",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "tagged: dessert"
+     ],
+     "hits": [],
+     "parts": [
+      "tag:dessert"
+     ],
+     "query": "tag:dessert",
+     "relaxed": [],
+     "total": 0,
+     "understood": "tag:dessert",
+     "warnings": [
+      "'dessert' is a course, not a tag: try course:dessert"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "not tagged: dessert"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "-tag:dessert"
+     ],
+     "query": "-tag:dessert",
+     "relaxed": [],
+     "total": 2,
+     "understood": "-tag:dessert",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "course: main"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "course:main"
+     ],
+     "query": "course:main",
+     "relaxed": [],
+     "total": 1,
+     "understood": "course:main",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "course: dessert"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "course:dessert"
+     ],
+     "query": "course:dessert",
+     "relaxed": [],
+     "total": 1,
+     "understood": "course:dessert",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "culture: american"
+     ],
+     "hits": [],
+     "parts": [
+      "culture:american"
+     ],
+     "query": "culture:american",
+     "relaxed": [],
+     "total": 0,
+     "understood": "culture:american",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: flour"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:flour"
+     ],
+     "query": "ingredient:flour",
+     "relaxed": [],
+     "total": 1,
+     "understood": "ingredient:flour",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: apple"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:apple"
+     ],
+     "query": "ingredient:apple",
+     "relaxed": [],
+     "total": 1,
+     "understood": "ingredient:apple",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: apples"
+     ],
+     "hits": [],
+     "parts": [
+      "ingredient:apples"
+     ],
+     "query": "ingredient:apples",
+     "relaxed": [],
+     "total": 0,
+     "understood": "ingredient:apples",
+     "warnings": [
+      "no ingredient named 'apples'"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "does not use: butter"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "-ingredient:butter"
+     ],
+     "query": "-ingredient:butter",
+     "relaxed": [],
+     "total": 1,
+     "understood": "-ingredient:butter",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: flour, butter"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:flour",
+      "ingredient:butter"
+     ],
+     "query": "ingredient:flour ingredient:butter",
+     "relaxed": [],
+     "total": 1,
+     "understood": "ingredient:flour ingredient:butter",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "needs equipment: oven"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "equipment:oven"
+     ],
+     "query": "equipment:oven",
+     "relaxed": [],
+     "total": 1,
+     "understood": "equipment:oven",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "without equipment: oven"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "-equipment:oven"
+     ],
+     "query": "-equipment:oven",
+     "relaxed": [],
+     "total": 1,
+     "understood": "-equipment:oven",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at most 44m59s"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time<=44m59s"
+     ],
+     "query": "time<45m",
+     "relaxed": [],
+     "total": 1,
+     "understood": "time<=44m59s",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at most 2h"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time<=2h"
+     ],
+     "query": "time<=2h",
+     "relaxed": [],
+     "total": 2,
+     "understood": "time<=2h",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at least 1h"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time>=1h"
+     ],
+     "query": "time>=1h",
+     "relaxed": [],
+     "total": 1,
+     "understood": "time>=1h",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at most 1h30m"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time<=1h30m"
+     ],
+     "query": "time:90",
+     "relaxed": [],
+     "total": 2,
+     "understood": "time<=1h30m",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at least 30m1s"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time>=30m1s"
+     ],
+     "query": "time>30",
+     "relaxed": [],
+     "total": 1,
+     "understood": "time>=30m1s",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "diet: vegan (by declared ingredients)"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "diet:vegan"
+     ],
+     "query": "diet:vegan",
+     "relaxed": [],
+     "total": 1,
+     "understood": "diet:vegan",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "diet: vegetarian (by declared ingredients)"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "diet:vegetarian"
+     ],
+     "query": "diet:vegetarian",
+     "relaxed": [],
+     "total": 2,
+     "understood": "diet:vegetarian",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "diet: pescatarian (by declared ingredients)"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "diet:pescatarian"
+     ],
+     "query": "diet:pescatarian",
+     "relaxed": [],
+     "total": 2,
+     "understood": "diet:pescatarian",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "free of allergen: milk"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "allergen:milk"
+     ],
+     "query": "allergen:milk",
+     "relaxed": [],
+     "total": 1,
+     "understood": "allergen:milk",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "free of allergen: gluten"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "allergen:gluten"
+     ],
+     "query": "allergen:gluten",
+     "relaxed": [],
+     "total": 1,
+     "understood": "allergen:gluten",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "filed in: Mine"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [
+      "in:Mine"
+     ],
+     "query": "in:Mine",
+     "relaxed": [],
+     "total": 2,
+     "understood": "in:Mine",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "filed in: Desserts"
+     ],
+     "hits": [],
+     "parts": [
+      "in:Desserts"
+     ],
+     "query": "in:Desserts",
+     "relaxed": [],
+     "total": 0,
+     "understood": "in:Desserts",
+     "warnings": [
+      "nothing is filed in a catalog or folder named 'Desserts'"
+     ]
+    },
+    {
+     "describe": [
+      "returning ingredient"
+     ],
+     "hits": [
+      {
+       "facts": null,
+       "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+       "name": "Sugar",
+       "type": "ingredient",
+       "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+       "name": "Butter",
+       "type": "ingredient",
+       "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+       "name": "Flour",
+       "type": "ingredient",
+       "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "name": "Neutral oil",
+       "type": "ingredient",
+       "vid": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+       "name": "Apple",
+       "type": "ingredient",
+       "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "name": "Potato",
+       "type": "ingredient",
+       "vid": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "name": "Cauliflower",
+       "type": "ingredient",
+       "vid": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "type:ingredient",
+     "relaxed": [],
+     "total": 7,
+     "understood": "type:ingredient",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: butter",
+      "returning ingredient"
+     ],
+     "hits": [
+      {
+       "facts": null,
+       "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+       "name": "Butter",
+       "type": "ingredient",
+       "vid": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+       "why": [
+        "name or text has it"
+       ]
+      }
+     ],
+     "parts": [
+      "butter"
+     ],
+     "query": "type:ingredient butter",
+     "relaxed": [],
+     "total": 1,
+     "understood": "butter type:ingredient",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning equipment"
+     ],
+     "hits": [
+      {
+       "facts": null,
+       "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+       "name": "Skillet",
+       "type": "equipment",
+       "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+       "name": "Oven",
+       "type": "equipment",
+       "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+       "why": []
+      },
+      {
+       "facts": null,
+       "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+       "name": "Pie pan",
+       "type": "equipment",
+       "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "type:equipment",
+     "relaxed": [],
+     "total": 3,
+     "understood": "type:equipment",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: pan",
+      "returning equipment"
+     ],
+     "hits": [
+      {
+       "facts": null,
+       "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+       "name": "Pie pan",
+       "type": "equipment",
+       "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+       "why": [
+        "name or text has it"
+       ]
+      }
+     ],
+     "parts": [
+      "pan"
+     ],
+     "query": "type:equipment pan",
+     "relaxed": [],
+     "total": 1,
+     "understood": "pan type:equipment",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning menu"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 2400,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan",
+         "Skillet"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Cauliflower",
+         "Flour",
+         "Neutral oil",
+         "Potato",
+         "Sugar"
+        ],
+        "portions": "6",
+        "steps": 6,
+        "total": 7,
+        "total_time": 4500
+       },
+       "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+       "name": "Dinner",
+       "type": "menu",
+       "vid": "sha256:e9214e095d1459ea4afb0cf467dca974b4fb05fa0641bc1b84bf6b0b82598a51",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "type:menu",
+     "relaxed": [],
+     "total": 1,
+     "understood": "type:menu",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe and menu"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 2400,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan",
+         "Skillet"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Cauliflower",
+         "Flour",
+         "Neutral oil",
+         "Potato",
+         "Sugar"
+        ],
+        "portions": "6",
+        "steps": 6,
+        "total": 7,
+        "total_time": 4500
+       },
+       "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+       "name": "Dinner",
+       "type": "menu",
+       "vid": "sha256:e9214e095d1459ea4afb0cf467dca974b4fb05fa0641bc1b84bf6b0b82598a51",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "type:recipe type:menu",
+     "relaxed": [],
+     "total": 3,
+     "understood": "type:recipe type:menu",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apple",
+      "returning recipe",
+      "uses: flour",
+      "at most 2h59m59s"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "name has it",
+        "uses ingredient Apple"
+       ]
+      }
+     ],
+     "parts": [
+      "apple",
+      "ingredient:flour",
+      "time<=2h59m59s"
+     ],
+     "query": "apple ingredient:flour time<3h",
+     "relaxed": [],
+     "total": 1,
+     "understood": "apple ingredient:flour time<=2h59m59s",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: nosuchthing"
+     ],
+     "hits": [],
+     "parts": [
+      "ingredient:nosuchthing"
+     ],
+     "query": "ingredient:nosuchthing",
+     "relaxed": [],
+     "total": 0,
+     "understood": "ingredient:nosuchthing",
+     "warnings": [
+      "no ingredient named 'nosuchthing'"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "diet:keto",
+     "relaxed": [],
+     "total": 2,
+     "understood": "",
+     "warnings": [
+      "diet 'keto' is not one of vegan, vegetarian, pescatarian"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "time<banana",
+     "relaxed": [],
+     "total": 2,
+     "understood": "",
+     "warnings": [
+      "time 'banana' is not a duration like 45m or 1h30m"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "-time<5",
+     "relaxed": [],
+     "total": 2,
+     "understood": "",
+     "warnings": [
+      "'-' does not apply to time: ignored"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 600,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "Skillet"
+        ],
+        "ingredients": [
+         "Cauliflower",
+         "Neutral oil",
+         "Potato"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 3,
+        "total_time": 1800
+       },
+       "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "name": "Aloo gobi",
+       "type": "recipe",
+       "vid": "sha256:e50ac3650cf64ad6e0220a4820082fa7e2f5cc244492dcb85334b4f97d74689b",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "-course:main",
+     "relaxed": [],
+     "total": 2,
+     "understood": "",
+     "warnings": [
+      "'-' does not apply to course: ignored"
+     ]
+    },
+    {
+     "describe": [
+      "keywords: note:fast",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "note:fast"
+     ],
+     "query": "note:fast",
+     "relaxed": [],
+     "total": 0,
+     "understood": "note:fast",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "course: brunch"
+     ],
+     "hits": [],
+     "parts": [
+      "course:brunch"
+     ],
+     "query": "course:brunch",
+     "relaxed": [],
+     "total": 0,
+     "understood": "course:brunch",
+     "warnings": [
+      "course 'brunch' is not one of breakfast, snack, appetizer, soup, salad, side, main, dessert, drink"
+     ]
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "tagged: main"
+     ],
+     "hits": [],
+     "parts": [
+      "tag:main"
+     ],
+     "query": "tag:main",
+     "relaxed": [],
+     "total": 0,
+     "understood": "tag:main",
+     "warnings": [
+      "'main' is a course, not a tag: try course:main"
+     ]
+    },
+    {
+     "describe": [
+      "keywords: nosuchword",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "nosuchword"
+     ],
+     "query": "nosuchword",
+     "relaxed": [],
+     "total": 0,
+     "understood": "nosuchword",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apple",
+      "returning recipe",
+      "tagged: dessert",
+      "uses: flour",
+      "needs equipment: oven",
+      "at most 59m59s",
+      "diet: vegetarian (by declared ingredients)"
+     ],
+     "hits": [],
+     "parts": [
+      "apple",
+      "tag:dessert",
+      "ingredient:flour",
+      "equipment:oven",
+      "time<=59m59s",
+      "diet:vegetarian"
+     ],
+     "query": "apple tag:dessert ingredient:flour equipment:oven time<1h diet:vegetarian",
+     "relaxed": [
+      [
+       "apple",
+       1,
+       0
+      ],
+      [
+       "tag:dessert",
+       0,
+       0
+      ],
+      [
+       "ingredient:flour",
+       1,
+       0
+      ],
+      [
+       "equipment:oven",
+       1,
+       0
+      ],
+      [
+       "time<=59m59s",
+       1,
+       0
+      ],
+      [
+       "diet:vegetarian",
+       2,
+       0
+      ]
+     ],
+     "total": 0,
+     "understood": "apple tag:dessert ingredient:flour equipment:oven time<=59m59s diet:vegetarian",
+     "warnings": [
+      "'dessert' is a course, not a tag: try course:dessert"
+     ]
+    }
+   ],
+   "files": [
+    "fodder/data/ann.jsonl"
+   ],
+   "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4"
+  },
+  "ben": {
+   "cases": [
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "",
+     "relaxed": [],
+     "total": 3,
+     "understood": "",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apple",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "name has it",
+        "uses ingredient Apples"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": [
+        "name has it",
+        "uses ingredient Apples"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": [
+        "name has it",
+        "uses ingredient Apples"
+       ]
+      }
+     ],
+     "parts": [
+      "apple"
+     ],
+     "query": "apple",
+     "relaxed": [],
+     "total": 3,
+     "understood": "apple",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apples",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "uses ingredient Apples"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": [
+        "uses ingredient Apples"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": [
+        "uses ingredient Apples"
+       ]
+      }
+     ],
+     "parts": [
+      "apples"
+     ],
+     "query": "apples",
+     "relaxed": [],
+     "total": 3,
+     "understood": "apples",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: apple"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:apple"
+     ],
+     "query": "ingredient:apple",
+     "relaxed": [],
+     "total": 3,
+     "understood": "ingredient:apple",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: apples"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:apples"
+     ],
+     "query": "ingredient:apples",
+     "relaxed": [],
+     "total": 3,
+     "understood": "ingredient:apples",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: butter",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": [
+        "uses ingredient Butter"
+       ]
+      }
+     ],
+     "parts": [
+      "butter"
+     ],
+     "query": "butter",
+     "relaxed": [],
+     "total": 1,
+     "understood": "butter",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: apple",
+      "returning ingredient"
+     ],
+     "hits": [
+      {
+       "facts": null,
+       "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+       "name": "Apples",
+       "type": "ingredient",
+       "vid": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+       "why": [
+        "name or text has it"
+       ]
+      },
+      {
+       "facts": null,
+       "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+       "name": "Apple",
+       "type": "ingredient",
+       "vid": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+       "why": [
+        "name or text has it"
+       ]
+      }
+     ],
+     "parts": [
+      "apple"
+     ],
+     "query": "type:ingredient apple",
+     "relaxed": [],
+     "total": 2,
+     "understood": "apple type:ingredient",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "diet: vegetarian (by declared ingredients)"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": []
+      }
+     ],
+     "parts": [
+      "diet:vegetarian"
+     ],
+     "query": "diet:vegetarian",
+     "relaxed": [],
+     "total": 3,
+     "understood": "diet:vegetarian",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "filed in: Mine"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "milk",
+         "wheat"
+        ],
+        "animals": [
+         "dairy"
+        ],
+        "declared": 1,
+        "diet": "vegetarian",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Butter",
+         "Flour",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "name": "Apple pie",
+       "type": "recipe",
+       "vid": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1200,
+        "allergens": [],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Pie Pan"
+        ],
+        "ingredients": [
+         "Apples",
+         "Flour",
+         "Margarine"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 3,
+        "total_time": 3600
+       },
+       "lid": "82523e86-feac-4eb7-9c38-f519b91751da",
+       "name": "Dutch apple pie",
+       "type": "recipe",
+       "vid": "sha256:07e29bf69ad669999588023b9924161e34f4ccf3509f9384e40fe7d07088fcc9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 1500,
+        "allergens": [
+         "gluten",
+         "wheat"
+        ],
+        "animals": [
+         "none"
+        ],
+        "declared": 1,
+        "diet": "vegan",
+        "equipment": [
+         "Oven",
+         "Pie pan"
+        ],
+        "ingredients": [
+         "Apple",
+         "Flour",
+         "Margarine",
+         "Sugar"
+        ],
+        "portions": "8",
+        "steps": 4,
+        "total": 4,
+        "total_time": 4500
+       },
+       "lid": "9779ac1f-45e9-4d32-8c85-5fdfa7251af0",
+       "name": "Vegan apple pie",
+       "type": "recipe",
+       "vid": "sha256:db0e3b7a5f9bdd37bc7039f79d0ec7795bba07d18e587c92173ba71408ee8537",
+       "why": []
+      }
+     ],
+     "parts": [
+      "in:Mine"
+     ],
+     "query": "in:Mine",
+     "relaxed": [],
+     "total": 3,
+     "understood": "in:Mine",
+     "warnings": []
+    }
+   ],
+   "files": [
+    "fodder/data/ben.jsonl"
+   ],
+   "uid": "5c6e4337-15ba-4bdd-9772-19d30e7a269f"
+  },
+  "import": {
+   "cases": [
+    {
+     "describe": [
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "black pepper",
+         "butter or olive oil",
+         "onion",
+         "parsley",
+         "salt",
+         "sorrel leaf"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 3600
+       },
+       "lid": "1d653fcd-de80-5a1c-9c33-384fdd3d4cf0",
+       "name": "Acederas (Sorrel)",
+       "type": "recipe",
+       "vid": "sha256:0888f226c578477182f9d703d563686a7ac3f0354399c105aa54290c027d3ca6",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "refrigerator"
+        ],
+        "ingredients": [
+         "ground ginger",
+         "honey",
+         "lime juice",
+         "lime peel",
+         "mayonnaise",
+         "sour cream"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "84b955b5-64fc-52d5-8feb-b15713008f09",
+       "name": "Ginger Lime Dip",
+       "type": "recipe",
+       "vid": "sha256:08895ba31be1dfcea314dc79a6b97801a21e4d0dfc0453d4c5fe3e4c31948e4e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "blade of mace",
+         "calf's foot",
+         "carrot",
+         "clove",
+         "fagot of herb",
+         "leg of beef or silverside",
+         "onion",
+         "peppercorn",
+         "salt",
+         "turnip"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 29100
+       },
+       "lid": "29708a2f-a091-5c46-913a-ffc5d1c11314",
+       "name": "Beef à la Mode",
+       "type": "recipe",
+       "vid": "sha256:3ebf587c064864d686a52dcc6e583fcf2703134a65337ecbb0b222403467e76c",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet",
+         "wok"
+        ],
+        "ingredients": [
+         "garlic peeled/crushed",
+         "ginger",
+         "green onions/scallions",
+         "jumbo shrimp",
+         "salt & pepper",
+         "vegetable oil"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 6,
+        "total_time": 160
+       },
+       "lid": "5b948f3a-ccfb-5b4b-a260-5d6477451ce4",
+       "name": "Ginger-Garlic Shrimp, China Royal",
+       "type": "recipe",
+       "vid": "sha256:473a757c74128e6dbb0c8b832ebc0bfaccab6cae063aaba640a2dc4721c04f57",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet"
+        ],
+        "ingredients": [
+         "cabbage",
+         "goma oil",
+         "goma seed",
+         "lemon or orange peel",
+         "salt",
+         "sugar",
+         "vinegar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 7,
+        "total_time": 1200
+       },
+       "lid": "45ae0b76-9a13-5c79-b6da-e32746c14b78",
+       "name": "Amati Tamana (Sweet and Sour Cabbage)",
+       "type": "recipe",
+       "vid": "sha256:492a08257afa6585b83044f1a331629c78e35818a3c127631222452fe9b4c79d",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "microwave",
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "chicken broth",
+         "salt and pepper",
+         "snipped fresh dill",
+         "unsalted butter",
+         "zucchini"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 5,
+        "total_time": 600
+       },
+       "lid": "5d849504-155c-54b9-be34-ac1b8a118415",
+       "name": "Dilled Zucchini - Microwave",
+       "type": "recipe",
+       "vid": "sha256:5947b6df38a4238ba8624f3c240e33ef04c3e11c83a91171f57997f9c00c42da",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "food processor",
+         "refrigerator",
+         "saucepan"
+        ],
+        "ingredients": [
+         "fish sauce",
+         "garlic clove",
+         "light corn syrup",
+         "rice wine vinegar",
+         "white wine vinegar"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 5,
+        "total_time": 0
+       },
+       "lid": "b31346b8-50c0-557b-9855-b1aae20bd505",
+       "name": "THAI STYLE BASIL DIPPING SAUCE",
+       "type": "recipe",
+       "vid": "sha256:607bfc23f4c81890df6d7f56f9d48767208e0dfd235269ba07ff76385a77cec9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "brown sugar",
+         "butter",
+         "chutney",
+         "ginger",
+         "pineapple",
+         "salt"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 1800
+       },
+       "lid": "985beed4-9022-5f01-b4e5-38c24e5cfbb8",
+       "name": "CHUTNEY BARBECUE GLAZE",
+       "type": "recipe",
+       "vid": "sha256:61d565de6c1964254fedc0b2bfb26adeef7caab2ec44a8a1b6a4399502772944",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "and a half of flour",
+         "cinnamon",
+         "citron",
+         "egg",
+         "milk",
+         "powdered sugar",
+         "spoonfuls of yeast",
+         "three-quarters of a pound of fresh butter",
+         "three-quarters of a pound of white sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 9,
+        "total_time": 0
+       },
+       "lid": "da434fd3-e8ce-5f8f-8cc8-4cdd52b43434",
+       "name": "A Plain Bola",
+       "type": "recipe",
+       "vid": "sha256:62fb17828f45eb892d9631eaab8381db1f0d6e860f218fcecf61858d94d21372",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "pan"
+        ],
+        "ingredients": [
+         "400 g tins chopped tomato",
+         "a small bunch of coriander",
+         "avocado",
+         "bay leaf",
+         "carrot",
+         "celery stick",
+         "cumin seed",
+         "dried oregano",
+         "dry sherry",
+         "garlic clove",
+         "juice 1 lime",
+         "lime",
+         "onion",
+         "pancetta",
+         "parsley",
+         "pinto bean",
+         "red chilly",
+         "salt and pepper",
+         "soured cream or creme fraiche",
+         "spri rosemary",
+         "spring onion",
+         "sunflower or vegetable oil",
+         "thyme"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 23,
+        "total_time": 24900
+       },
+       "lid": "cc5f109d-3bfd-5214-b933-abc322f0c4ed",
+       "name": "Sopa De Frijoles (Latin American Bean Soup)",
+       "type": "recipe",
+       "vid": "sha256:88f7be8a78c758c3631f2628cbee65b1e10270f2d63bc581dac6071db9725bdc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "almond",
+         "almond oil",
+         "egg",
+         "powdered sugar",
+         "rice flour"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 3600
+       },
+       "lid": "0c78b168-117b-571f-b1a6-b61950508d27",
+       "name": "Almond Cakes",
+       "type": "recipe",
+       "vid": "sha256:9253a02044c8e0d6840356636000615a6f78cd3607659410d0417831c4d8204f",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "broiler",
+         "food processor",
+         "grill",
+         "refrigerator"
+        ],
+        "ingredients": [
+         "black pepper",
+         "chicken thigh",
+         "cilantro",
+         "curry powder",
+         "fish sauce",
+         "garlic",
+         "sugar",
+         "tumeric"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 8,
+        "total_time": 17100
+       },
+       "lid": "5a85b988-1515-57af-bb4e-c3a3368ee0dc",
+       "name": "THAI BARBECUED CHICKEN",
+       "type": "recipe",
+       "vid": "sha256:a5f02242cfbd9f98cc99a6eb6b023bb1c14143f877f50b2d0df749e658c1625e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "apple",
+         "egg",
+         "jam",
+         "milk",
+         "rice",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "e8a93c60-4c47-5b4b-9dbe-9c27283798ff",
+       "name": "Apples and Rice",
+       "type": "recipe",
+       "vid": "sha256:a6d6879a2c76e7967a2f8adfacb7b51a8b21c7ac9e6db9d1cfe687e48c9db693",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "stockpot"
+        ],
+        "ingredients": [
+         "carrot",
+         "celery",
+         "chili powder",
+         "dried basil",
+         "garbanzo beans, canned",
+         "garlic clove",
+         "green pepper",
+         "hot sauce",
+         "kidney beans, canned",
+         "lemon",
+         "onion",
+         "pepper",
+         "salt",
+         "sugar",
+         "tomato",
+         "tomato juice",
+         "tomato paste",
+         "tomato puree",
+         "vegetable oil"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 19,
+        "total_time": 1200
+       },
+       "lid": "e18b6483-5df9-5987-ba06-38bd9785fbf0",
+       "name": "Tj's Vegetarian Chili",
+       "type": "recipe",
+       "vid": "sha256:cc39435b37eb7090367edcbbe77222b37d55f418a6ca70993e107cee8485af65",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "baking sheet",
+         "food processor",
+         "oven",
+         "skillet"
+        ],
+        "ingredients": [
+         "basil leaf",
+         "beef tenderloin roast",
+         "garlic",
+         "ground coriander",
+         "ground cumin",
+         "honey",
+         "italian bread crumb",
+         "lightly beaten egg",
+         "olive oil",
+         "parsley",
+         "puff pastry",
+         "salt and pepper",
+         "spinach - thawed and drained",
+         "walnut"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 14,
+        "total_time": 4500
+       },
+       "lid": "48c70a40-3499-5361-b37a-0782552e725a",
+       "name": "Beef En Croute",
+       "type": "recipe",
+       "vid": "sha256:d64c0cc72634b991113bbe9fe997a040906e097efb465e59b5d1ad5f23fa876b",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "apple",
+         "cider or perry",
+         "lemon-peel",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "de9804c3-cfdc-51d9-982f-c19621d2dbef",
+       "name": "Apples a la Cremona",
+       "type": "recipe",
+       "vid": "sha256:dbc76cdb87851345d025864453b4bb498c8e0d50b1744bd92e47fff4f8d63231",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "currant",
+         "dripping",
+         "flour",
+         "milk",
+         "sugar",
+         "teaspoonsful carbonate of soda"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 7200
+       },
+       "lid": "363dc95d-4590-5b86-9cdf-ccf78331a563",
+       "name": "Soda Cake",
+       "type": "recipe",
+       "vid": "sha256:e5561c0d92c5bbc5b1a8901235d546d68be03e474a742bfb559be4e88503c9c7",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "altmark hops per bushel of malt",
+         "part barley malt",
+         "parts wheat malt",
+         "seventy quarts of boiling water",
+         "water at 95°f"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 1800
+       },
+       "lid": "e87ba0cb-d93d-57b5-b6cf-2a36a083ef36",
+       "name": "Berlin, White, or Pale Beer (Wess-bier)",
+       "type": "recipe",
+       "vid": "sha256:e63e96757099c712867263a530dd58d0d83e7c1cabef6512e4317d5295100f6e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "big",
+         "kudzu starch",
+         "salt",
+         "seaweed jelly",
+         "sugar",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 18000
+       },
+       "lid": "d715e997-6320-5b78-8a74-54a1a33d0534",
+       "name": "Apple Jelly, Japanese Style",
+       "type": "recipe",
+       "vid": "sha256:f05346ba76176aa66720d3c270b455b78aa06804dab9e17598d0d6cc847b98cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "beef",
+         "dried meal",
+         "drought",
+         "haggis bag",
+         "liver",
+         "mixed spice",
+         "onion",
+         "salt",
+         "suet",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 7200
+       },
+       "lid": "6374a813-3919-5902-9da4-d2d8d53f2c44",
+       "name": "A Scotch Haggis",
+       "type": "recipe",
+       "vid": "sha256:f8cb23ddf7292c5f6cfe329b2dcf7da5966560b71aa9d20f54572b20201c9fd2",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "dcl. extra thick cream",
+         "dcl. jam",
+         "dcl. milk",
+         "dcl. pieces of small bread or 18 small sugar biscuit"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "2a47e8a7-7028-5b62-be5a-2a78004d0f44",
+       "name": "\"Giftas\" (Wedding Cream)",
+       "type": "recipe",
+       "vid": "sha256:fa84c1f3a86c98e550317691a4b1c97f8f8f66e5a07727ebb03d2bbf8c28b4ae",
+       "why": []
+      }
+     ],
+     "parts": [],
+     "query": "",
+     "relaxed": [],
+     "total": 22,
+     "understood": "",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: chicken",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "microwave",
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "chicken broth",
+         "salt and pepper",
+         "snipped fresh dill",
+         "unsalted butter",
+         "zucchini"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 5,
+        "total_time": 600
+       },
+       "lid": "5d849504-155c-54b9-be34-ac1b8a118415",
+       "name": "Dilled Zucchini - Microwave",
+       "type": "recipe",
+       "vid": "sha256:5947b6df38a4238ba8624f3c240e33ef04c3e11c83a91171f57997f9c00c42da",
+       "why": [
+        "text has it",
+        "uses ingredient chicken broth"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "broiler",
+         "food processor",
+         "grill",
+         "refrigerator"
+        ],
+        "ingredients": [
+         "black pepper",
+         "chicken thigh",
+         "cilantro",
+         "curry powder",
+         "fish sauce",
+         "garlic",
+         "sugar",
+         "tumeric"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 8,
+        "total_time": 17100
+       },
+       "lid": "5a85b988-1515-57af-bb4e-c3a3368ee0dc",
+       "name": "THAI BARBECUED CHICKEN",
+       "type": "recipe",
+       "vid": "sha256:a5f02242cfbd9f98cc99a6eb6b023bb1c14143f877f50b2d0df749e658c1625e",
+       "why": [
+        "name has it",
+        "uses ingredient chicken thigh"
+       ]
+      }
+     ],
+     "parts": [
+      "chicken"
+     ],
+     "query": "chicken",
+     "relaxed": [],
+     "total": 2,
+     "understood": "chicken",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: soup",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "pan"
+        ],
+        "ingredients": [
+         "400 g tins chopped tomato",
+         "a small bunch of coriander",
+         "avocado",
+         "bay leaf",
+         "carrot",
+         "celery stick",
+         "cumin seed",
+         "dried oregano",
+         "dry sherry",
+         "garlic clove",
+         "juice 1 lime",
+         "lime",
+         "onion",
+         "pancetta",
+         "parsley",
+         "pinto bean",
+         "red chilly",
+         "salt and pepper",
+         "soured cream or creme fraiche",
+         "spri rosemary",
+         "spring onion",
+         "sunflower or vegetable oil",
+         "thyme"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 23,
+        "total_time": 24900
+       },
+       "lid": "cc5f109d-3bfd-5214-b933-abc322f0c4ed",
+       "name": "Sopa De Frijoles (Latin American Bean Soup)",
+       "type": "recipe",
+       "vid": "sha256:88f7be8a78c758c3631f2628cbee65b1e10270f2d63bc581dac6071db9725bdc",
+       "why": [
+        "name has it"
+       ]
+      }
+     ],
+     "parts": [
+      "soup"
+     ],
+     "query": "soup",
+     "relaxed": [],
+     "total": 1,
+     "understood": "soup",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: bread",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "baking sheet",
+         "food processor",
+         "oven",
+         "skillet"
+        ],
+        "ingredients": [
+         "basil leaf",
+         "beef tenderloin roast",
+         "garlic",
+         "ground coriander",
+         "ground cumin",
+         "honey",
+         "italian bread crumb",
+         "lightly beaten egg",
+         "olive oil",
+         "parsley",
+         "puff pastry",
+         "salt and pepper",
+         "spinach - thawed and drained",
+         "walnut"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 14,
+        "total_time": 4500
+       },
+       "lid": "48c70a40-3499-5361-b37a-0782552e725a",
+       "name": "Beef En Croute",
+       "type": "recipe",
+       "vid": "sha256:d64c0cc72634b991113bbe9fe997a040906e097efb465e59b5d1ad5f23fa876b",
+       "why": [
+        "text has it",
+        "uses ingredient italian bread crumb"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "dcl. extra thick cream",
+         "dcl. jam",
+         "dcl. milk",
+         "dcl. pieces of small bread or 18 small sugar biscuit"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "2a47e8a7-7028-5b62-be5a-2a78004d0f44",
+       "name": "\"Giftas\" (Wedding Cream)",
+       "type": "recipe",
+       "vid": "sha256:fa84c1f3a86c98e550317691a4b1c97f8f8f66e5a07727ebb03d2bbf8c28b4ae",
+       "why": [
+        "text has it",
+        "uses ingredient dcl. pieces of small bread or 18 small sugar biscuit"
+       ]
+      }
+     ],
+     "parts": [
+      "bread"
+     ],
+     "query": "bread",
+     "relaxed": [],
+     "total": 2,
+     "understood": "bread",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: salt",
+      "returning recipe"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "black pepper",
+         "butter or olive oil",
+         "onion",
+         "parsley",
+         "salt",
+         "sorrel leaf"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 3600
+       },
+       "lid": "1d653fcd-de80-5a1c-9c33-384fdd3d4cf0",
+       "name": "Acederas (Sorrel)",
+       "type": "recipe",
+       "vid": "sha256:0888f226c578477182f9d703d563686a7ac3f0354399c105aa54290c027d3ca6",
+       "why": [
+        "text has it",
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "blade of mace",
+         "calf's foot",
+         "carrot",
+         "clove",
+         "fagot of herb",
+         "leg of beef or silverside",
+         "onion",
+         "peppercorn",
+         "salt",
+         "turnip"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 29100
+       },
+       "lid": "29708a2f-a091-5c46-913a-ffc5d1c11314",
+       "name": "Beef à la Mode",
+       "type": "recipe",
+       "vid": "sha256:3ebf587c064864d686a52dcc6e583fcf2703134a65337ecbb0b222403467e76c",
+       "why": [
+        "text has it",
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet",
+         "wok"
+        ],
+        "ingredients": [
+         "garlic peeled/crushed",
+         "ginger",
+         "green onions/scallions",
+         "jumbo shrimp",
+         "salt & pepper",
+         "vegetable oil"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 6,
+        "total_time": 160
+       },
+       "lid": "5b948f3a-ccfb-5b4b-a260-5d6477451ce4",
+       "name": "Ginger-Garlic Shrimp, China Royal",
+       "type": "recipe",
+       "vid": "sha256:473a757c74128e6dbb0c8b832ebc0bfaccab6cae063aaba640a2dc4721c04f57",
+       "why": [
+        "text has it",
+        "uses ingredient salt & pepper"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet"
+        ],
+        "ingredients": [
+         "cabbage",
+         "goma oil",
+         "goma seed",
+         "lemon or orange peel",
+         "salt",
+         "sugar",
+         "vinegar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 7,
+        "total_time": 1200
+       },
+       "lid": "45ae0b76-9a13-5c79-b6da-e32746c14b78",
+       "name": "Amati Tamana (Sweet and Sour Cabbage)",
+       "type": "recipe",
+       "vid": "sha256:492a08257afa6585b83044f1a331629c78e35818a3c127631222452fe9b4c79d",
+       "why": [
+        "text has it",
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "microwave",
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "chicken broth",
+         "salt and pepper",
+         "snipped fresh dill",
+         "unsalted butter",
+         "zucchini"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 5,
+        "total_time": 600
+       },
+       "lid": "5d849504-155c-54b9-be34-ac1b8a118415",
+       "name": "Dilled Zucchini - Microwave",
+       "type": "recipe",
+       "vid": "sha256:5947b6df38a4238ba8624f3c240e33ef04c3e11c83a91171f57997f9c00c42da",
+       "why": [
+        "text has it",
+        "uses ingredient salt and pepper"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "brown sugar",
+         "butter",
+         "chutney",
+         "ginger",
+         "pineapple",
+         "salt"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 1800
+       },
+       "lid": "985beed4-9022-5f01-b4e5-38c24e5cfbb8",
+       "name": "CHUTNEY BARBECUE GLAZE",
+       "type": "recipe",
+       "vid": "sha256:61d565de6c1964254fedc0b2bfb26adeef7caab2ec44a8a1b6a4399502772944",
+       "why": [
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "pan"
+        ],
+        "ingredients": [
+         "400 g tins chopped tomato",
+         "a small bunch of coriander",
+         "avocado",
+         "bay leaf",
+         "carrot",
+         "celery stick",
+         "cumin seed",
+         "dried oregano",
+         "dry sherry",
+         "garlic clove",
+         "juice 1 lime",
+         "lime",
+         "onion",
+         "pancetta",
+         "parsley",
+         "pinto bean",
+         "red chilly",
+         "salt and pepper",
+         "soured cream or creme fraiche",
+         "spri rosemary",
+         "spring onion",
+         "sunflower or vegetable oil",
+         "thyme"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 23,
+        "total_time": 24900
+       },
+       "lid": "cc5f109d-3bfd-5214-b933-abc322f0c4ed",
+       "name": "Sopa De Frijoles (Latin American Bean Soup)",
+       "type": "recipe",
+       "vid": "sha256:88f7be8a78c758c3631f2628cbee65b1e10270f2d63bc581dac6071db9725bdc",
+       "why": [
+        "text has it",
+        "uses ingredient salt and pepper"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "stockpot"
+        ],
+        "ingredients": [
+         "carrot",
+         "celery",
+         "chili powder",
+         "dried basil",
+         "garbanzo beans, canned",
+         "garlic clove",
+         "green pepper",
+         "hot sauce",
+         "kidney beans, canned",
+         "lemon",
+         "onion",
+         "pepper",
+         "salt",
+         "sugar",
+         "tomato",
+         "tomato juice",
+         "tomato paste",
+         "tomato puree",
+         "vegetable oil"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 19,
+        "total_time": 1200
+       },
+       "lid": "e18b6483-5df9-5987-ba06-38bd9785fbf0",
+       "name": "Tj's Vegetarian Chili",
+       "type": "recipe",
+       "vid": "sha256:cc39435b37eb7090367edcbbe77222b37d55f418a6ca70993e107cee8485af65",
+       "why": [
+        "text has it",
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "baking sheet",
+         "food processor",
+         "oven",
+         "skillet"
+        ],
+        "ingredients": [
+         "basil leaf",
+         "beef tenderloin roast",
+         "garlic",
+         "ground coriander",
+         "ground cumin",
+         "honey",
+         "italian bread crumb",
+         "lightly beaten egg",
+         "olive oil",
+         "parsley",
+         "puff pastry",
+         "salt and pepper",
+         "spinach - thawed and drained",
+         "walnut"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 14,
+        "total_time": 4500
+       },
+       "lid": "48c70a40-3499-5361-b37a-0782552e725a",
+       "name": "Beef En Croute",
+       "type": "recipe",
+       "vid": "sha256:d64c0cc72634b991113bbe9fe997a040906e097efb465e59b5d1ad5f23fa876b",
+       "why": [
+        "uses ingredient salt and pepper"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "big",
+         "kudzu starch",
+         "salt",
+         "seaweed jelly",
+         "sugar",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 18000
+       },
+       "lid": "d715e997-6320-5b78-8a74-54a1a33d0534",
+       "name": "Apple Jelly, Japanese Style",
+       "type": "recipe",
+       "vid": "sha256:f05346ba76176aa66720d3c270b455b78aa06804dab9e17598d0d6cc847b98cd",
+       "why": [
+        "text has it",
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": [
+        "uses ingredient salt"
+       ]
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "beef",
+         "dried meal",
+         "drought",
+         "haggis bag",
+         "liver",
+         "mixed spice",
+         "onion",
+         "salt",
+         "suet",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 7200
+       },
+       "lid": "6374a813-3919-5902-9da4-d2d8d53f2c44",
+       "name": "A Scotch Haggis",
+       "type": "recipe",
+       "vid": "sha256:f8cb23ddf7292c5f6cfe329b2dcf7da5966560b71aa9d20f54572b20201c9fd2",
+       "why": [
+        "text has it",
+        "uses ingredient salt"
+       ]
+      }
+     ],
+     "parts": [
+      "salt"
+     ],
+     "query": "salt",
+     "relaxed": [],
+     "total": 12,
+     "understood": "salt",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: \"baking powder\"",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "\"baking powder\""
+     ],
+     "query": "\"baking powder\"",
+     "relaxed": [],
+     "total": 0,
+     "understood": "\"baking powder\"",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: salt"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "black pepper",
+         "butter or olive oil",
+         "onion",
+         "parsley",
+         "salt",
+         "sorrel leaf"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 3600
+       },
+       "lid": "1d653fcd-de80-5a1c-9c33-384fdd3d4cf0",
+       "name": "Acederas (Sorrel)",
+       "type": "recipe",
+       "vid": "sha256:0888f226c578477182f9d703d563686a7ac3f0354399c105aa54290c027d3ca6",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "blade of mace",
+         "calf's foot",
+         "carrot",
+         "clove",
+         "fagot of herb",
+         "leg of beef or silverside",
+         "onion",
+         "peppercorn",
+         "salt",
+         "turnip"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 29100
+       },
+       "lid": "29708a2f-a091-5c46-913a-ffc5d1c11314",
+       "name": "Beef à la Mode",
+       "type": "recipe",
+       "vid": "sha256:3ebf587c064864d686a52dcc6e583fcf2703134a65337ecbb0b222403467e76c",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet"
+        ],
+        "ingredients": [
+         "cabbage",
+         "goma oil",
+         "goma seed",
+         "lemon or orange peel",
+         "salt",
+         "sugar",
+         "vinegar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 7,
+        "total_time": 1200
+       },
+       "lid": "45ae0b76-9a13-5c79-b6da-e32746c14b78",
+       "name": "Amati Tamana (Sweet and Sour Cabbage)",
+       "type": "recipe",
+       "vid": "sha256:492a08257afa6585b83044f1a331629c78e35818a3c127631222452fe9b4c79d",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "brown sugar",
+         "butter",
+         "chutney",
+         "ginger",
+         "pineapple",
+         "salt"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 1800
+       },
+       "lid": "985beed4-9022-5f01-b4e5-38c24e5cfbb8",
+       "name": "CHUTNEY BARBECUE GLAZE",
+       "type": "recipe",
+       "vid": "sha256:61d565de6c1964254fedc0b2bfb26adeef7caab2ec44a8a1b6a4399502772944",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "stockpot"
+        ],
+        "ingredients": [
+         "carrot",
+         "celery",
+         "chili powder",
+         "dried basil",
+         "garbanzo beans, canned",
+         "garlic clove",
+         "green pepper",
+         "hot sauce",
+         "kidney beans, canned",
+         "lemon",
+         "onion",
+         "pepper",
+         "salt",
+         "sugar",
+         "tomato",
+         "tomato juice",
+         "tomato paste",
+         "tomato puree",
+         "vegetable oil"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 19,
+        "total_time": 1200
+       },
+       "lid": "e18b6483-5df9-5987-ba06-38bd9785fbf0",
+       "name": "Tj's Vegetarian Chili",
+       "type": "recipe",
+       "vid": "sha256:cc39435b37eb7090367edcbbe77222b37d55f418a6ca70993e107cee8485af65",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "big",
+         "kudzu starch",
+         "salt",
+         "seaweed jelly",
+         "sugar",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 18000
+       },
+       "lid": "d715e997-6320-5b78-8a74-54a1a33d0534",
+       "name": "Apple Jelly, Japanese Style",
+       "type": "recipe",
+       "vid": "sha256:f05346ba76176aa66720d3c270b455b78aa06804dab9e17598d0d6cc847b98cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "beef",
+         "dried meal",
+         "drought",
+         "haggis bag",
+         "liver",
+         "mixed spice",
+         "onion",
+         "salt",
+         "suet",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 7200
+       },
+       "lid": "6374a813-3919-5902-9da4-d2d8d53f2c44",
+       "name": "A Scotch Haggis",
+       "type": "recipe",
+       "vid": "sha256:f8cb23ddf7292c5f6cfe329b2dcf7da5966560b71aa9d20f54572b20201c9fd2",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:salt"
+     ],
+     "query": "ingredient:salt",
+     "relaxed": [],
+     "total": 8,
+     "understood": "ingredient:salt",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "uses: flour",
+      "does not use: egg"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "currant",
+         "dripping",
+         "flour",
+         "milk",
+         "sugar",
+         "teaspoonsful carbonate of soda"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 7200
+       },
+       "lid": "363dc95d-4590-5b86-9cdf-ccf78331a563",
+       "name": "Soda Cake",
+       "type": "recipe",
+       "vid": "sha256:e5561c0d92c5bbc5b1a8901235d546d68be03e474a742bfb559be4e88503c9c7",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": []
+      }
+     ],
+     "parts": [
+      "ingredient:flour",
+      "-ingredient:egg"
+     ],
+     "query": "ingredient:flour -ingredient:egg",
+     "relaxed": [],
+     "total": 2,
+     "understood": "ingredient:flour -ingredient:egg",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "needs equipment: oven"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "and a half of flour",
+         "cinnamon",
+         "citron",
+         "egg",
+         "milk",
+         "powdered sugar",
+         "spoonfuls of yeast",
+         "three-quarters of a pound of fresh butter",
+         "three-quarters of a pound of white sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 9,
+        "total_time": 0
+       },
+       "lid": "da434fd3-e8ce-5f8f-8cc8-4cdd52b43434",
+       "name": "A Plain Bola",
+       "type": "recipe",
+       "vid": "sha256:62fb17828f45eb892d9631eaab8381db1f0d6e860f218fcecf61858d94d21372",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "almond",
+         "almond oil",
+         "egg",
+         "powdered sugar",
+         "rice flour"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 3600
+       },
+       "lid": "0c78b168-117b-571f-b1a6-b61950508d27",
+       "name": "Almond Cakes",
+       "type": "recipe",
+       "vid": "sha256:9253a02044c8e0d6840356636000615a6f78cd3607659410d0417831c4d8204f",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "apple",
+         "egg",
+         "jam",
+         "milk",
+         "rice",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "e8a93c60-4c47-5b4b-9dbe-9c27283798ff",
+       "name": "Apples and Rice",
+       "type": "recipe",
+       "vid": "sha256:a6d6879a2c76e7967a2f8adfacb7b51a8b21c7ac9e6db9d1cfe687e48c9db693",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "baking sheet",
+         "food processor",
+         "oven",
+         "skillet"
+        ],
+        "ingredients": [
+         "basil leaf",
+         "beef tenderloin roast",
+         "garlic",
+         "ground coriander",
+         "ground cumin",
+         "honey",
+         "italian bread crumb",
+         "lightly beaten egg",
+         "olive oil",
+         "parsley",
+         "puff pastry",
+         "salt and pepper",
+         "spinach - thawed and drained",
+         "walnut"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 14,
+        "total_time": 4500
+       },
+       "lid": "48c70a40-3499-5361-b37a-0782552e725a",
+       "name": "Beef En Croute",
+       "type": "recipe",
+       "vid": "sha256:d64c0cc72634b991113bbe9fe997a040906e097efb465e59b5d1ad5f23fa876b",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "currant",
+         "dripping",
+         "flour",
+         "milk",
+         "sugar",
+         "teaspoonsful carbonate of soda"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 7200
+       },
+       "lid": "363dc95d-4590-5b86-9cdf-ccf78331a563",
+       "name": "Soda Cake",
+       "type": "recipe",
+       "vid": "sha256:e5561c0d92c5bbc5b1a8901235d546d68be03e474a742bfb559be4e88503c9c7",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": []
+      }
+     ],
+     "parts": [
+      "equipment:oven"
+     ],
+     "query": "equipment:oven",
+     "relaxed": [],
+     "total": 6,
+     "understood": "equipment:oven",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at most 29m59s"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet",
+         "wok"
+        ],
+        "ingredients": [
+         "garlic peeled/crushed",
+         "ginger",
+         "green onions/scallions",
+         "jumbo shrimp",
+         "salt & pepper",
+         "vegetable oil"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 6,
+        "total_time": 160
+       },
+       "lid": "5b948f3a-ccfb-5b4b-a260-5d6477451ce4",
+       "name": "Ginger-Garlic Shrimp, China Royal",
+       "type": "recipe",
+       "vid": "sha256:473a757c74128e6dbb0c8b832ebc0bfaccab6cae063aaba640a2dc4721c04f57",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet"
+        ],
+        "ingredients": [
+         "cabbage",
+         "goma oil",
+         "goma seed",
+         "lemon or orange peel",
+         "salt",
+         "sugar",
+         "vinegar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 7,
+        "total_time": 1200
+       },
+       "lid": "45ae0b76-9a13-5c79-b6da-e32746c14b78",
+       "name": "Amati Tamana (Sweet and Sour Cabbage)",
+       "type": "recipe",
+       "vid": "sha256:492a08257afa6585b83044f1a331629c78e35818a3c127631222452fe9b4c79d",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "microwave",
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "chicken broth",
+         "salt and pepper",
+         "snipped fresh dill",
+         "unsalted butter",
+         "zucchini"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 5,
+        "total_time": 600
+       },
+       "lid": "5d849504-155c-54b9-be34-ac1b8a118415",
+       "name": "Dilled Zucchini - Microwave",
+       "type": "recipe",
+       "vid": "sha256:5947b6df38a4238ba8624f3c240e33ef04c3e11c83a91171f57997f9c00c42da",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "stockpot"
+        ],
+        "ingredients": [
+         "carrot",
+         "celery",
+         "chili powder",
+         "dried basil",
+         "garbanzo beans, canned",
+         "garlic clove",
+         "green pepper",
+         "hot sauce",
+         "kidney beans, canned",
+         "lemon",
+         "onion",
+         "pepper",
+         "salt",
+         "sugar",
+         "tomato",
+         "tomato juice",
+         "tomato paste",
+         "tomato puree",
+         "vegetable oil"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 19,
+        "total_time": 1200
+       },
+       "lid": "e18b6483-5df9-5987-ba06-38bd9785fbf0",
+       "name": "Tj's Vegetarian Chili",
+       "type": "recipe",
+       "vid": "sha256:cc39435b37eb7090367edcbbe77222b37d55f418a6ca70993e107cee8485af65",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time<=29m59s"
+     ],
+     "query": "time<30m",
+     "relaxed": [],
+     "total": 4,
+     "understood": "time<=29m59s",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "at least 2h1s"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "blade of mace",
+         "calf's foot",
+         "carrot",
+         "clove",
+         "fagot of herb",
+         "leg of beef or silverside",
+         "onion",
+         "peppercorn",
+         "salt",
+         "turnip"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 29100
+       },
+       "lid": "29708a2f-a091-5c46-913a-ffc5d1c11314",
+       "name": "Beef à la Mode",
+       "type": "recipe",
+       "vid": "sha256:3ebf587c064864d686a52dcc6e583fcf2703134a65337ecbb0b222403467e76c",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "pan"
+        ],
+        "ingredients": [
+         "400 g tins chopped tomato",
+         "a small bunch of coriander",
+         "avocado",
+         "bay leaf",
+         "carrot",
+         "celery stick",
+         "cumin seed",
+         "dried oregano",
+         "dry sherry",
+         "garlic clove",
+         "juice 1 lime",
+         "lime",
+         "onion",
+         "pancetta",
+         "parsley",
+         "pinto bean",
+         "red chilly",
+         "salt and pepper",
+         "soured cream or creme fraiche",
+         "spri rosemary",
+         "spring onion",
+         "sunflower or vegetable oil",
+         "thyme"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 23,
+        "total_time": 24900
+       },
+       "lid": "cc5f109d-3bfd-5214-b933-abc322f0c4ed",
+       "name": "Sopa De Frijoles (Latin American Bean Soup)",
+       "type": "recipe",
+       "vid": "sha256:88f7be8a78c758c3631f2628cbee65b1e10270f2d63bc581dac6071db9725bdc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "broiler",
+         "food processor",
+         "grill",
+         "refrigerator"
+        ],
+        "ingredients": [
+         "black pepper",
+         "chicken thigh",
+         "cilantro",
+         "curry powder",
+         "fish sauce",
+         "garlic",
+         "sugar",
+         "tumeric"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 8,
+        "total_time": 17100
+       },
+       "lid": "5a85b988-1515-57af-bb4e-c3a3368ee0dc",
+       "name": "THAI BARBECUED CHICKEN",
+       "type": "recipe",
+       "vid": "sha256:a5f02242cfbd9f98cc99a6eb6b023bb1c14143f877f50b2d0df749e658c1625e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "big",
+         "kudzu starch",
+         "salt",
+         "seaweed jelly",
+         "sugar",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 18000
+       },
+       "lid": "d715e997-6320-5b78-8a74-54a1a33d0534",
+       "name": "Apple Jelly, Japanese Style",
+       "type": "recipe",
+       "vid": "sha256:f05346ba76176aa66720d3c270b455b78aa06804dab9e17598d0d6cc847b98cd",
+       "why": []
+      }
+     ],
+     "parts": [
+      "time>=2h1s"
+     ],
+     "query": "time>2h",
+     "relaxed": [],
+     "total": 4,
+     "understood": "time>=2h1s",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "tagged: untimed"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "refrigerator"
+        ],
+        "ingredients": [
+         "ground ginger",
+         "honey",
+         "lime juice",
+         "lime peel",
+         "mayonnaise",
+         "sour cream"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "84b955b5-64fc-52d5-8feb-b15713008f09",
+       "name": "Ginger Lime Dip",
+       "type": "recipe",
+       "vid": "sha256:08895ba31be1dfcea314dc79a6b97801a21e4d0dfc0453d4c5fe3e4c31948e4e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "food processor",
+         "refrigerator",
+         "saucepan"
+        ],
+        "ingredients": [
+         "fish sauce",
+         "garlic clove",
+         "light corn syrup",
+         "rice wine vinegar",
+         "white wine vinegar"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 5,
+        "total_time": 0
+       },
+       "lid": "b31346b8-50c0-557b-9855-b1aae20bd505",
+       "name": "THAI STYLE BASIL DIPPING SAUCE",
+       "type": "recipe",
+       "vid": "sha256:607bfc23f4c81890df6d7f56f9d48767208e0dfd235269ba07ff76385a77cec9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "and a half of flour",
+         "cinnamon",
+         "citron",
+         "egg",
+         "milk",
+         "powdered sugar",
+         "spoonfuls of yeast",
+         "three-quarters of a pound of fresh butter",
+         "three-quarters of a pound of white sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 9,
+        "total_time": 0
+       },
+       "lid": "da434fd3-e8ce-5f8f-8cc8-4cdd52b43434",
+       "name": "A Plain Bola",
+       "type": "recipe",
+       "vid": "sha256:62fb17828f45eb892d9631eaab8381db1f0d6e860f218fcecf61858d94d21372",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "apple",
+         "egg",
+         "jam",
+         "milk",
+         "rice",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "e8a93c60-4c47-5b4b-9dbe-9c27283798ff",
+       "name": "Apples and Rice",
+       "type": "recipe",
+       "vid": "sha256:a6d6879a2c76e7967a2f8adfacb7b51a8b21c7ac9e6db9d1cfe687e48c9db693",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "apple",
+         "cider or perry",
+         "lemon-peel",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "de9804c3-cfdc-51d9-982f-c19621d2dbef",
+       "name": "Apples a la Cremona",
+       "type": "recipe",
+       "vid": "sha256:dbc76cdb87851345d025864453b4bb498c8e0d50b1744bd92e47fff4f8d63231",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "dcl. extra thick cream",
+         "dcl. jam",
+         "dcl. milk",
+         "dcl. pieces of small bread or 18 small sugar biscuit"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "2a47e8a7-7028-5b62-be5a-2a78004d0f44",
+       "name": "\"Giftas\" (Wedding Cream)",
+       "type": "recipe",
+       "vid": "sha256:fa84c1f3a86c98e550317691a4b1c97f8f8f66e5a07727ebb03d2bbf8c28b4ae",
+       "why": []
+      }
+     ],
+     "parts": [
+      "tag:untimed"
+     ],
+     "query": "tag:untimed",
+     "relaxed": [],
+     "total": 7,
+     "understood": "tag:untimed",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "not tagged: untimed"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "black pepper",
+         "butter or olive oil",
+         "onion",
+         "parsley",
+         "salt",
+         "sorrel leaf"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 3600
+       },
+       "lid": "1d653fcd-de80-5a1c-9c33-384fdd3d4cf0",
+       "name": "Acederas (Sorrel)",
+       "type": "recipe",
+       "vid": "sha256:0888f226c578477182f9d703d563686a7ac3f0354399c105aa54290c027d3ca6",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "blade of mace",
+         "calf's foot",
+         "carrot",
+         "clove",
+         "fagot of herb",
+         "leg of beef or silverside",
+         "onion",
+         "peppercorn",
+         "salt",
+         "turnip"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 29100
+       },
+       "lid": "29708a2f-a091-5c46-913a-ffc5d1c11314",
+       "name": "Beef à la Mode",
+       "type": "recipe",
+       "vid": "sha256:3ebf587c064864d686a52dcc6e583fcf2703134a65337ecbb0b222403467e76c",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet",
+         "wok"
+        ],
+        "ingredients": [
+         "garlic peeled/crushed",
+         "ginger",
+         "green onions/scallions",
+         "jumbo shrimp",
+         "salt & pepper",
+         "vegetable oil"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 6,
+        "total_time": 160
+       },
+       "lid": "5b948f3a-ccfb-5b4b-a260-5d6477451ce4",
+       "name": "Ginger-Garlic Shrimp, China Royal",
+       "type": "recipe",
+       "vid": "sha256:473a757c74128e6dbb0c8b832ebc0bfaccab6cae063aaba640a2dc4721c04f57",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet"
+        ],
+        "ingredients": [
+         "cabbage",
+         "goma oil",
+         "goma seed",
+         "lemon or orange peel",
+         "salt",
+         "sugar",
+         "vinegar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 7,
+        "total_time": 1200
+       },
+       "lid": "45ae0b76-9a13-5c79-b6da-e32746c14b78",
+       "name": "Amati Tamana (Sweet and Sour Cabbage)",
+       "type": "recipe",
+       "vid": "sha256:492a08257afa6585b83044f1a331629c78e35818a3c127631222452fe9b4c79d",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "microwave",
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "chicken broth",
+         "salt and pepper",
+         "snipped fresh dill",
+         "unsalted butter",
+         "zucchini"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 5,
+        "total_time": 600
+       },
+       "lid": "5d849504-155c-54b9-be34-ac1b8a118415",
+       "name": "Dilled Zucchini - Microwave",
+       "type": "recipe",
+       "vid": "sha256:5947b6df38a4238ba8624f3c240e33ef04c3e11c83a91171f57997f9c00c42da",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "brown sugar",
+         "butter",
+         "chutney",
+         "ginger",
+         "pineapple",
+         "salt"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 1800
+       },
+       "lid": "985beed4-9022-5f01-b4e5-38c24e5cfbb8",
+       "name": "CHUTNEY BARBECUE GLAZE",
+       "type": "recipe",
+       "vid": "sha256:61d565de6c1964254fedc0b2bfb26adeef7caab2ec44a8a1b6a4399502772944",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "pan"
+        ],
+        "ingredients": [
+         "400 g tins chopped tomato",
+         "a small bunch of coriander",
+         "avocado",
+         "bay leaf",
+         "carrot",
+         "celery stick",
+         "cumin seed",
+         "dried oregano",
+         "dry sherry",
+         "garlic clove",
+         "juice 1 lime",
+         "lime",
+         "onion",
+         "pancetta",
+         "parsley",
+         "pinto bean",
+         "red chilly",
+         "salt and pepper",
+         "soured cream or creme fraiche",
+         "spri rosemary",
+         "spring onion",
+         "sunflower or vegetable oil",
+         "thyme"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 23,
+        "total_time": 24900
+       },
+       "lid": "cc5f109d-3bfd-5214-b933-abc322f0c4ed",
+       "name": "Sopa De Frijoles (Latin American Bean Soup)",
+       "type": "recipe",
+       "vid": "sha256:88f7be8a78c758c3631f2628cbee65b1e10270f2d63bc581dac6071db9725bdc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "almond",
+         "almond oil",
+         "egg",
+         "powdered sugar",
+         "rice flour"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 3600
+       },
+       "lid": "0c78b168-117b-571f-b1a6-b61950508d27",
+       "name": "Almond Cakes",
+       "type": "recipe",
+       "vid": "sha256:9253a02044c8e0d6840356636000615a6f78cd3607659410d0417831c4d8204f",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "broiler",
+         "food processor",
+         "grill",
+         "refrigerator"
+        ],
+        "ingredients": [
+         "black pepper",
+         "chicken thigh",
+         "cilantro",
+         "curry powder",
+         "fish sauce",
+         "garlic",
+         "sugar",
+         "tumeric"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 8,
+        "total_time": 17100
+       },
+       "lid": "5a85b988-1515-57af-bb4e-c3a3368ee0dc",
+       "name": "THAI BARBECUED CHICKEN",
+       "type": "recipe",
+       "vid": "sha256:a5f02242cfbd9f98cc99a6eb6b023bb1c14143f877f50b2d0df749e658c1625e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "stockpot"
+        ],
+        "ingredients": [
+         "carrot",
+         "celery",
+         "chili powder",
+         "dried basil",
+         "garbanzo beans, canned",
+         "garlic clove",
+         "green pepper",
+         "hot sauce",
+         "kidney beans, canned",
+         "lemon",
+         "onion",
+         "pepper",
+         "salt",
+         "sugar",
+         "tomato",
+         "tomato juice",
+         "tomato paste",
+         "tomato puree",
+         "vegetable oil"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 19,
+        "total_time": 1200
+       },
+       "lid": "e18b6483-5df9-5987-ba06-38bd9785fbf0",
+       "name": "Tj's Vegetarian Chili",
+       "type": "recipe",
+       "vid": "sha256:cc39435b37eb7090367edcbbe77222b37d55f418a6ca70993e107cee8485af65",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "baking sheet",
+         "food processor",
+         "oven",
+         "skillet"
+        ],
+        "ingredients": [
+         "basil leaf",
+         "beef tenderloin roast",
+         "garlic",
+         "ground coriander",
+         "ground cumin",
+         "honey",
+         "italian bread crumb",
+         "lightly beaten egg",
+         "olive oil",
+         "parsley",
+         "puff pastry",
+         "salt and pepper",
+         "spinach - thawed and drained",
+         "walnut"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 14,
+        "total_time": 4500
+       },
+       "lid": "48c70a40-3499-5361-b37a-0782552e725a",
+       "name": "Beef En Croute",
+       "type": "recipe",
+       "vid": "sha256:d64c0cc72634b991113bbe9fe997a040906e097efb465e59b5d1ad5f23fa876b",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "currant",
+         "dripping",
+         "flour",
+         "milk",
+         "sugar",
+         "teaspoonsful carbonate of soda"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 7200
+       },
+       "lid": "363dc95d-4590-5b86-9cdf-ccf78331a563",
+       "name": "Soda Cake",
+       "type": "recipe",
+       "vid": "sha256:e5561c0d92c5bbc5b1a8901235d546d68be03e474a742bfb559be4e88503c9c7",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "altmark hops per bushel of malt",
+         "part barley malt",
+         "parts wheat malt",
+         "seventy quarts of boiling water",
+         "water at 95°f"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 1800
+       },
+       "lid": "e87ba0cb-d93d-57b5-b6cf-2a36a083ef36",
+       "name": "Berlin, White, or Pale Beer (Wess-bier)",
+       "type": "recipe",
+       "vid": "sha256:e63e96757099c712867263a530dd58d0d83e7c1cabef6512e4317d5295100f6e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "big",
+         "kudzu starch",
+         "salt",
+         "seaweed jelly",
+         "sugar",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 18000
+       },
+       "lid": "d715e997-6320-5b78-8a74-54a1a33d0534",
+       "name": "Apple Jelly, Japanese Style",
+       "type": "recipe",
+       "vid": "sha256:f05346ba76176aa66720d3c270b455b78aa06804dab9e17598d0d6cc847b98cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "beef",
+         "dried meal",
+         "drought",
+         "haggis bag",
+         "liver",
+         "mixed spice",
+         "onion",
+         "salt",
+         "suet",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 7200
+       },
+       "lid": "6374a813-3919-5902-9da4-d2d8d53f2c44",
+       "name": "A Scotch Haggis",
+       "type": "recipe",
+       "vid": "sha256:f8cb23ddf7292c5f6cfe329b2dcf7da5966560b71aa9d20f54572b20201c9fd2",
+       "why": []
+      }
+     ],
+     "parts": [
+      "-tag:untimed"
+     ],
+     "query": "-tag:untimed",
+     "relaxed": [],
+     "total": 15,
+     "understood": "-tag:untimed",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "course: dessert"
+     ],
+     "hits": [],
+     "parts": [
+      "course:dessert"
+     ],
+     "query": "course:dessert",
+     "relaxed": [],
+     "total": 0,
+     "understood": "course:dessert",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "returning recipe",
+      "diet: vegan (by declared ingredients)"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "black pepper",
+         "butter or olive oil",
+         "onion",
+         "parsley",
+         "salt",
+         "sorrel leaf"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 3600
+       },
+       "lid": "1d653fcd-de80-5a1c-9c33-384fdd3d4cf0",
+       "name": "Acederas (Sorrel)",
+       "type": "recipe",
+       "vid": "sha256:0888f226c578477182f9d703d563686a7ac3f0354399c105aa54290c027d3ca6",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "refrigerator"
+        ],
+        "ingredients": [
+         "ground ginger",
+         "honey",
+         "lime juice",
+         "lime peel",
+         "mayonnaise",
+         "sour cream"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "84b955b5-64fc-52d5-8feb-b15713008f09",
+       "name": "Ginger Lime Dip",
+       "type": "recipe",
+       "vid": "sha256:08895ba31be1dfcea314dc79a6b97801a21e4d0dfc0453d4c5fe3e4c31948e4e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "blade of mace",
+         "calf's foot",
+         "carrot",
+         "clove",
+         "fagot of herb",
+         "leg of beef or silverside",
+         "onion",
+         "peppercorn",
+         "salt",
+         "turnip"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 29100
+       },
+       "lid": "29708a2f-a091-5c46-913a-ffc5d1c11314",
+       "name": "Beef à la Mode",
+       "type": "recipe",
+       "vid": "sha256:3ebf587c064864d686a52dcc6e583fcf2703134a65337ecbb0b222403467e76c",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet",
+         "wok"
+        ],
+        "ingredients": [
+         "garlic peeled/crushed",
+         "ginger",
+         "green onions/scallions",
+         "jumbo shrimp",
+         "salt & pepper",
+         "vegetable oil"
+        ],
+        "portions": "4",
+        "steps": 1,
+        "total": 6,
+        "total_time": 160
+       },
+       "lid": "5b948f3a-ccfb-5b4b-a260-5d6477451ce4",
+       "name": "Ginger-Garlic Shrimp, China Royal",
+       "type": "recipe",
+       "vid": "sha256:473a757c74128e6dbb0c8b832ebc0bfaccab6cae063aaba640a2dc4721c04f57",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "skillet"
+        ],
+        "ingredients": [
+         "cabbage",
+         "goma oil",
+         "goma seed",
+         "lemon or orange peel",
+         "salt",
+         "sugar",
+         "vinegar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 7,
+        "total_time": 1200
+       },
+       "lid": "45ae0b76-9a13-5c79-b6da-e32746c14b78",
+       "name": "Amati Tamana (Sweet and Sour Cabbage)",
+       "type": "recipe",
+       "vid": "sha256:492a08257afa6585b83044f1a331629c78e35818a3c127631222452fe9b4c79d",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "microwave",
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "chicken broth",
+         "salt and pepper",
+         "snipped fresh dill",
+         "unsalted butter",
+         "zucchini"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 5,
+        "total_time": 600
+       },
+       "lid": "5d849504-155c-54b9-be34-ac1b8a118415",
+       "name": "Dilled Zucchini - Microwave",
+       "type": "recipe",
+       "vid": "sha256:5947b6df38a4238ba8624f3c240e33ef04c3e11c83a91171f57997f9c00c42da",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "food processor",
+         "refrigerator",
+         "saucepan"
+        ],
+        "ingredients": [
+         "fish sauce",
+         "garlic clove",
+         "light corn syrup",
+         "rice wine vinegar",
+         "white wine vinegar"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 5,
+        "total_time": 0
+       },
+       "lid": "b31346b8-50c0-557b-9855-b1aae20bd505",
+       "name": "THAI STYLE BASIL DIPPING SAUCE",
+       "type": "recipe",
+       "vid": "sha256:607bfc23f4c81890df6d7f56f9d48767208e0dfd235269ba07ff76385a77cec9",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "brown sugar",
+         "butter",
+         "chutney",
+         "ginger",
+         "pineapple",
+         "salt"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 1800
+       },
+       "lid": "985beed4-9022-5f01-b4e5-38c24e5cfbb8",
+       "name": "CHUTNEY BARBECUE GLAZE",
+       "type": "recipe",
+       "vid": "sha256:61d565de6c1964254fedc0b2bfb26adeef7caab2ec44a8a1b6a4399502772944",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "and a half of flour",
+         "cinnamon",
+         "citron",
+         "egg",
+         "milk",
+         "powdered sugar",
+         "spoonfuls of yeast",
+         "three-quarters of a pound of fresh butter",
+         "three-quarters of a pound of white sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 9,
+        "total_time": 0
+       },
+       "lid": "da434fd3-e8ce-5f8f-8cc8-4cdd52b43434",
+       "name": "A Plain Bola",
+       "type": "recipe",
+       "vid": "sha256:62fb17828f45eb892d9631eaab8381db1f0d6e860f218fcecf61858d94d21372",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "pan"
+        ],
+        "ingredients": [
+         "400 g tins chopped tomato",
+         "a small bunch of coriander",
+         "avocado",
+         "bay leaf",
+         "carrot",
+         "celery stick",
+         "cumin seed",
+         "dried oregano",
+         "dry sherry",
+         "garlic clove",
+         "juice 1 lime",
+         "lime",
+         "onion",
+         "pancetta",
+         "parsley",
+         "pinto bean",
+         "red chilly",
+         "salt and pepper",
+         "soured cream or creme fraiche",
+         "spri rosemary",
+         "spring onion",
+         "sunflower or vegetable oil",
+         "thyme"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 23,
+        "total_time": 24900
+       },
+       "lid": "cc5f109d-3bfd-5214-b933-abc322f0c4ed",
+       "name": "Sopa De Frijoles (Latin American Bean Soup)",
+       "type": "recipe",
+       "vid": "sha256:88f7be8a78c758c3631f2628cbee65b1e10270f2d63bc581dac6071db9725bdc",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "almond",
+         "almond oil",
+         "egg",
+         "powdered sugar",
+         "rice flour"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 3600
+       },
+       "lid": "0c78b168-117b-571f-b1a6-b61950508d27",
+       "name": "Almond Cakes",
+       "type": "recipe",
+       "vid": "sha256:9253a02044c8e0d6840356636000615a6f78cd3607659410d0417831c4d8204f",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "broiler",
+         "food processor",
+         "grill",
+         "refrigerator"
+        ],
+        "ingredients": [
+         "black pepper",
+         "chicken thigh",
+         "cilantro",
+         "curry powder",
+         "fish sauce",
+         "garlic",
+         "sugar",
+         "tumeric"
+        ],
+        "portions": "6",
+        "steps": 1,
+        "total": 8,
+        "total_time": 17100
+       },
+       "lid": "5a85b988-1515-57af-bb4e-c3a3368ee0dc",
+       "name": "THAI BARBECUED CHICKEN",
+       "type": "recipe",
+       "vid": "sha256:a5f02242cfbd9f98cc99a6eb6b023bb1c14143f877f50b2d0df749e658c1625e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "apple",
+         "egg",
+         "jam",
+         "milk",
+         "rice",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 0
+       },
+       "lid": "e8a93c60-4c47-5b4b-9dbe-9c27283798ff",
+       "name": "Apples and Rice",
+       "type": "recipe",
+       "vid": "sha256:a6d6879a2c76e7967a2f8adfacb7b51a8b21c7ac9e6db9d1cfe687e48c9db693",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "stockpot"
+        ],
+        "ingredients": [
+         "carrot",
+         "celery",
+         "chili powder",
+         "dried basil",
+         "garbanzo beans, canned",
+         "garlic clove",
+         "green pepper",
+         "hot sauce",
+         "kidney beans, canned",
+         "lemon",
+         "onion",
+         "pepper",
+         "salt",
+         "sugar",
+         "tomato",
+         "tomato juice",
+         "tomato paste",
+         "tomato puree",
+         "vegetable oil"
+        ],
+        "portions": "8",
+        "steps": 1,
+        "total": 19,
+        "total_time": 1200
+       },
+       "lid": "e18b6483-5df9-5987-ba06-38bd9785fbf0",
+       "name": "Tj's Vegetarian Chili",
+       "type": "recipe",
+       "vid": "sha256:cc39435b37eb7090367edcbbe77222b37d55f418a6ca70993e107cee8485af65",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "baking sheet",
+         "food processor",
+         "oven",
+         "skillet"
+        ],
+        "ingredients": [
+         "basil leaf",
+         "beef tenderloin roast",
+         "garlic",
+         "ground coriander",
+         "ground cumin",
+         "honey",
+         "italian bread crumb",
+         "lightly beaten egg",
+         "olive oil",
+         "parsley",
+         "puff pastry",
+         "salt and pepper",
+         "spinach - thawed and drained",
+         "walnut"
+        ],
+        "portions": "1",
+        "steps": 1,
+        "total": 14,
+        "total_time": 4500
+       },
+       "lid": "48c70a40-3499-5361-b37a-0782552e725a",
+       "name": "Beef En Croute",
+       "type": "recipe",
+       "vid": "sha256:d64c0cc72634b991113bbe9fe997a040906e097efb465e59b5d1ad5f23fa876b",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "apple",
+         "cider or perry",
+         "lemon-peel",
+         "sugar"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "de9804c3-cfdc-51d9-982f-c19621d2dbef",
+       "name": "Apples a la Cremona",
+       "type": "recipe",
+       "vid": "sha256:dbc76cdb87851345d025864453b4bb498c8e0d50b1744bd92e47fff4f8d63231",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "currant",
+         "dripping",
+         "flour",
+         "milk",
+         "sugar",
+         "teaspoonsful carbonate of soda"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 7200
+       },
+       "lid": "363dc95d-4590-5b86-9cdf-ccf78331a563",
+       "name": "Soda Cake",
+       "type": "recipe",
+       "vid": "sha256:e5561c0d92c5bbc5b1a8901235d546d68be03e474a742bfb559be4e88503c9c7",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "altmark hops per bushel of malt",
+         "part barley malt",
+         "parts wheat malt",
+         "seventy quarts of boiling water",
+         "water at 95°f"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 5,
+        "total_time": 1800
+       },
+       "lid": "e87ba0cb-d93d-57b5-b6cf-2a36a083ef36",
+       "name": "Berlin, White, or Pale Beer (Wess-bier)",
+       "type": "recipe",
+       "vid": "sha256:e63e96757099c712867263a530dd58d0d83e7c1cabef6512e4317d5295100f6e",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "saucepan"
+        ],
+        "ingredients": [
+         "big",
+         "kudzu starch",
+         "salt",
+         "seaweed jelly",
+         "sugar",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 18000
+       },
+       "lid": "d715e997-6320-5b78-8a74-54a1a33d0534",
+       "name": "Apple Jelly, Japanese Style",
+       "type": "recipe",
+       "vid": "sha256:f05346ba76176aa66720d3c270b455b78aa06804dab9e17598d0d6cc847b98cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "butter",
+         "crab meat",
+         "flour",
+         "lemon juice",
+         "milk",
+         "mixed parsley",
+         "mushroom",
+         "paprika",
+         "salt",
+         "yolks of egg"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 0
+       },
+       "lid": "7007bed6-1238-5538-ad07-9aa4e6ea5669",
+       "name": "Devilled Crabs",
+       "type": "recipe",
+       "vid": "sha256:f5ca0582b58b9100f38ff7f014aacaeca22feba2057f58bfddcaf8ca557be2cd",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [],
+        "ingredients": [
+         "beef",
+         "dried meal",
+         "drought",
+         "haggis bag",
+         "liver",
+         "mixed spice",
+         "onion",
+         "salt",
+         "suet",
+         "water"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 10,
+        "total_time": 7200
+       },
+       "lid": "6374a813-3919-5902-9da4-d2d8d53f2c44",
+       "name": "A Scotch Haggis",
+       "type": "recipe",
+       "vid": "sha256:f8cb23ddf7292c5f6cfe329b2dcf7da5966560b71aa9d20f54572b20201c9fd2",
+       "why": []
+      },
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "mixing bowl"
+        ],
+        "ingredients": [
+         "dcl. extra thick cream",
+         "dcl. jam",
+         "dcl. milk",
+         "dcl. pieces of small bread or 18 small sugar biscuit"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 4,
+        "total_time": 0
+       },
+       "lid": "2a47e8a7-7028-5b62-be5a-2a78004d0f44",
+       "name": "\"Giftas\" (Wedding Cream)",
+       "type": "recipe",
+       "vid": "sha256:fa84c1f3a86c98e550317691a4b1c97f8f8f66e5a07727ebb03d2bbf8c28b4ae",
+       "why": []
+      }
+     ],
+     "parts": [
+      "diet:vegan"
+     ],
+     "query": "diet:vegan",
+     "relaxed": [],
+     "total": 22,
+     "understood": "diet:vegan",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: salt",
+      "returning ingredient"
+     ],
+     "hits": [
+      {
+       "facts": null,
+       "lid": "b6f7ce4a-58cd-5989-8c68-65e13bacc65d",
+       "name": "salt",
+       "type": "ingredient",
+       "vid": "sha256:1deb3c048f79d6bf181202044c6434527abedaffd40cfd91b6617a8d3e944986",
+       "why": [
+        "name or text has it"
+       ]
+      },
+      {
+       "facts": null,
+       "lid": "8dcd92ec-d8da-5759-97e5-a29d6397ea11",
+       "name": "salt & pepper",
+       "type": "ingredient",
+       "vid": "sha256:7a850053e4407651b813b4bb21d5e5a6f7987445bfd74d99d07c8d314d9b0239",
+       "why": [
+        "name or text has it"
+       ]
+      },
+      {
+       "facts": null,
+       "lid": "d834018e-b82c-5db3-b5dc-4c8eb989fb52",
+       "name": "salt and pepper",
+       "type": "ingredient",
+       "vid": "sha256:85961e261e296f5140a29d4d817fa3434f35c12d473a62ebdb735b35dbb804db",
+       "why": [
+        "name or text has it"
+       ]
+      }
+     ],
+     "parts": [
+      "salt"
+     ],
+     "query": "type:ingredient salt",
+     "relaxed": [],
+     "total": 3,
+     "understood": "salt type:ingredient",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: pot",
+      "returning equipment"
+     ],
+     "hits": [],
+     "parts": [
+      "pot"
+     ],
+     "query": "type:equipment pot",
+     "relaxed": [],
+     "total": 0,
+     "understood": "pot type:equipment",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: cake",
+      "returning recipe",
+      "uses: sugar"
+     ],
+     "hits": [
+      {
+       "facts": {
+        "active_time": 0,
+        "allergens": [],
+        "animals": [],
+        "declared": 0,
+        "diet": "unknown",
+        "equipment": [
+         "oven"
+        ],
+        "ingredients": [
+         "currant",
+         "dripping",
+         "flour",
+         "milk",
+         "sugar",
+         "teaspoonsful carbonate of soda"
+        ],
+        "portions": null,
+        "steps": 1,
+        "total": 6,
+        "total_time": 7200
+       },
+       "lid": "363dc95d-4590-5b86-9cdf-ccf78331a563",
+       "name": "Soda Cake",
+       "type": "recipe",
+       "vid": "sha256:e5561c0d92c5bbc5b1a8901235d546d68be03e474a742bfb559be4e88503c9c7",
+       "why": [
+        "name has it"
+       ]
+      }
+     ],
+     "parts": [
+      "cake",
+      "ingredient:sugar"
+     ],
+     "query": "cake ingredient:sugar",
+     "relaxed": [],
+     "total": 1,
+     "understood": "cake ingredient:sugar",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: pie crust",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "pie crust"
+     ],
+     "query": "pie crust",
+     "relaxed": [],
+     "total": 0,
+     "understood": "pie crust",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: xyzzy",
+      "returning recipe"
+     ],
+     "hits": [],
+     "parts": [
+      "xyzzy"
+     ],
+     "query": "xyzzy",
+     "relaxed": [],
+     "total": 0,
+     "understood": "xyzzy",
+     "warnings": []
+    },
+    {
+     "describe": [
+      "keywords: soup",
+      "returning recipe",
+      "uses: zzz"
+     ],
+     "hits": [],
+     "parts": [
+      "soup",
+      "ingredient:zzz"
+     ],
+     "query": "ingredient:zzz soup",
+     "relaxed": [
+      [
+       "soup",
+       1,
+       0
+      ],
+      [
+       "ingredient:zzz",
+       0,
+       1
+      ]
+     ],
+     "total": 0,
+     "understood": "soup ingredient:zzz",
+     "warnings": [
+      "no ingredient named 'zzz'"
+     ]
+    }
+   ],
+   "files": [
+    "fodder/import/feed-me.jsonl"
+   ],
+   "uid": "18f30267-2ab3-5247-b474-3615f3cb412c"
+  }
+ }
+}

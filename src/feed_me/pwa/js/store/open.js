@@ -33,6 +33,8 @@ export async function openStore({ name = 'feed-me', open, migrations = MIGRATION
   const store = new Store(db);
   store.migrate = opts => runMigrations(db, migrations, opts);
   try {
+    // a database made just now has nothing to migrate: every migration is "done" from the start
+    if (!(await db.get('meta', 'layout'))) for (const m of migrations) await db.put('migrations', { name: m.name, cursor: null, done: true });
     await store.stamp();
     const pending = await pendingMigrations(db, migrations);
     return { status: pending.length ? 'migrating' : 'ready', store, pending };
