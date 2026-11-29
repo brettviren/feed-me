@@ -13,6 +13,7 @@ import { GENERATION, DATA_STORES, LAYOUT } from './layout.js';
 import { indexVersion, unindexVersion, PostingWriter } from './indexing.js';
 import { makeEnv } from '../core/env.js';
 import { recordKey } from './records.js';
+import { whoAmI } from './reference.js';
 export { recordKey };
 
 export const REASONS = ['own', 'adopted', 'viewed'];     // plus shared:<uid> and pinned-by:<vid>
@@ -30,7 +31,15 @@ function unbase64(text) {
 
 export class Store {
   /** @param {object} db the adapter  @param {{now?: () => Date}} [o] */
-  constructor(db, { now = () => new Date() } = {}) { this.db = db; this.now = now; this.revision = 0; }
+  constructor(db, { now = () => new Date() } = {}) {
+    this.db = db; this.clock = now; this.revision = 0;
+    this.skewMs = 0;                                      // the backend's clock minus this device's, measured from FM-Time (protocol 4.7)
+    this.now = () => new Date(this.clock().getTime() + this.skewMs);
+    this.onChange = null;                                 // called after a local change that should reach the backend
+  }
+
+  /** Something changed here that the backend should hear about: let the sync trigger know (it waits a moment and coalesces). */
+  changed() { if (this.onChange) this.onChange(); }
 
   /** Write what the boot gate checks next time: the layout and generation this store was last opened by. */
   async stamp() {
@@ -56,8 +65,16 @@ export class Store {
   async putRecord(rec) {
     const rk = recordKey(rec);
     if (!rk || rec.kind !== 'record' || typeof rec.type !== 'string') throw new Error('a record needs kind "record", a type and an id');
-    await this.db.put('records', { ...rec, rk });
+    await this.db.tx(['records', 'outbox', 'meta'], 'readwrite', async t => {
+      await t.put('records', { ...rec, rk });
+      const mine = rec.owner === (await t.get('meta', 'uid') || {}).value;
+      const seq = ((await t.get('meta', 'outboxSeq')) || { value: 0 }).value + 1;
+      await t.put('meta', { key: 'outboxSeq', value: seq });
+      // my own records go in the account's stream; a kitchen's records another member owns go in that kitchen's
+      await t.put('outbox', { sub: mine || !rec.kitchen ? 'own' : `kitchen:${rec.kitchen}`, kind: 'record', key: rk, seq, at: this.now().toISOString() });
+    });
     this.revision++;
+    this.changed();
     return rec;
   }
 
@@ -90,19 +107,21 @@ export class Store {
    * @param {object[]} lines
    * @param {{reason?: string, batch?: number, onProgress?: (done: number, total: number) => void}} [o]
    */
-  async ingest(lines, { reason = 'own', batch = 250, onProgress } = {}) {
+  async ingest(lines, { reason = 'own', batch = 250, onProgress, enqueue = reason === 'own' } = {}) {
     const sum = { versions: 0, duplicates: 0, drafts: 0, records: 0, recordsKept: 0, blobs: 0, skipped: 0, newer: 0, rejected: [] };
     for (let i = 0; i < lines.length; i += batch) {
       const prepared = await Promise.all(lines.slice(i, i + batch).map((l, j) => this.#prepare(l, i + j + 1, reason, sum)));
       const ready = prepared.filter(Boolean);
       if (ready.length) {
         await this.db.tx([...DATA_STORES, 'meta'], 'readwrite', async t => {
-          const ctx = { next: ((await t.get('meta', 'nextOrd')) || { value: 1 }).value, writer: new PostingWriter(t) };
+          const ctx = { next: ((await t.get('meta', 'nextOrd')) || { value: 1 }).value, writer: new PostingWriter(t), enqueue, oseq: enqueue ? ((await t.get('meta', 'outboxSeq')) || { value: 0 }).value : 0, at: this.now().toISOString() };
           for (const p of ready) await p(t, sum, ctx);
           await ctx.writer.flush();
           await t.put('meta', { key: 'nextOrd', value: ctx.next });
+          if (enqueue) await t.put('meta', { key: 'outboxSeq', value: ctx.oseq });
         });
         this.revision++;
+        if (enqueue) this.changed();
       }
       if (onProgress) onProgress(Math.min(i + batch, lines.length), lines.length);
     }
@@ -129,18 +148,20 @@ export class Store {
       }
       case 'draft':
         if (typeof line.lid !== 'string' || !line.body) return refuse('a draft needs a lid and a body');
-        return async (t, s) => {
+        return async (t, s, ctx) => {
           const old = await t.get('drafts', line.lid);
           if (old && String(old.stamp) >= String(line.stamp)) return;
           await t.put('drafts', line); s.drafts++;
+          await this.#queue(t, ctx, 'draft', line.lid);
         };
       case 'record': {
         const rk = recordKey(line);
         if (!rk || typeof line.type !== 'string') return refuse('a record needs a type and an id (or, for publication, equiv and slug, their key fields)');
-        return async (t, s) => {
+        return async (t, s, ctx) => {
           const old = await t.get('records', rk);
           if (old && String(old.stamp) >= String(line.stamp)) { s.recordsKept++; return; }
           await t.put('records', { ...line, rk }); s.records++;
+          await this.#queue(t, ctx, 'record', rk);
         };
       }
       case 'blob': {
@@ -148,12 +169,18 @@ export class Store {
         try { bytes = unbase64(line.data); } catch { return refuse('blob data is not base64'); }
         if (await bidOf(bytes) !== line.bid) return refuse('blob id is not the hash of its bytes');
         const row = { bid: line.bid, mime: line.mime, size: bytes.length, data: bytes.buffer };
-        return async (t, s) => { await t.put('blobs', row); s.blobs++; };
+        return async (t, s, ctx) => { await t.put('blobs', row); s.blobs++; await this.#queue(t, ctx, 'blob', row.bid); };
       }
       default:
         sum.skipped++;   // an unknown kind from a newer app: not ours to interpret, not an error
         return null;
     }
+  }
+
+  /** Note, in the writing transaction, that a thing now needs sending (only for what I made or hold: not for what the backend just gave me). */
+  async #queue(t, ctx, kind, key) {
+    if (!ctx.enqueue) return;
+    await t.put('outbox', { sub: 'own', kind, key, seq: ++ctx.oseq, at: ctx.at });
   }
 
   async #putVersion(t, row, body, reason, sum, ctx) {
@@ -164,6 +191,7 @@ export class Store {
     await t.put('versions', row);
     await t.put('held', held);
     sum.versions++;
+    await this.#queue(t, ctx, 'version', row.vid);
     // heads: a version is a head unless some stored version names it in `prev`
     const old = await t.get('lineages', row.lid);
     const before = old ? old.heads : [];
@@ -183,6 +211,55 @@ export class Store {
       lid: row.lid, type: row.type, author: row.author, heads,
       name: shown.name || `${row.type} ${row.lid.slice(0, 8)}`, sortName: sortName(shown.name || `${row.type} ${row.lid.slice(0, 8)}`),
     });
+  }
+
+  // ---- the backend's side of the device: sync state, shares, releasing what is no longer held -----------------------------------
+
+  async getSync(sub) { return (await this.db.get('sync', sub)) || { sub, cursor: null, at: null, status: 'new' }; }
+  async setSync(sub, patch) { await this.db.put('sync', { ...(await this.getSync(sub)), ...patch, sub }); }
+  async syncStates() { return this.db.scan('sync'); }
+  async putShare(share) { await this.db.put('shares', share); this.revision++; }
+  async dropShare(id) { await this.db.delete('shares', id); this.revision++; }
+  listShares() { return this.db.scan('shares'); }
+
+  /**
+   * A reason a version is on this device has ended (a grant revoked, a kitchen left, a catalog unloaded).  `reason` ends with `*` to mean
+   * every reason that starts that way (`shared:*`).  A version left with no reason at all is removed, with its index rows; one still held for
+   * another reason (mine, adopted, mirrored) stays.  Returns whether it was removed.
+   */
+  async release(vid, reason) {
+    return this.db.tx([...DATA_STORES, 'meta'], 'readwrite', async t => {
+      const held = await t.scan('held', { index: 'vid', lower: vid, upper: vid });
+      const prefix = reason.endsWith('*') ? reason.slice(0, -1) : null;
+      for (const h of held) if (prefix === null ? h.reason === reason : h.reason.startsWith(prefix)) await t.delete('held', [h.vid, h.reason]);
+      const left = (await t.scan('held', { index: 'vid', lower: vid, upper: vid })).length;
+      if (left) return false;
+      const row = await t.get('versions', vid);
+      if (!row) return false;
+      const ctx = { writer: new PostingWriter(t) };
+      await this.#removeVersion(t, row, ctx);
+      await ctx.writer.flush();
+      this.revision++;
+      return true;
+    });
+  }
+
+  async #removeVersion(t, row, ctx) {
+    const lin = await t.get('lineages', row.lid);
+    await t.delete('versions', row.vid);
+    if (lin && lin.heads.includes(row.vid)) await unindexVersion(t, row, ctx.writer);
+    const rest = await t.scan('versions', { index: 'lid', lower: row.lid, upper: row.lid });
+    if (!rest.length) { await t.delete('lineages', row.lid); return; }
+    const named = new Set(rest.flatMap(r => r.prev));
+    const heads = rest.filter(r => !named.has(r.vid)).map(r => r.vid).sort();
+    for (const h of heads) {                                        // a version the removed one had hidden is current again
+      if (lin && lin.heads.includes(h)) continue;
+      const r = rest.find(x => x.vid === h);
+      await indexVersion(t, r, JSON.parse(r.text), ctx.writer);
+    }
+    const shown = rest.find(r => r.vid === heads[0]);
+    const name = shown.name || `${shown.type} ${shown.lid.slice(0, 8)}`;
+    await t.put('lineages', { lid: row.lid, type: row.type, author: row.author, heads, name, sortName: sortName(name) });
   }
 
   // ---- reading ------------------------------------------------------------------------------------------------------------
