@@ -9,14 +9,19 @@ import json
 import os
 import threading
 
-from flask import Flask, abort, flash, g, redirect, render_template, request, url_for
+from flask import Flask, Response, abort, flash, g, redirect, render_template, request, url_for
 
-from .. import edit, editpages, pages
+from .. import edit, editpages, pages, pwa
 from ..draft import DraftError
 from ..library import Library, LibraryError
 from ..store import StoreError
 from . import guard
 
+# What the PWA shell may do: its own scripts, styles and images, and talk to this server.  No inline script or style, no other origin.
+PWA_CSP = (
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; "
+    "manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 ITEM_TYPES = "recipe,menu,dish,meal,ingredient,equipment"
 MINE_TYPES = "menu,dish,meal"
 
@@ -332,6 +337,23 @@ def create_app(lib: Library, hosts: set[str] | None = None) -> Flask:
     def tag_isa(word):
         attempt(edit.add_attribute, lib, "tag_rel", [], tag=word, isa=request.form.get("isa"), ok="Noted.")
         return redirect(url_for("tag", word=word))
+
+    # ---- the PWA shell (docs/design/pwa.md 15.3): static files, with the worker and the build constants rendered ------------
+
+    shell = pwa.Shell()
+
+    @app.get("/app/")
+    @app.get("/app/<path:name>")
+    def pwa_file(name=""):
+        got = shell.read(name)
+        if got is None:
+            abort(404)
+        body, ctype = got
+        return Response(
+            body,
+            content_type=ctype,
+            headers={"Cache-Control": "no-cache", "Content-Security-Policy": PWA_CSP, "X-Content-Type-Options": "nosniff"},
+        )
 
     @app.errorhandler(404)
     def not_found(_e):

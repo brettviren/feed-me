@@ -1,0 +1,133 @@
+"""The PWA shell as files: what a running copy is called, and the service worker that keeps it offline.
+
+The shell is the static directory ``feed_me/pwa/``.  Two of its files are rendered per request instead of read:
+
+``sw.js``
+    from a template, with the build id and the list of files to precache, so a changed file gives the browser a different
+    worker (``docs/design/pwa.md`` 15.3);
+``js/build.js``
+    the constants the running code reports about itself (``APP_VERSION``, ``BUILD``, ``BUILT``), so the label is what the
+    code is, even offline and even while a newer copy waits.
+
+The directory is re-examined on every request (a stat per file), so editing a file while the server runs changes the build.
+The build id hashes every other shell file and the worker template; it does not hash the two rendered files, which hold it.
+"""
+
+import hashlib
+import json
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from importlib import metadata
+from pathlib import Path
+
+PACKAGED = Path(__file__).parent / "pwa"
+RENDERED = {"sw.js", "js/build.js"}
+NOT_SHELL = {"js/vendor/README.md"}  # notes for developers, not served
+SCOPE_FILES = ["./"]  # the page itself, so a start offline finds it
+
+
+def version() -> str:
+    try:
+        return metadata.version("feed-me")
+    except metadata.PackageNotFoundError:
+        return "0.0.0"
+
+
+@dataclass(frozen=True)
+class Build:
+    version: str
+    build: str  # 12 hex digits
+    built: str  # UTC, ``YYYY-MM-DDThh:mm:ssZ``: the newest shell file
+    files: tuple[str, ...]  # what the worker precaches, relative to the shell
+
+
+class Shell:
+    """The shell directory, with its build identity kept current."""
+
+    def __init__(self, root: Path | None = None):
+        self.root = Path(root) if root else PACKAGED
+        self._sig = None
+        self._build = None
+
+    def files(self) -> list[str]:
+        """The files served, as posix paths relative to the shell (rendered ones included)."""
+        out = []
+        for p in sorted(self.root.rglob("*")):
+            rel = p.relative_to(self.root).as_posix()
+            if not p.is_file() or any(part.startswith(".") for part in p.relative_to(self.root).parts):
+                continue
+            if rel.endswith(("~", ".map", ".pyc")) or rel in NOT_SHELL or "__pycache__" in rel:
+                continue
+            out.append(rel)
+        return out
+
+    def build(self) -> Build:
+        files = [f for f in self.files() if f not in RENDERED]
+        stats = [(f, (self.root / f).stat()) for f in files]
+        template = self.root / "sw.js"
+        if template.exists():
+            stats.append(("sw.js", template.stat()))
+        sig = tuple((f, s.st_mtime_ns, s.st_size) for f, s in stats)
+        if sig != self._sig:
+            h = hashlib.sha256()
+            for f, _ in stats:
+                h.update(f.encode() + b"\0")
+                h.update((self.root / f).read_bytes())
+            newest = max((s.st_mtime for _, s in stats), default=0)
+            self._build = Build(
+                version=version(),
+                build=h.hexdigest()[:12],
+                built=datetime.fromtimestamp(newest, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                files=tuple(SCOPE_FILES + sorted(set(self.files()) | RENDERED)),
+            )
+            self._sig = sig
+        return self._build
+
+    def service_worker(self) -> str:
+        b = self.build()
+        text = (self.root / "sw.js").read_text(encoding="utf-8")
+        return (
+            text.replace("__VERSION__", b.version)
+            .replace("__BUILD__", b.build)
+            .replace("__BUILT__", b.built)
+            .replace("__FILES__", json.dumps(list(b.files)))
+        )
+
+    def build_js(self) -> str:
+        b = self.build()
+        return (
+            "// Generated for each request from the shell's files: see feed_me/pwa.py.\n"
+            f"export const APP_VERSION = {json.dumps(b.version)};\n"
+            f"export const BUILD = {json.dumps(b.build)};\n"
+            f"export const BUILT = {json.dumps(b.built)};\n"
+        )
+
+    def read(self, name: str) -> tuple[bytes, str] | None:
+        """The bytes and the media type of one served file, or ``None`` (never a path outside the shell)."""
+        if name in ("", "/"):
+            name = "index.html"
+        if name not in set(self.files()) | RENDERED:
+            return None
+        if name == "sw.js":
+            return self.service_worker().encode(), "text/javascript; charset=utf-8"
+        if name == "js/build.js":
+            return self.build_js().encode(), "text/javascript; charset=utf-8"
+        return (self.root / name).read_bytes(), media_type(name)
+
+
+MEDIA = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json",
+    ".webmanifest": "application/manifest+json",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".md": "text/markdown; charset=utf-8",
+    ".LICENSE": "text/plain; charset=utf-8",
+}
+
+
+def media_type(name: str) -> str:
+    return MEDIA.get(Path(name).suffix, "application/octet-stream")
+

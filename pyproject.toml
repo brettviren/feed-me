@@ -24,7 +24,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-feed_me = ["schema/**/*", "web/templates/*"]
+feed_me = ["schema/**/*", "web/templates/*", "pwa/**/*"]
 
 [dependency-groups]
 dev = [

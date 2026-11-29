@@ -729,9 +729,8 @@ button the user presses.**  It follows `evolution.md` 13.1 and 13.2 and makes th
   version moves only at a release.
 - **Where it is shown.**  The Home footer (a link to Settings), *Settings > About this app*, the Welcome page, the safe-mode screen, and the header of an exported log or bug report.
 - **Checking** happens on app open, on return to the foreground and on **Check for updates** (the button in *About*).  There is no timer.  The result is one of: *Up to date, checked 10:42*;
-  *Update available: 0.1.1, built 2026-11-30 09:15 UTC*; or *Could not check: offline* (the copy still works; updating needs the network).
-- **Offering.**  A new worker installs the new shell into a new cache and **waits**; it never calls `skipWaiting` by itself.  The page shows a non-modal banner, *Update available: 0.1.1,
-  built ...*, with **Update now** and **Later**, on every page except cook mode and the draft editor with unsaved changes, where it waits and the *About* row carries the same
+  *Update available: 0.1.1 · build f00d5e7a91c3 · built 2026-11-30 09:15 UTC*; or *Could not check: offline* (the copy still works; updating needs the network).
+- **Offering.**  A new worker installs the new shell into a new cache and **waits**; it never calls `skipWaiting` by itself.  The page shows a non-modal banner, *Update available: 0.1.1 · build ... · built ...*, with **Update now** and **Later**, on every page except cook mode and the draft editor with unsaved changes, where it waits and the *About* row carries the same
   button.  *Later* hides the banner for this session; it returns at the next launch.
 - **Applying.**  *Update now* flushes unsaved drafts and the outbox to IndexedDB, tells the waiting worker to take over, and reloads once when it does.  Nothing the user holds is
   touched; if the new build needs a layout migration the boot gate shows its screen (`evolution.md` 13.2).  After the reload a one-line note says *Updated to 0.1.1* and the *About* row

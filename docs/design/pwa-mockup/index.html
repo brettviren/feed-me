@@ -799,7 +799,7 @@ details .body { padding: 0 0 10px; }
       const cooking = location.hash.startsWith('#/cook') && !location.hash.startsWith('#/cook-pick');
       bar.classList.toggle('on', found && !cooking && !bar.dataset.later);
     };
-    const offer = () => { found = true; delete bar.dataset.later; msg.textContent = `Update available: ${NEXT.v}, built ${NEXT.d}`;
+    const offer = () => { found = true; delete bar.dataset.later; msg.textContent = `Update available: ${NEXT.v} · build ${NEXT.b} · built ${NEXT.d}`;
       st.textContent = `Update ready: ${NEXT.v} (build ${NEXT.b}, ${NEXT.d}).  Your data is not touched.`; apply.hidden = false; refresh(); };
     document.getElementById('upd-check').onclick = () => { st.textContent = 'Checking…'; setTimeout(() => found ? (st.textContent = 'An update is already waiting.') : offer(), 600); };
     const now = () => { st.textContent = 'Reloading with ' + NEXT.v + '…'; bar.classList.remove('on'); found = false; apply.hidden = true;

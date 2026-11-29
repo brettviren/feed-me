@@ -1,0 +1,10 @@
+{
+  "name": "feed-me",
+  "short_name": "feed-me",
+  "description": "Recipes, kitchens, shopping lists and cooking timelines",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#b5471f"
+}
