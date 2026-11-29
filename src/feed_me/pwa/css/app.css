@@ -135,3 +135,27 @@ details.sharefolder > summary { display: flex; align-items: center; gap: 8px; mi
 .chip .x { border: 0; background: none; color: inherit; font-size: 16px; line-height: 1; margin-left: 4px; padding: 0 2px; min-width: 24px; min-height: 24px; cursor: pointer; }
 form.inline { margin: 8px 0; }
 .rowedit { margin: 0 0 8px; }
+
+/* the editor */
+.checker { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+.checker.bad { border-color: var(--warn, #b3261e); }
+.checker .actions { margin-top: 6px; }
+.row.edit { gap: 6px; }
+.row.edit .grow, .row-form .grow, .stephead .grow { flex: 1; min-width: 0; }
+input.amount { width: 7.5em; }
+.row-form { display: flex; gap: 6px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.stephead { display: flex; gap: 6px; align-items: center; }
+.step fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 6px 10px; }
+.step legend { font-weight: 600; padding: 0 4px; }
+.step label.check { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.picker input[type=search] { width: 100%; }
+.picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.chip.check input { margin-right: 4px; }
+textarea { width: 100%; box-sizing: border-box; }
+.layer input:not([type=checkbox]), .layer select, .layer textarea, .step input:not([type=checkbox]), .step textarea, .row-form input, .picker input, .stack select, .stack textarea { min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px 10px; font: inherit; box-sizing: border-box; }
+.layer label, .step label { display: block; margin: 8px 0; }
+.layer label.chip, .step label.check { display: inline-flex; margin: 2px; }
+.layer .chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.layer input, .layer select, .layer textarea { max-width: 100%; }
+.step .stephead input, .step .two input { width: 100%; }

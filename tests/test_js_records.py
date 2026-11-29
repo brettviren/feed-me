@@ -118,3 +118,41 @@ def test_catalog_edits_in_the_pwa_and_the_library_make_the_same_catalog():
              "target": {"lid": i["target"]["lid"], **({"vid": "pin"} if "vid" in i["target"] else {})} if i.get("target") else None,
              "follow": bool(i.get("follow")), "deleted": bool(i.get("deleted"))} for i in items]}
     assert js == py
+
+
+def test_what_the_editor_makes_is_valid_and_the_library_agrees_it_is_final():
+    """A recipe built and finalized by the PWA's editor core: every object validates, Python's plan for the working copy says there is nothing left to
+    finalize (the same versions, byte for byte), and the recipe has the time and the partition the steps imply."""
+    done = subprocess.run(["node", str(HERE / "js" / "emit-edit.mjs")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    lines = [json.loads(l) for l in done.stdout.splitlines() if l]
+    for line in lines:
+        assert [str(p) for p in validate_line(line)] == [], line
+    versions = [l for l in lines if l["kind"] == "version"]
+    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe"} and len(versions) == 4
+    out = Path(__import__("tempfile").mkdtemp()) / "edit.jsonl"
+    out.write_text("\n".join(json.dumps(l) for l in lines) + "\n")
+    lib = open_library(jsonl=[out], user="cy")
+    recipe = next(l for l in lib.own_lineages("recipe"))
+    plan = lib.plan_finalize(recipe["lid"])
+    assert plan.ok and [i.action for i in plan.items][-1] == "unchanged", plan.problems
+    assert plan.vid == next(v["id"] for v in versions if v["body"]["type"] == "recipe")
+    body = lib.draft(recipe["lid"]).snapshot()
+    assert sum(1 for s in body["steps"] if s.get("auto")) == 1, "the second user of the dough got a partition"
+
+
+def test_the_backend_accepts_everything_the_editor_makes(tmp_path):
+    """Pushed through the protocol as a device would, a recipe built and finalized in the PWA is taken whole: nothing refused, the hub validated each body itself."""
+    from protocol_world import Server
+    from pwa_client import sync
+
+    done = subprocess.run(["node", str(HERE / "js" / "emit-edit.mjs")], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    out = tmp_path / "edit.jsonl"
+    out.write_text(done.stdout)
+    lib = open_library(jsonl=[out], user="cy")
+    srv = Server()
+    phone = srv.person("cy", lib=lib)
+    result = sync(phone, push=[{"line": l} for l in lib.store.export_lines()])
+    assert result.refused == [], result.refused
+    assert result.report["versions"] == 4 and result.report["drafts"] >= 1

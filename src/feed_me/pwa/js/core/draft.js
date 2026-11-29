@@ -182,6 +182,9 @@ export class Draft {
     }
   }
 
+  /** Does `step` read `food`, directly or through a partition of it? */
+  reads(step, food) { return this.#directInput(this.step(step), this.food(food).pkey) !== null; }
+
   /** The food `s` actually reads for `pk`: `pk` itself, or the output of a partition of `pk` that `s` reads. */
   #directInput(s, pk) {
     if ((s.in || []).includes(pk)) return pk;

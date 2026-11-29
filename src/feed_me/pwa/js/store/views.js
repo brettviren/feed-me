@@ -61,7 +61,7 @@ export async function itemView(store, type, ref, vid = null) {
   const page = {
     type, lid, vid: shown, name: body.name ?? null, title: body.title ?? null, slug: R.lidSlugs.get(lid) ?? null, body, heads, isHead: heads.includes(shown),
     diverged: heads.length > 1, state: 'ready',
-    author: { uid: body.author, handle: await handleOf(store, R, body.author) }, mine: body.author === R.uid,
+    author: { uid: body.author, handle: await handleOf(store, R, body.author) }, mine: body.author === R.uid, hasDraft: !!(await store.db.get('drafts', lid)),
     finalizedAt: row.env && row.env.finalized_at ? row.env.finalized_at : null,
     description: body.description ?? null, notes: body.notes ?? null, tags: body.tags || [], links: body.links || [], credits: body.credits || [],
     history: history(versions).map(h => ({ ...h, current: heads.includes(h.vid), shown: h.vid === shown })),

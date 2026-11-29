@@ -17,6 +17,7 @@ import { createCookController } from './ui/cook-controller.js';
 import { createNetController } from './ui/net-controller.js';
 import { createKeepController } from './ui/keep-controller.js';
 import { createCatalogController } from './ui/catalog-controller.js';
+import { createEditController } from './ui/edit-controller.js';
 import { startSession, listSessions } from './store/sessions.js';
 import { LAYOUT, GENERATION } from './store/layout.js';
 
@@ -32,6 +33,7 @@ let store = null;
 const cook = createCookController({ getStore: () => store, view, draw: () => draw() });
 const net = createNetController({ getStore: () => store, view, draw: () => draw(), client: `feed-me-pwa/${APP_VERSION}+${BUILD}` });
 const catalogCtl = createCatalogController({ getStore: () => store, view, draw: () => draw(), changed: async () => { await refreshStore(); await loadRoute(); } });
+const editCtl = createEditController({ getStore: () => store, view, draw: () => draw(), changed: async () => { await refreshStore(); } });
 const keepCtl = createKeepController({ getStore: () => store, view, draw: () => draw(), afterKeep: async () => { await refreshStore(); await loadRoute(); } });
 
 const updater = createUpdater({
@@ -79,6 +81,8 @@ async function loadRoute() {
   if (route.name === 'available') { const [id, ...path] = route.args.map(decodeURIComponent); return id ? net.loadLevel(id, path) : net.loadCatalogs('available'); }
   if (route.name === 'shared') return net.refreshRemoteState().then(draw);
   if (route.name === 'inbox') return net.loadInbox();
+  if (route.name === 'edit') return editCtl.load(route.args[0] || '');
+  if (route.name === 'draft') return editCtl.loadDrafts();
   if (route.name === 'catalog') return catalogCtl.load(route.args[0] || null, route.args.slice(1));
   if (route.name === 'search') return runSearch(route);
   if (ITEM_TYPES.includes(route.name)) { catalogCtl.load(null); return loadItem(route); }
@@ -214,7 +218,7 @@ function draw() {
   render(shell(route, {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
-    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook, netActions: net, netLinked: net.linked, keepActions: keepCtl, catalogActions: catalogCtl,
+    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook, netActions: net, netLinked: net.linked, keepActions: keepCtl, catalogActions: catalogCtl, editActions: editCtl,
     cookActions: cook.actions, cookDerived: cook.derived, cookTracked: cook.tracked,
     searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),

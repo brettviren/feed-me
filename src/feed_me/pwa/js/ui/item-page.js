@@ -114,6 +114,7 @@ export function itemPage(ctx, route) {
     <div class="muted">${p.type !== 'recipe' ? html`<span class="chip">${p.type}</span>` : ''}${p.mine ? html`<span class="chip mine">mine</span>` : html`<span class="chip">by ${p.author.handle}</span>`}</div>
     ${banners(p)}
     ${ctx.keep && ctx.keep.picks.length === 1 && ctx.keep.picks[0].lid === p.lid ? keepCard(ctx) : ''}
+    ${p.mine && p.isHead && ['recipe', 'ingredient', 'equipment'].includes(p.type) && ctx.store.me ? html`<div class="actions">${p.hasDraft ? html`<a class="btn" href=${href('edit', p.lid)}>Continue editing</a>` : html`<button class="btn" @click=${() => ctx.editActions.revise(p.lid)}>Revise…</button>`}</div>` : ''}
     ${!p.mine && !p.filed.length && p.isHead && ctx.store.me && !ctx.keep ? html`<div class="actions"><button class="btn" @click=${() => ctx.keepActions.keepItem(p)}>Keep…</button></div>` : ''}
     ${p.isHead && (p.type === 'recipe' || p.type === 'menu') && ctx.store.me ? html`<div class="actions"><button class="btn pri" @click=${() => ctx.startCook(p)}>🍳 Cook</button></div>` : ''}
     ${p.description ? html`<p class="desc">${p.description}</p>` : ''}

@@ -283,3 +283,25 @@ export async function finalize(store, lid, schemas, opts = {}) {
 }
 
 export { DraftError };
+
+// ---- what the editor picks from ----------------------------------------------------------------------------------------------------------
+
+/** The things of one type a reference can point at, by name: [{lid, name, mine}].  Lineages I hold, and my own working copies of ones never finalized. */
+export async function kindsOf(store, type) {
+  const uid = await me(store), out = new Map();
+  for (const l of await store.db.scan('lineages', { index: 'type', lower: type, upper: type })) out.set(l.lid, { lid: l.lid, name: l.name, mine: l.author === uid });
+  for (const d of await store.db.scan('drafts')) if (d.body.type === type && d.body.author === uid) out.set(d.lid, { lid: d.lid, name: d.body.name, mine: true });
+  return [...out.values()].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()) || (a.lid < b.lid ? -1 : 1));
+}
+
+/** The names of what a body's references point at: `Map<reference, name>` (a lineage ID, a version ID, or the text of an unresolved reference). */
+export async function refNames(store, body) {
+  const out = new Map();
+  for (const { container, key } of refSlots(body)) {
+    const ref = container[key];
+    if (ref && typeof ref === 'object') out.set(JSON.stringify(ref), `${ref.unresolved} (not found)`);
+    else if (UUID.test(ref)) out.set(ref, (await nameOf(store, ref)) || '(not on this device)');
+    else if (VID.test(ref)) { const r = await store.db.get('versions', ref); out.set(ref, r ? r.name : '(not on this device)'); }
+  }
+  return out;
+}

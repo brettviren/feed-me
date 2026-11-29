@@ -22,7 +22,7 @@ export function makeEnv({ device, now = () => new Date(), uuid = () => crypto.ra
 }
 
 /** A deterministic environment for tests: a clock that moves a minute per reading, and UUIDs that count. */
-export function testEnv({ start = '2026-01-01T00:00:00Z', device = 'dev00000-0000-4000-8000-000000000000' } = {}) {
+export function testEnv({ start = '2026-01-01T00:00:00Z', device = 'dede0000-0000-4000-8000-000000000000' } = {}) {
   let t = Date.parse(start), n = 0, k = 0;
   return makeEnv({
     device,

@@ -28,7 +28,7 @@ test('start here: a person is made once, owns the device, and is who the library
   const s = new Store(await openMemory(SCHEMA)); s.testEnv = testEnv();
   assert.equal(await whoAmI(s), null);
   const u = await s.createUser('cook', 'A Cook');
-  assert.equal(u.owner, u.id); assert.equal(u.handle, 'cook'); assert.match(u.stamp, /^2026-01-01T00:0\d:00Z-0001-dev00000$/);
+  assert.equal(u.owner, u.id); assert.equal(u.handle, 'cook'); assert.match(u.stamp, /^2026-01-01T00:0\d:00Z-0001-dede0000$/);
   assert.equal(await whoAmI(s), u.id);
   assert.equal((await s.users()).length, 1);
 });
