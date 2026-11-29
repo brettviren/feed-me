@@ -143,6 +143,13 @@ details .body { padding: 0 0 10px; }
 .cbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .cbar label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
 .cbar input { width: 24px; height: 24px; accent-color: var(--mine); }
+.tbanner { display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; border: 2px solid var(--accent); border-radius: 10px; background: var(--panel); color: var(--ink); padding: 0 10px; margin: 6px 0; font: inherit; cursor: pointer; text-align: left; }
+.tbanner .t { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tbanner .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.tbanner .more { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.updbar { order: 0; display: none; align-items: center; gap: 8px; padding: 6px 12px; background: var(--accent); color: var(--accent-ink); font-size: 14px; flex-wrap: wrap; }
+.updbar.on { display: flex; } .updbar .msg { flex: 1; min-width: 150px; }
+.updbar .btn { min-height: 36px; background: var(--panel); color: var(--ink); }
 .tstrip { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 4px 0; }
 .titem { display: flex; gap: 8px; align-items: center; border: 2px solid var(--accent); border-radius: 12px; padding: 6px 10px; margin: 4px 0; background: var(--panel); }
 .titem .t { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -199,6 +206,7 @@ details .body { padding: 0 0 10px; }
     <a class="icon" href="#/inbox" aria-label="Inbox">🔔<span class="badge">3</span></a>
   </div>
   <div class="frame">
+  <div class="updbar" id="upd" role="status"><span class="msg" id="upd-msg"></span><button class="btn" id="upd-now">Update now</button><button class="btn" id="upd-later">Later</button></div>
   <main id="main">
 
 <!-- ================= HOME ================= -->
@@ -235,7 +243,7 @@ details .body { padding: 0 0 10px; }
     <a class="tile" href="#/browse"><b>Shared with me</b><div class="n">3 people · 2 new</div></a>
     <a class="tile" href="#/browse"><b>Available</b><div class="n">backend catalog</div></a>
   </div></div>
-  <div class="status">✓ synced 10:42 · app 0.1.0 (built 2026-11-29)</div>
+  <div class="status">✓ synced 10:42 · <a href="#/settings" style="text-decoration:underline">feed-me <span class="verline">0.1.0 · built 2026-11-29 14:02 UTC</span></a></div>
 </section>
 
 <!-- ================= BROWSE ================= -->
@@ -445,7 +453,7 @@ details .body { padding: 0 0 10px; }
     <label><input type="checkbox" id="ck-track" checked disabled> <span id="ck-track-l">Tracking on</span></label>
   </div>
   <div class="sub" id="ck-hint">Guided shows the current step large and always tracks.  Ann and Ben are cooking.</div>
-  <div class="tstrip" id="ck-timers" aria-live="polite"></div>
+  <div id="ck-timers" aria-live="polite"></div>
   <div id="ck-steps"></div>
   <div class="status" id="ck-note">Keep this page open: sound and vibration only work while it is.  Mockup: timers run at 1 s per minute.</div>
   <div class="actions"><button class="btn" id="ck-reset">↺ Reset demo</button><button class="btn" id="ck-ring">🔔 Preview alarm</button></div>
@@ -547,7 +555,12 @@ details .body { padding: 0 0 10px; }
   <div class="row"><span class="main"><span class="name">Default kitchen</span><span class="sub block">🏠 Home (only preselects; nothing is hidden)</span></span>›</div>
   <div class="row"><span class="main"><span class="name">Cooking</span><span class="sub block">Guided · checkboxes in List · sound and vibration · keep screen on while a timer runs · start timers on arrival: off</span></span>›</div>
   <div class="row"><span class="main"><span class="name">Units, text size, theme</span><span class="sub block">metric · normal · system</span></span>›</div>
-  <div class="row"><span class="main"><span class="name">Data and versions</span><span class="sub block">app 0.1.0 · generation 1 · 0 items held · 38 MB used</span></span>›</div>
+  <div class="row"><span class="main"><span class="name">Data and versions</span><span class="sub block">generation 1 · 0 items held · 38 MB used</span></span>›</div>
+  <h3>About this app</h3>
+  <div class="row" style="display:block"><b>feed-me <span id="ver">0.1.0</span></b>
+    <div class="sub">build <span id="bld">a1b2c3d4e5f6</span> · built <span id="bdt">2026-11-29 14:02 UTC</span> · running from this device's cache</div>
+    <div class="sub" id="upd-st">Last checked 10:42.  This copy works offline; updating needs the network.</div>
+    <div class="actions"><button class="btn" id="upd-check">Check for updates</button><button class="btn pri" id="upd-apply" hidden>Update now</button></div></div>
 </section>
 
   </main>
@@ -573,6 +586,9 @@ details .body { padding: 0 0 10px; }
     <div class="actions"><button class="btn big pri" id="al-go">Go to step</button></div>
     <div class="actions"><button class="btn" id="al-plus">＋5 min</button><button class="btn" id="al-snooze">Snooze 1 min</button></div>
   </div>
+
+  <!-- all running timers, opened from the one-line banner -->
+  <div class="overlay" id="ov-timers"><div class="sheet" role="dialog" aria-label="Timers"><h3 style="margin:6px 0">Timers</h3><div id="tl-list"></div></div></div>
 
   <!-- the sheet behind ＋ -->
   <div class="overlay" id="ov-plus"><div class="sheet" role="dialog" aria-label="New">
@@ -693,9 +709,12 @@ details .body { padding: 0 0 10px; }
       el('ck-track-l').textContent = guided ? 'Tracking on' : (track ? 'Show checkboxes (tracking on)' : 'Show checkboxes');
       el('ck-hint').textContent = guided ? 'Guided shows the current step large and always tracks.  Ann and Ben are cooking.'
         : track ? 'List with checkboxes: ticking greys a step out and records it.' : 'Plain list: nothing is recorded, timers still work on this device.';
-      // the pinned timer strip
-      el('ck-timers').innerHTML = steps.map((x, i) => x.until ? `<div class="titem"><span class="t">⏱ ${mmss(x.until - Date.now())}</span><span class="nm"><b>${esc(x.t)}</b><br><span class="sub">${x.local ? 'this device only' : 'recorded in the session'}</span></span>
-        <button class="btn" data-a="plus" data-i="${i}">+5</button><button class="btn" data-a="cancel" data-i="${i}">Cancel</button></div>` : '').join('');
+      // one line however many timers run: the soonest, a count, and a sheet with the rest
+      const run = steps.map((x, i) => [x, i]).filter(([x]) => x.until).sort((p, q) => p[0].until - q[0].until);
+      const row = ([x, i]) => `<div class="titem"><span class="t">⏱ ${mmss(x.until - Date.now())}</span><span class="nm"><b>${esc(x.t)}</b><br><span class="sub">${x.local ? 'this device only' : 'recorded in the session'}</span></span>
+        <button class="btn" data-a="plus" data-i="${i}">+5</button><button class="btn" data-a="cancel" data-i="${i}">Cancel</button></div>`;
+      el('ck-timers').innerHTML = run.length ? `<button class="tbanner" id="tb-open" aria-label="Timers: ${run.length} running"><span class="t">⏱ ${mmss(run[0][0].until - Date.now())}</span><span class="nm">${esc(run[0][0].t)}</span>${run.length > 1 ? `<span class="more">+${run.length - 1} more ▾</span>` : '<span class="more">▾</span>'}</button>` : '';
+      el('tl-list').innerHTML = run.map(row).join('') || '<div class="sub">No timers running.</div>';
       const c = cur();
       el('ck-steps').innerHTML = steps.map((x, i) => {
         const tracked = guided || track, isCur = guided && i === c && !waitingBefore(i);
@@ -744,10 +763,12 @@ details .body { padding: 0 0 10px; }
       }
       render();
     });
-    el('ck-timers').addEventListener('click', e => {
+    el('ck-timers').addEventListener('click', e => { if (e.target.closest('#tb-open')) el('ov-timers').classList.add('on'); });
+    el('tl-list').addEventListener('click', e => {
       const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.i, x = steps[i];
       if (b.dataset.a === 'plus') x.until += 5 * SPEED;
       if (b.dataset.a === 'cancel') { x.until = null; if (x.st === 'wait') x.st = 'open'; }
+      if (!steps.some(y => y.until)) el('ov-timers').classList.remove('on');
       render();
     });
     el('ck-list').onclick = () => { guided = false; render(); };
@@ -758,13 +779,36 @@ details .body { padding: 0 0 10px; }
     el('al-go').onclick = () => { const i = ringing; silence(); ringing = null; if (steps[i].local) steps[i].until = null; else finish(i); const nx = steps.findIndex(s => s.st === 'open'); render(); if (nx >= 0) go(nx); };
     el('al-plus').onclick = () => { const i = ringing; silence(); ringing = null; steps[i].until = Date.now() + 5 * SPEED; render(); };
     el('al-snooze').onclick = () => { const i = ringing; silence(); ringing = null; steps[i].until = Date.now() + 1 * SPEED; render(); };
-    // preview hook: ?cook=list (checkboxes), ?cook=plain (no tracking), ?cook=ring (alarm showing), ?cook=wait (timer running)
+    // preview hook: ?cook=list (checkboxes), ?cook=plain (no tracking), ?cook=ring (alarm showing), ?cook=wait (timer running), ?cook=many (three timers)
     const q = new URLSearchParams(location.search).get('cook');
     if (q === 'list' || q === 'plain') { guided = false; track = q === 'list'; }
+    if (q === 'many') { steps[4].st = 'wait'; steps[4].until = Date.now() + 18 * SPEED; steps[0].st = 'open'; steps[0].until = Date.now() + 7 * SPEED; steps[0].local = true; steps[1].st = 'open'; steps[1].wait = 12; steps[1].until = Date.now() + 40 * SPEED; steps[1].local = true; }
     if (q === 'ring' || q === 'wait') { steps[4].st = 'wait'; steps[4].until = Date.now() + (q === 'ring' ? -1 : 18 * SPEED); steps[3].st = 'done'; }
     render(); if (q === 'ring') frame();
     cookShow = () => { if (guided) { const n = el('st' + cur()); if (n) n.scrollIntoView({ block: 'center' }); } };
     el('ck-guided').addEventListener('click', () => cookShow());
+  })();
+
+  // ---- version and explicit update (pwa.md 15.4): a waiting build is offered, never forced
+  (() => {
+    const NEXT = { v: '0.1.1', b: 'f00d5e7a91c3', d: '2026-11-30 09:15 UTC' };
+    let found = false;
+    const bar = document.getElementById('upd'), msg = document.getElementById('upd-msg'), st = document.getElementById('upd-st');
+    const apply = document.getElementById('upd-apply');
+    const refresh = () => {                                         // hidden while cooking: it waits
+      const cooking = location.hash.startsWith('#/cook') && !location.hash.startsWith('#/cook-pick');
+      bar.classList.toggle('on', found && !cooking && !bar.dataset.later);
+    };
+    const offer = () => { found = true; delete bar.dataset.later; msg.textContent = `Update available: ${NEXT.v}, built ${NEXT.d}`;
+      st.textContent = `Update ready: ${NEXT.v} (build ${NEXT.b}, ${NEXT.d}).  Your data is not touched.`; apply.hidden = false; refresh(); };
+    document.getElementById('upd-check').onclick = () => { st.textContent = 'Checking…'; setTimeout(() => found ? (st.textContent = 'An update is already waiting.') : offer(), 600); };
+    const now = () => { st.textContent = 'Reloading with ' + NEXT.v + '…'; bar.classList.remove('on'); found = false; apply.hidden = true;
+      setTimeout(() => { document.getElementById('ver').textContent = NEXT.v; document.getElementById('bld').textContent = NEXT.b; document.getElementById('bdt').textContent = NEXT.d;
+        document.querySelectorAll('.verline').forEach(n => n.textContent = NEXT.v + ' · built ' + NEXT.d); st.textContent = 'Up to date.  Checked just now.'; }, 800); };
+    apply.onclick = now; document.getElementById('upd-now').onclick = now;
+    document.getElementById('upd-later').onclick = () => { bar.dataset.later = '1'; refresh(); };
+    addEventListener('hashchange', refresh);
+    if (new URLSearchParams(location.search).has('update')) offer();   // preview hook: ?update shows the banner
   })();
   addEventListener('hashchange', route); route();
 })();

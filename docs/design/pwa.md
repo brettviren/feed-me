@@ -2,7 +2,7 @@
 
 Status: **DRAFT for iteration.**  Written to be read beside the clickable mockup in `docs/design/pwa-mockup/` (open `index.html` in a
 browser; it is static and works offline; `?wide=1` shows the tablet layout and `?walk=home,recipe#/ingredient` shows a page as if reached from
-those pages; `?cook=list|plain|wait|ring` opens the cook page with checkboxes, with no tracking, with a timer running, or with the alarm showing).  Where the two disagree, this text is the intent and the mockup is the thing to change.
+those pages; `?cook=list|plain|wait|ring|many` opens the cook page with checkboxes, with no tracking, with a timer running, or with the alarm showing).  Where the two disagree, this text is the intent and the mockup is the thing to change.
 
 Inputs: your roadmap note on the PWA, `initial-design.org` (Presentation, Timeline, Shopping list, Sharing), `identity.md`, `schema.md`,
 `library.md`, `evolution.md` section 13, `id-auth.md`, `kitchens.md`, `search-and-views.md`, `menus-and-editing.md`, and the prototype's PWA
@@ -16,6 +16,8 @@ Decisions that go beyond what you wrote are marked *new* and listed in section 2
 - **Breadcrumb and Back chip stay, both** (8).  **Inbox stays a bell, and approvals never interrupt** (7.3).  The rest of the first review questions (22) are settled as drawn.
 - **Cooking gets two modes and a tracking choice, and steps with waiting time get timers and alarms** (13.3).  This is the one substantial change: it adds the decisions
   P17 and P18 and one proposed schema amendment (a `wait` session event, 13.4).
+
+**Review 2:** running timers are one non-growing banner; the version, build and date are shown and updates are explicit (15.3, P19); the initial development may begin.
 
 ## 1. What this document settles, and what it leaves
 
@@ -588,8 +590,8 @@ What tracking buys and costs, said on the switch itself: **on** gives the actual
 a *Continue* card on Home that names the next step, and a second phone or cook seeing progress.  **Off** gives none of these: *Finish* files the dish with the plan's
 times and no actuals, and *Replan* is not offered.  Neither is better; a cook who finds clicking each step a chore turns it off and loses only those four things.
 
-**Now / Next / Later and two cooks.**  In Guided the *Now* step is mine; a **timer strip** pinned at the top lists steps that are waiting (below), so a cook can work on
-something else while the pie bakes.  With two cooks each sees their own lane's current step and the other's in one line.  Steps the plan blocks (their inputs are
+**Now / Next / Later and two cooks.**  In Guided the *Now* step is mine; a **one-line timer banner** at the top shows the soonest timer and a count (*⏱ 14:58 Place pie in oven · +2 more*); tapping it opens a sheet with every timer (adjust, cancel).  The banner is
+always one line, so any number of timers never takes more screen or hides the next step.  A cook can work on something else while the pie bakes.  With two cooks each sees their own lane's current step and the other's in one line.  Steps the plan blocks (their inputs are
 still waiting) are shown as *waiting for ...*, not hidden.
 
 **Buttons**: *Done*, *Skip*, *Note*, *Photo*, *I'm behind*.  Each tracked action writes a session event (`kitchens.md`, `session.events`) stamped with the device and
@@ -601,7 +603,7 @@ sauce simmering.  A step with a wait gets a timer, and the cook's one tap does b
 1. The *Done* button on a step with a wait says what it will do: **✓ Done · start 30:00 timer**.  Tapping it finishes the hands-on part ("Place pie in oven") and
    starts the wait.  A step with no hands-on time (*Let rest 20 min*) shows **Start 20:00 timer** instead.  The time can be adjusted before or during a run (±1, ±5,
    typed); the plan's value is only the default.
-2. The step is now *waiting*: it moves to the timer strip with its remaining time, and the cook is free to do other things.  Following steps that depend on it show
+2. The step is now *waiting*: it joins the timer banner with its remaining time, and the cook is free to do other things.  Following steps that depend on it show
    *after the timer*.
 3. **When it ends** the page rings an **alarm** (a repeating sound and vibration, up to two minutes, then silent but still visible), and a panel names the step that
    finished and **brings the cook to the next step**: "Pie is done baking: **next, remove pie from oven and let it cool 20 minutes**".  The panel offers *Go to
@@ -715,7 +717,31 @@ type an invite, `id-auth.md` 5.1) and **Restore from a file**.  It says plainly 
   and kept locally until the user decides.
 - **Evolution**: held cards and disabled actions, the update banner that never interrupts a cook, the migrating screen and safe mode are exactly `evolution.md` 13.
 
-### 15.3 Storage
+### 15.3 Version, build and updating
+
+The prototype showed a version and a build time and applied a waiting build only when asked.  This keeps that and adds a clear label and one rule: **an update is always a
+button the user presses.**  It follows `evolution.md` 13.1 and 13.2 and makes them concrete.
+
+- **What a running copy says about itself.**  *version* (the release, from `pyproject.toml`: `0.1.0`), *build* (12 hex digits of a hash of every shell file and the worker
+  template) and *built* (UTC date and time of the newest shell file).  One line: `feed-me 0.1.0 · build a1b2c3d4e5f6 · built 2026-11-29 14:02 UTC`.  They are constants compiled
+  into the running code (`APP_VERSION`, `BUILD`, `BUILT`), so they describe the code actually running, even offline and even while a newer copy waits.
+- **Why the build and the date.**  Every edit to a shell file changes the build, so two copies with the same version are still told apart during the many iterations ahead.  The
+  version moves only at a release.
+- **Where it is shown.**  The Home footer (a link to Settings), *Settings > About this app*, the Welcome page, the safe-mode screen, and the header of an exported log or bug report.
+- **Checking** happens on app open, on return to the foreground and on **Check for updates** (the button in *About*).  There is no timer.  The result is one of: *Up to date, checked 10:42*;
+  *Update available: 0.1.1, built 2026-11-30 09:15 UTC*; or *Could not check: offline* (the copy still works; updating needs the network).
+- **Offering.**  A new worker installs the new shell into a new cache and **waits**; it never calls `skipWaiting` by itself.  The page shows a non-modal banner, *Update available: 0.1.1,
+  built ...*, with **Update now** and **Later**, on every page except cook mode and the draft editor with unsaved changes, where it waits and the *About* row carries the same
+  button.  *Later* hides the banner for this session; it returns at the next launch.
+- **Applying.**  *Update now* flushes unsaved drafts and the outbox to IndexedDB, tells the waiting worker to take over, and reloads once when it does.  Nothing the user holds is
+  touched; if the new build needs a layout migration the boot gate shows its screen (`evolution.md` 13.2).  After the reload a one-line note says *Updated to 0.1.1* and the *About* row
+  shows the new build.  A second open window shows *Reload to finish the update*, and a window in cook mode waits for the cook.
+- **For development**, *About* has *Apply updates when idle* (off by default; the prototype's auto-apply).  It applies a waiting build only when the app is not in cook mode and has no
+  unsaved edit.  It is a convenience for the iterations to come and never the default.
+- **App older than the backend** uses the same banner (*Server has newer data. Update the app*, `evolution.md` 13.7).  There is no rollback in version 1: a bad build is replaced by a
+  newer one, and safe mode keeps the data readable and exportable.
+
+### 15.4 Storage
 
 The app asks for persistent storage, shows usage against the quota, keeps the cache of *viewed* content under its cap and never evicts what is in a catalog, a draft, a list or
 a session.  *Settings > Data and versions* offers **Download my data** (JSONL), **Clear cached content** and **Rebuild search index**.
@@ -837,15 +863,17 @@ and without Replan (13.3).  R: yes.  Alternative: tracking always on (simpler, a
 event with an absolute `until`** (13.3, 13.4).  Timers work in every layout; untracked timers stay on the device.  R: yes, with the `wait` kind as an additive generation-1
 amendment.  Alternative: timers only in the PWA and never in the session, which cannot show a timer on a second device.
 
+**P19.** *new, from review 2* **A running copy states its version, build and date; updates are checked on open, on foreground and on demand, offered in a banner and applied only by
+the user's press, never during cooking or unsaved editing; development may opt in to idle auto-apply** (15.3).  R: yes.  Alternative: apply on next launch without asking, which the prototype
+tried and `evolution.md` 13.2 rejected.
+
 ## 22. Questions for the mockup
 
 **Settled in review 1:** the recipe page order, the five toolbar entries (labelled *New*, not *New / Scan*), breadcrumb with Back chip, the three source chips, the Inbox as a
 bell without interruptions, and the share badges.
 
-**Open, for the cook screen** (the mockup's Cook page runs both layouts and a speeded-up timer; the Preview alarm button rings at once):
+**Settled in review 2:** the barcode kind, timers and step focus, *Show checkboxes* inside List, and the grey-out on ticking stay as drawn.  Running timers are shown by a **one-line banner
+that never grows** (13.3), with a sheet for all of them, instead of a pinned strip.  **The version, build and date are shown and updates are explicit** (15.3).  The initial development may begin.
 
-- Is *Done · start 30:00 timer* the right single tap, or should arriving at a waiting step start its timer (the setting in 13.3)?
-- In Guided, is a pinned timer strip enough for steps waiting while the cook works on something else, or does a waiting step need to stay in the column?
-- Should the alarm panel take the whole screen, as drawn, or stay a banner over the current step?
-- Does *Show checkboxes* belong inside the List layout (as drawn), or as its own switch?
-- Is greying out the right look for a ticked step, or should ticked steps also collapse to one line?
+**Still open, small:** the alarm panel takes the whole screen as drawn (a banner over the current step is the alternative); and whether *Start timers when I arrive at a waiting step*
+(off by default) is wanted at all.
