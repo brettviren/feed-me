@@ -116,6 +116,8 @@ class Feed:
         s = Scope()
         roots: set[str] = set()
         for g in self.hub._active_grants(p.account):
+            if g["grantee"] == "*":
+                continue  # a public grant is *available*, found by search and browsing, never mirrored by default (protocol 6.5)
             s.shares[g["id"]] = g
             roots |= self.hub._grant_versions(g)
         s.versions = set(self.hub.closure(roots))

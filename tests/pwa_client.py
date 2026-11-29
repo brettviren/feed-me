@@ -104,13 +104,13 @@ class FakePwa:
     def me(self) -> Reply:
         return self.call("me", request=None)
 
-    def get(self, name: str, **body) -> Reply:
+    def get(self, _message: str, **body) -> Reply:
         """A read-only message (no idempotency key)."""
-        return self.call(name, body, request=None)
+        return self.call(_message, body, request=None)
 
-    def do(self, name: str, **body) -> Reply:
+    def do(self, _message: str, **body) -> Reply:
         """A state-changing message with a fresh idempotency key."""
-        return self.call(name, body)
+        return self.call(_message, body)
 
 
 # ---- a device's local library and the sync conversations (protocol 6.2, 6.3) ------------------------------------------------------
