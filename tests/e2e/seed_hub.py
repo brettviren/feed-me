@@ -1,5 +1,7 @@
-"""Seed a hub database for the browser checks: an account `bea` with a public catalog (Pies: two recipes, Soups: one), then print an admin code
-for a new account `ann`.   uv run python tests/e2e/seed_hub.py FILE.db"""
+"""Seed a hub database for the browser checks: an account `bea` with a public catalog (Pies: two recipes, Soups: one) and a private catalog Gifts
+(Sweet: Lemon tart), then print an admin code for a new account `ann`.   uv run python tests/e2e/seed_hub.py FILE.db
+   uv run python tests/e2e/seed_hub.py FILE.db offer ann     bea becomes a contact of ann and offers her Gifts
+   uv run python tests/e2e/seed_hub.py FILE.db revoke ann    bea takes back what she offered ann"""
 
 import hashlib
 import json
@@ -16,6 +18,26 @@ from feed_me.env import Env  # noqa: E402
 from feed_me.store import Store  # noqa: E402
 
 
+def offer(db: str, handle: str) -> None:
+    from feed_me import contacts
+
+    backend = Backend(Store(db, shared=True), Env.system())
+    bea, other = backend.auth.by_handle("bea")["uid"], backend.auth.by_handle(handle)["uid"]
+    contacts.form(backend.store, backend.env, bea, other, "code")
+    gifts = next(c for c in backend.store.list_records("catalog", owner=bea) if c["name"] == "Gifts")
+    backend.hub.grant(bea, other, {"catalog": gifts["id"]})
+    print(json.dumps({"offered": gifts["name"]}))
+
+
+def revoke(db: str, handle: str) -> None:
+    backend = Backend(Store(db, shared=True), Env.system())
+    bea, other = backend.auth.by_handle("bea")["uid"], backend.auth.by_handle(handle)["uid"]
+    for g in backend.hub.grants(bea):
+        if g["grantee"] == other:
+            backend.hub.revoke(bea, g["id"])
+    print(json.dumps({"revoked": handle}))
+
+
 def main(db: str) -> None:
     backend = Backend(Store(db, shared=True), Env.system())
     lib = user("bea", seed=42)
@@ -26,6 +48,10 @@ def main(db: str) -> None:
             lid = pie(lib, flour, pan, name, slug=name.lower().replace(" ", "-"))
             lib.finalize(lid)
             lib.file(lid, folder)
+    gift = pie(lib, flour, pan, "Lemon tart", slug="lemon-tart")      # a private catalog, offered to a person by `offer` below
+    lib.finalize(gift)
+    lib.add_folder("Sweet", catalog="Gifts")
+    lib.file(gift, "Sweet", catalog="Gifts")
     token = "fm_" + uuid.uuid4().hex
     inv = backend.auth.admin_invite("bea")
     backend.auth.enroll(code=inv.code, handle="bea", uid=lib.uid, device_id=str(uuid.uuid4()), label="seed", cred_hash=hashlib.sha256(token.encode()).hexdigest())
@@ -37,4 +63,4 @@ def main(db: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    {"offer": offer, "revoke": revoke}[sys.argv[2]](sys.argv[1], sys.argv[3]) if sys.argv[2:3] else main(sys.argv[1])

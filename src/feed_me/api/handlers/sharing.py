@@ -24,17 +24,36 @@ def grant_offer(ctx: Ctx, body: dict) -> dict:
     return ctx.hub.grant(ctx.principal.account, grantee, selector, follow_new=bool(body.get("follow_new")))
 
 
+def _described(ctx: Ctx, g: dict) -> dict:
+    """A grant with what a person needs to read it: who it is from or to, and the name of what it covers."""
+    sel = g["selector"]
+    if "catalog" in sel:
+        rec = ctx.store.get_record(sel["catalog"])
+        what = {"kind": "catalog", "name": rec["name"] if rec else None}
+    elif "folder" in sel:
+        what = {"kind": "folder", "name": next((i["name"] for c in ctx.store.list_records("catalog", owner=g["owner"]) for i in c.get("items", []) if i["eid"] == sel["folder"]), None)}
+    elif "lineage" in sel:
+        li = ctx.store.lineage(sel["lineage"])
+        head = (ctx.store.heads(sel["lineage"]) or [None])[-1]
+        what = {"kind": li["type"] if li else "recipe", "name": ctx.store.get_version(head)["body"].get("name") if head else None}
+    else:
+        what = {"kind": "kinds", "name": None}
+    return {**g, "owner_handle": ctx.hub.handle_of(g["owner"]), "grantee_handle": None if g["grantee"] == "*" else ctx.hub.handle_of(g["grantee"]), "covers": what}
+
+
 @message("grant-list", action="read")
 def grant_list(ctx: Ctx, body: dict) -> dict:
     direction = body.get("direction", "made")
     p, hub = ctx.principal, ctx.hub
     if direction == "made":
-        return {"grants": hub.grants(p.account)}
-    if direction == "offered":
-        return {"grants": hub.offers(p.account)}
-    if direction == "active":
-        return {"grants": hub._active_grants(p.account)}
-    raise ProtocolError(400, "malformed", "direction is made, offered or active")
+        rows = hub.grants(p.account)
+    elif direction == "offered":
+        rows = hub.offers(p.account)
+    elif direction == "active":
+        rows = hub._active_grants(p.account)
+    else:
+        raise ProtocolError(400, "malformed", "direction is made, offered or active")
+    return {"grants": [_described(ctx, g) for g in rows]}
 
 
 @message("grant-accept", action="grant", idem=True)

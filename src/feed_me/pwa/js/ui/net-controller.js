@@ -6,6 +6,7 @@ import { openCredentials } from '../net/credentials.js';
 import { probe, enroll, checkPending, explain, safeToSend } from '../net/link.js';
 import { SyncEngine } from '../net/sync.js';
 import * as remote from '../net/remote.js';
+import * as inbox from '../net/inbox.js';
 import { seedAll } from '../store/outbox.js';
 import { whoAmI } from '../store/reference.js';
 import { toWord } from '../core/text.js';
@@ -35,11 +36,12 @@ export function createNetController({ getStore, view, draw, client }) {
     ready: false, link: null, sync: { phase: 'idle', lastOk: null, error: null, refused: [], problems: [], pending: 0, unread: 0, subscriptions: [] },
     form: { base: guessBase(), code: '', handle: '', step: 'form', probe: null, error: '', working: false },
     chips: { shared: !!prefs.get('searchShared', false), available: sessionGet(sessionKey) === '1' },
+    inbox: { loaded: false, loading: false, offline: false, error: '', approvals: [], offers: [], notices: [], working: null },
     remote: { results: { shared: null, available: null }, seq: 0, loading: false, error: '', catalogs: null, level: null, loadAll: null, mirrored: [], shares: [] },
   });
   view.net = fresh();
   const n = () => view.net;
-  let creds = null, backend = null, engine = null, timer = null;
+  let creds = null, backend = null, engine = null, timer = null, inboxSeq = 0;
 
   function sessionGet(k) { try { return sessionStorage.getItem(k); } catch { return null; } }
   function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch { /* fine */ } }
@@ -60,6 +62,14 @@ export function createNetController({ getStore, view, draw, client }) {
       onState: s => { n().sync = s; draw(); },
       onLost: async () => { await creds.patch({ state: 'lost' }); n().link = { ...n().link, state: 'lost' }; draw(); },
     });
+  }
+
+  async function answer(id, fn, after) {
+    const box = n().inbox;
+    box.working = id; box.error = ''; draw();
+    try { await fn(); await after?.(); await actions.loadInbox(); }
+    catch (e) { box.error = e instanceof NetError ? 'You are offline: that needs the backend.' : explain(e); }
+    box.working = null; draw();
   }
 
   const actions = {
@@ -227,6 +237,35 @@ export function createNetController({ getStore, view, draw, client }) {
     },
     stopLoadAll() { if (n().remote.loadAll) n().remote.loadAll.stop = true; },
     async unload(id) { await remote.unload(getStore(), id); await actions.refreshRemoteState(); draw(); },
+
+    // ---- the inbox ---------------------------------------------------------------------------------------------------------------
+    /** Notices are on the device; what is waiting on me is asked of the backend, and the last answer is kept for when it is out of reach. */
+    async loadInbox() {
+      const box = n().inbox, store = getStore(), seq = ++inboxSeq;      // a slower, older answer never overwrites a newer one
+      box.loading = true; box.error = '';
+      box.notices = await inbox.storedNotices(store);
+      const cached = await store.meta('inboxWaiting', null);
+      if (cached) { box.approvals = cached.approvals; box.offers = cached.offers; }
+      box.loaded = true; draw();
+      if (actions.linked) {
+        try {
+          const waiting = await inbox.loadWaiting(backend);
+          if (seq !== inboxSeq) return;
+          Object.assign(box, waiting, { offline: false });
+          await store.db.put('meta', { key: 'inboxWaiting', value: waiting });
+        } catch (e) { if (seq === inboxSeq) { box.offline = true; box.error = e instanceof NetError ? '' : explain(e); } }
+      }
+      if (seq === inboxSeq) box.loading = false;
+      draw();
+    },
+    decideApproval(id, approve) { return answer(id, () => inbox.decide(backend, id, approve)); },
+    /** Accepting makes the share arrive through the next sync of `shared`, so the sync is started at once. */
+    acceptOffer(id) { return answer(id, () => inbox.acceptOffer(backend, id), () => actions.syncNow()); },
+    declineOffer(id) { return answer(id, () => inbox.declineOffer(backend, id)); },
+    async markAllRead() {
+      try { await inbox.markRead(backend, getStore()); n().sync = { ...n().sync, unread: 0 }; await actions.loadInbox(); } catch (e) { n().inbox.error = e instanceof NetError ? 'You are offline: reading is recorded when you are back.' : explain(e); }
+      draw();
+    },
 
     /** What is held for a reason other than being mine: mirrored catalogs, and the shares in effect. */
     async refreshRemoteState() {

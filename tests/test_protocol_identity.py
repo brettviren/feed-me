@@ -216,3 +216,26 @@ def test_an_introduction_forms_a_contact_after_the_issuer_approves(srv):
     assert [c["other"] if "other" in c else c.get("with") for c in ann.get("contact-list").body["contacts"]] and ben.get("contact-list").body["contacts"]
     kinds = [x["kind"] for x in ann.get("notices", since=0).body["notices"]]
     assert "approval-needed" in kinds and "contact-formed" in kinds
+
+
+def test_requests_in_parallel_do_not_trample_the_one_connection(srv):
+    """The hub shares one SQLite connection among its threads; messages are served one at a time (found by two browsers syncing and loading at once)."""
+    import threading
+
+    ann = srv.person("ann")
+    failures = []
+
+    def hammer():
+        client = srv.app.test_client()
+        for _ in range(25):
+            for name in ("me", "notices", "approval-list", "grant-list"):
+                r = client.post(f"/v1/{name}", json={"direction": "offered"} if name == "grant-list" else {}, headers={"Authorization": f"Bearer {ann.token}"})
+                if r.status_code != 200:
+                    failures.append((name, r.status_code, r.get_json()))
+
+    threads = [threading.Thread(target=hammer) for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert failures == []

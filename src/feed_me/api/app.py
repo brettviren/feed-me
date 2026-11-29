@@ -2,9 +2,10 @@
 
 import gzip
 import json
+import threading
 import zlib
 
-from flask import Flask, Response, request
+from flask import Flask, Response, g, request
 
 from .. import pwa
 from ..auth import AuthError
@@ -39,6 +40,19 @@ def create_app(backend: Backend, *, base_path: str = "") -> Flask:
     base = "/" + base_path.strip("/") if base_path.strip("/") else ""
     app.config["BACKEND"] = backend
     shell = pwa.Shell()
+    # The hub keeps one SQLite connection, which two threads must not use at once (rows and cursors interleave): messages are served one at a time.
+    serial = threading.RLock()
+
+    @app.before_request
+    def take_turn():
+        if request.path.startswith(f"{base}/v") and request.method != "OPTIONS":
+            serial.acquire()
+            g.has_turn = True
+
+    @app.teardown_request
+    def give_turn(_exc):
+        if g.pop("has_turn", False):
+            serial.release()
 
     def respond(status: int, payload, replayed: bool = False) -> Response:
         body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()

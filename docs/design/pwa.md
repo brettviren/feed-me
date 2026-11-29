@@ -795,8 +795,14 @@ status line (`synced 10:42 · 3 changes waiting`, offline, link lost, waiting fo
 *Available* chips once linked (Available remembered for the session only): results below my own, grouped with their count (10 first, then 20 at a time); opening one fetches only that recipe (held as
 *viewed*).  **Browse > Available** lists catalogs and opens one level at a time; **Load all** at any level asks first (*3 recipes, about 2 KB*), fetches at or below it with progress and holds it as
 *mirrored* (never evicted, removed by *Unload*); **Browse > Shared** shows what was shared as the grantor structured it.  Tested against a fake backend that misbehaves on purpose, against the Python backend's
-recorded transcripts (`tests/vectors/protocol/`), and in two real browsers against the real hub (`tests/e2e/net.mjs`).  Not yet: *Keep* (copying a share into my own catalogs), the Inbox, Web Push, requests,
-resumable *Load all* across a reload, image display from the backend.
+recorded transcripts (`tests/vectors/protocol/`), and in two real browsers against the real hub (`tests/e2e/net.mjs`).  **Inbox and Keep** (`net/inbox.js`, `ui/inbox-page.js`, `store/adopt.js`, `store/reconcile.js`, `store/catalogs.js`, `ui/keep-*.js`): the bell carries the unread count the backend reports.  The
+Inbox page has three parts: *Waiting for you* (devices and people asking in, and step-ups, each with the four digits to compare; Approve or Deny), *Offered to you* (a grant offered, with who it is from and what
+it covers; Accept starts a sync, so the share arrives as *Shared* in the grantor's structure; Decline), and *What happened* (the notice log kept on the device, newest first, with *Mark read*).  What is waiting
+is asked of the backend when the page opens and the last answer is kept, so offline it shows what it last saw and says that deciding needs the backend.  **Keep** (on a recipe that is not mine, on any entry or
+folder of a share, or on a whole share) first asks: what is copied (the item and what it needs: ingredients, equipment, a menu's recipes), how much, which ingredients are treated as the same as ones I already
+have, and which folder to file under; it then holds the versions as *adopted* (they stay if the share is taken back), files them in my catalog **Mine** recreating the grantor's folders, gives each lineage a
+name in my namespace, and runs the same reconciliation as the Python library (the equivalence key and the *equiv* rows are held to the fodder's own).  What is not on the device cannot be kept until it is: the
+card says so.  Not yet: Web Push, requests, resumable *Load all* across a reload, image display from the backend, changing a reconciliation by hand.
 
 ### 15.4 Hosting: the backend, or a static site
 

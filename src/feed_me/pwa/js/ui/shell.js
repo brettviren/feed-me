@@ -7,6 +7,7 @@ import { itemPage } from './item-page.js';
 import { cookPage, cookPicker, alarmPanel } from './cook-page.js';
 import { backendPage } from './backend-page.js';
 import { availablePage, sharedPage } from './available-page.js';
+import { inboxPage } from './inbox-page.js';
 import { bannerVisible } from './update.js';
 
 const TOOLBAR = [
@@ -23,6 +24,7 @@ function body(route, ctx) {
   if (route.name === 'backend') return backendPage(ctx);
   if (route.name === 'available') return availablePage(ctx, route);
   if (route.name === 'shared') return sharedPage(ctx);
+  if (route.name === 'inbox') return inboxPage(ctx);
   if (route.name === 'cook') return route.args[0] ? cookPage(ctx, route) : cookPicker(ctx);
   if (ITEM_TYPES.includes(route.name)) return itemPage(ctx, route);
   return stub(route);
@@ -30,13 +32,14 @@ function body(route, ctx) {
 
 export function shell(route, ctx) {
   const page = pageOf(route);
+  const unread = (ctx.net && ctx.net.link && ctx.net.sync.unread) || 0;
   const showBanner = bannerVisible({ phase: ctx.update.phase, route: route.name, dirty: ctx.dirty, later: ctx.laterPressed });
   return html`
     <div class="device">
       <header class="topbar">
         <span class="title">${titleOf(route, ctx)}</span>
         <a class="icon" href=${href('search')} aria-label="Search">⌕</a>
-        <a class="icon" href=${href('inbox')} aria-label="Inbox">🔔</a>
+        <a class="icon bell" href=${href('inbox')} aria-label=${unread ? `Inbox, ${unread} unread` : 'Inbox'}>🔔${unread ? html`<span class="badge">${unread > 9 ? '9+' : unread}</span>` : ''}</a>
       </header>
       ${showBanner ? banner(ctx) : ''}
       ${route.name === 'cook' && route.args[0] && ctx.cook.ringing ? alarmPanel(ctx, ctx.cookDerived()) : ''}

@@ -1,6 +1,7 @@
 // Browsing what others made available, one level at a time, and what was shared with me as the grantor structured it (pwa.md 11.3, protocol.md 6.5).
 import { html } from '../vendor/lit-html.js';
 import { href } from './router.js';
+import { keepCard } from './keep-card.js';
 
 const mb = n => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
 const sources = active => html`<div class="scope" role="group" aria-label="Source">
@@ -46,16 +47,18 @@ export function availablePage(ctx, route) {
       ${lv.total > lv.offset + lv.nodes.length ? html`<div class="actions"><button class="btn" @click=${() => a.loadLevel(id, path, lv.offset + lv.nodes.length)}>More</button></div>` : ''}`}`;
 }
 
-function treeNodes(nodes, fromHref) {
+function treeNodes(nodes, ctx, trail = []) {
+  const keepBtn = (label, list) => (ctx.store.me ? html`<button class="btn small" @click=${e => { e.preventDefault(); ctx.keepActions.keepShared(label, list, trail); }}>Keep…</button>` : '');
   return nodes.map(n => (n.kind === 'folder'
-    ? html`<details open class="sharefolder"><summary>📁 ${n.name}</summary><div class="body">${treeNodes(n.children, fromHref)}</div></details>`
-    : html`<a class="row" href=${href(n.type, n.lid)}><span class="main"><span class="name">${n.name}</span></span><span class="muted">›</span></a>`));
+    ? html`<details open class="sharefolder"><summary>📁 ${n.name} ${keepBtn(n.name, [n])}</summary><div class="body">${treeNodes(n.children, ctx, [...trail, n.name])}</div></details>`
+    : html`<div class="row"><a class="main" href=${href(n.type, n.lid)}><span class="name">${n.name}</span></a>${keepBtn(n.name, [n])}</div>`));
 }
 
-/** What other people shared with me, as they structured it: read-only; Keep (copying into my own catalogs) arrives with the catalog editor. */
+/** What other people shared with me, as they structured it.  Keep copies some or all of it into my own catalogs. */
 export function sharedPage(ctx) {
   const shares = ctx.net.remote.shares;
   return html`<h2>Browse</h2>${sources('shared')}
-    ${!ctx.net.link ? notLinked : !shares.length ? html`<p class="muted">Nothing has been shared with you.  When someone shares something and you accept it, it appears here, organised as they organised it.</p>` : shares.map(s => html`
-      <h3>${s.handle || s.owner}</h3>${treeNodes(s.tree, null)}`)}`;
+    ${ctx.keep ? keepCard(ctx) : ''}
+    ${!ctx.net.link ? notLinked : !shares.length ? html`<p class="muted">Nothing has been shared with you.  When someone shares something and you accept it (see the <a href=${href('inbox')}>Inbox</a>), it appears here, organised as they organised it.</p>` : shares.map(s => html`
+      <h3>${s.handle || s.owner} ${ctx.store.me ? html`<button class="btn small" @click=${() => ctx.keepActions.keepShared(`everything from ${s.handle || 'them'}`, s.tree)}>Keep all…</button>` : ''}</h3>${treeNodes(s.tree, ctx)}`)}`;
 }

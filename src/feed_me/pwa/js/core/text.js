@@ -46,3 +46,6 @@ export const cleanText = s => String(s).normalize('NFC').replace(/\r\n?/g, '\n')
 
 /** A tag as the schema writes one: lower case letters, digits, `-` and `_`, not starting with a symbol.  '' when nothing is left. */
 export const toWord = s => String(s).normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^[^a-z0-9]+|-+$/g, '');
+
+/** A slug for a title, as the backend makes one (feed_me.env.slugify): accents folded, lower case, words joined by hyphens; "untitled" if nothing is left. */
+export const slugName = name => String(name).normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'untitled';

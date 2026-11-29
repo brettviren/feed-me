@@ -269,7 +269,7 @@ in `auth.py`, `sharing.py` or `kitchens.py`; **new** marks backend work this pro
 |---|---|---|---|---|---|
 | `publish`, `withdraw` | full | yes | `vids[]` / `vid` | `{published[]}` / `{}` | `Hub.publish`, `withdraw` |
 | `grant-offer` | full | yes | `grantee` (a `uid` or `*`), `selector`, `follow_new?` | the grant | `Hub.grant` |
-| `grant-list` | full | | `{direction: made\|offered\|active}` | `{grants[]}` | `Hub.grants`, `offers` |
+| `grant-list` | full | | `{direction: made\|offered\|active}` | `{grants[]}`, each with `owner_handle`, `grantee_handle` and `covers: {kind, name}` so a person can read an offer | `Hub.grants`, `offers` |
 | `grant-accept`, `grant-decline`, `grant-revoke` | full | yes | `{id}` | the grant | `Hub.accept_grant`, `decline_grant`, `revoke` |
 | `advise` | full | yes | `vid`, `advice`, `reason`, `by?` | the advisory | `Hub.advise` |
 
@@ -292,7 +292,7 @@ merged item by item under the per-collection rules of `kitchens.md` 7 (a refused
 |---|---|---|---|---|---|
 | `request` | full, capability | yes | `kind` (`import-text`, `import-url`, `llm`), `payload` | `202 {id, state: queued}` | **new** (the queue of `initial-design.org`) |
 | `request-status` | full | | `id` | `{id, state: queued\|running\|done\|failed, result?, error?}`; a `result` names drafts that arrive through `own` | **new** |
-| `notices` | view | | `since`, `limit` | `{notices[{n, kind, subject, data, at, read}]}` | `Auth.notices` |
+| `notices` | view | | `since`, `limit` | `{notices[{n, kind, subject, data, at, read}]}`; a uid in `data.by` or `data.member` also comes as `data.by_handle`/`data.member_handle` | `Auth.notices` |
 | `notices-read` | view | yes | `up_to` | `{}` | `Auth.mark_read` |
 | `push-subscribe`, `push-unsubscribe` | full, capability | yes | the Web Push `endpoint` and `keys`; `endpoint` | `{}` | **new**; the endpoint is a per-device secret, never listed to others |
 | `push-timer`, `push-cancel` | full, capability | yes | `at`, `tag`, `title`, `body` / `tag` | `{}` | **new**: a Web Push at a time (cook timers, `pwa.md` 13.3) |
@@ -669,6 +669,8 @@ The backend side is implemented in `src/feed_me/api/` (`feed-me hub --db FILE` s
 - **`shared` is accepted grants only; public (`*`) grants are *available*** and reached by `search`, `catalogs`, `catalog`, `catalog-entries` and `get`, never delivered by themselves.
 - **`catalogs`** lists whole catalogs granted (a grant whose selector is a catalog); a granted folder or lineage is found through `search` and, if accepted, through `shared`.
 - **Limits.**  `ping.limits` gained `push_lines` (500).  `blob_sizes` is empty: the backend serves originals, and `size` is ignored, until it makes smaller ones.
+- **Requests are served one at a time.**  The hub holds one SQLite connection; two threads on it interleaved rows (a `500` on `grant-list` while a sync ran).  The app takes a lock around every `/v1/` message
+  and blob; a test hammers it from eight threads.  A server with a connection per thread could lift this.
 - **Not offered yet** (their capability is off in `ping` and each answers `403 capability`): `request`, `request-status`, the Web Push messages, `barcode-lookup`.
 - **Not yet built**: JSON Schemas for each message (the transcripts are the contract for now), a general per-address rate limiter (enrollment and redemption are limited, as before), purging
   of the idempotency log after its retention, and the configuration file for the policy (flags `--registration` and `--url` stand in).

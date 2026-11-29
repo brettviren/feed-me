@@ -57,3 +57,26 @@ def test_a_cooking_session_is_valid_and_python_reads_its_events(tmp_path):
     wait = next(e for e in got["events"] if e["kind"] == "wait")
     assert wait["until"] > wait["at"]
     assert lib.store.get_record(got["kitchen"])["name"] == "Home"
+
+
+def test_keeping_a_share_writes_what_the_python_library_reads_as_an_adoption(tmp_path):
+    done = subprocess.run(["node", str(HERE / "js" / "emit-keep.mjs"), str(ANN)], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0, done.stderr
+    records = [json.loads(l) for l in done.stdout.splitlines() if l]
+    assert {r["type"] for r in records} == {"user", "catalog", "slug", "equiv"}
+    for r in records:
+        assert [str(p) for p in validate_line(r)] == [], r
+    out = tmp_path / "keep.jsonl"
+    out.write_text("\n".join(json.dumps(r) for r in records) + "\n")
+    lib = open_library(jsonl=[ANN, out], user="cy")
+    lid = next(l["lid"] for l in lib.store.lineages(type="recipe") if lib.name_of(l["lid"]) == "Apple pie")
+    entries = lib.entries(lid)
+    assert len(entries) == 1 and entries[0]["catalog"] == "Mine" and entries[0]["target"]["vid"]
+    assert lib.lid_for_slug("recipe:apple-pie") == lid, "named in the keeper's own namespace"
+    tree = lib.tree("Mine")
+    assert [n["name"] for n in tree] == ["From Ann"] and [n["name"] for n in tree[0]["children"]] == ["Pies"]
+    assert tree[0]["children"][0]["children"][0]["name"] == "Apple pie"
+    assert lib.resolve(entries[0]["target"]["vid"]) == entries[0]["target"]["vid"]
+    from feed_me import search
+
+    assert [h.name for h in search.search(lib, "in:Pies").hits] == ["Apple pie"]

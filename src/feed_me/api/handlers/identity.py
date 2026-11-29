@@ -179,7 +179,12 @@ def contact_scan(ctx: Ctx, body: dict) -> dict:
 
 @message("notices", action="read")
 def notices(ctx: Ctx, body: dict) -> dict:
-    return {"notices": ctx.auth.notices(ctx.principal, int(body.get("since", 0)), min(int(body.get("limit", 200)), ctx.limits.page_lines))}
+    rows = ctx.auth.notices(ctx.principal, int(body.get("since", 0)), min(int(body.get("limit", 200)), ctx.limits.page_lines))
+    for n in rows:                      # a person is named by handle, so the page can say who without knowing every uid
+        for key in ("by", "member"):
+            if isinstance(n["data"].get(key), str) and (handle := ctx.hub.handle_of(n["data"][key])):
+                n["data"][f"{key}_handle"] = handle
+    return {"notices": rows}
 
 
 @message("notices-read", action="read", idem=True)

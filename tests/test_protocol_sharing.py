@@ -53,6 +53,9 @@ def test_a_grant_offered_accepted_and_then_pulled_with_the_grantors_structure(sr
     assert sync(ben, "shared").applied["line"] == 0, "an offer shows nothing until it is accepted"
     offered = ben.get("grant-list", direction="offered").body["grants"]
     assert [x["id"] for x in offered] == [g.body["id"]]
+    assert offered[0]["owner_handle"] == "ann" and offered[0]["covers"] == {"kind": "catalog", "name": "Mine"}, "an offer says who it is from and what it covers"
+    offer_notice = next(n for n in ben.get("notices", since=0).body["notices"] if n["kind"] == "grant-offered")
+    assert offer_notice["data"]["by"] == ann.uid and offer_notice["data"]["by_handle"] == "ann", "a notice names the person by handle as well"
     assert ben.do("grant-accept", id=g.body["id"]).body["accepted"]
     s = sync(ben, "shared")
     assert len(s.shares) == 1
