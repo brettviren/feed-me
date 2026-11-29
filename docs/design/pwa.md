@@ -165,7 +165,7 @@ Browser storage is IndexedDB, with the layout and migration rules of `evolution.
 | `drafts` | `lid` | working copies | to the owner's account (`identity.md` 5.7) |
 | `records` | `rk`, index by `type` | class P: catalog, kitchen, shopping_list, session, attribute, contact, equiv, slug, store, user, publication, advisory.  `rk` is the record's `id`, or for publication, equiv and slug their natural key (`type/owner/vid`, `type/scope/member`, `type/namespace/name`) as the backend's tables use | per record rules (`kitchens.md` 11) |
 | `blobs` | `bid` | image bytes, mime, size, thumbnail | pulled on demand; own blobs pushed |
-| `facts`, `terms`, `uses` | `vid`, `[term, field, vid]`, `[kind, vid]` | derived: facts, the inverted index, ingredient and equipment use | no; rebuilt when `indexed_generation` is behind |
+| `postings`, `uses`, `tags`, `facts` | `[term, seg]`, `[kind, ref, ord, pkey]`, `[tag, ord]`, `ord` | derived, **current versions only**: word posting lists by segment of 128 ords, what a graph uses, internal tags, and one row per recipe or menu (name, time, course, cultures) | no; kept by every write, rebuilt by a migration when `INDEX_VERSION` or the layout moves |
 | `outbox` | sequence | pending pushes and requests (import, LLM, share offers) | until acknowledged |
 | `sync` | subscription | cursors: own account, one per kitchen, shared, notices | no |
 | `recent` | `[type, lid]` | when and how I last looked | no (per device, 200 entries) |
@@ -176,13 +176,15 @@ Browser storage is IndexedDB, with the layout and migration rules of `evolution.
 the way in, so nothing wrongly named can be stored; a lineage keeps its heads (a version is a head unless a stored version names it in `prev`, so arrival order does not matter and
 a fork shows two); a window of a type is an index range by name, continued by a cursor that lives in the address (`#/browse?type=recipe&after=...`), so Back and bookmarks work.
 The boot gate reports `ready`, `migrating`, `newer-layout` (data from a newer app: nothing touched, *Update the app*), `blocked`, `unavailable` or `failed`; another tab upgrading closes
-this connection and says so; data migrations are resumable batches recorded in `migrations` (none yet).  Still to come, each as an additive layout bump: `facts`, `terms`, `uses`
-(the search index), `outbox`, `sync`, `recent`.  The same adapter contract (`tests/js/contract.mjs`) runs against an in-memory twin under Node and against IndexedDB in Chromium.
+this connection and says so; data migrations are resumable batches recorded in `migrations` (none yet).  Layout 2 added the search index and a small integer `ord` on every version (so index rows are short); layout 3 grouped the word index into posting lists.  The migrations `assign-ords-1` and `rebuild-index-2` upgrade older data in resumable batches (a database made just now counts them as done).  Still to come, each as an additive layout bump: `outbox`, `sync`, `recent`.  The same adapter contract (`tests/js/contract.mjs`) runs against an in-memory twin under Node and against IndexedDB in Chromium.
 
-**First measurements** (headless Chromium on a desktop, not a phone: they show the shape, and the phone numbers decide): loading 5,000 recipe versions including hashing each body takes
-5.1 s (about 1 s per 1,000); the first window of 50 takes 3 ms and a window at row 2,500 takes 3 ms; the per-type counts take 61 ms (14 queries; to be reduced); a cold open with
-5,022 recipes held, the counts and the first window together take 60 ms; the 5,022 recipes occupy 16.5 MB of IndexedDB; a page that only browses holds about 1 MB of JavaScript heap
-for the data (the library is never in memory).  Loading is the slow part and is a one-time or sync-time cost, not a browsing cost.
+**Measurements** (headless Chromium on a desktop, not a phone: they show the shape, and the phone numbers decide), with the fodder plus 5,000 synthetic recipes and the full search index: loading takes
+17.6 s (3.5 s per 1,000: hashing each body, the version, its lineage, its index rows); the first window of 50 takes 3 ms and a window at row 2,500 takes 3 ms; the per-type counts take 64 ms
+(14 queries; to be reduced); a cold open with 5,022 recipes held, the counts and the first window take 62 ms; they occupy 57.6 MB of IndexedDB (the versions themselves are about a fifth of it); a page
+that only browses holds about 1 MB of JavaScript heap for the data (the library is never in memory).  Searches over those 5,022 recipes: a word 54 ms, a word in 2,741 recipes 236 ms, an
+ingredient 133 ms, `time<30m` 312 ms, `diet:vegan` over all of them 770 ms (every recipe's ingredients are read, as in Python), a kind (`type:ingredient salt`) 5 ms.  Loading is the slow part and is a
+one-time or sync-time cost, not a browsing cost; a library of a few hundred loads in about a second and a half.  An earlier design wrote one index row per word per document and took 8.7 s per 1,000
+and 71 MB: posting lists by segment halved the time and the size.
 
 Three things follow from content addressing:
 
@@ -421,6 +423,11 @@ One page serves all four, as in the backend; the *kind* changes a few labels and
   of equipment against time, horizontal scroll, pinch to zoom) and **Nutrition** (per portion).  Rail and Gantt need a plan, so they appear when one is
   solved (13.2); before that the page offers *Show timeline*.
 
+**Built (read-only):** the recipe, menu, dish and meal pages show the facts, diet with its coverage, course, tags, made-from, members, ingredients and equipment (linked), the visible steps, foods made, the
+*Part of this version* layer, where it is filed, and the history with older versions marked; ingredient and equipment pages show their fields, nutrition, what is treated as the same, and every current
+recipe that uses them with the amount.  A version from a newer generation shows a held banner and nothing of its body.  The **Back chip** (8) is in: it names the page I came from, is kept in `history.state`
+so the system Back button and a reload keep it, and going back goes back (it does not add a page).  Not yet: the action row, scaling, *Yours*, the timeline views, working copies of unfinished drafts.
+
 ### 10.2 Scan
 
 The camera opens over the current page and **dispatches by what it reads**.  A reader accepts only the kinds the current context allows
@@ -485,6 +492,14 @@ dimmed with the reason; Shared shows its cached part marked *as of 10:42*.
 - **Searching type kinds**: `type:ingredient`, and the *ingredient* and *equipment* pickers use the same engine, scoped to kinds.
 - **Offline**: Available is skipped and the results say *Available not searched: offline*.
 - **Held items** that need a newer app are listed as *Not searched: 3 items need an update* (`evolution.md` 13.6).
+
+**Built** (`js/core/query.js`, `facts.js`, `indexrows.js`, `js/store/search.js`, `views.js`, `ui/search-page.js`, `item-page.js`): the engine is a port of `search.py`, held to it by golden vectors
+(`tests/vectors/search.json`, written by `tests/test_search_vectors.py`): for 81 queries over the three fodder libraries the understood-as line, the warnings, the total and the **set** of hits with
+their why and derived facts are identical; so are the item pages (`tests/vectors/pages.json`: every recipe, menu, dish, meal, ingredient and equipment).  **Ranking differs by design**: FTS5's bm25 is
+not reproducible without SQLite, so keyword hits are scored by this file's own weights (name 10, title 5, description 2, text 1, damped by repeats), and may order differently from the backend; with no keywords
+the order is by name and is identical.  The Search page has the query line, filter chips that add to it, *Understood as*, warnings, results with why, time, diet (marked `?` when only some ingredients
+declare) and a snippet with the matched words marked, 20 to a page; Shared and Available are shown dimmed with the reason (a stand-alone copy has no backend).  Not yet: grouping by source, typing the
+filters as chips that edit the line, the equivalence table's review.
 
 ### 11.3 Browsing the three
 

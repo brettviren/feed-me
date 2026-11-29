@@ -6,6 +6,10 @@ import { shell } from './ui/shell.js';
 import { createUpdater, autoApplyNow } from './ui/update.js';
 import * as prefs from './ui/prefs.js';
 import { openStore } from './store/open.js';
+import { search } from './store/search.js';
+import { itemView } from './store/views.js';
+import { PAGE as SEARCH_PAGE, searchHref } from './ui/search-page.js';
+import { ITEM_TYPES, titleOf } from './ui/pages.js';
 import { LAYOUT, GENERATION } from './store/layout.js';
 
 const root = document.getElementById('app');
@@ -14,6 +18,7 @@ const view = {
   update: null, laterPressed: false, autoApply: !!prefs.get('autoApply', false), dirty: false,
   store: { status: 'opening', counts: null, layout: LAYOUT, generation: GENERATION },
   browse: { rows: [], next: null, loading: false, error: '' }, importing: null,
+  search: { text: '', result: null, loading: false, seq: 0 }, item: { status: 'loading', page: null, key: '' }, back: null,
 };
 let store = null;
 
@@ -48,7 +53,39 @@ async function startStore() {
   store = r.store;
   draw();
   if (r.status === 'migrating') { await store.migrate(); view.store.status = 'ready'; }
-  if (store) { await refreshStore(); await loadBrowse(); }
+  if (store) { await refreshStore(); await loadRoute(); }
+}
+
+/** Load what the current address needs (a window of a list, a search, an item). */
+async function loadRoute() {
+  const route = parse(location.hash);
+  if (route.name === 'browse') return loadBrowse();
+  if (route.name === 'search') return runSearch(route);
+  if (ITEM_TYPES.includes(route.name)) return loadItem(route);
+}
+
+async function runSearch(route) {
+  const text = route.query.q || '';
+  const s = view.search, seq = ++s.seq;
+  if (document.activeElement && document.activeElement.name === 'q') { /* the person is typing: their text wins */ } else s.text = text;
+  if (!text.trim() || !store) { s.result = null; s.loading = false; return draw(); }
+  s.loading = true; draw();
+  try {
+    const result = await search(store, text, { limit: SEARCH_PAGE, offset: Number(route.query.from) || 0 });
+    if (seq === s.seq) { s.result = result; s.loading = false; }
+  } catch (e) {
+    if (seq === s.seq) { s.result = { query: null, hits: [], total: 0, warnings: [`Search failed: ${e.message}`], relaxed: [] }; s.loading = false; }
+  }
+  if (seq === s.seq) draw();
+}
+
+async function loadItem(route) {
+  const key = location.hash;
+  if (!store) { view.item = { status: view.store.status === 'opening' ? 'loading' : 'nostore', page: null, key }; return draw(); }
+  view.item = { status: 'loading', page: null, key }; draw();
+  let page = null;
+  try { page = await itemView(store, route.name, route.args[0] || '', route.query.v || null); } catch (e) { console.error(e); }
+  if (view.item.key === key) { view.item = { status: 'ready', page, key }; draw(); }
 }
 
 /** Load the window the address asks for (`#/browse?type=recipe&after=[...]`), so Back and bookmarks work. */
@@ -80,14 +117,33 @@ async function importFile(e) {
     imp.sum = await store.ingest(lines, { onProgress: (done, total) => { imp.done = done; draw(); } });
   } catch (err) { imp.error = err instanceof SyntaxError ? `not JSON Lines: ${err.message}` : String(err.message || err); }
   imp.running = false; imp.ms = performance.now() - t0;
-  await refreshStore(); await loadBrowse();
+  await refreshStore(); await loadRoute();
 }
 
 async function clearData() {
   if (!store || !confirm('Delete everything feed-me holds on this device?  This cannot be undone.')) return;
   await store.clear();
   view.importing = null;
-  await refreshStore(); await loadBrowse();
+  await refreshStore(); await loadRoute();
+}
+
+let searchTimer = null;
+/** Typing: wait for a pause (200 ms), put the text in the address without making a history entry per letter, and search. */
+function searchInput(e) {
+  const text = e.target.value;
+  view.search.text = text;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { history.replaceState(history.state, '', searchHref(text)); runSearch(parse(location.hash)); }, 200);
+}
+function searchSubmit(e) {
+  e.preventDefault();
+  clearTimeout(searchTimer);
+  const text = new FormData(e.target).get('q') || '';
+  history.replaceState(history.state, '', searchHref(text)); runSearch(parse(location.hash));
+}
+function homeSearch(e) {
+  e.preventDefault();
+  location.hash = searchHref(new FormData(e.target).get('q') || '');
 }
 
 const clock = ms => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -99,6 +155,7 @@ function draw() {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
     importFile, clearData,
+    searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),
     apply: () => updater.apply(),
     later: () => { view.laterPressed = true; draw(); },
@@ -107,12 +164,36 @@ function draw() {
   document.title = `feed-me`;
 }
 
-addEventListener('hashchange', () => { draw(); document.getElementById('main')?.scrollTo(0, 0); loadBrowse(); });
+// The Back chip names the page I came from (pwa.md 8): remembered in the history entry, so the system Back button and reloads keep it.
+let pendingFrom = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#/"]');
+  if (!a || e.defaultPrevented) return;
+  if (a.classList.contains('backchip')) { e.preventDefault(); history.back(); return; }   // Back goes back: it does not add a page
+  pendingFrom = a.closest('nav.tool') || a.hasAttribute('data-nochip') || a.classList.contains('backchip') ? null : { href: location.hash || '#/', title: currentTitle() };
+  if (!pendingFrom) pendingNoChip = true;
+}, true);
+let pendingNoChip = false;
+const currentTitle = () => titleOf(parse(location.hash), view);
+
+function syncBack() {
+  const from = history.state && history.state.from;
+  view.back = from && from.href !== (location.hash || '#/') ? from : null;
+}
+
+addEventListener('hashchange', () => {
+  if (pendingFrom) history.replaceState({ from: pendingFrom }, '');
+  else if (pendingNoChip) history.replaceState({}, '');
+  pendingFrom = null; pendingNoChip = false;
+  syncBack(); draw(); document.getElementById('main')?.scrollTo(0, 0); loadRoute();
+});
+addEventListener('popstate', () => { syncBack(); draw(); });
 // Check when the page opens (init) and when it returns to the foreground; there is no timer (pwa.md 15.3).
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updater.check(); });
 addEventListener('online', () => updater.check());
 
 root.replaceChildren();   // the "Starting…" text of index.html: lit-html adds to a container, it does not clear it
+syncBack();
 draw();
 updater.init();
 startStore();

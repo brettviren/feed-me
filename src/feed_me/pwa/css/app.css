@@ -52,3 +52,28 @@ nav.tool .g { font-size: 20px; line-height: 1.2; }
 .warnbox { border: 1px solid #a4261a; border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
 .filein { position: absolute; width: 1px; height: 1px; opacity: 0; }
 label.btn:focus-within { outline: 3px solid var(--accent); }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--chip); border: 1px solid var(--line); margin: 0 4px 2px 0; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.chip.on, .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.chip.mine { color: var(--mine); border-color: var(--mine); }
+.chip:disabled { opacity: .55; }
+.scope, .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.scope .chip, .filters .chip { font-size: 14px; padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; }
+.searchbar { display: flex; gap: 6px; margin: 10px 0 4px; }
+.searchbar input { flex: 1; min-width: 0; min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 12px; font: inherit; }
+.row .meta, .row .why, .row .snippet { display: block; }
+.row.hit { align-items: flex-start; padding: 8px 2px; }
+mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 2px; }
+.crumbs { font-size: 13px; color: var(--muted); margin: 10px 0 0; } .crumbs .sep { margin: 0 6px; }
+.backchip { display: inline-flex; align-items: center; min-height: 36px; margin: 8px 0 0; padding: 0 12px; border-radius: 18px; background: var(--chip); border: 1px solid var(--line); font-size: 14px; text-decoration: none; }
+.facts { margin: 4px 0; }
+details { border-top: 1px solid var(--line); margin: 8px 0 0; padding-top: 4px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+details .body .row { min-height: 44px; }
+.step { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.step .no { font-weight: 700; width: 24px; flex: none; } .step .tx { flex: 1; min-width: 0; } .steptext { margin: 2px 0; }
+.layer { border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px 10px; margin: 12px 0; }
+.layer.yours { border-style: dashed; }
+dl.fields { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0; } dl.fields dt { color: var(--muted); } dl.fields dd { margin: 0; }
+.okbox { border: 1px solid var(--mine); border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+.understood { margin: 8px 0 0; }
+.desc, .notes { white-space: pre-wrap; }

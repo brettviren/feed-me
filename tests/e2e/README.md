@@ -6,6 +6,7 @@ DevTools protocol and need `chromium` and Node 20+:
     node --experimental-websocket tests/e2e/static.mjs   # the exported static site served from a sub-folder, offline start
     node --experimental-websocket tests/e2e/store.mjs    # the adapter contract on real IndexedDB, persistence, measurements
     node --experimental-websocket tests/e2e/data.mjs     # the Data and Browse pages: load a file, browse, offline, delete
+    node --experimental-websocket tests/e2e/pages.mjs    # Search, Recipe and Ingredient pages and the Back chip, over real IndexedDB
 
 `store.mjs` takes `SYNTH=n` (default 5000) for the size of the synthetic library.  `shell.mjs`, `store.mjs` and `data.mjs` start and stop
 their own `feed-me web` on port 8765 through `serve.sh`; `shell.mjs` edits and restores `css/app.css` to make a second build.

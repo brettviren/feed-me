@@ -9,7 +9,7 @@ export const PAGES = {
   home:      { title: 'Home',      nav: 'home' },
   browse:    { title: 'Browse',    nav: 'browse' },
   data:      { title: 'Data',      nav: 'settings' },
-  search:    { title: 'Search',    nav: 'search',  section: '11' },
+  search:    { title: 'Search',    nav: 'search' },
   recipe:    { title: 'Recipe',    nav: 'browse',  section: '10.1' },
   menu:      { title: 'Menu',      nav: 'browse',  section: '10.1' },
   dish:      { title: 'Dish',      nav: 'browse',  section: '10.1' },
@@ -25,11 +25,20 @@ export const PAGES = {
   settings:  { title: 'Settings',  nav: 'settings' },
 };
 
+export const ITEM_TYPES = ['recipe', 'menu', 'dish', 'meal', 'ingredient', 'equipment'];
+
+/** The title shown for a route: an item's own name once it is loaded. */
+export function titleOf(route, ctx) {
+  if (ITEM_TYPES.includes(route.name) && ctx.item && ctx.item.page && ctx.item.page.name) return ctx.item.page.name;
+  return pageOf(route).title;
+}
+
 export const pageOf = route => PAGES[route.name] || { title: 'Not found', nav: '', missing: true };
 
 export function home(ctx) {
   return html`
     <h2>Welcome</h2>
+    <form role="search" class="searchbar" @submit=${ctx.homeSearch}><input type="search" name="q" placeholder="Search recipes, ingredients…" autocomplete="off" aria-label="Search"><button class="btn" type="submit">Search</button></form>
     <p class="muted">The shell is running and works offline.  Pages are built in the order of <code>docs/design/pwa.md</code>.</p>
     ${storeNote(ctx.store)}
     <a class="tile" href=${href('browse')}><b>Browse</b><span class="muted">${ctx.store.counts ? countsLine(ctx.store.counts) : 'what is on this device'}</span></a>

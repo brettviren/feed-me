@@ -1,7 +1,9 @@
 // The frame around every page: top bar, update banner, page, toolbar (pwa.md 7).
 import { html } from '../vendor/lit-html.js';
 import { href } from './router.js';
-import { pageOf, home, stub, settings, banner, browse, data } from './pages.js';
+import { pageOf, titleOf, home, stub, settings, banner, browse, data, ITEM_TYPES } from './pages.js';
+import { searchPage } from './search-page.js';
+import { itemPage } from './item-page.js';
 import { bannerVisible } from './update.js';
 
 const TOOLBAR = [
@@ -14,6 +16,8 @@ function body(route, ctx) {
   if (route.name === 'settings') return settings(ctx);
   if (route.name === 'browse') return browse(ctx, route);
   if (route.name === 'data') return data(ctx);
+  if (route.name === 'search') return searchPage(ctx, route);
+  if (ITEM_TYPES.includes(route.name)) return itemPage(ctx, route);
   return stub(route);
 }
 
@@ -23,12 +27,12 @@ export function shell(route, ctx) {
   return html`
     <div class="device">
       <header class="topbar">
-        <span class="title">${page.title}</span>
+        <span class="title">${titleOf(route, ctx)}</span>
         <a class="icon" href=${href('search')} aria-label="Search">⌕</a>
         <a class="icon" href=${href('inbox')} aria-label="Inbox">🔔</a>
       </header>
       ${showBanner ? banner(ctx) : ''}
-      <main id="main">${body(route, ctx)}</main>
+      <main id="main">${ctx.back ? html`<a class="backchip" data-nochip href=${ctx.back.href}>← Back to ${ctx.back.title}</a>` : ''}${body(route, ctx)}</main>
       <nav class="tool" aria-label="Main">
         ${TOOLBAR.map(([name, glyph, text, nav]) => html`
           <a href=${href(name)} class=${page.nav === nav ? 'on' : ''} aria-current=${page.nav === nav ? 'page' : 'false'}><span class="g">${glyph}</span>${text}</a>`)}

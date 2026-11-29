@@ -35,7 +35,7 @@ export function operands(text) {
   return { want, avoid };
 }
 
-class Searcher {
+export class Searcher {
   constructor(store, ref) {
     this.store = store; this.db = store.db; this.ref = ref;
     this.warnings = [];
