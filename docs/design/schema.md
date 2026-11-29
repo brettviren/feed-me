@@ -362,7 +362,8 @@ session   := of: pin, kitchen: id, scale?: dec, state: active|finished|abandoned
              notes?: [item{eid, text, media?: [media], at: ts, by: uid}]
              result?: pin                                             the dish/meal made at finish
 
-share_grant := grantor (= owner), grantee: uid | "*", selector, follow_new?: true, revoked?: ts
+share_grant := grantor (= owner), grantee: uid | "*", selector, follow_new?: true, revoked?: ts,
+               state: offered|active|revoked, accepted?: ts                  grantee is a contact; a grant is offered, then accepted (id-auth 7.5)
                selector := {lineage: lid} | {folder: eid} | {catalog: id} | {kinds_of: selector, types: [ingredient|equipment]}
 publication := vid, lid, at: ts, withdrawn?: ts                            owner marks a version visible to grants (identity 5.7)
 
@@ -381,8 +382,28 @@ equiv     := scope: id, member: vid, canonical: vid, method: self|ekey|manual, p
 slug      := namespace: id, name: text (`type:name`), lid, alias_of?: ...                                       (identity 9)
 ```
 
-Not designed here (backend-only bookkeeping, schema in the deployment/protocol items): device, invite token, LLM request queue,
-sync cursors.  Each needs only a principal ID.
+Accounts, devices, invites and contacts (`id-auth.md` 6.1, 7, 11.3).  `account`, `device`, `invite`, `approval` and `notice` are
+**backend-only**: they are never replicated to a device as data, never exported and never in a bundle.  Only `contact` is the user's own
+data and replicates with them.
+
+```
+account   := id=primary uid, uids: [uid], capabilities: {word: bool|int}, quota?: {word: int}, registered: ts      the backend's record of a user
+             # capabilities: publish, llm, invite_user, public_share.  `user` (above) stays the profile; `account` is authentication and policy
+device    := id (minted by the device), account: uid, label, scope: full|cook|view, cred_hash, key?: text (public key), created,
+             last_seen, expires?: ts, state: pending|active|revoked
+invite    := id, purpose: device|introduction|kitchen|register, issuer: uid, code_hash (keyed), kind: typed|long, scope?, selector?,
+             kitchen?: id, created, expires, state: open|pending|used|cancelled, redeemed_by?: device | uid
+approval  := id, subject: device|contact|grant|uid, requester, issuer: uid, check: text (the short string both screens show),
+             state: pending|approved|denied, decided?: ts
+notice    := id, to: uid, kind: word (device-added, device-approved, device-revoked, invite-minted, invite-redeemed, contact-formed,
+             grant-offered, grant-accepted, grant-revoked, advisory, ...), subject?: id, at: ts, read?: ts
+contact   := owner (= this side's uid), other: uid, handle: text, display_name?: text, petname?: text, how: code|scan, verified?: true,
+             trusted?: true, formed: ts, removed?: ts                         one record per side; conveys no access (id-auth 7.2)
+```
+
+Invite and credential hashes never leave the backend.  The JSON Schema and SQL do not carry these types yet; they arrive with the
+protocol implementation item (id-auth.md 12).  Not designed here (backend-only bookkeeping, schema in the protocol item): LLM
+request queue, sync cursors.  Each needs only a principal ID.
 
 Sharing attributes with another user (`visibility: shared`) is in the schema but its access rule is part of the sharing/protocol
 design.  Default is private.

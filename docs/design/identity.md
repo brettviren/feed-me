@@ -62,6 +62,8 @@ Notes:
 - UUIDs are v4 (random).  v7 would put creation time in IDs that become public on publish.
 - `uid` is minted by the client because authorship is hashed into versions (section 5.2).  A backend-assigned user ID would
   force rewriting every version a standalone PWA ever made at first registration, which immutability forbids.
+- One person may therefore have several `uid`s (two standalone PWAs later linked to one backend account).  A backend
+  **account owns a set of `uid`s**, one primary (`id-auth.md` 6.3).  Authorship stays per `uid`; the account is what is authenticated.
 - The hash algorithm is SHA-256 over canonical JSON (section 5.3).  Reason: the PWA gets it from `crypto.subtle` with no
   dependency and the backend gets it from the Python stdlib.  The `sha256:` prefix is an algorithm tag so a later algorithm can
   coexist.  IDs are always stored and compared in full.  UIs may show `recipe 9f2c41ab`.
@@ -95,8 +97,9 @@ say so.  This is the honest answer for things like a user whose name, avatar and
 | advisory | P | owner's statement about one of their versions (retracted, superseded, unsafe).  Section 10.4 |
 | media blob | content-addressed | `bid`.  Neither lineage nor class P.  Immutable by nature |
 
-Unclassified here, to settle with the schema: batch, LLM request queue, device, invite token.  None needs more than a
-principal ID.
+Unclassified here, to settle with the schema: batch, LLM request queue.  Neither needs more than a principal ID.  Device and
+invite are classified in `id-auth.md` 6.1: a **device** is a principal ID minted by the device and recorded only on the backend; an
+**invite** is a backend-only record of which only a hash is kept, never exported, never in a bundle.
 
 ### 4.1 Parts
 
@@ -179,7 +182,8 @@ A lineage has exactly one owner, its `author`.  Only the owner appends versions.
 
 A receiver checks: every version claiming `lid` L must have the same `author` as the first version it saw for L.  A
 conflicting claim is treated as an unrelated object ("lineage claim conflict") and not merged into L.  The backend
-enforces this at publish and, in addition, that the authenticated user is the author.
+enforces this at publish and, in addition, that the authenticated account owns the author `uid` (an account may own several,
+`id-auth.md` 6.3).
 
 Heads: `heads(L)` = versions in L that no other version lists in `prev`.  Normally one.  More than one means the owner
 finalized from the same base on two devices (divergence).  This is allowed, shown to the owner, and resolved by finalizing a
@@ -253,7 +257,8 @@ scope.
   confusion.  Removing an item writes a tombstone `eid`.  The merge algorithm itself (union by `eid`, last-writer-wins per item
   with a hybrid logical clock, tombstones win over older writes) belongs to the sync design.  This document only requires that
   every such type uses `eid` items and tombstones, which closes review 2.1.
-- Writers are identified by `(uid, device ID)`.  A device ID is a principal ID minted when the invite code is redeemed.
+- Writers are identified by `(uid, device ID)`.  A device ID is a principal ID minted by the device and **registered** with the backend when an
+  invite is redeemed and, by default, approved by the issuer (`id-auth.md` 5.1, 6.2).
 - Collection items that refer to content hold a **pin** (`vid`), plus the `lid` for grouping.  A shopping list built from a
   recipe holds the version it was built from.
 
@@ -359,6 +364,8 @@ A share grant selects lineages by selector: a lineage, a folder, a catalog, or "
 reachable from X".  A share of a recipe necessarily includes its **dependency closure** (the ingredient and equipment versions it
 pins), because pins must resolve.  Citations are not included.
 
+A grant is made to a **contact** (`id-auth.md` 7.2) and is *offered*: it takes effect for the grantee's views when the grantee
+accepts, unless the grantor is a contact the grantee marked trusted (`id-auth.md` 7.5).  Public grants (`*`) are never pushed.
 A grant makes *published* versions visible.  Whether new versions of a shared lineage are visible automatically is a per-lineage
 toggle, default off (Q3).
 
@@ -455,7 +462,8 @@ on an ingredient also apply to its equivalents.
 
 **Q6. Signatures.**  R: defer.  Reserve a signature slot in the envelope.  The backend authenticates the author at publish.
 Without signatures, the identity of an author in a published version is only as trustworthy as the backend that hosted it, which is
-acceptable for a household-scale system.  Federation is out of scope.
+acceptable for a household-scale system.  Federation is out of scope.  The key material a signature scheme would anchor to is
+collected meanwhile: a device public key at enrollment and a key fingerprint at in-person contact exchange (`id-auth.md` 5.4, 7.4).
 
 **Q7. Shared ownership of a lineage.**  R: not in v1.  A household recipe has one owner, and others fork.  Revisit if household
 editing proves common.  A kitchen principal as `author` would be the extension.
