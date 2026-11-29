@@ -357,13 +357,16 @@ class Library:
 
     # ---- catalogs ------------------------------------------------------------------------------------------------
 
-    def catalog(self, name: str = "Mine") -> dict:
-        """One of this user's catalogs by name (created empty if it does not exist yet)."""
+    def catalog(self, name: str = "Mine", *, slug: str | None = None) -> dict:
+        """One of this user's catalogs by name (created empty if it does not exist yet, with ``slug`` or one made from the name)."""
         for rec in self.store.list_records("catalog", owner=self.uid):
             if rec["name"] == name:
                 return rec
+        taken = set(self.catalog_slugs().values())
+        if slug is not None and slug in taken:
+            raise LibraryError(f"catalog slug {slug!r} is taken")
         rec = {"kind": "record", "type": "catalog", "id": self.env.uuid(), "owner": self.uid, "created": self.env.now(),
-               "stamp": self.env.stamp(), "name": name}
+               "stamp": self.env.stamp(), "name": name, "slug": slug or _free_slug(taken, name)}
         self.store.put_record(rec)
         return rec
 
@@ -375,10 +378,97 @@ class Library:
         items = [dict(i) for i in rec.get("items", [])]
         fn(items)
         rec = {**rec, "items": items, "stamp": self.env.stamp()}
+        rec["slug"] = self.catalog_slugs()[rec["id"]]  # a catalog written before slugs existed gets its slug when next changed
+        for eid, slug in _folder_slugs(items).items():
+            next(i for i in items if i["eid"] == eid)["slug"] = slug
         if not items:
             rec.pop("items")
         self.store.put_record(rec)
         return rec
+
+    # ---- slugs of catalogs and folders -----------------------------------------------------------------------------
+
+    def catalog_slugs(self) -> dict[str, str]:
+        """``{catalog id: slug}``: the stored slug, or one made from the name for a catalog that has none yet (the same
+        every time, so URLs do not move until the catalog is next changed and the slug is stored)."""
+        cats = sorted(self.catalogs(), key=lambda c: (c.get("created", ""), c["id"]))
+        out = {c["id"]: c["slug"] for c in cats if c.get("slug")}
+        taken = set(out.values())
+        for c in cats:
+            if c["id"] not in out:
+                out[c["id"]] = _free_slug(taken, c["name"])
+                taken.add(out[c["id"]])
+        return out
+
+    def catalog_slug(self, rec: dict) -> str:
+        return self.catalog_slugs()[rec["id"]]
+
+    def catalog_by_ref(self, ref: str) -> dict | None:
+        """A catalog of mine from the slug or the ID (as used in a URL)."""
+        slugs = self.catalog_slugs()
+        return next((c for c in self.catalogs() if ref in (slugs[c["id"]], c["id"])), None)
+
+    def folder_slugs(self, catalog: str) -> dict[str, str]:
+        """``{folder eid: slug}`` of a catalog (by name); unique among siblings."""
+        return _folder_slugs([dict(i) for i in self._live(self.catalog(catalog).get("items", []))])
+
+    def folder_at(self, catalog: str, slugs: list[str]) -> dict | None:
+        """The folder item reached by a path of folder slugs from the top of a catalog, or ``None``."""
+        items = self._live(self.catalog(catalog).get("items", []))
+        names = _folder_slugs([dict(i) for i in items])
+        parent, found = None, None
+        for part in slugs:
+            found = next((i for i in items if i["kind"] == "folder" and i.get("parent") == parent and names[i["eid"]] == part), None)
+            if found is None:
+                return None
+            parent = found["eid"]
+        return found
+
+    def folder_slug_path(self, catalog: str, eid: str) -> list[str]:
+        """The slugs from the top of the catalog down to a folder."""
+        items = self._live(self.catalog(catalog).get("items", []))
+        names = _folder_slugs([dict(i) for i in items])
+        by_eid = {i["eid"]: i for i in items}
+        out, cur = [], eid
+        while cur is not None:
+            out.append(names[cur])
+            cur = by_eid[cur].get("parent")
+        return out[::-1]
+
+    def rename_catalog(self, ref: str, name: str) -> dict:
+        """Change a catalog's name.  Its slug stays, so links keep working."""
+        rec = self.catalog_by_ref(ref)
+        if rec is None:
+            raise LibraryError(f"no catalog {ref!r}")
+        if any(c["name"] == name and c["id"] != rec["id"] for c in self.catalogs()):
+            raise LibraryError(f"there is already a catalog named {name!r}")
+        rec = {**rec, "name": name, "slug": self.catalog_slug(rec), "stamp": self.env.stamp()}
+        self.store.put_record(rec)
+        return rec
+
+    def rename_folder(self, eid: str, name: str, *, catalog: str = "Mine") -> None:
+        """Change a folder's name.  Its slug stays."""
+        def edit(items):
+            item = next((i for i in items if i["eid"] == eid and i["kind"] == "folder" and not i.get("deleted")), None)
+            if item is None:
+                raise LibraryError("no such folder")
+            item["name"] = name
+            item["stamp"] = self.env.stamp()
+
+        self._edit_catalog(catalog, edit)
+
+    def set_folder_slug(self, eid: str, slug: str, *, catalog: str = "Mine") -> None:
+        def edit(items):
+            item = next((i for i in items if i["eid"] == eid and i["kind"] == "folder" and not i.get("deleted")), None)
+            if item is None:
+                raise LibraryError("no such folder")
+            if any(i.get("slug") == slug and i.get("parent") == item.get("parent") and i["eid"] != eid and i["kind"] == "folder"
+                   and not i.get("deleted") for i in items):
+                raise LibraryError(f"a folder beside it already has the slug {slug!r}")
+            item["slug"] = slug
+            item["stamp"] = self.env.stamp()
+
+        self._edit_catalog(catalog, edit)
 
     def _live(self, items):
         return [i for i in items if not i.get("deleted")]
@@ -392,6 +482,7 @@ class Library:
             item = {"eid": eid, "stamp": self.env.stamp(), "kind": "folder", "name": name}
             if parent:
                 item["parent"] = parent
+            item["slug"] = _free_slug(_sibling_slugs(items, parent), name)
             items.append(item)
 
         self._edit_catalog(catalog, edit)
@@ -467,6 +558,8 @@ class Library:
             if folder:
                 item["parent"] = folder
             item["stamp"] = self.env.stamp()
+            if item["kind"] == "folder":  # a new neighbor may already use its slug
+                item["slug"] = _free_slug(_sibling_slugs(items, item.get("parent"), skip=eid), item["name"])
 
         self._edit_catalog(catalog, edit)
 
@@ -514,6 +607,7 @@ class Library:
     def tree(self, catalog: str = "Mine") -> list[dict]:
         """The catalog as nested folders: ``{"eid", "kind", "name", "children"}`` and, for entries, what they point at."""
         items = self._live(self.catalog(catalog).get("items", []))
+        slugs = _folder_slugs([dict(i) for i in items])
         by_parent: dict[str | None, list[dict]] = defaultdict(list)
         for i in items:
             by_parent[i.get("parent")].append(i)
@@ -521,7 +615,8 @@ class Library:
         def node(i):
             if i["kind"] == "folder":
                 kids = [node(c) for c in by_parent[i["eid"]]]
-                return {"eid": i["eid"], "kind": "folder", "name": i["name"], "children": sorted(kids, key=_node_order)}
+                return {"eid": i["eid"], "kind": "folder", "name": i["name"], "slug": slugs[i["eid"]],
+                        "children": sorted(kids, key=_node_order)}
             t = i["target"]
             li = self.store.lineage(t["lid"])
             return {"eid": i["eid"], "kind": "entry", "lid": t["lid"], "vid": t.get("vid"), "follow": bool(i.get("follow")),
@@ -558,7 +653,7 @@ class Library:
 
     def unannotate(self, attr_id: str) -> None:
         rec = self.store.get_record(attr_id)
-        if rec is None or rec["owner"] != self.uid:
+        if rec is None or rec["owner"] != self.uid or rec.get("deleted"):
             raise LibraryError("no such annotation of mine")
         self.store.put_record({**rec, "deleted": True, "stamp": self.env.stamp()})
 
@@ -575,6 +670,73 @@ class Library:
                     scopes.append("part-of-lineage" if "pkey" in t else "lineage")
             if scopes:
                 out.append({**rec, "scope": scopes[0]})
+        return out
+
+    def link(self, target: dict, url: str, title: str | None = None, kind: str | None = None) -> str:
+        value = {"url": url, **({"title": title} if title else {}), **({"kind": kind} if kind else {})}
+        return self.annotate([target], "link", value)
+
+    def tag_isa(self, word: str, parent: str) -> str:
+        """Say that tag ``word`` is a kind of tag ``parent`` (tags are entities that may have tags; the hierarchy may overlap)."""
+        return self.annotate([{"tag": word}], "tag_rel", {"isa": parent})
+
+    def update_annotation(self, attr_id: str, value) -> None:
+        rec = self.store.get_record(attr_id)
+        if rec is None or rec["owner"] != self.uid or rec.get("deleted"):
+            raise LibraryError("no such annotation of mine")
+        self.store.put_record({**rec, "value": value, "stamp": self.env.stamp()})
+
+    def annotations(self, attr: str | None = None) -> list[dict]:
+        """All my live annotations, optionally of one kind (``tag``, ``rating``, ``note``, ``link``, ``cover``, ``tag_rel``)."""
+        return [r for r in self.store.list_records("attribute", owner=self.uid) if attr in (None, r["attr"])]
+
+    def tag_closure(self, word: str) -> set[str]:
+        """``word`` and every tag that is (through my ``tag_rel`` annotations, to any depth) a kind of it."""
+        below: dict[str, set[str]] = defaultdict(set)
+        for r in self.annotations("tag_rel"):
+            for t in r["targets"]:
+                if "tag" in t:
+                    below[r["value"]["isa"]].add(t["tag"])
+        out, todo = {word}, [word]
+        while todo:
+            for child in below[todo.pop()]:
+                if child not in out:
+                    out.add(child)
+                    todo.append(child)
+        return out
+
+    def external_tags(self, vid: str) -> set[str]:
+        """The words I have tagged a version with, or its whole lineage (not a part of it)."""
+        lid = self.store.lineage_of(vid)
+        return {r["value"] for r in self.store.attributes_targeting(lid=lid, vid=vid, owner=self.uid)
+                if r["attr"] == "tag" and any(t.get("lid") == lid or t.get("vid") == vid for t in r["targets"] if "pkey" not in t)}
+
+    def tagged_vids(self, word: str) -> set[str]:
+        """Current versions I tagged with ``word`` or a tag below it (an annotation on the lineage reaches its heads)."""
+        words = self.tag_closure(word)
+        out: set[str] = set()
+        for r in self.annotations("tag"):
+            if r["value"] not in words:
+                continue
+            for t in r["targets"]:
+                if "pkey" in t:
+                    continue
+                if "vid" in t:
+                    out.add(t["vid"])
+                elif "lid" in t:
+                    out.update(self.store.heads(t["lid"]))
+        return out
+
+    def cooked(self, lid: str) -> list[str]:
+        """Dishes or meals of mine made from this recipe or menu (a working copy counts), by lineage."""
+        out = []
+        for li in self.own_lineages():
+            if li["type"] not in ("dish", "meal"):
+                continue
+            d = self.store.get_draft(li["lid"])
+            bodies = [d["body"]] if d else [self.store.get_version(h)["body"] for h in self.store.heads(li["lid"])]
+            if any(b.get("of_lid") == lid for b in bodies):
+                out.append(li["lid"])
         return out
 
     def tagged(self, word: str) -> list[dict]:
@@ -746,6 +908,38 @@ class Library:
         from . import reconcile
 
         return reconcile.review(self)
+
+
+def _free_slug(taken: set[str], name: str) -> str:
+    """A slug made from ``name`` that is not in ``taken`` (``-2``, ``-3``... are added until it is free)."""
+    stem = slugify(name)
+    slug, n = stem, 1
+    while slug in taken:
+        n += 1
+        slug = f"{stem}-{n}"
+    return slug
+
+
+def _folder_slugs(items: list[dict]) -> dict[str, str]:
+    """``{eid: slug}`` for the folders among ``items``: the stored slug, or one made from the name (unique among siblings)."""
+    folders = [i for i in items if i["kind"] == "folder"]
+    out = {i["eid"]: i["slug"] for i in folders if i.get("slug")}
+    taken: dict[str | None, set[str]] = defaultdict(set)
+    for i in folders:
+        if i.get("slug"):
+            taken[i.get("parent")].add(i["slug"])
+    for i in folders:
+        if not i.get("slug"):
+            out[i["eid"]] = _free_slug(taken[i.get("parent")], i["name"])
+            taken[i.get("parent")].add(out[i["eid"]])
+    return out
+
+
+def _sibling_slugs(items: list[dict], parent: str | None, skip: str | None = None) -> set[str]:
+    """The slugs the folders directly under ``parent`` use (except the folder ``skip``)."""
+    names = _folder_slugs([i for i in items if i["eid"] != skip])
+    return {names[i["eid"]] for i in items if i["kind"] == "folder" and i.get("parent") == parent and i["eid"] != skip
+            and not i.get("deleted")}
 
 
 def _node_order(n: dict):

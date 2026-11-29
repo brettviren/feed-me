@@ -290,6 +290,9 @@
                       },
                       "follow": {
                         "const": true
+                      },
+                      "slug": {
+                        "$ref": "defs.json#/$defs/slugname"
                       }
                     },
                     "required": [
@@ -308,7 +311,10 @@
                     "then": {
                       "required": [
                         "target"
-                      ]
+                      ],
+                      "properties": {
+                        "slug": false
+                      }
                     },
                     "else": {
                       "required": [
@@ -324,6 +330,9 @@
                 ],
                 "unevaluatedProperties": false
               }
+            },
+            "slug": {
+              "$ref": "defs.json#/$defs/slugname"
             }
           },
           "required": [

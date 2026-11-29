@@ -56,7 +56,10 @@ class Draft:
 
     def snapshot(self) -> dict:
         """A normalized (sorted) copy of the body, the form that is stored."""
-        return normalize(copy.deepcopy(self.body))
+        body = copy.deepcopy(self.body)
+        for k in [k for k, v in body.items() if v == [] and k in ("foods", "steps", "members", "tags", "links", "credits", "media", "course")]:
+            del body[k]  # an emptied list is no list (the schema wants at least one item)
+        return normalize(body)
 
     def problems(self, mode: str = "draft") -> list[Problem]:
         """Validation problems of the current state as a draft, or as it would be if it were final (``final`` adds ``prev``)."""
@@ -389,3 +392,22 @@ class Draft:
         if any(ref in st.get("in", []) for st in self.body["steps"]):
             raise DraftError(f"{ref} is already consumed")
         s.setdefault("in", []).append(ref)
+
+    def set_member(self, mkey: str, scale: str | None) -> None:
+        """Change a member's portions multiplier (``None`` removes it: the default of 1)."""
+        m = next((m for m in self.body.get("members", []) if m["mkey"] == mkey), None)
+        if m is None:
+            raise DraftError(f"no member {mkey!r}")
+        if scale is None:
+            m.pop("scale", None)
+        else:
+            m["scale"] = scale
+
+    def unconsume_member_food(self, step: str, mkey: str, pkey: str) -> None:
+        s = self.step(step)
+        ref = f"{mkey}.{pkey}"
+        if ref not in s.get("in", []):
+            raise DraftError(f"{step!r} does not consume {ref}")
+        s["in"].remove(ref)
+        if not s["in"]:
+            del s["in"]

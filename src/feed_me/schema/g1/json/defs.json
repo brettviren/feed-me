@@ -361,6 +361,11 @@
           "uniqueItems": true
         }
       }
+    },
+    "slugname": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "The name part of a slug, also used on its own for catalogs and their folders (docs/design/search-and-views.md)"
     }
   }
 }
