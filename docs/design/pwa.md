@@ -843,6 +843,8 @@ Everything is specified in `id-auth.md`; for the PWA specifically:
 
 ## 19. What the PWA needs from the backend (input to the protocol spec)
 
+*The protocol is now specified in `docs/design/protocol.md`; this table was its input.*
+
 Existing (`id-auth.md` 11): `ping`, `enroll`, `me`, device, invite, approval, contact, kitchen and grant messages, notices.  The PWA adds:
 
 | Need | Message | Backend work |

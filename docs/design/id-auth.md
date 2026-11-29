@@ -617,7 +617,7 @@ and an admin-visible counter.  Rate limit answers use `429` and `Retry-After`.
 
 The protocol document should state the following.
 
-### 11.1 Messages (names are illustrative)
+### 11.1 Messages (names are illustrative; `protocol.md` fixes them)
 
 | Message | Auth | Purpose |
 |---------|------|---------|
