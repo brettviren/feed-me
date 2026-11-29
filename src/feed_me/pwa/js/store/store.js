@@ -218,6 +218,30 @@ export class Store {
   async getSync(sub) { return (await this.db.get('sync', sub)) || { sub, cursor: null, at: null, status: 'new' }; }
   async setSync(sub, patch) { await this.db.put('sync', { ...(await this.getSync(sub)), ...patch, sub }); }
   async syncStates() { return this.db.scan('sync'); }
+  /** For each draft, the stamp of the backend's copy this device last saw: what a push says it was based on (protocol 6.3 rule 3). */
+  async draftBases() { return this.meta('draftBases', {}); }
+  async setDraftBases(map) { await this.db.put('meta', { key: 'draftBases', value: map }); }
+
+  /** An image the backend says exists but that is not here yet: fetched when something shows it. */
+  async putBlobStub({ bid, mime, size }) { if (!(await this.db.get('blobs', bid))) await this.db.put('blobs', { bid, mime, size, data: null }); }
+
+  /** Release every version held for one reason (a kitchen left, a catalog unloaded). */
+  async releaseReason(reason) {
+    const vids = (await this.db.scan('held', { index: 'reason', lower: reason, upper: reason })).map(h => h.vid);
+    let n = 0;
+    for (const v of vids) if (await this.release(v, reason)) n++;
+    return n;
+  }
+
+  /** Membership of a kitchen ended: drop what was held only for it and the records other people own there; what is mine stays (kitchens.md 7.4). */
+  async endKitchen(kid, myUids) {
+    await this.releaseReason(`kitchen:${kid}`);
+    const mine = new Set(myUids);
+    for (const r of await this.db.scan('records')) if ((r.kitchen === kid || r.id === kid) && !mine.has(r.owner)) await this.db.delete('records', r.rk);
+    await this.db.delete('sync', `kitchen:${kid}`);
+    this.revision++;
+  }
+
   async putShare(share) { await this.db.put('shares', share); this.revision++; }
   async dropShare(id) { await this.db.delete('shares', id); this.revision++; }
   listShares() { return this.db.scan('shares'); }
