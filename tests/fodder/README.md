@@ -14,9 +14,9 @@ Sources: `ann.txt` (10 kinds, 2 recipes) and `ben.txt` (5 kinds, 1 recipe) in th
    composes a menu of both, records a dish (cooking the pie), and tags and rates the pie privately.
 2. **Ben** writes near-duplicates of Ann's kinds (`Apples`, `Flour`, `Pie Pan`, plus a `Plain flour` that is *not* the same as
    `Flour`) and a recipe that already owns the slug `recipe:apple-pie`.
-3. Everyone replicates to the **hub**.  Ann publishes her versions and grants: the `Dessert` folder to Ben (new versions follow), only the
+3. Everyone replicates to the **hub**.  Ann has met Ben and Cy (contacts); Ben trusts Ann, Cy does not.  Ann publishes her versions and grants: the `Dessert` folder to Ben (new versions follow), only the
    ingredients and equipment of that folder to Cy, and the curry to everyone.
-4. **Ben** adopts the folder into `Dinner/From Ann` and follows it.  **Cy** adopts the kinds into `Pantry`.  Ann then revokes Cy's grant.
+4. **Ben** adopts the folder into `Dinner/From Ann` and follows it (his trust made the grant take effect at once).  **Cy** accepts the offer and adopts the kinds into `Pantry`.  Ann then revokes Cy's grant.
 5. **Ann** revises the pie (longer bake) and replicates: the grant that follows new versions publishes it.  She marks the first version
    superseded.  **Ben** sees the update, accepts it, pulls the advisory, rates the pie privately, and forks it into a vegan pie
    with his margarine.
@@ -39,6 +39,7 @@ Sources: `ann.txt` (10 kinds, 2 recipes) and `ben.txt` (5 kinds, 1 recipe) in th
 | slug collision on adoption (`apple-pie-2`, `flour-2`, `pie-pan-2`) | Ben |
 | reconciliation: plural and case match, a near name does not, manual merge possible | Ben's classes |
 | grants: folder, kinds-of, everyone; publish; follow-new auto-publish | hub |
+| contacts; an offer accepted by hand (Cy), a grant from a trusted contact taking effect at once (Ben) | hub |
 | adoption at folder granularity (structure recreated) and at kinds granularity (no recipe) | Ben, Cy |
 | revocation keeps what was adopted | Cy |
 | update review and acceptance (`updates`, `accept_update`) | Ben |

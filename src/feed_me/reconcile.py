@@ -48,11 +48,15 @@ def _rows(lib) -> dict[str, dict]:
     return {r["member"]: r for r in lib.store.list_relations("equiv", scope=lib.uid)}
 
 
-def _write(lib, member: str, canonical: str, method: str, profile: str) -> dict:
-    row = {"kind": "record", "type": "equiv", "owner": lib.uid, "stamp": lib.env.stamp(), "scope": lib.uid, "member": member,
-           "canonical": canonical, "method": method, "profile": profile, "decided": lib.env.now()}
-    lib.store.put_record(row)
+def _write_row(store, env, owner: str, scope: str, member: str, canonical: str, method: str, profile: str) -> dict:
+    row = {"kind": "record", "type": "equiv", "owner": owner, "stamp": env.stamp(), "scope": scope, "member": member,
+           "canonical": canonical, "method": method, "profile": profile, "decided": env.now()}
+    store.put_record(row)
     return row
+
+
+def _write(lib, member: str, canonical: str, method: str, profile: str) -> dict:
+    return _write_row(lib.store, lib.env, lib.uid, lib.uid, member, canonical, method, profile)
 
 
 def _body(lib, vid: str) -> dict:
@@ -177,3 +181,53 @@ def review(lib) -> list[dict]:
             if pr and pr["canonical"] != p and ekey(_body(lib, p)) != ekey(body):
                 out.append({"member": member, "was": pr["canonical"]})
     return out
+
+
+# ---- a scope that is not one user: a kitchen (docs/design/kitchens.md 8.2) -----------------------------------------------------
+#
+# The same flat table, keyed by ``scope`` (here a kitchen's ID) and written by the members the kitchen's rules allow.  Computations
+# bound to a kitchen resolve through the kitchen's scope first and the viewer's second.  The kitchen table has the automatic join
+# and the manual decision; it does not review drift (a renamed version simply joins the class its key names).
+
+
+def resolve_through(store, vid: str, scopes) -> str:
+    """The canonical version for ``vid`` in the first of ``scopes`` that has a row for it (itself if none does)."""
+    for scope in scopes:
+        rows = store.list_relations("equiv", scope=scope, member=vid)
+        if rows:
+            return rows[0]["canonical"]
+    return vid
+
+
+def reconcile_scope(store, env, scope: str, owner: str, vids) -> list[dict]:
+    """Give each of ``vids`` (ingredient and equipment versions) a row in ``scope``: versions with an equal equivalence key share a
+    canonical (the first seen); a manual row is never changed.  Returns the rows written."""
+    rows = {r["member"]: r for r in store.list_relations("equiv", scope=scope)}
+    keys: dict[str, str] = {}
+    for member, r in rows.items():
+        body = (store.get_version(member) or {}).get("body")
+        if body and (k := ekey(body)):
+            keys.setdefault(k, r["canonical"])
+    written = []
+    for vid in sorted(set(vids)):
+        line = store.get_version(vid)
+        if vid in rows or line is None or (k := ekey(line["body"])) is None:
+            continue
+        canonical, method = (keys[k], "ekey") if k in keys else (vid, "self")
+        keys.setdefault(k, canonical)
+        rows[vid] = _write_row(store, env, owner, scope, vid, canonical, method, PROFILES[line["body"]["type"]])
+        written.append(rows[vid])
+    return written
+
+
+def merge_scope(store, env, scope: str, owner: str, a: str, b: str) -> None:
+    """Declare in ``scope`` that the class of ``a`` and the class of ``b`` are one thing, with ``b``'s canonical as the canonical."""
+    rows = {r["member"]: r for r in store.list_relations("equiv", scope=scope)}
+    if a not in rows or b not in rows:
+        raise ValueError("both versions need a row in the scope first (reconcile_scope)")
+    if rows[a]["canonical"] == rows[b]["canonical"]:
+        return
+    target = rows[b]["canonical"]
+    for member, r in rows.items():
+        if r["canonical"] == rows[a]["canonical"]:
+            _write_row(store, env, owner, scope, member, target, "manual", r["profile"])

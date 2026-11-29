@@ -35,3 +35,32 @@ def pie(lib: Library, flour: str, pan: str, name: str = "Pie", slug: str | None 
     d.add_alloc(s, pan)
     lib.save(d)
     return d.lid
+
+
+class Clock:
+    """A time source a test moves by hand (expiry, rate-limit windows and membership end dates depend on it)."""
+
+    def __init__(self, start: str = "2026-03-01T09:00:00Z"):
+        from datetime import UTC, datetime
+
+        self.t = datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+
+    def __call__(self):
+        return self.t
+
+    def advance(self, seconds: float) -> None:
+        from datetime import timedelta
+
+        self.t += timedelta(seconds=seconds)
+
+
+def clocked(seed: int = 1) -> tuple[Env, Clock]:
+    """An Env whose IDs repeat but whose clock stands still until the test advances it (stamps still order within a second)."""
+    import random
+    import uuid
+
+    rng = random.Random(seed)
+    clock = Clock()
+    env = Env(lambda: str(uuid.UUID(int=rng.getrandbits(128), version=4)), lambda: "".join(rng.choice("abcdefgh") for _ in range(8)),
+              clock, str(uuid.UUID(int=rng.getrandbits(128), version=4)))
+    return env, clock

@@ -15,18 +15,26 @@ from .. import edit, editpages, pages
 from ..draft import DraftError
 from ..library import Library, LibraryError
 from ..store import StoreError
+from . import guard
 
 ITEM_TYPES = "recipe,menu,dish,meal,ingredient,equipment"
 MINE_TYPES = "menu,dish,meal"
 
 
-def create_app(lib: Library) -> Flask:
+def create_app(lib: Library, hosts: set[str] | None = None) -> Flask:
+    """The views of one library.  ``hosts`` are the ``Host`` values served (default: any loopback name); see :mod:`guard`."""
     app = Flask(__name__)
     app.secret_key = os.urandom(16)  # only signs the one-request messages
     app.jinja_env.filters["tojson_pretty"] = lambda o: json.dumps(o, indent=2, sort_keys=True, ensure_ascii=False)
 
     # The server answers on several threads but the library has one connection: one request at a time.
     gate = threading.Lock()
+
+    @app.before_request
+    def guarded():
+        why = guard.refusal(request.method, request.headers, hosts)
+        if why:
+            abort(403, why)
 
     @app.before_request
     def enter():

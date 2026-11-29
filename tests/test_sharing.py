@@ -4,6 +4,7 @@ import copy
 
 import pytest
 
+from feed_me import contacts
 from feed_me.canon import canonical_bytes
 from feed_me.library import LibraryError
 from feed_me.sharing import AccessDenied, SharingError
@@ -25,6 +26,14 @@ class Trio:
         a.file(self.pie, "Dessert/Baked")
         self.dessert = a.folder("Dessert")
         self.sync()
+        us = (self.ann, self.ben, self.cy)  # everyone has met everyone and trusts them, so a grant takes effect at once
+        for i, x in enumerate(us):
+            for y in us[i + 1:]:
+                contacts.form(self.hub.store, self.hub.env, x.uid, y.uid, "code")
+        for x in us:
+            for y in us:
+                if x is not y:
+                    contacts.set_trusted(self.hub.store, self.hub.env, x.uid, y.uid, True)
 
     def sync(self, *libs):
         for lib in libs or (self.ann, self.ben, self.cy):
@@ -337,6 +346,8 @@ def test_adopting_a_catalog_and_just_the_kinds(t):
     assert [c["name"] for c in t.cy.tree()[0]["children"]] == ["Flour", "Pan"]
     r2 = user("dee", 4)
     t.hub.replicate(r2)
+    contacts.form(t.hub.store, t.hub.env, t.ann.uid, r2.uid, "code")
+    contacts.set_trusted(t.hub.store, t.hub.env, r2.uid, t.ann.uid, True)
     t.hub.grant(t.ann.uid, r2.uid, {"lineage": t.pie})
     only_deps = r2.adopt(t.hub, {"lineage": t.pie}, entries=False)
     assert only_deps.entries == [] and r2.tree() == [] and r2.store.has_version(t.v1)

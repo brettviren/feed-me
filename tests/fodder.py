@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
-from feed_me import derive  # noqa: E402
+from feed_me import contacts, derive  # noqa: E402
 from feed_me.env import Env  # noqa: E402
 from feed_me.jsonl import dumps_line  # noqa: E402
 from feed_me.library import Library  # noqa: E402
@@ -105,12 +105,16 @@ def build() -> Fodder:
     for lib in (ann, ben, cy):
         hub.replicate(lib)
     hub.publish(ann.uid, ann.store.heads(aloo) + ann.store.heads(pie))
+    for other in (ben, cy):  # Ann has met Ben and Cy (an introduction code each).  Ben trusts Ann; Cy does not, so Cy will accept
+        contacts.form(hub.store, hub.env, ann.uid, other.uid, "code")
+    contacts.set_trusted(hub.store, hub.env, ben.uid, ann.uid, True)
     grants = {
         "ben": hub.grant(ann.uid, ben.uid, {"folder": ids["ann_dessert"]}, follow_new=True),
         "cy": hub.grant(ann.uid, cy.uid, {"kinds_of": {"folder": ids["ann_dessert"]}, "types": ["ingredient", "equipment"]}),
         "all": hub.grant(ann.uid, "*", {"lineage": aloo}),
     }
     ids["grants"] = {k: g["id"] for k, g in grants.items()}
+    hub.accept_grant(cy.uid, grants["cy"]["id"])  # an offer to a contact who does not trust Ann waits until Cy accepts it
 
     # -- Ben adopts the folder (follow), Cy adopts just the ingredients and equipment, then Ann revokes Cy's grant
     ben_report = ben.adopt(hub, {"folder": ids["ann_dessert"]}, folder="Dinner/From Ann", follow=True)

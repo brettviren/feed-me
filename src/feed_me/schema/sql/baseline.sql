@@ -146,7 +146,7 @@ WHERE NOT EXISTS (SELECT 1 FROM version_prev p JOIN version c ON c.vid = p.vid W
 -- Class P: principals and collaborative collections
 -- ---------------------------------------------------------------------------------------------------------------
 
--- user, kitchen, catalog, store, shopping_list, session, share_grant, attribute.
+-- user, kitchen, catalog, store, shopping_list, session, share_grant, attribute, contact.
 -- `doc` holds every field except the common ones and the item collections.
 CREATE TABLE record (
   id      TEXT PRIMARY KEY CHECK (length(id) = 36),

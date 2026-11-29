@@ -164,6 +164,9 @@
                           "cook",
                           "guest"
                         ]
+                      },
+                      "until": {
+                        "$ref": "defs.json#/$defs/ts"
                       }
                     },
                     "required": [
@@ -399,6 +402,9 @@
             "name": {
               "$ref": "defs.json#/$defs/text"
             },
+            "kitchen": {
+              "$ref": "defs.json#/$defs/uuid"
+            },
             "store": {
               "$ref": "defs.json#/$defs/uuid"
             },
@@ -516,6 +522,7 @@
             },
             "state": {
               "enum": [
+                "planned",
                 "active",
                 "finished",
                 "abandoned"
@@ -625,6 +632,14 @@
                 ],
                 "unevaluatedProperties": false
               }
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "$ref": "defs.json#/$defs/uuid"
+              },
+              "minItems": 1,
+              "uniqueItems": true
             }
           },
           "required": [
@@ -729,11 +744,65 @@
             },
             "revoked": {
               "$ref": "defs.json#/$defs/ts"
+            },
+            "accepted": {
+              "$ref": "defs.json#/$defs/ts"
             }
           },
           "required": [
             "grantee",
             "selector"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "contact": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/principal"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "contact"
+            },
+            "other": {
+              "$ref": "defs.json#/$defs/uuid"
+            },
+            "handle": {
+              "$ref": "defs.json#/$defs/text"
+            },
+            "display_name": {
+              "$ref": "defs.json#/$defs/text"
+            },
+            "petname": {
+              "$ref": "defs.json#/$defs/text"
+            },
+            "how": {
+              "enum": [
+                "code",
+                "scan"
+              ]
+            },
+            "verified": {
+              "const": true
+            },
+            "trusted": {
+              "const": true
+            },
+            "formed": {
+              "$ref": "defs.json#/$defs/ts"
+            },
+            "removed": {
+              "$ref": "defs.json#/$defs/ts"
+            }
+          },
+          "required": [
+            "other",
+            "how",
+            "formed"
           ]
         }
       ],
@@ -1180,6 +1249,7 @@
         "shopping_list",
         "session",
         "share_grant",
+        "contact",
         "publication",
         "attribute",
         "advisory",
@@ -1292,6 +1362,21 @@
       },
       "then": {
         "$ref": "#/$defs/share_grant"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "contact"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "$ref": "#/$defs/contact"
       }
     },
     {

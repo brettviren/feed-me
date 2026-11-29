@@ -22,6 +22,8 @@ Rules worth knowing (they are decisions, not accidents):
 import copy
 from dataclasses import dataclass, field
 
+from . import contacts, kitchens, reconcile
+from .auth import Auth
 from .env import Env
 from .library import Library, LibraryError
 from .store import Store, StoreError
@@ -52,8 +54,23 @@ class Root:
 
 
 class Hub:
-    def __init__(self, store: Store, env: Env):
+    """The shared backend's store and its rules.  ``actor`` and ``uid`` arguments are any ``uid`` of the account acting (the protocol
+    layer supplies the authenticated account, docs/design/id-auth.md 10.1); an account's other uids are looked up, so a person who
+    first used two standalone PWAs is one author here (id-auth 6.3)."""
+
+    def __init__(self, store: Store, env: Env, auth: Auth | None = None):
         self.store, self.env = store, env
+        self._auth = auth
+
+    @property
+    def auth(self) -> Auth:
+        if self._auth is None:
+            self._auth = Auth.for_store(self.store, self.env)
+        return self._auth
+
+    def uids(self, actor: str) -> frozenset:
+        """Every uid of the account ``actor`` belongs to (just ``actor`` when it never enrolled)."""
+        return self.auth.uids_of(actor)
 
     # ---- accounts and ownership -----------------------------------------------------------------------------------
 
@@ -62,6 +79,9 @@ class Hub:
         return rec["handle"] if rec and rec["type"] == "user" else None
 
     def uid_of(self, handle: str) -> str | None:
+        acct = self.auth.by_handle(handle)
+        if acct is not None:
+            return acct["uid"]
         return next((r["id"] for r in self.store.list_records("user") if r["handle"] == handle), None)
 
     def _author(self, vid: str) -> str | None:
@@ -70,16 +90,22 @@ class Hub:
 
     # ---- replication: a user's own copies ---------------------------------------------------------------------------
 
-    def replicate(self, lib: Library) -> dict:
+    def replicate(self, lib: Library, actor: str | None = None) -> dict:
         """Copy everything of a user's library to the hub, visible only to them.  Returns a report.
 
-        Drafts follow identity 5.7: if the hub's copy changed since this library last saw it and differs, the later stamp wins
-        and the other is kept as a new lineage (a *conflict copy*).  A draft of an older generation never replaces a newer one.
-        Records replace the hub's copy unless the hub's is newer.
+        ``actor`` is the authenticated account (default: the library's own uid).  Drafts follow identity 5.7: if the hub's copy changed
+        since this library last saw it and differs, the later stamp wins and the other is kept as a new lineage (a *conflict copy*).
+        A draft of an older generation never replaces a newer one.  Records replace the hub's copy unless the hub's is newer, except
+        the ones other people write too: kitchens and the lists and sessions bound to them are merged item by item under their access
+        rules (docs/design/kitchens.md 7), and contacts take only the edits a device may make.  Grants, publications and advisories are
+        made through the hub's own operations and are refused here, as are equivalences for a scope that is not the account's own.
         """
-        uid = lib.uid
+        actor = actor or lib.uid
+        uids = self.uids(actor)
+        if lib.uid not in uids:
+            raise AccessDenied("this library's user is not the account")
         report = {"versions": 0, "blobs": 0, "drafts": 0, "records": 0, "conflicts": [], "rejected": [], "published": 0}
-        before = {l["lid"]: set(self.store.versions(l["lid"])) for l in self.store.lineages(author=uid)}
+        before = {l["lid"]: set(self.store.versions(l["lid"])) for u in uids for l in self.store.lineages(author=u)}
         for line in lib.store.export_lines():
             kind = line["kind"]
             try:
@@ -88,15 +114,47 @@ class Hub:
                 elif kind == "version":
                     report["versions"] += self.store.put_version(line)
                 elif kind == "draft":
-                    if line["body"]["author"] == uid:
+                    if line["body"]["author"] in uids:
                         self._replicate_draft(lib, line, report)
-                elif kind == "record" and line.get("owner") == uid:
-                    if self._replicate_record(line):
-                        report["records"] += 1
+                elif kind == "record":
+                    self._replicate_line(uids, line, report)
             except StoreError as e:
                 report["rejected"].append({"kind": kind, "id": line.get("id") or line.get("lid"), "why": str(e)})
-        report["published"] = self._publish_followed(uid, before)
+        report["published"] = self._publish_followed(actor, before)
         return report
+
+    def _replicate_line(self, uids, line: dict, report: dict) -> None:
+        t, owned = line["type"], line.get("owner") in uids
+        who = {"kind": t, "id": line.get("id")}
+        if t in kitchens.COLLABORATIVE:
+            rep = kitchens.merge(self.store, self.env, uids, line)
+            report["records"] += rep.stored
+            report["rejected"] += [{**who, **r} for r in rep.rejected]
+        elif not owned:
+            return
+        elif t in ("share_grant", "publication", "advisory"):
+            report["rejected"].append({**who, "why": f"a {t} is made through the hub, not copied from a library"})
+        elif t == "contact":
+            edited = contacts.accept_edit(self.store, line)
+            if edited is None:
+                report["rejected"].append({**who, "why": "a contact is formed by an invitation or a scan, and a device edits only its own notes about one"})
+            else:
+                self.store.put_record(edited)
+                report["records"] += 1
+        elif t == "equiv" and line["scope"] not in uids:
+            report["rejected"].append({**who, "why": "a kitchen's equivalences are written through the kitchen"})
+        elif t == "user" and not self._handle_free(line["id"], line["handle"]):
+            report["rejected"].append({**who, "why": "that handle belongs to another account"})
+        elif self._replicate_record(line):
+            report["records"] += 1
+
+    def _need(self, actor: str, capability: str) -> None:
+        if not self.auth.can(actor, capability):
+            raise AccessDenied(f"this account may not use {capability}")
+
+    def _handle_free(self, uid: str, handle: str) -> bool:
+        acct = self.auth.by_handle(handle)
+        return acct is None or uid in acct["uids"]
 
     def _replicate_draft(self, lib: Library, line: dict, report: dict) -> None:
         lid = line["lid"]
@@ -135,22 +193,39 @@ class Hub:
         self.store.put_record(rec)
         return True
 
-    def restore(self, uid: str) -> list[dict]:
-        """Everything a new device of ``uid`` needs: their versions and what they hold, blobs, drafts and their own records."""
-        held = self.holdings(uid)
+    def restore(self, uid: str, kitchen_ids=None) -> list[dict]:
+        """Everything a new device of ``uid`` needs: their versions and what they hold, blobs, drafts, their own records and, for each
+        kitchen they are an active member of (or just ``kitchen_ids``), that kitchen's records (docs/design/kitchens.md 11)."""
+        uids = self.uids(uid)
+        kids = [k["id"] for k in kitchens.kitchens_of(self.store, uids, self.env.now())]
+        if kitchen_ids is not None:
+            kids = [k for k in kids if k in set(kitchen_ids)]
+        held = self.holdings(uid) | self._kitchen_versions(uids, kids)
         lines: list[dict] = []
         blobs: set[str] = set()
         for vid in sorted(held):
             lines.append(self.store.get_version(vid))
             blobs.update(self.store.blobs_of(vid))
         lines = [self.store.get_blob(b) for b in sorted(blobs)] + lines
-        for li in self.store.lineages(author=uid):
-            d = self.store.get_draft(li["lid"])
-            if d is not None:
-                lines.append(d)
-        lines += [r for r in self.store.list_records(owner=uid) if r["type"] != "share_grant"]
-        for t in ("slug", "equiv"):
-            lines += self.store.list_relations(t, owner=uid)
+        for u in sorted(uids):
+            for li in self.store.lineages(author=u):
+                d = self.store.get_draft(li["lid"])
+                if d is not None:
+                    lines.append(d)
+        seen = set()
+        for u in sorted(uids):
+            for r in self.store.list_records(owner=u):
+                if r["type"] != "share_grant" and r["id"] not in seen:
+                    seen.add(r["id"])
+                    lines.append(r)
+            for t in ("slug", "equiv"):
+                lines += self.store.list_relations(t, owner=u)
+        for kid in kids:
+            for r in self._kitchen_records(uids, kid):
+                if r["id"] not in seen:
+                    seen.add(r["id"])
+                    lines.append(r)
+            lines += self.store.list_relations("equiv", scope=kid)
         return lines
 
     # ---- what is held and what is visible ---------------------------------------------------------------------------
@@ -169,17 +244,19 @@ class Hub:
     def holdings(self, uid: str) -> set[str]:
         """What a user has a right to as their own: their versions and what those depend on, and the closure of their catalog pins
         (adopted versions stay theirs after a share is revoked)."""
-        own = [v for li in self.store.lineages(author=uid) for v in self.store.versions(li["lid"])]
-        pins = [i["target"]["vid"] for cat in self.store.list_records("catalog", owner=uid)
+        uids = self.uids(uid)
+        own = [v for u in uids for li in self.store.lineages(author=u) for v in self.store.versions(li["lid"])]
+        pins = [i["target"]["vid"] for u in uids for cat in self.store.list_records("catalog", owner=u)
                 for i in cat.get("items", []) if i["kind"] == "entry" and not i.get("deleted") and i["target"].get("vid")]
         return self.closure(own + pins)
 
     def _published(self, owner: str, lid: str) -> set[str]:
-        return {p["vid"] for p in self.store.list_relations("publication", owner=owner, lid=lid) if "withdrawn" not in p}
+        return {p["vid"] for u in self.uids(owner) for p in self.store.list_relations("publication", owner=u, lid=lid) if "withdrawn" not in p}
 
     def _catalog_items(self, owner: str):
-        for cat in self.store.list_records("catalog", owner=owner):
-            yield cat, [i for i in cat.get("items", []) if not i.get("deleted")]
+        for u in sorted(self.uids(owner)):
+            for cat in self.store.list_records("catalog", owner=u):
+                yield cat, [i for i in cat.get("items", []) if not i.get("deleted")]
 
     def _entries_under(self, items: list[dict], folder: str | None, path: tuple[str, ...] = ()):
         by_parent: dict = {}
@@ -200,10 +277,11 @@ class Hub:
     def roots(self, owner: str, selector: dict) -> list[Root]:
         """The lineages (and published versions of them) that a selector of ``owner`` reaches.  Only lineages ``owner`` authored,
         and only their published, un-withdrawn versions, are reachable; ``kinds_of`` reaches dependencies of those."""
+        mine = self.uids(owner)
         if "lineage" in selector:
             lid = selector["lineage"]
             info = self.store.lineage(lid)
-            return [Root(lid, None)] if info and info["author"] == owner else []
+            return [Root(lid, None)] if info and info["author"] in mine else []
         if "folder" in selector or "catalog" in selector:
             out = []
             for cat, items in self._catalog_items(owner):
@@ -219,7 +297,7 @@ class Hub:
                 for entry, path in self._entries_under(items, start):
                     t = entry["target"]
                     info = self.store.lineage(t["lid"])
-                    if info and info["author"] == owner:
+                    if info and info["author"] in mine:
                         out.append(Root(t["lid"], {t["vid"]} if t.get("vid") else None, path))
             return out
         if "kinds_of" in selector:
@@ -247,14 +325,16 @@ class Hub:
         return out
 
     def _active_grants(self, uid: str) -> list[dict]:
+        """Grants that take effect for ``uid``: accepted, not revoked, made by someone else (docs/design/id-auth.md 7.5)."""
+        uids = self.uids(uid)
         return [g for g in self.store.list_records("share_grant")
-                if "revoked" not in g and g["owner"] != uid and g["grantee"] in (uid, "*")]
+                if "revoked" not in g and "accepted" in g and g["owner"] not in uids and (g["grantee"] in uids or g["grantee"] == "*")]
 
     def visible(self, uid: str) -> Visible:
         v = Visible()
         for g in self._active_grants(uid):
             v.roots |= self._grant_versions(g)
-        v.versions = self.closure(v.roots)
+        v.versions = self.closure(v.roots) | self._kitchen_versions(self.uids(uid))
         v.own = self.holdings(uid)
         return v
 
@@ -283,53 +363,102 @@ class Hub:
     def publish(self, actor: str, vids) -> list[dict]:
         """Mark versions of lineages ``actor`` authored as available to the grants that cover them."""
         out = []
+        actor = self.auth.primary_of(actor)
         for vid in vids:
             if not self.store.has_version(vid):
                 raise SharingError(f"the hub has no {vid[:19]}…; replicate first")
-            if self._author(vid) != actor:
+            if self._author(vid) not in self.uids(actor):
                 raise AccessDenied("only the author publishes a version")
-            row = {"kind": "record", "type": "publication", "owner": actor, "stamp": self.env.stamp(), "vid": vid,
+            self._need(actor, "publish")
+            row = {"kind": "record", "type": "publication", "owner": self.auth.primary_of(actor), "stamp": self.env.stamp(), "vid": vid,
                    "lid": self.store.lineage_of(vid), "at": self.env.now()}
             self.store.put_record(row)
             out.append(row)
         return out
 
     def withdraw(self, actor: str, vid: str) -> None:
-        rows = self.store.list_relations("publication", owner=actor, vid=vid)
+        rows = [r for u in self.uids(actor) for r in self.store.list_relations("publication", owner=u, vid=vid)]
         if not rows:
             raise SharingError("that version is not published")
         self.store.put_record({**rows[0], "withdrawn": self.env.now(), "stamp": self.env.stamp()})
 
     def published(self, owner: str) -> list[str]:
-        return sorted(p["vid"] for p in self.store.list_relations("publication", owner=owner) if "withdrawn" not in p)
+        return sorted(p["vid"] for u in self.uids(owner) for p in self.store.list_relations("publication", owner=u) if "withdrawn" not in p)
 
-    def grant(self, actor: str, grantee: str, selector: dict, *, follow_new: bool = False) -> dict:
-        """Let ``grantee`` (a user ID, or ``"*"`` for everyone) see what ``selector`` reaches among ``actor``'s published versions."""
-        if grantee != "*" and self.store.get_record(grantee) is None:
-            raise SharingError("the grantee is not a user of this hub")
+    def grant(self, actor: str, grantee: str, selector: dict, *, follow_new: bool = False, accepted: bool = False) -> dict:
+        """Offer ``grantee`` a view of what ``selector`` reaches among ``actor``'s published versions.
+
+        ``grantee`` is a *contact* of ``actor`` (docs/design/id-auth.md 7.2) or ``"*"`` for every account.  The grant is **offered**: it
+        takes effect when the grantee accepts (:meth:`accept_grant`), unless it is public, the grantee marked ``actor`` trusted, or
+        ``accepted`` says the grantee already agreed (redeeming the invitation that asked for it).
+        """
+        actor = self.auth.primary_of(actor)
+        if grantee == "*":
+            self._need(actor, "public_share")
+        else:
+            if self.store.get_record(grantee) is None:
+                raise SharingError("the grantee is not a user of this hub")
+            grantee = self.auth.primary_of(grantee)
+            if grantee in self.uids(actor):
+                raise SharingError("a share goes to someone else")
+            if not contacts.are_contacts(self.store, actor, grantee):
+                raise SharingError("a share goes to a contact (form one with an introduction code or a scan)")
         if not self.roots(actor, selector):
             raise SharingError("the selector reaches nothing of yours")
         g = {"kind": "record", "type": "share_grant", "id": self.env.uuid(), "owner": actor, "created": self.env.now(),
              "stamp": self.env.stamp(), "grantee": grantee, "selector": selector}
         if follow_new:
             g["follow_new"] = True
+        if accepted or grantee == "*" or contacts.is_trusted(self.store, grantee, actor):
+            g["accepted"] = self.env.now()
         self.store.put_record(g)
+        if "accepted" not in g:
+            self.auth.notify(grantee, "grant-offered", subject=g["id"], by=actor)
+        return g
+
+    def offers(self, uid: str) -> list[dict]:
+        """Grants offered to ``uid`` that wait for their answer."""
+        uids = self.uids(uid)
+        return [g for g in self.store.list_records("share_grant") if g["grantee"] in uids and "accepted" not in g and "revoked" not in g]
+
+    def accept_grant(self, actor: str, grant_id: str) -> dict:
+        g = self._offer(actor, grant_id)
+        g = {**g, "accepted": self.env.now(), "stamp": self.env.stamp()}
+        self.store.put_record(g)
+        self.auth.notify(g["owner"], "grant-accepted", subject=g["id"], by=self.auth.primary_of(actor))
+        return g
+
+    def decline_grant(self, actor: str, grant_id: str) -> None:
+        """The grantee turns an offer down.  It is recorded as revoked, so it never takes effect."""
+        g = self._offer(actor, grant_id)
+        self.store.put_record({**g, "revoked": self.env.now(), "stamp": self.env.stamp()})
+
+    def _offer(self, actor: str, grant_id: str) -> dict:
+        g = self.store.get_record(grant_id)
+        if g is None or g["type"] != "share_grant" or g["grantee"] not in self.uids(actor) or "revoked" in g:
+            raise AccessDenied("not an offer to you")
+        if "accepted" in g:
+            raise SharingError("already accepted")
         return g
 
     def revoke(self, actor: str, grant_id: str) -> None:
         g = self.store.get_record(grant_id)
-        if g is None or g["owner"] != actor:
+        if g is None or g["owner"] not in self.uids(actor):
             raise AccessDenied("not your grant")
         self.store.put_record({**g, "revoked": self.env.now(), "stamp": self.env.stamp()})
+        if g["grantee"] != "*":
+            self.auth.notify(g["grantee"], "grant-revoked", subject=g["id"], by=g["owner"])
 
     def grants(self, owner: str | None = None) -> list[dict]:
-        return self.store.list_records("share_grant", owner=owner)
+        if owner is None:
+            return self.store.list_records("share_grant")
+        return [g for u in sorted(self.uids(owner)) for g in self.store.list_records("share_grant", owner=u)]
 
     def _publish_followed(self, owner: str, before: dict[str, set[str]]) -> int:
         """Grants with ``follow_new`` publish new versions of the lineages they cover (identity Q3's per-grant toggle)."""
         n = 0
-        for g in self.store.list_records("share_grant", owner=owner):
-            if "revoked" in g or not g.get("follow_new"):
+        for g in self.grants(owner):
+            if "revoked" in g or "accepted" not in g or not g.get("follow_new"):
                 continue
             for r in self.roots(owner, g["selector"]):
                 if r.vids is not None or "kinds_of" in g["selector"]:
@@ -385,12 +514,129 @@ class Hub:
                     todo.append(c)
         return self._topological([v for v in out if v in vis])
 
+    # ---- kitchens (docs/design/kitchens.md) ---------------------------------------------------------------------------------
+
+    def kitchens(self, actor: str) -> list[dict]:
+        """The kitchens ``actor``'s account is an active member of."""
+        return kitchens.kitchens_of(self.store, self.uids(actor), self.env.now())
+
+    def create_kitchen(self, actor: str, name: str, *, cooks: int | None = None) -> dict:
+        return kitchens.create(self.store, self.env, self.auth.primary_of(actor), name, cooks=cooks)
+
+    def _member_kitchen(self, actor: str, kid: str) -> tuple[frozenset, dict, str]:
+        uids = self.uids(actor)
+        k = kitchens.kitchen(self.store, kid)
+        role = kitchens.role_of(k, uids, self.env.now()) if k else None
+        if role is None:
+            raise AccessDenied("not a member of that kitchen")
+        return uids, k, role
+
+    def kitchen_members(self, actor: str, kid: str) -> list[dict]:
+        """Who is in the kitchen: ``{uid, handle, display_name, role, until}``.  Any active member may ask."""
+        _uids, k, _role = self._member_kitchen(actor, kid)
+        out = []
+        for m in kitchens.members(k, self.env.now()):
+            u = self.store.get_record(m["uid"]) or {}
+            out.append({"uid": m["uid"], "handle": u.get("handle"), "display_name": u.get("display_name"), "role": m["role"],
+                        "until": m.get("until")})
+        return out
+
+    def _kitchen_records(self, uids, kid: str) -> list[dict]:
+        now = self.env.now()
+        k = kitchens.kitchen(self.store, kid)
+        if k is None:
+            return []
+        return [k] + [r for r in kitchens.bound_records(self.store, kid) if kitchens.may_read(self.store, uids, r, now)]
+
+    def _kitchen_versions(self, uids, kids=None) -> set[str]:
+        """What membership lets an account read beyond its own and what is shared with it: the versions its kitchens pin, and the recipe
+        of a session it takes part in while that session is planned or running (kitchens.md 4, 7.3), with their dependencies."""
+        now = self.env.now()
+        out: set[str] = set()
+        for k in kitchens.kitchens_of(self.store, uids, now):
+            if kids is None or k["id"] in kids:
+                out |= kitchens.pinned_versions(k)
+                for s in self.store.list_records("session"):
+                    if s.get("kitchen") == k["id"] and s["state"] in ("planned", "active") and kitchens.may_read(self.store, uids, s, now):
+                        if s["of"].get("vid"):
+                            out.add(s["of"]["vid"])
+        return self.closure(out)
+
+    def kitchen_lines(self, actor: str, kid: str) -> list[dict]:
+        """One kitchen's subscription: what a device needs to hold it (blobs, versions, then the records and the kitchen's equivalences)."""
+        uids, _k, _role = self._member_kitchen(actor, kid)
+        vids = self._kitchen_versions(uids, [kid])
+        blobs = sorted({b for v in vids for b in self.store.blobs_of(v)})
+        return ([self.store.get_blob(b) for b in blobs] + [self.store.get_version(v) for v in sorted(vids)]
+                + self._kitchen_records(uids, kid) + self.store.list_relations("equiv", scope=kid))
+
+    def merge_records(self, actor: str, lines) -> list[dict]:
+        """Write collaborative records (kitchens, lists, sessions) item by item under their access rules; one report per record."""
+        uids = self.uids(actor)
+        out = []
+        for line in lines:
+            rep = kitchens.merge(self.store, self.env, uids, line)
+            out.append({"id": line.get("id"), "created": rep.created, "applied": rep.applied, "rejected": rep.rejected})
+        return out
+
+    def set_member(self, actor: str, kid: str, uid: str, **changes) -> dict:
+        """An owner changes a member's role or end date.  Adding people is by invitation (:meth:`Auth.create_invite`)."""
+        return kitchens.set_member(self.store, self.env, self.uids(actor), kid, uid, **changes)
+
+    def remove_member(self, actor: str, kid: str, uid: str) -> None:
+        """An owner removes a member, or a member leaves.  The one removed is told."""
+        kitchens.remove_member(self.store, self.env, self.uids(actor), kid, uid)
+        self.auth.notify(uid, "access-ended", subject=kid, why="removed" if uid not in self.uids(actor) else "left")
+
+    def end_expired(self) -> int:
+        """Tell each account whose membership ended by its ``until`` date, once (the protocol layer calls this when it serves a request
+        or on a timer; access itself never waits for it, because ``until`` is checked whenever access is asked for).  Returns the number told."""
+        now = self.env.now()
+        n = 0
+        for k in self.store.list_records("kitchen"):
+            for m in k.get("members", []):
+                if m.get("deleted") or m.get("until") is None or m["until"] > now:
+                    continue
+                acct = self.auth.primary_of(m["uid"])
+                done = self.auth.db.execute("SELECT 1 FROM notice WHERE account = ? AND kind = 'access-ended' AND subject = ? AND data LIKE ?",
+                                            (acct, k["id"], f'%"until": "{m["until"]}"%')).fetchone()
+                if not done:
+                    self.auth.notify(m["uid"], "access-ended", subject=k["id"], why="expired", until=m["until"])
+                    n += 1
+        return n
+
+    def kitchen_reconcile(self, actor: str, kid: str, vids=None) -> list[dict]:
+        """Give the ingredient and equipment versions of a kitchen (default: what it pins) rows in the kitchen's equivalence table."""
+        _uids, k, role = self._member_kitchen(actor, kid)
+        if role not in ("owner", "cook"):
+            raise AccessDenied("only an owner or a cook writes the kitchen's equivalences")
+        vids = kitchens.pinned_versions(k) if vids is None else vids
+        missing = [v for v in vids if not self.store.has_version(v)]
+        if missing:
+            raise SharingError(f"the hub has no {missing[0][:19]}…")
+        return reconcile.reconcile_scope(self.store, self.env, kid, self.auth.primary_of(actor), vids)
+
+    def kitchen_equate(self, actor: str, kid: str, a: str, b: str) -> None:
+        """Decide that two versions are one thing in this kitchen (``b``'s class wins)."""
+        _uids, _k, role = self._member_kitchen(actor, kid)
+        if role not in ("owner", "cook"):
+            raise AccessDenied("only an owner or a cook writes the kitchen's equivalences")
+        try:
+            reconcile.merge_scope(self.store, self.env, kid, self.auth.primary_of(actor), a, b)
+        except ValueError as e:
+            raise SharingError(str(e)) from e
+
+    def resolve_in(self, actor: str, kid: str, vid: str) -> str:
+        """The canonical version for ``vid`` in a computation bound to a kitchen: the kitchen's table first, then the actor's own."""
+        self._member_kitchen(actor, kid)
+        return reconcile.resolve_through(self.store, vid, [kid, *sorted(self.uids(actor))])
+
     # ---- advisories ---------------------------------------------------------------------------------------------------
 
     def advise(self, actor: str, vid: str, advice: str, reason: str, by: str | None = None) -> dict:
-        if self._author(vid) != actor:
+        if self._author(vid) not in self.uids(actor):
             raise AccessDenied("only the author advises about a version")
-        rec = {"kind": "record", "type": "advisory", "id": self.env.uuid(), "owner": actor, "created": self.env.now(),
+        rec = {"kind": "record", "type": "advisory", "id": self.env.uuid(), "owner": self.auth.primary_of(actor), "created": self.env.now(),
                "stamp": self.env.stamp(), "target": vid, "advice": advice, "reason": reason}
         if by:
             rec["by"] = by

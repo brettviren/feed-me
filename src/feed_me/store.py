@@ -17,12 +17,12 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .canon import bid_of, canonical_bytes
-from .generations import DEFAULT, Registry, Status
+from .generations import DEFAULT, SCHEMA_ROOT, Registry, Status
 from .indexing import index_rows, search_text
 from .problem import Problem
 from .validate import accept_line
 
-PRINCIPAL_TYPES = ("user", "kitchen", "catalog", "store", "shopping_list", "session", "share_grant", "attribute")
+PRINCIPAL_TYPES = ("user", "kitchen", "catalog", "store", "shopping_list", "session", "share_grant", "attribute", "contact")
 COMMON = ("kind", "id", "type", "owner", "created", "stamp", "deleted")
 COLLECTIONS = {
     "kitchen": ("members", "equipment", "supply"),
@@ -30,6 +30,7 @@ COLLECTIONS = {
     "shopping_list": ("sources", "items"),
     "session": ("events", "notes"),
 }
+AUTH_SQL = (SCHEMA_ROOT / "sql" / "auth.sql").read_text(encoding="utf-8")
 TYPED_ELSEWHERE = ("advisory", "publication", "equiv", "slug")  # records with their own tables (and no generation of their own)
 DERIVED_TABLES = (
     "version_prev", "version_from", "version_dep", "version_blob", "version_tag", "version_edge",
@@ -99,6 +100,7 @@ class Store:
             if self.indexed_generation < self.registry.current:
                 self.rebuild_indexes()
                 self._set_meta("indexed_generation", self.registry.current)
+        self.db.executescript(AUTH_SQL)  # backend-only account state: idempotent and outside the layouts (schema/sql/auth.sql)
 
     # ---- layout --------------------------------------------------------------------------------------------
 

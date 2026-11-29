@@ -59,6 +59,10 @@ class Env:
         """The time as the schema writes it (UTC, to the second)."""
         return self._now().strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    def offset(self, seconds: float) -> str:
+        """The time ``seconds`` from now (negative: before), in the schema's form.  Used for expiry and rate-limit windows."""
+        return (self._now() + timedelta(seconds=seconds)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     def stamp(self) -> str:
         """A change stamp: time, a counter that orders changes within one second, and the device.  Later stamps sort later."""
         self._counter += 1

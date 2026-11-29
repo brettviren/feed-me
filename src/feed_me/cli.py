@@ -219,18 +219,186 @@ def search(db, jsonl, user, limit, query):
 @_library_options
 @click.option("--host", default="127.0.0.1", show_default=True)
 @click.option("--port", type=int, default=5000, show_default=True)
+@click.option("--allow-host", "allow_host", multiple=True, help="Another Host name to answer to (repeat for several); others are refused.")
 @click.option("--debug", is_flag=True, help="Flask debug mode (reloads on change).")
-def web(db, jsonl, user, host, port, debug):
+def web(db, jsonl, user, host, port, allow_host, debug):
     """Serve plain HTML views of a library: catalogs, folders, recipes, menus, dishes, ingredients, equipment and search.
 
     The pages show the data and what search can do, and let you make menus, record what you cooked, and add your own tags,
-    ratings, notes and links.  With --db the changes are kept in the file."""
+    ratings, notes and links.  With --db the changes are kept in the file.  The server answers only to its own host names and acts on a
+    change only when it comes from its own pages, since the browser is the one thing on loopback that others can steer."""
     from .web import create_app
 
     lib = _open(db, jsonl, user)
     if db is None:
         click.echo("note: this library is in memory, so what you change is gone when the server stops (use --db FILE to keep it)", err=True)
-    create_app(lib).run(host=host, port=port, debug=debug)
+    from .web import guard
+
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        click.echo("warning: serving beyond this machine, and these pages have no login", err=True)
+    create_app(lib, guard.allowed_hosts(host, port, allow_host)).run(host=host, port=port, debug=debug)
+
+
+@cli.group(cls=Group, context_settings=CONTEXT)
+def user():
+    """Accounts, their devices and invitations, for the backend's database (docs/design/id-auth.md).
+
+    These commands act as the administrator: whoever can open the database file can run them."""
+
+
+def _db_option(f):
+    return click.option("--db", required=True, type=click.Path(dir_okay=False, path_type=Path), help="The backend's database file (made if missing).")(f)
+
+
+def _auth(db):
+    from .auth import Auth
+    from .env import Env
+    from .store import Store
+
+    return Auth.for_store(Store(db), Env.system())
+
+
+def _fail(e):
+    raise click.ClickException(f"{e.reason}: {e}")
+
+
+def _show_invite(inv, handle):
+    click.echo(f"invite code: {inv.code}")
+    click.echo(f"for: {handle}   purpose: {inv.purpose}   valid until: {inv.expires}   one use")
+    click.echo("On the new device enter the handle and the code." if inv.kind == "typed" else "Give the whole code to the new device.")
+
+
+@user.command("add", context_settings=CONTEXT)
+@_db_option
+@click.option("--long", "long_", is_flag=True, help="A long code (for a link or QR) instead of a typed one.")
+@click.option("--ttl-hours", type=float, help="Valid for this long (at most the configured ceiling, a week).")
+@click.argument("handle")
+def user_add(db, long_, ttl_hours, handle):
+    """Invite a new person: print a one-time code that creates the account HANDLE from their first device."""
+    from .auth import AuthError
+
+    auth = _auth(db)
+    if auth.by_handle(handle) is not None:
+        raise click.ClickException(f"{handle} exists; use `user invite {handle}` to add a device")
+    try:
+        _show_invite(auth.admin_invite(handle, kind="long" if long_ else "typed", ttl=int(ttl_hours * 3600) if ttl_hours else None), handle)
+    except AuthError as e:
+        _fail(e)
+
+
+@user.command("invite", context_settings=CONTEXT)
+@_db_option
+@click.option("--long", "long_", is_flag=True, help="A long code (for a link or QR) instead of a typed one.")
+@click.option("--ttl-hours", type=float)
+@click.option("--scope", type=click.Choice(["full", "cook", "view"]), default="full", show_default=True)
+@click.option("--kitchen", help="The kitchen a cook device is bound to (its ID).")
+@click.argument("handle")
+def user_invite(db, long_, ttl_hours, scope, kitchen, handle):
+    """Print a code that adds a device to the existing account HANDLE (for example after they lost every device)."""
+    from .auth import AuthError
+
+    auth = _auth(db)
+    if auth.by_handle(handle) is None:
+        raise click.ClickException(f"no account {handle}; use `user add {handle}`")
+    try:
+        inv = auth.admin_invite(handle, kind="long" if long_ else "typed", ttl=int(ttl_hours * 3600) if ttl_hours else None, scope=scope, kitchen=kitchen)
+    except AuthError as e:
+        _fail(e)
+    _show_invite(inv, handle)
+
+
+@user.command("list", context_settings=CONTEXT)
+@_db_option
+def user_list(db):
+    """List accounts with their uids and devices."""
+    auth = _auth(db)
+    for a in auth.accounts():
+        devs = [d for d in auth.admin_devices(a["handle"]) if d["state"] != "revoked"]
+        click.echo(f"{a['handle']:<20} {a['uid']}  {len(a['uids'])} uid(s)  {len(devs)} device(s)")
+
+
+@user.command("devices", context_settings=CONTEXT)
+@_db_option
+@click.argument("handle", required=False)
+def user_devices(db, handle):
+    """List devices (of one account, or all) with their scope, state and when they were last used."""
+    from .auth import AuthError
+
+    try:
+        rows = _auth(db).admin_devices(handle)
+    except AuthError as e:
+        _fail(e)
+    for d in rows:
+        bound = f" kitchen {d['kitchen']}" if d["kitchen"] else ""
+        click.echo(f"{d['id']}  {d['state']:<8} {d['scope']:<5} {d['label']:<20} last seen {d['last_seen']}{bound}")
+
+
+@user.command("pending", context_settings=CONTEXT)
+@_db_option
+def user_pending(db):
+    """List device enrollments made with your codes that wait for your approval."""
+    for a in _auth(db).admin_approvals():
+        click.echo(f"{a['id']}  device {a['data'].get('label') or a['requester']}  check {a['check']}  asked {a['created']}")
+
+
+@user.command("approve", context_settings=CONTEXT)
+@_db_option
+@click.option("--deny", is_flag=True, help="Refuse it instead.")
+@click.argument("approval_id")
+def user_approve(db, deny, approval_id):
+    """Approve (or --deny) a pending enrollment.  Check that the check digits match what the person's device shows."""
+    from .auth import AuthError
+
+    try:
+        a = _auth(db).decide_admin(approval_id, not deny)
+    except AuthError as e:
+        _fail(e)
+    click.echo(a["state"])
+
+
+@user.command("revoke", context_settings=CONTEXT)
+@_db_option
+@click.argument("device_id")
+def user_revoke(db, device_id):
+    """Revoke a device: its token stops working at once."""
+    from .auth import AuthError
+
+    try:
+        _auth(db).admin_revoke(device_id)
+    except AuthError as e:
+        _fail(e)
+    click.echo("revoked")
+
+
+@user.command("allow", context_settings=CONTEXT)
+@_db_option
+@click.option("--off", is_flag=True, help="Take the capability away.")
+@click.argument("handle")
+@click.argument("capability", type=click.Choice(["publish", "public_share", "invite_user", "llm"]))
+def user_allow(db, off, handle, capability):
+    """Give an account a capability (or --off take it away): publish, public_share, invite_user, llm."""
+    from .auth import AuthError
+
+    try:
+        _auth(db).set_capability(handle, capability, not off)
+    except AuthError as e:
+        _fail(e)
+    click.echo(f"{handle}: {capability} {'off' if off else 'on'}")
+
+
+@user.command("rm", context_settings=CONTEXT)
+@_db_option
+@click.confirmation_option(prompt="Remove the account and revoke its devices (what it authored stays, under a retired name)?")
+@click.argument("handle")
+def user_rm(db, handle):
+    """Remove an account: its devices stop working and its profile is retired.  Versions it authored stay valid."""
+    from .auth import AuthError
+
+    try:
+        _auth(db).remove_account(handle)
+    except AuthError as e:
+        _fail(e)
+    click.echo("removed")
 
 
 def main() -> None:
