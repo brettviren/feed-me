@@ -21,7 +21,7 @@ try {
 
   log('--- first load');
   await nav(URL);
-  const label1 = await text('.status a');
+  const label1 = await text('.status a.verlink');
   check(/^feed-me \d+\.\d+\.\d+ · build [0-9a-f]{12} · built \d{4}-\d\d-\d\d \d\d:\d\d UTC$/.test(label1 || ''), 'Home shows version, build and date', label1);
   check(await waitFor(`navigator.serviceWorker.ready.then(r => !!r.active)`), 'service worker installed and active');
   const build1 = /build ([0-9a-f]{12})/.exec(label1)[1];
@@ -30,7 +30,7 @@ try {
   sh('bash', SERVE_SH, 'stop');
   await sleep(500);
   await page.reload();
-  const label2 = await text('.status a');
+  const label2 = await text('.status a.verlink');
   check(label2 === label1, 'page loads with the server stopped, same label', label2);
   await ev(`location.hash = '#/settings'`); await sleep(400);
   check((await text('main h2')) === 'Settings', 'router works offline');

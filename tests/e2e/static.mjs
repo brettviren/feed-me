@@ -19,7 +19,7 @@ try {
   await sleep(800);
   await page.connect();
   await nav(URL_);
-  const label = await text('.status a');
+  const label = await text('.status a.verlink');
   check(/^feed-me \d+\.\d+\.\d+ · build [0-9a-f]{12} · built /.test(label || ''), 'the static copy runs and shows its version', label);
   check(await waitFor(`navigator.serviceWorker.ready.then(r => r.scope === ${JSON.stringify(URL_)})`), 'worker scope is the sub-folder');
   check(await ev(`!!document.querySelector('link[rel=manifest]') && fetch('manifest.webmanifest').then(r => r.ok)`), 'manifest is found relative to the page');
@@ -28,7 +28,7 @@ try {
   server.kill(); await sleep(500);
   await page.reload();
   await ev(`location.hash = '#/'`); await sleep(300);
-  check((await text('.status a')) === label, 'starts offline from the cache with the same version', await text('.status a'));
+  check((await text('.status a.verlink')) === label, 'starts offline from the cache with the same version', await text('.status a.verlink'));
 } finally {
   page.kill(); server.kill();
   fs.rmSync(root, { recursive: true, force: true });

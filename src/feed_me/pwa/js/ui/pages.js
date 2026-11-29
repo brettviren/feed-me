@@ -50,7 +50,7 @@ export function home(ctx) {
     ${(ctx.sessions || []).map(s => html`<a class="continue" href=${href('cook', s.id)}><div class="k">Cooking now</div><b>${s.name}</b><div class="sub muted">${s.events.length} things recorded</div></a>`)}
     <a class="tile" href=${href('browse')}><b>Browse</b><span class="muted">${ctx.store.counts ? countsLine(ctx.store.counts) : 'what is on this device'}</span></a>
     <a class="tile" href=${href('settings')}><b>Settings</b><span class="muted">version, updates, this device</span></a>
-    <div class="status">${ctx.net ? html`<a href=${href('backend')}>${syncLabel(ctx.net)}</a> · ` : ''}${ctx.running ? html`<a href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;
+    <div class="status">${ctx.net ? html`<a class="synclink" href=${href('backend')}>${syncLabel(ctx.net)}</a> · ` : ''}${ctx.running ? html`<a class="verlink" href=${href('settings')}>${label(ctx.running)}</a>` : ''}</div>`;
 }
 
 export function stub(route) {
