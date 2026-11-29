@@ -66,6 +66,9 @@ async function slugRow(store, name, lid, deleted = false) {
   return { kind: 'record', type: 'slug', owner: uid, stamp: env.stamp(), namespace: uid, name, lid, ...(deleted ? { deleted: true } : {}) };
 }
 
+/** Bind a name in my namespace to a lineage. */
+export async function putSlug(store, name, lid) { await store.putRecord(await slugRow(store, name, lid)); }
+
 /** Make a draft of a stored working copy for editing; null when there is none.  `schemas` brings the sort rules. */
 export async function loadDraft(store, lid, schemas) {
   const line = await store.db.get('drafts', lid);

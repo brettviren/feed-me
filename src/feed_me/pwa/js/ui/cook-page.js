@@ -77,7 +77,8 @@ export function cookPage(ctx, route) {
   return html`
     <nav class="crumbs"><a data-nochip href=${href('cook')}>Cook</a><span class="sep">›</span><span>${k.page.name}</span> <span class="chip kitchen">🏠 Home</span></nav>
     <h2>${k.page.name}</h2>
-    ${ended ? html`<div class="okbox">${k.session.state === 'finished' ? 'Finished.' : 'Abandoned.'}  What was recorded stays.  <a data-nochip href=${href('home')}>Home</a></div>` : ''}
+    ${ended ? html`<div class="okbox">${k.session.state === 'finished' ? 'Finished.' : 'Abandoned.'}  What was recorded stays.  <a data-nochip href=${href('home')}>Home</a>
+      ${k.session.state === 'finished' ? html`<div class="actions"><button class="btn pri" @click=${() => ctx.editActions.cook(k.session.of.vid, ctx.cookRecord(k))}>Record this as a ${k.page.type === 'menu' ? 'meal' : 'dish'}…</button></div>` : ''}</div>` : ''}
     <div class="cbar">
       <span class="seg" role="group" aria-label="Layout"><button aria-pressed=${!guided ? 'true' : 'false'} @click=${() => a.setLayout('list')}>List</button><button aria-pressed=${guided ? 'true' : 'false'} @click=${() => a.setLayout('guided')}>Guided</button></span>
       <label><input type="checkbox" .checked=${guided || k.checkboxes} ?disabled=${guided} @change=${e => a.setCheckboxes(e.target.checked)}> ${guided ? 'Tracking on' : 'Show checkboxes'}</label>

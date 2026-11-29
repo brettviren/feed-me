@@ -1,0 +1,2865 @@
+[
+ {
+  "name": "ann: a menu of two recipes, served",
+  "lib": "ann",
+  "steps": [
+   {
+    "fn": "create_menu",
+    "args": [
+     "Sunday lunch",
+     [
+      [
+       "@recipe:Apple pie",
+       null
+      ],
+      [
+       "@recipe:Aloo gobi",
+       "2"
+      ]
+     ]
+    ],
+    "kwargs": {},
+    "as": "menu"
+   },
+   {
+    "fn": "member_foods",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {
+     "description": "  Two things.  ",
+     "tags": "Sunday, kid-friendly",
+     "course": "main dessert"
+    }
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {
+     "course": "brunch"
+    }
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {
+     "name": "  "
+    }
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {
+     "colour": "red"
+    }
+   }
+  ],
+  "out": [
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Sunday lunch",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "2"
+      }
+     ],
+     "name": "Sunday lunch",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt",
+        "22222224.6pz2lxxf"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": [
+     {
+      "ref": "22222223.s5u76hbt",
+      "mkey": "22222223",
+      "member": "Apple pie",
+      "name": "Apple pie",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      },
+      "taken_by": "22222226"
+     },
+     {
+      "ref": "22222224.6pz2lxxf",
+      "mkey": "22222224",
+      "member": "Aloo gobi",
+      "name": "Aloo gobi",
+      "qty": {
+       "u": "portion",
+       "v": "4"
+      },
+      "taken_by": "22222226"
+     }
+    ],
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Sunday lunch",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "2"
+      }
+     ],
+     "name": "Sunday lunch",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt",
+        "22222224.6pz2lxxf"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "course": [
+      "dessert",
+      "main"
+     ],
+     "description": "Two things.",
+     "foods": [
+      {
+       "name": "Sunday lunch",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "2"
+      }
+     ],
+     "name": "Sunday lunch",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt",
+        "22222224.6pz2lxxf"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "tags": [
+      "kid-friendly",
+      "sunday"
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "not a course: brunch (one of breakfast, snack, appetizer, soup, salad, side, main, dessert, drink)",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "course": [
+      "dessert",
+      "main"
+     ],
+     "description": "Two things.",
+     "foods": [
+      {
+       "name": "Sunday lunch",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "2"
+      }
+     ],
+     "name": "Sunday lunch",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt",
+        "22222224.6pz2lxxf"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "tags": [
+      "kid-friendly",
+      "sunday"
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "a name is needed",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "course": [
+      "dessert",
+      "main"
+     ],
+     "description": "Two things.",
+     "foods": [
+      {
+       "name": "Sunday lunch",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "2"
+      }
+     ],
+     "name": "Sunday lunch",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt",
+        "22222224.6pz2lxxf"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "tags": [
+      "kid-friendly",
+      "sunday"
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "menu has no 'colour'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "course": [
+      "dessert",
+      "main"
+     ],
+     "description": "Two things.",
+     "foods": [
+      {
+       "name": "Sunday lunch",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "2"
+      }
+     ],
+     "name": "Sunday lunch",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt",
+        "22222224.6pz2lxxf"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "tags": [
+      "kid-friendly",
+      "sunday"
+     ],
+     "type": "menu"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ann: a menu without a serve step, then its own steps",
+  "lib": "ann",
+  "steps": [
+   {
+    "fn": "create_menu",
+    "args": [
+     "Plain",
+     [
+      [
+       "@recipe:Apple pie",
+       null
+      ]
+     ]
+    ],
+    "kwargs": {
+     "serve_minutes": null
+    },
+    "as": "menu"
+   },
+   {
+    "fn": "member_foods",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "add_step",
+    "args": [
+     "$menu",
+     "Plate",
+     "10"
+    ],
+    "kwargs": {
+     "makes": "Plated",
+     "makes_qty": "4 portion",
+     "text": "  Plate it.  "
+    },
+    "as": "plate"
+   },
+   {
+    "fn": "add_step",
+    "args": [
+     "$menu",
+     "Carry",
+     "1h30m"
+    ],
+    "kwargs": {
+     "active": "20m"
+    },
+    "as": "carry"
+   },
+   {
+    "fn": "add_step",
+    "args": [
+     "$menu",
+     "",
+     "5"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "add_step",
+    "args": [
+     "$menu",
+     "Late",
+     "soon"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "add_step",
+    "args": [
+     "$menu",
+     "Bad",
+     "5"
+    ],
+    "kwargs": {
+     "makes": "x",
+     "makes_qty": "lots"
+    }
+   },
+   {
+    "fn": "update_step",
+    "args": [
+     "$menu",
+     "$plate"
+    ],
+    "kwargs": {
+     "name": "Plate up",
+     "duration": "15m",
+     "active": "",
+     "text": ""
+    }
+   },
+   {
+    "fn": "update_step",
+    "args": [
+     "$menu",
+     "$plate"
+    ],
+    "kwargs": {
+     "duration": ""
+    }
+   },
+   {
+    "fn": "update_step",
+    "args": [
+     "$menu",
+     "nope"
+    ],
+    "kwargs": {
+     "name": "x"
+    }
+   },
+   {
+    "fn": "update_food",
+    "args": [
+     "$menu",
+     "nope"
+    ],
+    "kwargs": {
+     "name": "x"
+    }
+   },
+   {
+    "fn": "remove_step",
+    "args": [
+     "$menu",
+     "$carry"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "remove_step",
+    "args": [
+     "$menu",
+     "nope"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "out": [
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": [
+     {
+      "ref": "22222223.s5u76hbt",
+      "mkey": "22222223",
+      "member": "Apple pie",
+      "name": "Apple pie",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      },
+      "taken_by": null
+     }
+    ],
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": "22222224",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 600,
+       "name": "Plate",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1,
+       "text": "Plate it."
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": "22222226",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 600,
+       "name": "Plate",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1,
+       "text": "Plate it."
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "a step needs a name",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 600,
+       "name": "Plate",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1,
+       "text": "Plate it."
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "not a duration (like 1h30m, 45m, 90s): 'soon'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 600,
+       "name": "Plate",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1,
+       "text": "Plate it."
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "a quantity is '<number> <unit>', not 'lots'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 600,
+       "name": "Plate",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1,
+       "text": "Plate it."
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 900,
+       "name": "Plate up",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "a step needs a duration",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 900,
+       "name": "Plate up",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "0 steps match 'nope'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 900,
+       "name": "Plate up",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "0 foods match 'nope'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 900,
+       "name": "Plate up",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1
+      },
+      {
+       "active": 1200,
+       "duration": 5400,
+       "name": "Carry",
+       "pkey": "22222226",
+       "seq": 2
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 900,
+       "name": "Plate up",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "'nope' names nothing",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Plated",
+       "pkey": "22222225",
+       "qty": {
+        "u": "portion",
+        "v": "4"
+       }
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+      }
+     ],
+     "name": "Plain",
+     "schema": 1,
+     "steps": [
+      {
+       "duration": 900,
+       "name": "Plate up",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222224",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ann: members",
+  "lib": "ann",
+  "steps": [
+   {
+    "fn": "create_menu",
+    "args": [
+     "Members",
+     [
+      [
+       "@recipe:Apple pie",
+       "1.50"
+      ]
+     ]
+    ],
+    "kwargs": {},
+    "as": "menu"
+   },
+   {
+    "fn": "add_member",
+    "args": [
+     "$menu",
+     "@recipe:Aloo gobi",
+     "0.5"
+    ],
+    "kwargs": {},
+    "as": "m2"
+   },
+   {
+    "fn": "add_member",
+    "args": [
+     "$menu",
+     "@menu:Dinner"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "add_member",
+    "args": [
+     "$menu",
+     "nonsense"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "add_member",
+    "args": [
+     "$menu",
+     "@recipe:Aloo gobi",
+     "twice"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "set_member_scale",
+    "args": [
+     "$menu",
+     "$m2",
+     "3"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "set_member_scale",
+    "args": [
+     "$menu",
+     "$m2",
+     ""
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "set_member_scale",
+    "args": [
+     "$menu",
+     "zzzzzzzz",
+     "1"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "member_foods",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "remove_member",
+    "args": [
+     "$menu",
+     "$m2"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "remove_member",
+    "args": [
+     "$menu",
+     "$m2"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "out": [
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": "22222226",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "0.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "'Dinner' is a menu: only recipes can be members of a menu",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "0.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "no such recipe 'nonsense'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "0.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "a multiplier is a number like 2 or 0.5, not 'twice'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "0.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+       "scale": "3"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "no member 'zzzzzzzz'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": [
+     {
+      "ref": "22222223.s5u76hbt",
+      "mkey": "22222223",
+      "member": "Apple pie",
+      "name": "Apple pie",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      },
+      "taken_by": "22222225"
+     },
+     {
+      "ref": "22222226.6pz2lxxf",
+      "mkey": "22222226",
+      "member": "Aloo gobi",
+      "name": "Aloo gobi",
+      "qty": {
+       "u": "portion",
+       "v": "4"
+      },
+      "taken_by": null
+     }
+    ],
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      },
+      {
+       "mkey": "22222226",
+       "recipe": "b9d179e0-6c0f-44f5-b813-0c4237730edf"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": "no member '22222226'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "foods": [
+      {
+       "name": "Members",
+       "pkey": "22222224"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+       "scale": "1.5"
+      }
+     ],
+     "name": "Members",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222224"
+       ],
+       "pkey": "22222225",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ann: refusals when making a menu",
+  "lib": "ann",
+  "steps": [
+   {
+    "fn": "create_menu",
+    "args": [
+     "  ",
+     [
+      [
+       "@recipe:Apple pie",
+       null
+      ]
+     ]
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "create_menu",
+    "args": [
+     "Empty",
+     []
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "create_menu",
+    "args": [
+     "Wrong",
+     [
+      [
+       "@menu:Dinner",
+       null
+      ]
+     ]
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "create_menu",
+    "args": [
+     "Wrong",
+     [
+      [
+       "@dish:Pie for Sunday",
+       null
+      ]
+     ]
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "create_menu",
+    "args": [
+     "Nothing",
+     [
+      [
+       "nonsense",
+       null
+      ]
+     ]
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "@recipe:Apple pie"
+    ],
+    "kwargs": {
+     "name": "x"
+    }
+   },
+   {
+    "fn": "add_step",
+    "args": [
+     "@recipe:Apple pie",
+     "x",
+     "5"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "out": [
+   {
+    "error": "a menu needs a name",
+    "result": null,
+    "draft": null
+   },
+   {
+    "error": "a menu needs at least one recipe",
+    "result": null,
+    "draft": null
+   },
+   {
+    "error": "'Dinner' is a menu: only recipes can be members of a menu",
+    "result": null,
+    "draft": null
+   },
+   {
+    "error": "'Pie for Sunday' is a dish: only recipes can be members of a menu",
+    "result": null,
+    "draft": null
+   },
+   {
+    "error": "no such recipe 'nonsense'",
+    "result": null,
+    "draft": null
+   },
+   {
+    "error": "recipe cannot be edited this way (only menu, dish, meal)",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "course": [
+      "dessert"
+     ],
+     "foods": [
+      {
+       "ingredient": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+       "pkey": "7w2wav5b",
+       "qty": {
+        "u": "g",
+        "v": "125"
+       },
+       "seq": 3
+      },
+      {
+       "holds": [
+        "3bobzjck"
+       ],
+       "name": "hot oven",
+       "pkey": "b4arprhl",
+       "virtual": true
+      },
+      {
+       "name": "filling",
+       "pkey": "cn5kcymw"
+      },
+      {
+       "ingredient": "b2221a58-008a-45a6-8464-7159c324c985",
+       "pkey": "in3d6xm2",
+       "qty": {
+        "u": "g",
+        "v": "250"
+       },
+       "seq": 2
+      },
+      {
+       "ingredient": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+       "pkey": "ollfqcef",
+       "qty": {
+        "u": "g",
+        "v": "100"
+       },
+       "seq": 4
+      },
+      {
+       "ingredient": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+       "pkey": "ozww5ray",
+       "qty": {
+        "u": "each",
+        "v": "4"
+       },
+       "seq": 1
+      },
+      {
+       "name": "Apple pie",
+       "pkey": "s5u76hbt",
+       "qty": {
+        "u": "portion",
+        "v": "8"
+       }
+      },
+      {
+       "pkey": "uiv3nrgy"
+      },
+      {
+       "pkey": "w7pecfik"
+      },
+      {
+       "holds": [
+        "3dtindte"
+       ],
+       "name": "crust",
+       "pkey": "wsekkqkr"
+      }
+     ],
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "name": "Apple pie",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 900,
+       "duration": 1500,
+       "equipment": [
+        {
+         "akey": "3dtindte",
+         "equipment": "afbd67f9-6196-49cf-a198-8ad9f06c144a"
+        }
+       ],
+       "in": [
+        "7w2wav5b",
+        "in3d6xm2",
+        "uiv3nrgy"
+       ],
+       "name": "Crust",
+       "out": [
+        "wsekkqkr"
+       ],
+       "pkey": "43o4obzu",
+       "seq": 3
+      },
+      {
+       "auto": true,
+       "duration": 0,
+       "in": [
+        "ollfqcef"
+       ],
+       "out": [
+        "uiv3nrgy",
+        "w7pecfik"
+       ],
+       "pkey": "7buzsbkm",
+       "seq": 2
+      },
+      {
+       "active": 600,
+       "duration": 600,
+       "in": [
+        "ozww5ray",
+        "w7pecfik"
+       ],
+       "name": "Filling",
+       "out": [
+        "cn5kcymw"
+       ],
+       "pkey": "ettk2qia",
+       "seq": 4
+      },
+      {
+       "duration": 3000,
+       "in": [
+        "b4arprhl",
+        "cn5kcymw",
+        "wsekkqkr"
+       ],
+       "loads": {
+        "3bobzjck": 1
+       },
+       "name": "Bake",
+       "out": [
+        "s5u76hbt"
+       ],
+       "pkey": "gn3m7gys",
+       "seq": 5
+      },
+      {
+       "duration": 900,
+       "equipment": [
+        {
+         "akey": "3bobzjck",
+         "equipment": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+         "load": 0,
+         "state": {
+          "temp_c": "200"
+         }
+        }
+       ],
+       "name": "Preheat",
+       "out": [
+        "b4arprhl"
+       ],
+       "pkey": "yv2mqgqn",
+       "seq": 1
+      }
+     ],
+     "type": "recipe"
+    }
+   },
+   {
+    "error": "recipe cannot be edited this way (only menu)",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "course": [
+      "dessert"
+     ],
+     "foods": [
+      {
+       "ingredient": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+       "pkey": "7w2wav5b",
+       "qty": {
+        "u": "g",
+        "v": "125"
+       },
+       "seq": 3
+      },
+      {
+       "holds": [
+        "3bobzjck"
+       ],
+       "name": "hot oven",
+       "pkey": "b4arprhl",
+       "virtual": true
+      },
+      {
+       "name": "filling",
+       "pkey": "cn5kcymw"
+      },
+      {
+       "ingredient": "b2221a58-008a-45a6-8464-7159c324c985",
+       "pkey": "in3d6xm2",
+       "qty": {
+        "u": "g",
+        "v": "250"
+       },
+       "seq": 2
+      },
+      {
+       "ingredient": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+       "pkey": "ollfqcef",
+       "qty": {
+        "u": "g",
+        "v": "100"
+       },
+       "seq": 4
+      },
+      {
+       "ingredient": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+       "pkey": "ozww5ray",
+       "qty": {
+        "u": "each",
+        "v": "4"
+       },
+       "seq": 1
+      },
+      {
+       "name": "Apple pie",
+       "pkey": "s5u76hbt",
+       "qty": {
+        "u": "portion",
+        "v": "8"
+       }
+      },
+      {
+       "pkey": "uiv3nrgy"
+      },
+      {
+       "pkey": "w7pecfik"
+      },
+      {
+       "holds": [
+        "3dtindte"
+       ],
+       "name": "crust",
+       "pkey": "wsekkqkr"
+      }
+     ],
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "name": "Apple pie",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 900,
+       "duration": 1500,
+       "equipment": [
+        {
+         "akey": "3dtindte",
+         "equipment": "afbd67f9-6196-49cf-a198-8ad9f06c144a"
+        }
+       ],
+       "in": [
+        "7w2wav5b",
+        "in3d6xm2",
+        "uiv3nrgy"
+       ],
+       "name": "Crust",
+       "out": [
+        "wsekkqkr"
+       ],
+       "pkey": "43o4obzu",
+       "seq": 3
+      },
+      {
+       "auto": true,
+       "duration": 0,
+       "in": [
+        "ollfqcef"
+       ],
+       "out": [
+        "uiv3nrgy",
+        "w7pecfik"
+       ],
+       "pkey": "7buzsbkm",
+       "seq": 2
+      },
+      {
+       "active": 600,
+       "duration": 600,
+       "in": [
+        "ozww5ray",
+        "w7pecfik"
+       ],
+       "name": "Filling",
+       "out": [
+        "cn5kcymw"
+       ],
+       "pkey": "ettk2qia",
+       "seq": 4
+      },
+      {
+       "duration": 3000,
+       "in": [
+        "b4arprhl",
+        "cn5kcymw",
+        "wsekkqkr"
+       ],
+       "loads": {
+        "3bobzjck": 1
+       },
+       "name": "Bake",
+       "out": [
+        "s5u76hbt"
+       ],
+       "pkey": "gn3m7gys",
+       "seq": 5
+      },
+      {
+       "duration": 900,
+       "equipment": [
+        {
+         "akey": "3bobzjck",
+         "equipment": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+         "load": 0,
+         "state": {
+          "temp_c": "200"
+         }
+        }
+       ],
+       "name": "Preheat",
+       "out": [
+        "b4arprhl"
+       ],
+       "pkey": "yv2mqgqn",
+       "seq": 1
+      }
+     ],
+     "type": "recipe"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ann: cooking a recipe",
+  "lib": "ann",
+  "steps": [
+   {
+    "fn": "cook",
+    "args": [
+     "@recipe:Apple pie"
+    ],
+    "kwargs": {},
+    "as": "dish"
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "began": "2026-02-01 18:30",
+     "duration": "1h45m",
+     "cooks": "ann, a friend",
+     "scale": "2",
+     "notes": " Used pears. ",
+     "accuracy": "4",
+     "difficulty": "2",
+     "product_name": "Pie",
+     "product_qty": "8 portion",
+     "product_notes": "Good",
+     "enjoyment": "5"
+    }
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "began": "tomorrow"
+    }
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "accuracy": "9"
+    }
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "scale": "lots"
+    }
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "duration": "soon"
+    }
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "product_qty": "a few"
+    }
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "enjoyment": "",
+     "notes": "",
+     "began": ""
+    }
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "name": "Sunday pie",
+     "tags": "Pie"
+    }
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "$dish"
+    ],
+    "kwargs": {
+     "course": "main"
+    }
+   },
+   {
+    "fn": "cook",
+    "args": [
+     "@recipe:Aloo gobi"
+    ],
+    "kwargs": {
+     "name": "  Thursday curry  ",
+     "began": "2026-02-02T19:00",
+     "duration": "40"
+    },
+    "as": "curry"
+   },
+   {
+    "fn": "cook",
+    "args": [
+     "@dish:Pie for Sunday"
+    ],
+    "kwargs": {}
+   }
+  ],
+  "out": [
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "began": "2026-02-01T18:30:00Z",
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "notes": "Used pears.",
+      "scale": "2"
+     },
+     "product": {
+      "enjoyment": 5,
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "a time is like 2026-01-04 16:00 (UTC), not 'tomorrow'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "began": "2026-02-01T18:30:00Z",
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "notes": "Used pears.",
+      "scale": "2"
+     },
+     "product": {
+      "enjoyment": 5,
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "accuracy is a score from 1 to 5, not '9'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "began": "2026-02-01T18:30:00Z",
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "notes": "Used pears.",
+      "scale": "2"
+     },
+     "product": {
+      "enjoyment": 5,
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "a multiplier is a number like 2 or 0.5, not 'lots'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "began": "2026-02-01T18:30:00Z",
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "notes": "Used pears.",
+      "scale": "2"
+     },
+     "product": {
+      "enjoyment": 5,
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "not a duration (like 1h30m, 45m, 90s): 'soon'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "began": "2026-02-01T18:30:00Z",
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "notes": "Used pears.",
+      "scale": "2"
+     },
+     "product": {
+      "enjoyment": 5,
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "not a decimal number: 'a'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "began": "2026-02-01T18:30:00Z",
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "notes": "Used pears.",
+      "scale": "2"
+     },
+     "product": {
+      "enjoyment": 5,
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "scale": "2"
+     },
+     "product": {
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Sunday pie",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "scale": "2"
+     },
+     "product": {
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "tags": [
+      "pie"
+     ],
+     "type": "dish"
+    }
+   },
+   {
+    "error": "dish has no 'course'",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Sunday pie",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "accuracy": 4,
+      "cooks": [
+       "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "a friend"
+      ],
+      "difficulty": 2,
+      "duration": 6300,
+      "scale": "2"
+     },
+     "product": {
+      "name": "Pie",
+      "notes": "Good",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      }
+     },
+     "schema": 1,
+     "tags": [
+      "pie"
+     ],
+     "type": "dish"
+    }
+   },
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Thursday curry",
+     "of": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "of_lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+     "prepare": {
+      "began": "2026-02-02T19:00:00Z",
+      "duration": 2400
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "a dish is made from a recipe and a meal from a menu",
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "6f62e63a-1a53-46b5-9853-28b6be773448",
+     "name": "Pie for Sunday",
+     "of": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "began": "2026-01-04T16:00:00Z",
+      "duration": 6300,
+      "notes": "Used Granny Smith."
+     },
+     "product": {
+      "enjoyment": 4
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ann: cooking a menu is a meal",
+  "lib": "ann",
+  "steps": [
+   {
+    "fn": "cook",
+    "args": [
+     "@menu:Dinner"
+    ],
+    "kwargs": {
+     "enjoyment": "4"
+    },
+    "as": "meal"
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$meal"
+    ],
+    "kwargs": {
+     "notes": "Everyone came."
+    }
+   }
+  ],
+  "out": [
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Dinner (cooked)",
+     "of": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "of_lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "product": {
+      "enjoyment": 4
+     },
+     "schema": 1,
+     "type": "meal"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "lid": "<new>",
+     "name": "Dinner (cooked)",
+     "of": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "of_lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe",
+     "prepare": {
+      "notes": "Everyone came."
+     },
+     "product": {
+      "enjoyment": 4
+     },
+     "schema": 1,
+     "type": "meal"
+    }
+   }
+  ]
+ },
+ {
+  "name": "ben: cooking and menus with someone else's recipe, pinned",
+  "lib": "ben",
+  "steps": [
+   {
+    "fn": "create_menu",
+    "args": [
+     "Mixed",
+     [
+      [
+       "@recipe:Dutch apple pie",
+       null
+      ],
+      [
+       "@recipe:Apple pie",
+       null
+      ]
+     ]
+    ],
+    "kwargs": {},
+    "as": "menu"
+   },
+   {
+    "fn": "member_foods",
+    "args": [
+     "$menu"
+    ],
+    "kwargs": {}
+   },
+   {
+    "fn": "cook",
+    "args": [
+     "@recipe:Apple pie"
+    ],
+    "kwargs": {},
+    "as": "theirs"
+   },
+   {
+    "fn": "set_record",
+    "args": [
+     "$theirs"
+    ],
+    "kwargs": {
+     "cooks": "ben"
+    }
+   },
+   {
+    "fn": "set_fields",
+    "args": [
+     "@recipe:Apple pie"
+    ],
+    "kwargs": {
+     "name": "x"
+    }
+   }
+  ],
+  "out": [
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "5c6e4337-15ba-4bdd-9772-19d30e7a269f",
+     "foods": [
+      {
+       "name": "Mixed",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "82523e86-feac-4eb7-9c38-f519b91751da"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc"
+      }
+     ],
+     "name": "Mixed",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.wx4kz5p7",
+        "22222224.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": [
+     {
+      "ref": "22222223.wx4kz5p7",
+      "mkey": "22222223",
+      "member": "Dutch apple pie",
+      "name": "Dutch apple pie",
+      "qty": {
+       "u": "portion",
+       "v": "6"
+      },
+      "taken_by": "22222226"
+     },
+     {
+      "ref": "22222224.s5u76hbt",
+      "mkey": "22222224",
+      "member": "Apple pie",
+      "name": "Apple pie",
+      "qty": {
+       "u": "portion",
+       "v": "8"
+      },
+      "taken_by": "22222226"
+     }
+    ],
+    "draft": {
+     "author": "5c6e4337-15ba-4bdd-9772-19d30e7a269f",
+     "foods": [
+      {
+       "name": "Mixed",
+       "pkey": "22222225"
+      }
+     ],
+     "lid": "<new>",
+     "members": [
+      {
+       "mkey": "22222223",
+       "recipe": "82523e86-feac-4eb7-9c38-f519b91751da"
+      },
+      {
+       "mkey": "22222224",
+       "recipe": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc"
+      }
+     ],
+     "name": "Mixed",
+     "schema": 1,
+     "steps": [
+      {
+       "active": 300,
+       "duration": 300,
+       "in": [
+        "22222223.wx4kz5p7",
+        "22222224.s5u76hbt"
+       ],
+       "name": "Serve",
+       "out": [
+        "22222225"
+       ],
+       "pkey": "22222226",
+       "seq": 1
+      }
+     ],
+     "type": "menu"
+    }
+   },
+   {
+    "error": null,
+    "result": "<new>",
+    "draft": {
+     "author": "5c6e4337-15ba-4bdd-9772-19d30e7a269f",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": null,
+    "result": null,
+    "draft": {
+     "author": "5c6e4337-15ba-4bdd-9772-19d30e7a269f",
+     "lid": "<new>",
+     "name": "Apple pie (cooked)",
+     "of": "sha256:01203bbcb483a00e6670cf36e020ebad8b519fa16b2b62d9500e6b3552f320cc",
+     "of_lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b",
+     "prepare": {
+      "cooks": [
+       "5c6e4337-15ba-4bdd-9772-19d30e7a269f"
+      ]
+     },
+     "schema": 1,
+     "type": "dish"
+    }
+   },
+   {
+    "error": "recipe cannot be edited this way (only menu, dish, meal)",
+    "result": null,
+    "draft": null
+   }
+  ]
+ }
+]

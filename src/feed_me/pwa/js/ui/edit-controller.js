@@ -5,6 +5,7 @@ import { loadSchemas } from '../core/validate.js';
 import { Draft, DraftError, qty as parseQtyText } from '../core/draft.js';
 import { parseDur, toWord, cleanText } from '../core/text.js';
 import * as D from '../store/drafts.js';
+import * as E from '../store/edit.js';
 import { href } from './router.js';
 
 const fetchJson = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`could not read ${url}`); return r.json(); };
@@ -19,7 +20,7 @@ export function parseDuration(text) {
 }
 
 export function createEditController({ getStore, view, draw, changed }) {
-  const fresh = () => ({ pick: null, status: 'idle', lid: null, d: null, type: null, names: new Map(), kinds: { ingredient: [], equipment: [] }, plan: null, draftProblems: [], asking: null, error: '', msg: '', done: null, working: false });
+  const fresh = () => ({ pick: null, status: 'idle', lid: null, d: null, type: null, names: new Map(), kinds: { ingredient: [], equipment: [], recipe: [] }, memberFoods: [], plan: null, draftProblems: [], asking: null, error: '', msg: '', done: null, working: false });
   view.edit = fresh();
   view.drafts = [];
   const s = () => view.edit;
@@ -30,6 +31,7 @@ export function createEditController({ getStore, view, draw, changed }) {
     e.names = await D.refNames(store, e.d.body);
     e.draftProblems = schemas.validateBody(e.d.snapshot(), 'draft');
     e.plan = await D.planFinalize(store, e.lid, schemas);
+    e.memberFoods = e.type === 'menu' ? await E.memberFoods(store, e.lid) : [];
   }
 
   async function load(lid) {
@@ -41,7 +43,7 @@ export function createEditController({ getStore, view, draw, changed }) {
       const schemas = await getSchemas();
       const d = await D.loadDraft(store, lid, schemas), info = await D.lineageInfo(store, lid);
       if (!d) { view.edit = { ...fresh(), status: 'none', lid, type: info && info.type, names: new Map(), msg: info ? info.name : '' }; return draw(); }
-      Object.assign(view.edit, { status: 'ready', d, type: d.type, kinds: { ingredient: await D.kindsOf(store, 'ingredient'), equipment: await D.kindsOf(store, 'equipment') } });
+      Object.assign(view.edit, { status: 'ready', d, type: d.type, kinds: { ingredient: await D.kindsOf(store, 'ingredient'), equipment: await D.kindsOf(store, 'equipment'), recipe: await D.kindsOf(store, 'recipe') } });
       await refresh();
     } catch (e) { view.edit = { ...fresh(), status: 'error', lid, error: e.message }; }
     draw();
@@ -107,6 +109,16 @@ export function createEditController({ getStore, view, draw, changed }) {
       } catch (e) { view.edit = { ...fresh(), status: 'error', error: e.message }; draw(); }
     },
 
+    /** "I cooked this": a dish (of a recipe) or meal (of a menu), as a working copy to fill in and finalize.  `record` is what is known already. */
+    async cook(of, record = {}) {
+      try {
+        const schemas = await getSchemas();
+        const lid = await E.cook(getStore(), of, schemas, { record });
+        await changed();
+        location.hash = href('edit', lid);
+      } catch (e) { view.edit = { ...fresh(), status: 'error', error: e.message }; draw(); }
+    },
+
     /** From an item's page: a new working copy of mine that starts as a copy of this version, citing it. */
     async fork(vid, name) {
       try {
@@ -150,6 +162,37 @@ export function createEditController({ getStore, view, draw, changed }) {
         s().kinds[type] = await D.kindsOf(store, type);
         return k.lid;
       } catch (e) { s().error = e.message; draw(); return null; }
+    },
+
+    // ---- a menu's members and its own steps
+    addMember: (lid, scale) => mutate(async d => { d.addMember(await E.recipeRef(getStore(), lid), scale && scale.trim() ? E.parseScale(scale) : null); }),
+    setMemberScale: (mkey, scale) => mutate(d => d.setMember(mkey, scale.trim() ? E.parseScale(scale) : null)),
+    removeMember: mkey => mutate(d => { if ((d.body.members || []).length === 1) bad('A menu keeps at least one recipe.'); d.removeMember(mkey); }),
+    useMemberFood: (step, ref, on) => mutate(d => (on ? d.consumeMemberFood(step, ...ref.split('.')) : d.unconsumeMemberFood(step, ...ref.split('.')))),
+    /** One step, Serve, that takes every food the members offer and makes the meal. */
+    addServe: () => mutate(async d => {
+      const foods = await E.memberFoods(getStore(), d.lid);
+      const serve = d.addStep({ name: 'Serve', duration: 300, active: 300, outs: [d.addFood({ name: d.body.name })] });
+      for (const f of foods) if (!f.takenBy) d.consumeMemberFood(serve, f.mkey, f.ref.split('.')[1]);
+    }),
+
+    // ---- a dish or meal: the record of cooking
+    setRecord(patch) {
+      const run = async () => {
+        const e = s();
+        if (e.status !== 'ready') return;
+        e.error = '';
+        try {
+          const schemas = await getSchemas();
+          await E.setRecord(getStore(), e.lid, schemas, patch);
+          e.d = await D.loadDraft(getStore(), e.lid, schemas);
+          await refresh();
+          await changed();
+        } catch (err) { e.error = err.message; }
+        draw();
+      };
+      queue = queue.then(run, run);          // edits made in quick succession (tabbing through the fields) are made one after the other
+      return queue;
     },
 
     // ---- steps

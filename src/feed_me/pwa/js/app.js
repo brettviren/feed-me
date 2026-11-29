@@ -98,6 +98,17 @@ async function loadSessions() {
   draw();
 }
 
+/** What a finished cooking session already says about the dish: when it began, how long it took (only when the steps were recorded), who cooked, at what scale. */
+function cookRecordOf(k) {
+  const s = k.session, rec = {};
+  if (s.created) rec.began = s.created;
+  const times = (s.events || []).map(e => Date.parse(e.at)).filter(Number.isFinite);
+  if (times.length && s.created) rec.duration = `${Math.max(60, Math.round((Math.max(...times) - Date.parse(s.created)) / 1000))}s`;
+  if (view.store.me) rec.cooks = view.store.me.handle;
+  if (s.scale && s.scale !== '1') rec.scale = s.scale;
+  return rec;
+}
+
 async function startCook(page) {
   if (!store) return;
   const s = await startSession(store, { lid: page.lid, vid: page.vid });
@@ -219,7 +230,7 @@ function draw() {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
     importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook, netActions: net, netLinked: net.linked, keepActions: keepCtl, catalogActions: catalogCtl, editActions: editCtl,
-    cookActions: cook.actions, cookDerived: cook.derived, cookTracked: cook.tracked,
+    cookActions: cook.actions, cookRecord: k => cookRecordOf(k), cookDerived: cook.derived, cookTracked: cook.tracked,
     searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),
     apply: () => updater.apply(),

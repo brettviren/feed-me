@@ -5,6 +5,7 @@ import { SCHEMA } from '../../src/feed_me/pwa/js/store/layout.js';
 import { Store } from '../../src/feed_me/pwa/js/store/store.js';
 import * as D from '../../src/feed_me/pwa/js/store/drafts.js';
 import { testEnv } from '../../src/feed_me/pwa/js/core/env.js';
+import * as E from '../../src/feed_me/pwa/js/store/edit.js';
 import { schemas } from './schemas.mjs';
 
 const s = new Store(await openMemory(SCHEMA));
@@ -29,6 +30,10 @@ copy.set({ description: 'Mine now.' });
 await D.saveDraft(s, copy);
 if ((await D.planFinalize(s, copy.lid, schemas)).problems.length) { console.error('fork does not plan'); process.exit(1); }
 await D.finalize(s, copy.lid, schemas);
+const menu = await E.createMenu(s, 'Tea', [[r.lid, '2'], [copy.lid, null]], schemas, { description: 'With tea.' });
+await D.finalize(s, menu, schemas);
+const meal = await E.cook(s, menu, schemas, { record: { began: '2031-02-01 16:00', duration: '1h30m', cooks: 'cy, a friend', accuracy: '4', productName: 'Tea', productQty: '6 portion', enjoyment: '5', notes: 'Fine.' } });
+await D.finalize(s, meal, schemas);
 const lines = [];
 for (const v of (await s.db.scan('versions')).sort((a, b) => a.ord - b.ord)) lines.push({ kind: 'version', id: v.vid, body: JSON.parse(v.text), ...(v.env ? { env: v.env } : {}) });
 for (const d of await s.db.scan('drafts')) lines.push(d);

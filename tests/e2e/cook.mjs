@@ -61,13 +61,13 @@ try {
 
   log('--- an alarm comes due');
   const ids = await ev(`[...document.querySelectorAll('#steps .st')].map(e => e.id.slice(5))`);
-  // make Preheat's wait end in 2 seconds, as the cook adjusting a timer would, then open the screen afresh
+  // make Preheat's wait end in 5 seconds, as the cook adjusting a timer would, then open the screen afresh
   await ev(`(async () => { const { openStore } = await import('./js/store/open.js'); const { addEvent } = await import('./js/store/sessions.js'); const o = await openStore();
-    const id = location.hash.split('/')[2]; const until = new Date(Date.now() + 2500).toISOString().replace(/\\.\\d{3}Z$/, 'Z');
+    const id = location.hash.split('/')[2]; const until = new Date(Date.now() + 5000).toISOString().replace(/\\.\\d{3}Z$/, 'Z');
     const s = await o.store.getRecord(id); const preheat = s.events.find(e => e.kind === 'wait').step;
     await addEvent(o.store, id, { step: preheat, kind: 'wait', until }); o.store.db.close(); })()`);
   await page.reload();
-  check(await waitFor(`!!document.querySelector('.alarm.on')`, 9000), 'the alarm rings when the time comes, with the page freshly opened');
+  check(await waitFor(`!!document.querySelector('.alarm.on')`, 14000), 'the alarm rings when the time comes, with the page freshly opened');
   const al = await text('.alarm');
   check(/Timer finished/.test(al) && /Preheat/.test(al), 'it names the step that finished', al.replace(/\s+/g, ' ').slice(0, 100));
   await clickText('.alarm .btn', 'Go to step');

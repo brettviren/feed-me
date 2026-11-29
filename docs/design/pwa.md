@@ -469,7 +469,7 @@ change is made on a copy, refused in words if it cannot be made (*a quantity is 
 the finalize plan's: the same words Python's `plan_finalize` gives, because the plan is a port of it.  *Finalize…* shows what it will make (a recipe and the new things it needs are finalized together) and
 makes it.  Everything is held to the backend: the validator runs the backend's own schema documents (served to the shell under `schema/`, one copy) with a vendored validator and agrees with Python on
 1,847 damaged bodies; draft editing agrees on 12 scripts; the finalize plan on 169 cases of the fodder; and what the editor makes is accepted by the Python validator, the library and the hub
-(`tests/test_js_records.py`).  Not yet: menus, dishes and meals; the text format; allocation counts, loads and retention (holds); step scaling; photos; discarding a working copy on the other devices of
+(`tests/test_js_records.py`).  Menus, dishes and meals are below.  Not yet: the text format; allocation counts, loads and retention (holds); step scaling; photos; discarding a working copy on the other devices of
 the account (the protocol has no delete for a draft: a re-linked device gets it back); *Delete*.
 
 ### 10.4 Browse and the people view
@@ -798,6 +798,14 @@ button the user presses.**  It follows `evolution.md` 13.1 and 13.2 and makes th
   unsaved edit.  It is a convenience for the iterations to come and never the default.
 - **App older than the backend** uses the same banner (*Server has newer data. Update the app*, `evolution.md` 13.7).  There is no rollback in version 1: a bad build is replaced by a
   newer one, and safe mode keeps the data readable and exportable.
+
+**Menus, dishes and meals** (`store/derive.js`, `store/edit.js`, `ui/edit-page.js`): *New > Menu* opens a menu in the editor: *Recipes* (found by name; a recipe of mine follows its latest version until the menu is
+finalized, someone else's is fixed to the version I hold; each with a portions multiplier) and *Steps of the menu* (name, time, hands-on, instructions, **Uses** the foods the member recipes make, **Makes**), with
+*Add a Serve step that uses everything* as the one-tap start.  **I cooked this…** on a recipe's or menu's page makes a *dish* or *meal* working copy, pinned to the exact version cooked, with fields for when, how
+long, who cooked, the multiplier, how well the recipe matched and how hard it was, notes, what it made and how it was enjoyed; it is finalized like anything else.  A **finished cooking session** offers *Record this as
+a dish…* with the start time, who cooked, the scale and, when steps were recorded, how long it took already filled in.  The form-level operations are a port of `feed_me/edit.py` and `derive.py`, held to them by 8
+scripts on the fodder (`tests/vectors/menus.json`: the same bodies, the same refusals in the same words), and a menu and a meal made here are accepted by the Python validator, the library and the hub.  Not yet:
+photos and *actuals* (per-step times) on a dish; applying what was cooked to a kitchen's supply.
 
 **Catalogs** (`store/catalogs.js`, `ui/catalog-page.js`): *Browse > Catalogs…* lists my catalogs, opens one and its folders by their slugs (`#/catalog/mine/dessert`), and changes them: new catalog, new
 folder, rename (the slug stays, so addresses keep working), move an entry or folder, remove (never deletes a version), follow updates of a pin; on an item's page *File in…* files it under a path of folders (made

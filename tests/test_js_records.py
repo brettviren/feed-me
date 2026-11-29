@@ -129,7 +129,7 @@ def test_what_the_editor_makes_is_valid_and_the_library_agrees_it_is_final():
     for line in lines:
         assert [str(p) for p in validate_line(line)] == [], line
     versions = [l for l in lines if l["kind"] == "version"]
-    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe"} and len(versions) == 5
+    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe", "menu", "meal"} and len(versions) == 7
     out = Path(__import__("tempfile").mkdtemp()) / "edit.jsonl"
     out.write_text("\n".join(json.dumps(l) for l in lines) + "\n")
     lib = open_library(jsonl=[out], user="cy")
@@ -157,4 +157,4 @@ def test_the_backend_accepts_everything_the_editor_makes(tmp_path):
     phone = srv.person("cy", lib=lib)
     result = sync(phone, push=[{"line": l} for l in lib.store.export_lines()])
     assert result.refused == [], result.refused
-    assert result.report["versions"] == 5 and result.report["drafts"] >= 1
+    assert result.report["versions"] == 7 and result.report["drafts"] >= 1
