@@ -64,23 +64,28 @@ the same operations.
 
 ## 4. Sharing rules
 
-- **Decision: only the author shares.**  `publish` and `grant` act on lineages the actor authored.  Adopted items cannot be re-shared by the adopter; the
+- **Decision: only the author shares.**  `publish` and `grant` act on lineages the actor authored (any `uid` of the actor's account, `id-auth.md` 6.3).  Adopted items cannot be re-shared by the adopter; the
   author can share to more people.  (Dependencies authored by others ride along in a share's closure, which is not re-sharing: pins must resolve.)
 - **Visibility is computed**, never stored: a user sees (a) what they authored and hold (their catalog pins and the closure of both), plus
   (b) the closure of published, un-withdrawn versions that grants to them (or to `*`) reach.  `kinds_of` grants reach only the ingredient and equipment versions inside what the inner selector
   reaches.
+- **A grant goes to a contact and is offered, then accepted** (`id-auth.md` 7.2, 7.5): visibility counts only accepted grants.  A grantee who marked the grantor
+  trusted, a public grant, and a grant made by redeeming an introduction that named it are accepted at once.  Declining records the offer as revoked.
 - **Publishing is explicit per version;** a grant with `follow_new` auto-publishes new versions of the lineages it reaches when the author next replicates.
 - **Revoking removes visibility, not adopted copies.**  Adoption copies bytes; a user's holdings stay readable to them at the hub.
 - **Adoption** copies the selected versions and their closure, pins one catalog entry per selected lineage (the latest visible head), mirrors folder structure
   below a chosen folder, binds a slug alias to everything copied (suffixed when taken), and updates reconciliation.  `follow` flags entries for `updates`.
-- **Replication is owner-only.**  Drafts that two devices changed concurrently resolve by stamp, and the loser is kept as a new lineage (a *conflict copy*); a draft of an
-  older generation never replaces a newer one; a version that claims another user's lineage is rejected and reported.
+- **Replication is owner-only,** except for records other people write too.  Drafts that two devices changed concurrently resolve by stamp, and the loser is kept as a new lineage (a *conflict copy*); a draft of an
+  older generation never replaces a newer one; a version that claims another user's lineage is rejected and reported.  Kitchens and the lists and sessions bound to them
+  are merged item by item under their access rules (`kitchens.md` 7.3); a device edits only its own notes on a contact; grants, publications and advisories are made
+  through the hub and refused if a library carries them; equivalences for a scope that is not the account's own are refused; a handle belongs to one account.
 - **Annotations never leave their writer's library.**  Ratings, notes and tags are not part of any bundle or share.
 
 ## 5. Not done, on purpose
 
-- **Authorship is not authenticated.**  The hub trusts the replicating user's ID.  A user could replicate a hand-made version claiming another author as
-  an "adopted copy".  It would only ever be visible to the forger (only the claimed author can publish it), but real authentication or signatures (identity Q6) belongs to the protocol item.
+- **Authorship of a copied version is not verified.**  Accounts are authenticated now (`auth.py`, `id-auth.md`) and the hub acts for an authenticated account, but a
+  user who replicates a hand-made version that claims another author, as an "adopted copy", is still stored under the claimed author: only signatures (`id-auth.md` M12, identity Q6) can tell
+  a copy from a forgery.  Only the claimed author can publish it, so it is never offered to anyone as theirs; it does appear in that author's own holdings and restore.
 - **Catalogs and other collections are replaced whole** (last stamp wins); the item-level merge with tombstones is the sync design's job.  The library writes
   tombstones and `eid`s so that merge will have what it needs.
 - **The migration gate** of evolution.md 9 (migrate drafts only when all of a user's devices can read them) needs the protocol's device registry.

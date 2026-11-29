@@ -1,7 +1,8 @@
 #+title: feed-me
 
 Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =docs/initial-design.org= for the design,
-=docs/design/identity.md= and =docs/design/schema.md= for the ratified identity and schema, and =docs/roadmap.org= for progress.
+=docs/design/identity.md= and =docs/design/schema.md= for the ratified identity and schema, =docs/design/id-auth.md= and
+=docs/design/kitchens.md= for who may do what, and =docs/roadmap.org= for progress.
 
 * Layout
 
@@ -17,10 +18,13 @@ Recipes, food preparation graphs, shopping lists and meal prep timelines.  See =
 | =src/feed_me/library.py=         | one user's lineages, drafts, slugs, catalogs, annotations            |
 | =src/feed_me/finalize.py=        | plan and make versions; =derive.py= forks, menus, dishes             |
 | =src/feed_me/reconcile.py=       | equivalent ingredients and equipment                                 |
-| =src/feed_me/sharing.py=         | the hub (publish, grant, visibility) and adoption                    |
+| =src/feed_me/sharing.py=         | the hub (publish, grant, visibility, kitchens) and adoption          |
+| =src/feed_me/auth.py=            | accounts, devices, invites, approvals, notices, scopes, rate limits  |
+| =src/feed_me/contacts.py=        | contacts (who may share with whom) and in-person exchange            |
+| =src/feed_me/kitchens.py=        | kitchen membership, roles, and the authorized merge of shared records|
 | =src/feed_me/importers/=         | read open-recipe-archive and AnyMeal (Meal-Master) recipes into JSONL |
 | =src/feed_me/search.py=          | keyword and constraint search; =facts.py= derived facts              |
-| =src/feed_me/pages.py=, =editpages.py=, =web/= | page contents as data, and the plain Flask/Jinja views and forms |
+| =src/feed_me/pages.py=, =editpages.py=, =web/= | page contents as data, and the plain Flask/Jinja views and forms (=web/guard.py=: which requests they act on) |
 | =src/feed_me/edit.py=            | what the forms change: menus, dishes and meals, annotations, filing  |
 | =tests/=                         | tests with valid and invalid examples; =tests/fodder/= sample catalogs|
 
@@ -37,6 +41,8 @@ uv run feed-me generations
 uv run feed-me migrate --check feed.db
 uv run feed-me web --jsonl tests/fodder/data/ben.jsonl
 uv run feed-me search --jsonl tests/fodder/data/ann.jsonl apple tag:dessert time\<2h
+uv run feed-me user add ann --db backend.db      # prints a one-time invite code for ann's first device
+uv run feed-me user devices --db backend.db
 uv run feed-me import open-recipe-archive ../open-recipe-archive/collections/japanese-kitchen -o japan.jsonl
 uv run feed-me import anymeal ../anymeal/recipes.mm --limit 500 -o meals.jsonl
 #+end_src

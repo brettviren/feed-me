@@ -1,7 +1,8 @@
 # feed-me user identity, authentication and authorization (id/auth)
 
-Status: **DRAFT for ratification.**  Section 13 lists the decisions I need you to confirm or change.  Section 12 lists what
-this changes in other documents.  Section 11 is the input to the protocol specification.
+Status: **ratified** (kitchens added later, `kitchens.md`, awaiting ratification of K1 to K11) and **implemented in the backend**:
+section 16 says what was built and where the code settled a detail.  Section 13 lists the decisions.  Section 12 lists what this changes
+in other documents.  Section 11 is the input to the protocol specification.
 
 Kitchens (a user may belong to several, each a different context for sharing) are first-class here and have their own
 document, `docs/design/kitchens.md`.  Sections 7.7, 10.1, 10.2 and 11.3 below say what it decides.
@@ -683,10 +684,10 @@ writes.  Loopback is not a boundary against the user's own browser: any page the
    the kitchen fields of `kitchens.md` 6.
 4. `sharing.py`: `Hub.grant` takes `actor` and a grantee that is a contact; add the `offered` and `accepted` states, per-account
    multiple `uid`s in `_author` and the author check, and tests of each rule in 10.1.  The `Hub` stays free of
-   authentication (the protocol layer supplies `actor`).
+   authentication (the protocol layer supplies `actor`).  **Done** (section 16).
 5. A new `auth.py` (accounts, devices, invites, approvals, rate limits), a `feed-me user` command group (`add`, `invite`, `approve`,
-   `devices`, `revoke`, `rm`) that is thin over it, and tests with an injectable clock (`Env`) for expiry and rate limit.
-6. `web/`: the request-origin check of 14 now, and sessions only if the HTML views are ever served beyond loopback.
+   `devices`, `revoke`, `rm`) that is thin over it, and tests with an injectable clock (`Env`) for expiry and rate limit.  **Done.**
+6. `web/`: the request-origin check of 14 now, and sessions only if the HTML views are ever served beyond loopback.  **Done** (`web/guard.py`).
 7. `roadmap.org`: the "Deployment" PWA item should refer here for tokens.
 
 ## 13. Decisions to ratify
@@ -750,7 +751,7 @@ local store; deletion only unfiles), but it is the kind of thing this document e
 
 A cheap fix needs no login: reject any `POST` whose `Origin` (or, when absent, `Sec-Fetch-Site`) is not the server's own, and
 reject requests whose `Host` is not one the server was started for, which also stops DNS rebinding reads.  I recommend doing
-it as part of this work (Q13).  It is small and does not touch the protocol.  I have not changed the code.
+it as part of this work (Q13).  It is small and does not touch the protocol.  Done: `web/guard.py` (section 16).
 
 ## 15. Not decided here
 
@@ -763,3 +764,44 @@ it as part of this work (Q13).  It is small and does not touch the protocol.  I 
 - Whether `cook` should also allow publishing nothing and sharing nothing but reading a kitchen's list: the scope names are
   provisional.
 - Terms of use and abuse handling for a backend with public registration.
+
+## 16. Resolved during implementation
+
+What was built (`auth.py`, `contacts.py`, `kitchens.py`, changes to `sharing.py`, `reconcile.py`, `store.py`, `web/guard.py`, `feed-me user`) follows sections 4 to 11.
+Where the code had to settle something the design left open, or differs from it:
+
+1. **Backend-only tables are an idempotent script, not a layout migration** (`schema/sql/auth.sql`, applied every time a store opens).  A layout 2
+   would have renumbered the contrived evolution tests and left no way to open a database made before it existed; these tables are never
+   exported and need no generation.  Later changes to them are guarded `ALTER`s in the same script.
+2. **The code secret** is a file `<database>.secret` (mode 0600, made on first use); codes are stored as HMAC-SHA256 under it.  A database in memory uses a
+   secret that lives as long as the process.  Backing up the database without the file makes outstanding codes unusable, which is acceptable.
+3. **Typed codes** are ten characters from a 32-letter alphabet with no `I`, `O`, `0` or `1` (50 bits, shown `XXXXX-XXXXX`), redeemed together with the issuer's
+   handle, which is the rate-limit target.  Long codes are `fmi_` plus 128 bits and need no handle.  Ceilings: typed self-serve 15 minutes, long 24 hours,
+   admin 7 days, and a new `share_ttl` of 7 days for introduction, kitchen and newcomer invitations (the issuer approves each use, so a longer life is safe).
+4. **Credentials are minted by the device** (`credential()` gives a token and its hash); the backend sees the token only as a hash at enrollment, and enrollment
+   is idempotent for the same code, device ID and credential hash.  A device with no `uid` adopts the account's primary; one with another uid claims it, and the
+   account owns it after approval.
+5. **A grant's state is derived from `accepted` and `revoked`** (no `state` field).  An introduction invitation that names a selector makes an accepted grant when the
+   issuer approves (redeeming was the consent).
+6. **Approval subjects** are `device`, `contact`, `kitchen` and `step_up`.  A kitchen join may be decided by any owner of that kitchen.  The admin decides
+   enrollments made with the admin's own codes (`feed-me user approve`) when `admin_approval` is on.
+7. **Step-up** is a bare confirmation when the account has one device (a speed bump, as 10.3 says) and an approval another device gave otherwise.  It guards device
+   invites, revoking an older device, recovery codes and deleting the account.  Equal creation seconds count as "older".
+8. **Replication is stricter than before.**  A library's `share_grant`, `publication` and `advisory` records are refused (they are made by hub operations);
+   contacts take only `petname` and `trusted` from a device and cannot be created or revived by one; `equiv` rows for a scope that is not the account's are
+   refused; a `user` record cannot take another account's handle.  Kitchens, lists and sessions merge item by item (`kitchens.md` 7.3).
+9. **`Hub` methods take any `uid` of the acting account** and normalize through the account's uid set; a uid with no account is just itself, so libraries that
+   never enrolled (tests, the fodder, `feed-me web`) behave as before.  Capabilities apply only to uids that have an account.
+10. **Time-based ends are lazy.**  `until` is checked whenever access is asked for.  The "you lost access" notice is written by `Hub.end_expired()`, which the
+    protocol layer calls when it serves a request or on a timer.
+11. **The HTML views** (`web/guard.py`) answer only to the `Host` values they were started for (loopback names by default, `--allow-host` for more) and act on a
+    change only when `Origin` (or `Sec-Fetch-Site`) says it came from their own pages; clients that send neither are let through.  They still have no login.
+12. **Configuration.**  `Policy` is a dataclass holding the ratified defaults.  Reading it from `config.toml` belongs to the deployment item.
+
+Known limitations, none new but now stated where the code is:
+
+- **A copied version's author is unverified** (`library.md` 5): signatures (M12) are what close it.
+- **Kitchen-scope equivalence has no drift review**; a renamed version joins the class its new key names.
+- **A guest cannot write supply** (`kitchens.md` K4); a cook applies a guest's use.
+- **No protocol layer yet**: nothing sets `Authorization` headers or maps errors to HTTP statuses.  `AuthError.status` and `.reason` are what it will use.
+

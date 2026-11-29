@@ -1,6 +1,6 @@
 # feed-me kitchens: context, membership and shared work
 
-Status: **DRAFT for ratification.**  Section 12 lists the decisions I need you to confirm or change.  This document is part
+Status: **DRAFT for ratification** (decisions in section 14), **implemented in the backend** (section 15).  This document is part
 of the id/auth design: it amends `id-auth.md` 7.7, 10.1, 10.2 and 11.3 (those sections now say what is written here) and
 `schema.md` section 7.
 
@@ -211,10 +211,10 @@ rules already cover.
 | Where | What |
 |-------|------|
 | `schema/g1/json/record.json`, `schema.md` 7 | the additive fields of section 6, `contact` |
-| `kitchens.py` (new) | roles, active membership, `may_read` / `may_write` per collection, create, invite effects, leave and remove, per-item merge |
-| `sharing.py` `Hub` | record merge through `kitchens`; visibility includes the kitchen closure and a session's recipe; `restore` per kitchen |
-| `reconcile.py` | `resolve_through`, kitchen-scope reconcile and decisions |
-| `auth.py` | device kitchen binding; the `kitchen` invite purpose and its approval |
+| `kitchens.py` | roles, active membership, `may_read` / `may_write` per collection, create, `add_member`, `set_member`, `remove_member`, per-item `merge` |
+| `sharing.py` `Hub` | `replicate` merges collaborative records through `kitchens`; `visible` includes the kitchen closure and a session's recipe; `restore(uid, kitchen_ids)`, `kitchen_lines`, `kitchen_members`, `kitchen_reconcile`, `kitchen_equate`, `resolve_in`, `end_expired` |
+| `reconcile.py` | `resolve_through`, `reconcile_scope`, `merge_scope` |
+| `auth.py` | a cook device is bound to a kitchen; the `kitchen` invite purpose and the owners' approval |
 
 ## 14. Decisions to ratify
 
@@ -248,9 +248,20 @@ be added".
 **K10.** *new* **Visibility of kitchen-bound records follows membership, and creators keep read access to their own after leaving.**  R: yes.
 
 **K11.** *new* **Accounts and devices under the generation-1 amendment, backend-only tables in an idempotent SQL script rather than a layout
-migration** (see `id-auth.md` 12, implementation notes).  R: yes.
+migration** (see `id-auth.md` 16).  R: yes.
 
-## 15. Not decided here
+## 15. Resolved during implementation
+
+1. **Members are added only by an approved invitation** (`Auth.decide`, which calls `kitchens.add_member`).  A writer's copy that tries to add a member item is
+   refused ("members are added through an invitation the person redeems"), because membership needs the joiner's own act as well as an owner's.
+2. **Leaving** is a member tombstoning their own item, by `remove_member` or by merge; the last-owner rule is checked after the merge and reverts the members
+   collection if it would break.  The owner role needs a verified contact both when joining and when an owner promotes a member.
+3. **Creating a kitchen from a device**: a new kitchen's copy must have its creator as the only member, as owner.  Others arrive by invitation.
+4. **Record fields merge as a group by the record's stamp; items merge by their own.**  A record's `owner` and a list or session's `kitchen` never change.
+5. **Roles are evaluated for the whole account** (the best role among its uids), so a person with two uids is one member.
+6. **`planned` sessions** and participants are in; solving timelines and deriving lists from supply are not (their own roadmap items).
+
+## 16. Not decided here
 
 - Kitchen as `author` of house recipes (`identity.md` Q7): still deferred; the restaurant owner authors and others fork.
 - Deriving shopping lists and solving timelines (their own roadmap items); this document says only what they bind to.

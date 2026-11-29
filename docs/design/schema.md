@@ -392,11 +392,12 @@ account   := id=primary uid, uids: [uid], capabilities: {word: bool|int}, quota?
              # capabilities: publish, llm, invite_user, public_share.  `user` (above) stays the profile; `account` is authentication and policy
 device    := id (minted by the device), account: uid, label, scope: full|cook|view, kitchen?: id (required for cook), cred_hash, key?: text (public key), created,
              last_seen, expires?: ts, state: pending|active|revoked
-invite    := id, purpose: device|introduction|kitchen|register, issuer?: uid (absent: the admin), code_hash (keyed), kind: typed|long, scope?,
-             selector?, kitchen?: id, role?: owner|cook|guest, until?: ts, handle?: text (the proposed handle),
-             created, expires, state: open|pending|used|cancelled, redeemed_by?: device | uid
-approval  := id, subject: device|contact|grant|uid, requester, issuer: uid, check: text (the short string both screens show),
-             state: pending|approved|denied, decided?: ts
+invite    := id, purpose: device|introduction|kitchen|register, issuer?: uid (absent: the admin), account?: uid (the account a device invite adds to),
+             code_hash (an HMAC under a secret kept outside the database), kind: typed|long, scope?, selector?, kitchen?: id, role?: owner|cook|guest,
+             until?: ts, handle?: text (the issuer's handle, which a typed code is redeemed with; for `register`, the handle proposed), created, expires,
+             state: open|used|cancelled
+approval  := id, subject: device|contact|kitchen|step_up, requester (a device ID, or a uid), issuer: uid ('' is the admin), check: text (four digits both
+             screens can show), state: pending|approved|denied|used, data: object, created, decided?: ts
 notice    := id, to: uid, kind: word (device-added, device-approved, device-revoked, invite-minted, invite-redeemed, contact-formed,
              grant-offered, grant-accepted, grant-revoked, member-added, member-removed, access-ended, advisory, ...), subject?: id, at: ts, read?: ts
 contact   := owner (= this side's uid), other: uid, handle: text, display_name?: text, petname?: text, how: code|scan, verified?: true,
@@ -573,3 +574,9 @@ they make something exact that this document left loose.  The files are authorit
     Food names must be unique within a graph to be written as text.  Full specification: `schema/text/format.md`.
 13. **Generations** (docs/design/evolution.md): the schema files live under `schema/g1/`, and the SQL baseline is `schema/sql/baseline.sql` with later layouts in
     `schema/sql/migrations/`.  A class P principal record may carry `schema` (omitted means 1); `record.type` in sqlite is not constrained.
+14. **Generation 1 was amended again** for `docs/design/kitchens.md` and `id-auth.md`, as it was for catalog slugs: `kitchen.members[].until`, `shopping_list.kitchen`,
+    `session.participants` and the session state `planned`, `share_grant.accepted`, and the record type `contact`.  Every addition is optional, so no existing
+    record becomes invalid and no version ID changes.  The frozen corpus is untouched.
+15. **Backend-only state is not in the layouts.**  `account`, `device`, `invite`, `approval`, `notice` and the rate-limit, scan and usage tables live in
+    `schema/sql/auth.sql`, which is idempotent and runs every time a store opens.  They are never exported, so they have no JSON Schema and no generation.
+16. **A grant's state is derived**, not stored: offered (no `accepted`), active (`accepted`, no `revoked`), revoked.  A grantee declining records `revoked`.
