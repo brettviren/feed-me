@@ -1,0 +1,298 @@
+[
+ {
+  "request": {
+   "body": {
+    "scope": "available"
+   },
+   "method": "POST",
+   "path": "/v1/catalogs"
+  },
+  "response": {
+   "body": {
+    "catalogs": [
+     {
+      "count": 1,
+      "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+      "name": "Mine",
+      "owner": {
+       "handle": "ann",
+       "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4"
+      },
+      "published": "2026-03-01T09:00:00Z"
+     }
+    ],
+    "total": 1
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "id": "6c0f3459-f79b-47ae-afba-91fc803468b6"
+   },
+   "method": "POST",
+   "path": "/v1/catalog"
+  },
+  "response": {
+   "body": {
+    "below": {
+     "bytes": 602,
+     "entries": 1,
+     "folders": 1
+    },
+    "catalog": {
+     "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+     "name": "Mine"
+    },
+    "nodes": [
+     {
+      "below": {
+       "entries": 1,
+       "folders": 0
+      },
+      "kind": "folder",
+      "name": "Pies",
+      "slug": "pies"
+     }
+    ],
+    "path": [],
+    "total": 1
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+    "path": [
+     "pies"
+    ]
+   },
+   "method": "POST",
+   "path": "/v1/catalog"
+  },
+  "response": {
+   "body": {
+    "below": {
+     "bytes": 602,
+     "entries": 1,
+     "folders": 0
+    },
+    "catalog": {
+     "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+     "name": "Mine"
+    },
+    "nodes": [
+     {
+      "kind": "entry",
+      "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+      "name": "Apple pie",
+      "type": "recipe",
+      "vid": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95"
+     }
+    ],
+    "path": [
+     "pies"
+    ],
+    "total": 1
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "limit": 10,
+    "q": "apple pie time<2h",
+    "scope": [
+     "available"
+    ]
+   },
+   "method": "POST",
+   "path": "/v1/search"
+  },
+  "response": {
+   "body": {
+    "hits": [
+     {
+      "facts": {
+       "declared": 0,
+       "diet": "unknown",
+       "dietKnown": false,
+       "time": 3600,
+       "total": 1
+      },
+      "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+      "name": "Apple pie",
+      "owner": {
+       "handle": "ann",
+       "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4"
+      },
+      "snippet": [
+       {
+        "mark": true,
+        "text": "Apple"
+       },
+       {
+        "mark": false,
+        "text": " pie"
+       }
+      ],
+      "source": "available",
+      "type": "recipe",
+      "vid": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+      "why": [
+       "name has it"
+      ]
+     }
+    ],
+    "query": "apple pie time<=1h59m59s",
+    "total": 1,
+    "warnings": []
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "id": "6c0f3459-f79b-47ae-afba-91fc803468b6"
+   },
+   "method": "POST",
+   "path": "/v1/catalog-entries"
+  },
+  "response": {
+   "body": {
+    "entries": [
+     {
+      "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+      "type": "recipe",
+      "vid": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95"
+     }
+    ],
+    "size": {
+     "bytes": 602,
+     "entries": 1
+    },
+    "total": 1
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "closure": true,
+    "vids": [
+     "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95"
+    ]
+   },
+   "method": "POST",
+   "path": "/v1/get"
+  },
+  "response": {
+   "body": {
+    "blobs": [],
+    "denied": [],
+    "lines": [
+     {
+      "body": {
+       "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "name": "Pan",
+       "prev": [],
+       "schema": 1,
+       "type": "equipment"
+      },
+      "env": {
+       "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+       "finalized_at": "2026-01-01T00:11:00Z",
+       "slug": "equipment:pan"
+      },
+      "id": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+      "kind": "version"
+     },
+     {
+      "body": {
+       "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "foods": [
+        {
+         "name": "Pie",
+         "pkey": "bbbayn3b",
+         "qty": {
+          "u": "portion",
+          "v": "4"
+         }
+        },
+        {
+         "ingredient": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+         "pkey": "y3a4rogu",
+         "qty": {
+          "u": "g",
+          "v": "200"
+         },
+         "seq": 1
+        }
+       ],
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "name": "Apple pie",
+       "prev": [],
+       "schema": 1,
+       "steps": [
+        {
+         "active": 600,
+         "duration": 3600,
+         "equipment": [
+          {
+           "akey": "sb2glshv",
+           "equipment": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee"
+          }
+         ],
+         "in": [
+          "y3a4rogu"
+         ],
+         "name": "Bake",
+         "out": [
+          "bbbayn3b"
+         ],
+         "pkey": "o47owoo5",
+         "seq": 1
+        }
+       ],
+       "type": "recipe"
+      },
+      "env": {
+       "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+       "finalized_at": "2026-01-01T00:18:00Z",
+       "slug": "recipe:apple-pie"
+      },
+      "id": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+      "kind": "version"
+     },
+     {
+      "body": {
+       "aisle": "other",
+       "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "name": "Flour",
+       "prev": [],
+       "schema": 1,
+       "type": "ingredient"
+      },
+      "env": {
+       "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+       "finalized_at": "2026-01-01T00:05:00Z",
+       "slug": "ingredient:flour"
+      },
+      "id": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+      "kind": "version"
+     }
+    ],
+    "missing": []
+   },
+   "status": 200
+  }
+ }
+]

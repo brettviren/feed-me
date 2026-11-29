@@ -1,0 +1,1470 @@
+[
+ {
+  "request": {
+   "body": {
+    "cursor": null,
+    "limit": 200,
+    "push": [
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "prev": [],
+        "schema": 1,
+        "type": "equipment"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:11:00Z",
+        "slug": "equipment:pan"
+       },
+       "id": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "prev": [],
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:18:00Z",
+        "slug": "recipe:apple-pie"
+       },
+       "id": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "prev": [],
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:05:00Z",
+        "slug": "ingredient:flour"
+       },
+       "id": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "schema": 1,
+        "type": "equipment"
+       },
+       "kind": "draft",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "stamp": "2026-01-01T00:12:00Z-0008-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "kind": "draft",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "stamp": "2026-01-01T00:06:00Z-0004-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "35bf992d-c9e9-4616-a12e-7696a6cecc1b"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "kind": "draft",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "stamp": "2026-01-01T00:19:00Z-0013-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-01-01T00:01:00Z",
+       "handle": "ann",
+       "id": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:02:00Z-0001-cd613e30",
+       "type": "user"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-01-01T00:20:00Z",
+       "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+       "items": [
+        {
+         "eid": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "kind": "folder",
+         "name": "Pies",
+         "slug": "pies",
+         "stamp": "2026-01-01T00:22:00Z-0015-cd613e30"
+        },
+        {
+         "eid": "ab99254a-e901-435c-947d-380d81f9c1f6",
+         "kind": "entry",
+         "parent": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "stamp": "2026-01-01T00:24:00Z-0017-cd613e30",
+         "target": {
+          "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+         }
+        }
+       ],
+       "kind": "record",
+       "name": "Mine",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "slug": "mine",
+       "stamp": "2026-01-01T00:25:00Z-0018-cd613e30",
+       "type": "catalog"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "decided": "2026-01-01T00:14:00Z",
+       "kind": "record",
+       "member": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "equipment/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:13:00Z-0009-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "decided": "2026-01-01T00:08:00Z",
+       "kind": "record",
+       "member": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "ingredient/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:07:00Z-0005-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "name": "equipment:pan",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:10:00Z-0007-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "name": "ingredient:flour",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:04:00Z-0003-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "name": "recipe:apple-pie",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:16:00Z-0011-cd613e30",
+       "type": "slug"
+      }
+     }
+    ],
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxMywiaCI6bnVsbCwiYSI6bnVsbH0",
+    "more": false,
+    "notices": 1,
+    "pull": [
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "prev": [],
+        "schema": 1,
+        "type": "equipment"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:11:00Z",
+        "slug": "equipment:pan"
+       },
+       "id": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "prev": [],
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:05:00Z",
+        "slug": "ingredient:flour"
+       },
+       "id": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "prev": [],
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:18:00Z",
+        "slug": "recipe:apple-pie"
+       },
+       "id": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "schema": 1,
+        "type": "equipment"
+       },
+       "kind": "draft",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "stamp": "2026-01-01T00:12:00Z-0008-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "kind": "draft",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "stamp": "2026-01-01T00:06:00Z-0004-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "35bf992d-c9e9-4616-a12e-7696a6cecc1b"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "kind": "draft",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "stamp": "2026-01-01T00:19:00Z-0013-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-03-01T09:00:00Z",
+       "handle": "ann",
+       "id": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-03-01T09:00:00Z-0001-6513270e",
+       "type": "user"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-01-01T00:20:00Z",
+       "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+       "items": [
+        {
+         "eid": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "kind": "folder",
+         "name": "Pies",
+         "slug": "pies",
+         "stamp": "2026-01-01T00:22:00Z-0015-cd613e30"
+        },
+        {
+         "eid": "ab99254a-e901-435c-947d-380d81f9c1f6",
+         "kind": "entry",
+         "parent": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "stamp": "2026-01-01T00:24:00Z-0017-cd613e30",
+         "target": {
+          "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+         }
+        }
+       ],
+       "kind": "record",
+       "name": "Mine",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "slug": "mine",
+       "stamp": "2026-01-01T00:25:00Z-0018-cd613e30",
+       "type": "catalog"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "decided": "2026-01-01T00:14:00Z",
+       "kind": "record",
+       "member": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "equipment/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:13:00Z-0009-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "decided": "2026-01-01T00:08:00Z",
+       "kind": "record",
+       "member": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "ingredient/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:07:00Z-0005-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "name": "equipment:pan",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:10:00Z-0007-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "name": "ingredient:flour",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:04:00Z-0003-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "name": "recipe:apple-pie",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:16:00Z-0011-cd613e30",
+       "type": "slug"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 3,
+     "published": 0,
+     "records": 6,
+     "versions": 3
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxMywiaCI6bnVsbCwiYSI6bnVsbH0",
+    "limit": 200,
+    "push": [
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "prev": [],
+        "schema": 1,
+        "type": "equipment"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:11:00Z",
+        "slug": "equipment:pan"
+       },
+       "id": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "prev": [],
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:18:00Z",
+        "slug": "recipe:apple-pie"
+       },
+       "id": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "prev": [],
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:05:00Z",
+        "slug": "ingredient:flour"
+       },
+       "id": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "schema": 1,
+        "type": "equipment"
+       },
+       "kind": "draft",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "stamp": "2026-01-01T00:12:00Z-0008-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "kind": "draft",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "stamp": "2026-01-01T00:06:00Z-0004-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "35bf992d-c9e9-4616-a12e-7696a6cecc1b"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "kind": "draft",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "stamp": "2026-01-01T00:19:00Z-0013-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-03-01T09:00:00Z",
+       "handle": "ann",
+       "id": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-03-01T09:00:00Z-0001-6513270e",
+       "type": "user"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-01-01T00:20:00Z",
+       "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+       "items": [
+        {
+         "eid": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "kind": "folder",
+         "name": "Pies",
+         "slug": "pies",
+         "stamp": "2026-01-01T00:22:00Z-0015-cd613e30"
+        },
+        {
+         "eid": "ab99254a-e901-435c-947d-380d81f9c1f6",
+         "kind": "entry",
+         "parent": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "stamp": "2026-01-01T00:24:00Z-0017-cd613e30",
+         "target": {
+          "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+         }
+        }
+       ],
+       "kind": "record",
+       "name": "Mine",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "slug": "mine",
+       "stamp": "2026-01-01T00:25:00Z-0018-cd613e30",
+       "type": "catalog"
+      }
+     },
+     {
+      "line": {
+       "attr": "tag",
+       "created": "2026-01-01T00:26:00Z",
+       "id": "966baea1-48be-4b13-8da9-8f1d3099fdf5",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:27:00Z-0019-cd613e30",
+       "targets": [
+        {
+         "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+        }
+       ],
+       "type": "attribute",
+       "value": "weeknight",
+       "visibility": "private"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "decided": "2026-01-01T00:14:00Z",
+       "kind": "record",
+       "member": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "equipment/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:13:00Z-0009-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "decided": "2026-01-01T00:08:00Z",
+       "kind": "record",
+       "member": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "ingredient/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:07:00Z-0005-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "name": "equipment:pan",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:10:00Z-0007-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "name": "ingredient:flour",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:04:00Z-0003-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "name": "recipe:apple-pie",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:16:00Z-0011-cd613e30",
+       "type": "slug"
+      }
+     }
+    ],
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxNCwiaCI6bnVsbCwiYSI6bnVsbH0",
+    "more": false,
+    "notices": 2,
+    "pull": [
+     {
+      "line": {
+       "attr": "tag",
+       "created": "2026-01-01T00:26:00Z",
+       "id": "966baea1-48be-4b13-8da9-8f1d3099fdf5",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:27:00Z-0019-cd613e30",
+       "targets": [
+        {
+         "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+        }
+       ],
+       "type": "attribute",
+       "value": "weeknight",
+       "visibility": "private"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 1,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "note": "the second device"
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": null,
+    "limit": 4,
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6InMiLCJxIjoxMywiaCI6bnVsbCwiYSI6WzMsIjM1YmY5OTJkLWM5ZTktNDYxNi1hMTJlLTc2OTZhNmNlY2MxYiJdfQ",
+    "more": true,
+    "notices": 2,
+    "pull": [
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "prev": [],
+        "schema": 1,
+        "type": "equipment"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:11:00Z",
+        "slug": "equipment:pan"
+       },
+       "id": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "prev": [],
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:05:00Z",
+        "slug": "ingredient:flour"
+       },
+       "id": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "prev": [],
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "env": {
+        "device": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+        "finalized_at": "2026-01-01T00:18:00Z",
+        "slug": "recipe:apple-pie"
+       },
+       "id": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "kind": "version"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+        "name": "Pan",
+        "schema": 1,
+        "type": "equipment"
+       },
+       "kind": "draft",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "stamp": "2026-01-01T00:12:00Z-0008-cd613e30"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 0,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6InMiLCJxIjoxMywiaCI6bnVsbCwiYSI6WzMsIjM1YmY5OTJkLWM5ZTktNDYxNi1hMTJlLTc2OTZhNmNlY2MxYiJdfQ",
+    "limit": 4,
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6InMiLCJxIjoxMywiaCI6bnVsbCwiYSI6WzQsIjZjMGYzNDU5LWY3OWItNDdhZS1hZmJhLTkxZmM4MDM0NjhiNiJdfQ",
+    "more": true,
+    "notices": 2,
+    "pull": [
+     {
+      "line": {
+       "base": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "body": {
+        "aisle": "other",
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+        "name": "Flour",
+        "schema": 1,
+        "type": "ingredient"
+       },
+       "kind": "draft",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "stamp": "2026-01-01T00:06:00Z-0004-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "base": "sha256:355a1e492d6f94f518f906a4c8742c6493e7de1a853ef58fff4e5cad13337f95",
+       "body": {
+        "author": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+        "foods": [
+         {
+          "name": "Pie",
+          "pkey": "bbbayn3b",
+          "qty": {
+           "u": "portion",
+           "v": "4"
+          }
+         },
+         {
+          "ingredient": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+          "pkey": "y3a4rogu",
+          "qty": {
+           "u": "g",
+           "v": "200"
+          },
+          "seq": 1
+         }
+        ],
+        "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+        "name": "Apple pie",
+        "schema": 1,
+        "steps": [
+         {
+          "active": 600,
+          "duration": 3600,
+          "equipment": [
+           {
+            "akey": "sb2glshv",
+            "equipment": "35bf992d-c9e9-4616-a12e-7696a6cecc1b"
+           }
+          ],
+          "in": [
+           "y3a4rogu"
+          ],
+          "name": "Bake",
+          "out": [
+           "bbbayn3b"
+          ],
+          "pkey": "o47owoo5",
+          "seq": 1
+         }
+        ],
+        "type": "recipe"
+       },
+       "kind": "draft",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "stamp": "2026-01-01T00:19:00Z-0013-cd613e30"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-03-01T09:00:00Z",
+       "handle": "ann",
+       "id": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-03-01T09:00:00Z-0001-6513270e",
+       "type": "user"
+      }
+     },
+     {
+      "line": {
+       "created": "2026-01-01T00:20:00Z",
+       "id": "6c0f3459-f79b-47ae-afba-91fc803468b6",
+       "items": [
+        {
+         "eid": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "kind": "folder",
+         "name": "Pies",
+         "slug": "pies",
+         "stamp": "2026-01-01T00:22:00Z-0015-cd613e30"
+        },
+        {
+         "eid": "ab99254a-e901-435c-947d-380d81f9c1f6",
+         "kind": "entry",
+         "parent": "b610a9f7-f927-4f4e-b8b3-33a8e5446dd4",
+         "stamp": "2026-01-01T00:24:00Z-0017-cd613e30",
+         "target": {
+          "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+         }
+        }
+       ],
+       "kind": "record",
+       "name": "Mine",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "slug": "mine",
+       "stamp": "2026-01-01T00:25:00Z-0018-cd613e30",
+       "type": "catalog"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 0,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6InMiLCJxIjoxMywiaCI6bnVsbCwiYSI6WzQsIjZjMGYzNDU5LWY3OWItNDdhZS1hZmJhLTkxZmM4MDM0NjhiNiJdfQ",
+    "limit": 4,
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6InMiLCJxIjoxMywiaCI6bnVsbCwiYSI6WzUsInNsdWc6MWUyZmViODktNDE0Yy00NDNjLTkwMjctYzRkMWMzODZiYmM0L2luZ3JlZGllbnQ6ZmxvdXIiXX0",
+    "more": true,
+    "notices": 2,
+    "pull": [
+     {
+      "line": {
+       "canonical": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "decided": "2026-01-01T00:14:00Z",
+       "kind": "record",
+       "member": "sha256:164b854e5888474a281677d1696c916d95d9d3c4e355784384c874634d4103ee",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "equipment/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:13:00Z-0009-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "canonical": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "decided": "2026-01-01T00:08:00Z",
+       "kind": "record",
+       "member": "sha256:f058b9404eef0b5f689fa96e5e56da799a6449a20dd5e6d320107a9a0ccab77b",
+       "method": "self",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "profile": "ingredient/1",
+       "scope": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:07:00Z-0005-cd613e30",
+       "type": "equiv"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+       "name": "equipment:pan",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:10:00Z-0007-cd613e30",
+       "type": "slug"
+      }
+     },
+     {
+      "line": {
+       "kind": "record",
+       "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+       "name": "ingredient:flour",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:04:00Z-0003-cd613e30",
+       "type": "slug"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 0,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6InMiLCJxIjoxMywiaCI6bnVsbCwiYSI6WzUsInNsdWc6MWUyZmViODktNDE0Yy00NDNjLTkwMjctYzRkMWMzODZiYmM0L2luZ3JlZGllbnQ6ZmxvdXIiXX0",
+    "limit": 4,
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxMywiaCI6bnVsbCwiYSI6bnVsbH0",
+    "more": false,
+    "notices": 2,
+    "pull": [
+     {
+      "line": {
+       "kind": "record",
+       "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+       "name": "recipe:apple-pie",
+       "namespace": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:16:00Z-0011-cd613e30",
+       "type": "slug"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 0,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxMywiaCI6bnVsbCwiYSI6bnVsbH0",
+    "limit": 4,
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxNCwiaCI6bnVsbCwiYSI6bnVsbH0",
+    "more": false,
+    "notices": 2,
+    "pull": [
+     {
+      "line": {
+       "attr": "tag",
+       "created": "2026-01-01T00:26:00Z",
+       "id": "966baea1-48be-4b13-8da9-8f1d3099fdf5",
+       "kind": "record",
+       "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+       "stamp": "2026-01-01T00:27:00Z-0019-cd613e30",
+       "targets": [
+        {
+         "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c"
+        }
+       ],
+       "type": "attribute",
+       "value": "weeknight",
+       "visibility": "private"
+      }
+     }
+    ],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 0,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxNCwiaCI6bnVsbCwiYSI6bnVsbH0",
+    "limit": 4,
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "cursor": "fm1.eyJ1Ijoib3duIiwiayI6ImQiLCJxIjoxNCwiaCI6bnVsbCwiYSI6bnVsbH0",
+    "more": false,
+    "notices": 2,
+    "pull": [],
+    "refused": [],
+    "report": {
+     "blobs": 0,
+     "conflicts": [],
+     "drafts": 0,
+     "published": 0,
+     "records": 0,
+     "versions": 0
+    },
+    "wanted": {
+     "blobs": []
+    }
+   },
+   "status": 200
+  }
+ }
+]

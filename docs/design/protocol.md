@@ -649,3 +649,27 @@ removed only by *unload*; it is a one-off fetch, not a subscription** (6.5).  Ra
 - **Mirroring *available*.**  Not wholesale by default; loaded on descent or from a search; *Load all* at or below the current level mirrors that subtree, held as `mirrored:<catalog>` (N17).  A subscription to a
   public catalog is **not** wanted; following changes is *keep with follow*.
 - **Idempotency window.**  Seven days is right (N18).
+
+## 16. Implementation status and what implementing it settled
+
+The backend side is implemented in `src/feed_me/api/` (`feed-me hub --db FILE` serves it, the PWA shell at `/app/`).  Tests speak it through a fake PWA (`tests/pwa_client.py`,
+`tests/protocol_world.py`): `test_protocol_identity.py`, `test_protocol_sync.py`, `test_protocol_sharing.py`, `test_protocol_discover.py`, and the golden transcripts of
+`tests/vectors/protocol/` (`test_protocol_vectors.py`).  What implementing it fixed, beyond what sections 1 to 15 said:
+
+- **`step-up`** answers `{method: "present"}` for a person with one device (send `confirmation: true`) or `{method: "approval", confirmation: <approval id>, check: "4821"}` when another device
+  of the account must approve; the message needing it then carries `confirmation`.
+- **A typed code is redeemed with the issuer's handle** (`enroll`, `invite-redeem`: the `handle` field), as `id-auth.md` 8 requires.
+- **Versions and authorship.**  A version of a lineage the hub has not seen is taken only from its **author**, so nobody can make a lineage that looks like someone else's (what holdings count as a
+  person's own); a version of a lineage the hub already knows is taken from anyone, because it is content-addressed.  The reason is `not-author`.  Consequence, to decide later: a version adopted from
+  an out-of-band bundle whose author the hub has never heard of stays on the device until the author's lineage reaches the hub.
+- **Unchanged is not a change.**  Pushing a record, draft or relation the hub already has (same or older stamp) writes nothing, so a device may push its whole library each time without waking the
+  other devices' feeds.
+- **The change log** is a table filled by triggers on the replicated tables (`change`, in `auth.sql`); a cursor is `fm1.` and base64 of a small JSON object (`s` a snapshot position, `d` a delta
+  position).  Trimming of the log (`change_floor`) is not scheduled yet; a cursor older than the floor is `cursor-expired`.
+- **`shared` is accepted grants only; public (`*`) grants are *available*** and reached by `search`, `catalogs`, `catalog`, `catalog-entries` and `get`, never delivered by themselves.
+- **`catalogs`** lists whole catalogs granted (a grant whose selector is a catalog); a granted folder or lineage is found through `search` and, if accepted, through `shared`.
+- **Limits.**  `ping.limits` gained `push_lines` (500).  `blob_sizes` is empty: the backend serves originals, and `size` is ignored, until it makes smaller ones.
+- **Not offered yet** (their capability is off in `ping` and each answers `403 capability`): `request`, `request-status`, the Web Push messages, `barcode-lookup`.
+- **Not yet built**: JSON Schemas for each message (the transcripts are the contract for now), a general per-address rate limiter (enrollment and redemption are limited, as before), purging
+  of the idempotency log after its retention, and the configuration file for the policy (flags `--registration` and `--url` stand in).
+

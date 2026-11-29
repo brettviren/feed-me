@@ -239,6 +239,31 @@ def web(db, jsonl, user, host, port, allow_host, debug):
     create_app(lib, guard.allowed_hosts(host, port, allow_host)).run(host=host, port=port, debug=debug)
 
 
+@cli.command(context_settings=CONTEXT)
+@click.option("--db", required=True, type=click.Path(dir_okay=False, path_type=Path), help="The hub's database file (made if missing).")
+@click.option("--host", default="127.0.0.1", show_default=True)
+@click.option("--port", type=int, default=5001, show_default=True)
+@click.option("--base-path", default="", help="Serve under this path prefix (behind a proxy), for the API and the PWA alike.")
+@click.option("--url", "urls", multiple=True, help="Another base URL of this same hub, listed in `ping` (repeat for several).")
+@click.option("--registration", type=click.Choice(["invite", "open"]), default="invite", show_default=True, help="Whether anyone may make an account.")
+def hub(db, host, port, base_path, urls, registration):
+    """Serve the feed-me protocol (docs/design/protocol.md): accounts, devices, sync, sharing, search and the PWA at /app/.
+
+    Make the first account with `feed-me user add HANDLE --db FILE`; the printed code links a device (the PWA's Welcome page, or any client
+    that speaks the protocol).  Credentials travel over TLS or loopback only: put a TLS proxy in front before serving beyond this machine."""
+    from .api import Backend, create_app
+    from .auth import Policy
+    from .env import Env
+    from .store import Store
+
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        click.echo("warning: serving beyond this machine without TLS: devices must not send credentials over plain http", err=True)
+    store = Store(db, shared=True)
+    backend = Backend(store, Env.system(), Policy(registration=registration), urls=tuple(urls))
+    click.echo(f"hub {backend.auth.backend_id()} serving {db} at http://{host}:{port}{('/' + base_path.strip('/')) if base_path.strip('/') else ''}/ (PWA at /app/)", err=True)
+    create_app(backend, base_path=base_path).run(host=host, port=port)
+
+
 @cli.group(cls=Group, context_settings=CONTEXT)
 def pwa():
     """The PWA shell (docs/design/pwa.md): what it is called, and a static copy to host elsewhere."""

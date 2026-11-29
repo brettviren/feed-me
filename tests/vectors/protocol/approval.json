@@ -1,0 +1,249 @@
+[
+ {
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/ping"
+  },
+  "response": {
+   "body": {
+    "backend_id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+    "capabilities": {
+     "catalogs": true,
+     "llm": false,
+     "push": false,
+     "request": [],
+     "search": true
+    },
+    "generation": 1,
+    "layout": "sqlite-1",
+    "limits": {
+     "blob_sizes": [],
+     "inline_blob": 65536,
+     "max_blob": 8388608,
+     "max_body": 4194304,
+     "page_bytes": 1048576,
+     "page_lines": 200,
+     "push_lines": 500,
+     "request_retention_days": 7,
+     "search_page": 50
+    },
+    "name": "feed-me",
+    "protocol": {
+     "preferred": 1,
+     "versions": [
+      1
+     ]
+    },
+    "purposes": [
+     "device",
+     "introduction",
+     "kitchen",
+     "register"
+    ],
+    "reads": [
+     1
+    ],
+    "registration": "invite",
+    "schemes": [
+     "Bearer"
+    ],
+    "scopes": [
+     "view",
+     "cook",
+     "full"
+    ],
+    "software": "feed-me 0.1.0",
+    "time": "2026-03-01T09:00:00Z",
+    "ttl": {
+     "admin": 604800,
+     "long": 86400,
+     "typed": 900
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "code": "<code>",
+    "cred_hash": "f9457735821ef1e078cfa944a2e05b079510cb97d885bee54aae3fb7973af2c5",
+    "device_id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+    "handle": "ann",
+    "label": "tablet",
+    "uid": "a170b338-3926-4059-b28c-105d1fb17c23"
+   },
+   "method": "POST",
+   "path": "/v1/enroll"
+  },
+  "response": {
+   "body": {
+    "account": "9531985d-5d9d-49f8-9818-e811892f902b",
+    "approval": "0fd630f1-f29d-4da9-953f-48f1a09f76b5",
+    "backend_id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+    "check": "2825",
+    "device": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+    "handle": "ann",
+    "kitchen": null,
+    "scope": "full",
+    "state": "pending",
+    "uids": [
+     "9531985d-5d9d-49f8-9818-e811892f902b"
+    ]
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/v1/me"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "forbidden",
+     "message": "this device is waiting to be approved",
+     "problems": null,
+     "reason": "pending-approval",
+     "retry_after": null
+    }
+   },
+   "status": 403
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "device_id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+   },
+   "method": "POST",
+   "path": "/v1/enroll-status"
+  },
+  "response": {
+   "body": {
+    "account": "9531985d-5d9d-49f8-9818-e811892f902b",
+    "approval": "0fd630f1-f29d-4da9-953f-48f1a09f76b5",
+    "backend_id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+    "check": "2825",
+    "device": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+    "handle": "ann",
+    "kitchen": null,
+    "scope": "full",
+    "state": "pending",
+    "uids": [
+     "9531985d-5d9d-49f8-9818-e811892f902b"
+    ]
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "device_id": "90c192cf-d3ac-44af-8f21-ddb66cad4a26"
+   },
+   "method": "POST",
+   "path": "/v1/enroll-status"
+  },
+  "response": {
+   "body": {
+    "account": "9531985d-5d9d-49f8-9818-e811892f902b",
+    "backend_id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+    "device": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+    "handle": "ann",
+    "kitchen": null,
+    "scope": "full",
+    "state": "active",
+    "uids": [
+     "9531985d-5d9d-49f8-9818-e811892f902b",
+     "a170b338-3926-4059-b28c-105d1fb17c23"
+    ]
+   },
+   "status": 200
+  }
+ },
+ {
+  "note": "the other device's side"
+ },
+ {
+  "request": {
+   "body": {
+    "confirmation": true,
+    "kind": "typed",
+    "purpose": "device"
+   },
+   "method": "POST",
+   "path": "/v1/invite-create"
+  },
+  "response": {
+   "body": {
+    "code": "<code>",
+    "expires": "2026-03-01T09:15:00Z",
+    "id": "8d116ece-1738-47d9-bd9c-172411e20b8f",
+    "kind": "typed",
+    "purpose": "device"
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {},
+   "method": "POST",
+   "path": "/v1/approval-list"
+  },
+  "response": {
+   "body": {
+    "approvals": [
+     {
+      "check": "2825",
+      "created": "2026-03-01T09:00:00Z",
+      "data": {
+       "device": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+       "label": "tablet",
+       "register_by": null
+      },
+      "decided": null,
+      "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5",
+      "issuer": "9531985d-5d9d-49f8-9818-e811892f902b",
+      "requester": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+      "state": "pending",
+      "subject": "device"
+     }
+    ]
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "approve": true,
+    "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5"
+   },
+   "method": "POST",
+   "path": "/v1/approval-decide"
+  },
+  "response": {
+   "body": {
+    "check": "2825",
+    "created": "2026-03-01T09:00:00Z",
+    "data": {
+     "device": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+     "label": "tablet",
+     "register_by": null
+    },
+    "decided": "2026-03-01T09:00:00Z",
+    "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5",
+    "issuer": "9531985d-5d9d-49f8-9818-e811892f902b",
+    "requester": "90c192cf-d3ac-44af-8f21-ddb66cad4a26",
+    "state": "approved",
+    "subject": "device"
+   },
+   "status": 200
+  }
+ }
+]

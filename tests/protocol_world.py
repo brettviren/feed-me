@@ -1,5 +1,7 @@
 """A backend served by the protocol layer, and the people who use it: for tests that talk to it the way a frontend does."""
 
+import hashlib
+
 from feed_me.api import Backend, create_app
 from feed_me.auth import Policy
 from feed_me.store import Store
@@ -24,7 +26,9 @@ class Server:
         return self.backend.hub
 
     def pwa(self, label="phone") -> FakePwa:
-        return FakePwa(self.client, label=label, uid=self.env.uuid(), device_id=self.env.uuid())
+        device_id = self.env.uuid()
+        return FakePwa(self.client, label=label, uid=self.env.uuid(), device_id=device_id,
+                       token="fm_" + hashlib.sha256(("token:" + device_id).encode()).hexdigest()[:43])  # repeatable: transcripts are compared
 
     def person(self, handle: str, label="phone", lib=None) -> FakePwa:
         """A new account made the ratified way: the admin's code redeemed by a device that brings its own uid (a library's, if given)."""

@@ -1,0 +1,171 @@
+[
+ {
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/v1/me"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "unauthorized",
+     "message": "authentication required",
+     "problems": null,
+     "reason": "unauthorized",
+     "retry_after": null
+    }
+   },
+   "status": 401
+  }
+ },
+ {
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/v1/nothing-like-this"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "bad-request",
+     "message": "no message 'nothing-like-this'",
+     "problems": null,
+     "reason": "unknown-message",
+     "retry_after": null
+    }
+   },
+   "status": 400
+  }
+ },
+ {
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/v9/me"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "protocol-unsupported",
+     "message": "this server does not speak that protocol version",
+     "problems": null,
+     "reason": null,
+     "retry_after": null
+    }
+   },
+   "status": 426
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "purpose": "introduction"
+   },
+   "method": "POST",
+   "path": "/v1/invite-create"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "bad-request",
+     "message": "FM-Request is required for this message",
+     "problems": null,
+     "reason": "missing-field",
+     "retry_after": null
+    }
+   },
+   "status": 400
+  }
+ },
+ {
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/v1/me"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "bad-request",
+     "message": "the body is a JSON object",
+     "problems": null,
+     "reason": "malformed",
+     "retry_after": null
+    }
+   },
+   "status": 400
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "cursor": "garbage",
+    "subscription": "own"
+   },
+   "method": "POST",
+   "path": "/v1/sync"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "gone",
+     "message": "that cursor cannot be continued: start again with a null cursor",
+     "problems": null,
+     "reason": "cursor-expired",
+     "retry_after": null
+    }
+   },
+   "status": 410
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "device_id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+    "label": "main"
+   },
+   "method": "POST",
+   "path": "/v1/device-rename"
+  },
+  "response": {
+   "body": {},
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "device_id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+    "label": "main"
+   },
+   "method": "POST",
+   "path": "/v1/device-rename"
+  },
+  "response": {
+   "body": {},
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "device_id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+    "label": "other"
+   },
+   "method": "POST",
+   "path": "/v1/device-rename"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "conflict",
+     "message": "that request ID was used for a different request",
+     "problems": null,
+     "reason": "request-reused",
+     "retry_after": null
+    }
+   },
+   "status": 409
+  }
+ }
+]

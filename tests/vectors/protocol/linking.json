@@ -1,0 +1,172 @@
+[
+ {
+  "request": {
+   "body": null,
+   "method": "GET",
+   "path": "/ping"
+  },
+  "response": {
+   "body": {
+    "backend_id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+    "capabilities": {
+     "catalogs": true,
+     "llm": false,
+     "push": false,
+     "request": [],
+     "search": true
+    },
+    "generation": 1,
+    "layout": "sqlite-1",
+    "limits": {
+     "blob_sizes": [],
+     "inline_blob": 65536,
+     "max_blob": 8388608,
+     "max_body": 4194304,
+     "page_bytes": 1048576,
+     "page_lines": 200,
+     "push_lines": 500,
+     "request_retention_days": 7,
+     "search_page": 50
+    },
+    "name": "feed-me",
+    "protocol": {
+     "preferred": 1,
+     "versions": [
+      1
+     ]
+    },
+    "purposes": [
+     "device",
+     "introduction",
+     "kitchen",
+     "register"
+    ],
+    "reads": [
+     1
+    ],
+    "registration": "invite",
+    "schemes": [
+     "Bearer"
+    ],
+    "scopes": [
+     "view",
+     "cook",
+     "full"
+    ],
+    "software": "feed-me 0.1.0",
+    "time": "2026-03-01T09:00:00Z",
+    "ttl": {
+     "admin": 604800,
+     "long": 86400,
+     "typed": 900
+    }
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "code": "<code>",
+    "cred_hash": "386f227fd243700838527d377df1736fbf4326bc9d1c245cb69e075dd80bc9ef",
+    "device_id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+    "handle": "ann",
+    "label": "phone",
+    "uid": "9531985d-5d9d-49f8-9818-e811892f902b"
+   },
+   "method": "POST",
+   "path": "/v1/enroll"
+  },
+  "response": {
+   "body": {
+    "account": "9531985d-5d9d-49f8-9818-e811892f902b",
+    "backend_id": "6b0d549b-6f03-475a-9600-a35a099950d8",
+    "device": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+    "handle": "ann",
+    "kitchen": null,
+    "scope": "full",
+    "state": "active",
+    "uids": [
+     "9531985d-5d9d-49f8-9818-e811892f902b"
+    ]
+   },
+   "status": 200
+  }
+ },
+ {
+  "request": {
+   "body": {
+    "code": "<code>",
+    "cred_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "device_id": "other",
+    "handle": "ann",
+    "label": "x",
+    "uid": "9531985d-5d9d-49f8-9818-e811892f902b"
+   },
+   "method": "POST",
+   "path": "/v1/enroll"
+  },
+  "response": {
+   "body": {
+    "error": {
+     "code": "forbidden",
+     "message": "unknown account or bad or expired code",
+     "problems": null,
+     "reason": "bad-code",
+     "retry_after": null
+    }
+   },
+   "status": 403
+  }
+ },
+ {
+  "request": {
+   "body": null,
+   "method": "POST",
+   "path": "/v1/me"
+  },
+  "response": {
+   "body": {
+    "account": {
+     "capabilities": {
+      "invite_user": false,
+      "llm": false,
+      "public_share": true,
+      "publish": true
+     },
+     "handle": "ann",
+     "primary": "9531985d-5d9d-49f8-9818-e811892f902b",
+     "quota": {},
+     "uid": "9531985d-5d9d-49f8-9818-e811892f902b",
+     "uids": [
+      "9531985d-5d9d-49f8-9818-e811892f902b"
+     ]
+    },
+    "device": {
+     "account": "9531985d-5d9d-49f8-9818-e811892f902b",
+     "claim_uid": null,
+     "created": "2026-03-01T09:00:00Z",
+     "expires": "2026-05-30T09:00:00Z",
+     "id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+     "key": null,
+     "kitchen": null,
+     "label": "phone",
+     "last_seen": "2026-03-01T09:00:00Z",
+     "scope": "full",
+     "state": "active"
+    },
+    "notices": 1,
+    "subscriptions": [
+     {
+      "id": "own"
+     },
+     {
+      "id": "shared"
+     }
+    ],
+    "unread": 1
+   },
+   "status": 200
+  }
+ }
+]
