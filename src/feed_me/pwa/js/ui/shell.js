@@ -1,7 +1,7 @@
 // The frame around every page: top bar, update banner, page, toolbar (pwa.md 7).
 import { html } from '../vendor/lit-html.js';
 import { href } from './router.js';
-import { pageOf, home, stub, settings, banner } from './pages.js';
+import { pageOf, home, stub, settings, banner, browse, data } from './pages.js';
 import { bannerVisible } from './update.js';
 
 const TOOLBAR = [
@@ -12,6 +12,8 @@ const TOOLBAR = [
 function body(route, ctx) {
   if (route.name === 'home') return home(ctx);
   if (route.name === 'settings') return settings(ctx);
+  if (route.name === 'browse') return browse(ctx, route);
+  if (route.name === 'data') return data(ctx);
   return stub(route);
 }
 

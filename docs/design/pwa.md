@@ -120,7 +120,7 @@ not.
 | Images | thumbnails (320 px) decoded on view; full size only on tap |
 
 **Spike (first work item after ratification, about a week):** the shell, router, `core/` canon+hash against the frozen corpus, a local store loaded
-with the import fodder (about 700 recipes) plus a synthetic 5,000, Home, Browse, Recipe, Search, the service worker and an install on one phone.  It
+with the import fodder (22 recipes, 139 ingredients and 13 equipment: 174 versions) plus a synthetic 5,000 recipes, Home, Browse, Recipe, Search, the service worker and an install on one phone.  It
 measures the budgets above.  It decides P1.  Measuring comes before building because a framework decision made on taste is the expensive kind.
 
 **Tooling:** Node 20 or later for tests only (`node --test`, no packages); JSDoc types checked with `tsc --checkJs` as a dev tool; a Python script
@@ -163,7 +163,7 @@ Browser storage is IndexedDB, with the layout and migration rules of `evolution.
 | `held` | `[vid, reason]` | why a version is here: `own`, `adopted`, `shared:<uid>`, `pinned-by:<vid>`, `viewed` (with last-used time) | no |
 | `lineages` | `lid` | type, author, heads | derived from versions |
 | `drafts` | `lid` | working copies | to the owner's account (`identity.md` 5.7) |
-| `records` | `id`, index by `type` | class P: catalog, kitchen, shopping_list, session, attribute, contact, equiv, slug, store, user | per record rules (`kitchens.md` 11) |
+| `records` | `rk`, index by `type` | class P: catalog, kitchen, shopping_list, session, attribute, contact, equiv, slug, store, user, publication, advisory.  `rk` is the record's `id`, or for publication, equiv and slug their natural key (`type/owner/vid`, `type/scope/member`, `type/namespace/name`) as the backend's tables use | per record rules (`kitchens.md` 11) |
 | `blobs` | `bid` | image bytes, mime, size, thumbnail | pulled on demand; own blobs pushed |
 | `facts`, `terms`, `uses` | `vid`, `[term, field, vid]`, `[kind, vid]` | derived: facts, the inverted index, ingredient and equipment use | no; rebuilt when `indexed_generation` is behind |
 | `outbox` | sequence | pending pushes and requests (import, LLM, share offers) | until acknowledged |
@@ -171,6 +171,18 @@ Browser storage is IndexedDB, with the layout and migration rules of `evolution.
 | `recent` | `[type, lid]` | when and how I last looked | no (per device, 200 entries) |
 | `timers` | `[session, step]` | untracked cook timers: absolute end time, label | no (per device) |
 | `meta`, `auth` | key | layout, backend list and ID, device ID, credential, settings | no |
+
+**Built so far** (`js/store/`, layout 1): `versions`, `held`, `lineages`, `drafts`, `records`, `blobs`, `meta`, `migrations`.  A version's ID is checked against the hash of its body on
+the way in, so nothing wrongly named can be stored; a lineage keeps its heads (a version is a head unless a stored version names it in `prev`, so arrival order does not matter and
+a fork shows two); a window of a type is an index range by name, continued by a cursor that lives in the address (`#/browse?type=recipe&after=...`), so Back and bookmarks work.
+The boot gate reports `ready`, `migrating`, `newer-layout` (data from a newer app: nothing touched, *Update the app*), `blocked`, `unavailable` or `failed`; another tab upgrading closes
+this connection and says so; data migrations are resumable batches recorded in `migrations` (none yet).  Still to come, each as an additive layout bump: `facts`, `terms`, `uses`
+(the search index), `outbox`, `sync`, `recent`.  The same adapter contract (`tests/js/contract.mjs`) runs against an in-memory twin under Node and against IndexedDB in Chromium.
+
+**First measurements** (headless Chromium on a desktop, not a phone: they show the shape, and the phone numbers decide): loading 5,000 recipe versions including hashing each body takes
+5.1 s (about 1 s per 1,000); the first window of 50 takes 3 ms and a window at row 2,500 takes 3 ms; the per-type counts take 61 ms (14 queries; to be reduced); a cold open with
+5,022 recipes held, the counts and the first window together take 60 ms; the 5,022 recipes occupy 16.5 MB of IndexedDB; a page that only browses holds about 1 MB of JavaScript heap
+for the data (the library is never in memory).  Loading is the slow part and is a one-time or sync-time cost, not a browsing cost.
 
 Three things follow from content addressing:
 

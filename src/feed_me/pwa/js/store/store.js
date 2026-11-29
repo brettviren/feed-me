@@ -1,0 +1,182 @@
+// The local store: what the app knows, on this device, in IndexedDB (docs/design/pwa.md 6).  DOM-free; talks to an adapter
+// (idb.js in the app, memory.js in tests) and never to `indexedDB` directly.
+//
+// Principles that shape it:
+//  * content-addressed: a version is stored once whatever the reason it is here, and its ID is checked against its bytes on the way in;
+//  * the three sources (mine, shared, available) are labels in `held`, not copies;
+//  * nothing here reads the library into memory: lists are windows over an index (P8).
+//
+// All hashing is done before a transaction opens: a transaction commits the moment nothing is pending, so it cannot wait on WebCrypto.
+
+import { canonicalString, vidOf, bidOf } from '../core/canon.js';
+import { GENERATION, DATA_STORES, LAYOUT } from './layout.js';
+
+export const REASONS = ['own', 'adopted', 'viewed'];     // plus shared:<uid> and pinned-by:<vid>
+const LINEAGE_TYPES = ['recipe', 'menu', 'dish', 'meal', 'ingredient', 'equipment'];
+const VID = /^sha256:[0-9a-f]{64}$/;
+
+/** The key a class P record is stored under: its id, or for the three relations their natural key (as the backend's tables use). */
+export function recordKey(r) {
+  const part = (...fs) => (fs.every(f => typeof r[f] === 'string' && r[f]) ? [r.type, ...fs.map(f => r[f])].join('/') : null);
+  if (r.type === 'publication') return part('owner', 'vid');
+  if (r.type === 'equiv') return part('scope', 'member');
+  if (r.type === 'slug') return part('namespace', 'name');
+  return typeof r.id === 'string' && r.id ? r.id : null;
+}
+
+const sortName = name => String(name).normalize('NFC').toLowerCase();
+
+function unbase64(text) {
+  const bin = atob(text);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+export class Store {
+  /** @param {object} db the adapter  @param {{now?: () => Date}} [o] */
+  constructor(db, { now = () => new Date() } = {}) { this.db = db; this.now = now; }
+
+  /** Write what the boot gate checks next time: the layout and generation this store was last opened by. */
+  async stamp() {
+    await this.db.put('meta', { key: 'layout', value: LAYOUT });
+    await this.db.put('meta', { key: 'generation', value: GENERATION });
+  }
+
+  async meta(key, fallback = null) { const r = await this.db.get('meta', key); return r ? r.value : fallback; }
+
+  // ---- writing ------------------------------------------------------------------------------------------------------------
+
+  /**
+   * Put feed-me JSONL objects (already parsed) into the store.  A version whose ID is not the hash of its body is refused, as is a
+   * blob whose ID is not the hash of its bytes; what is refused is reported, never half-written.  Adding what is already here
+   * changes nothing, so an import can be repeated.
+   * @param {object[]} lines
+   * @param {{reason?: string, batch?: number, onProgress?: (done: number, total: number) => void}} [o]
+   */
+  async ingest(lines, { reason = 'own', batch = 250, onProgress } = {}) {
+    const sum = { versions: 0, duplicates: 0, drafts: 0, records: 0, recordsKept: 0, blobs: 0, skipped: 0, newer: 0, rejected: [] };
+    for (let i = 0; i < lines.length; i += batch) {
+      const prepared = await Promise.all(lines.slice(i, i + batch).map((l, j) => this.#prepare(l, i + j + 1, reason, sum)));
+      const ready = prepared.filter(Boolean);
+      if (ready.length) await this.db.tx(DATA_STORES, 'readwrite', async t => { for (const p of ready) await p(t, sum); });
+      if (onProgress) onProgress(Math.min(i + batch, lines.length), lines.length);
+    }
+    sum.rejected.sort((a, b) => a.line - b.line);   // checked concurrently, reported in line order
+    return sum;
+  }
+
+  /** Check one line (async work allowed) and return the function that writes it inside a transaction, or null. */
+  async #prepare(line, n, reason, sum) {
+    const refuse = why => { sum.rejected.push({ line: n, why }); return null; };
+    if (!line || typeof line !== 'object') return refuse('not an object');
+    switch (line.kind) {
+      case 'version': {
+        if (!VID.test(String(line.id))) return refuse('a version needs an id of the form sha256:<64 hex>');
+        if (!line.body || typeof line.body !== 'object') return refuse('a version needs a body');
+        let text, vid;
+        try { text = canonicalString(line.body); vid = await vidOf(line.body); } catch (e) { return refuse(`body has no canonical form: ${e.message}`); }
+        if (vid !== line.id) return refuse(`id ${line.id} is not the hash of the body (${vid})`);
+        const b = line.body;
+        if (typeof b.lid !== 'string' || typeof b.type !== 'string') return refuse('a body needs a lid and a type');
+        const row = { vid, lid: b.lid, type: b.type, generation: Number.isInteger(b.schema) ? b.schema : 1, name: typeof b.name === 'string' ? b.name : '',
+          author: b.author, prev: Array.isArray(b.prev) ? b.prev : [], text, env: line.env };
+        return (t, s) => this.#putVersion(t, row, reason, s);
+      }
+      case 'draft':
+        if (typeof line.lid !== 'string' || !line.body) return refuse('a draft needs a lid and a body');
+        return async (t, s) => {
+          const old = await t.get('drafts', line.lid);
+          if (old && String(old.stamp) >= String(line.stamp)) return;
+          await t.put('drafts', line); s.drafts++;
+        };
+      case 'record': {
+        const rk = recordKey(line);
+        if (!rk || typeof line.type !== 'string') return refuse('a record needs a type and an id (or, for publication, equiv and slug, their key fields)');
+        return async (t, s) => {
+          const old = await t.get('records', rk);
+          if (old && String(old.stamp) >= String(line.stamp)) { s.recordsKept++; return; }
+          await t.put('records', { ...line, rk }); s.records++;
+        };
+      }
+      case 'blob': {
+        let bytes;
+        try { bytes = unbase64(line.data); } catch { return refuse('blob data is not base64'); }
+        if (await bidOf(bytes) !== line.bid) return refuse('blob id is not the hash of its bytes');
+        const row = { bid: line.bid, mime: line.mime, size: bytes.length, data: bytes.buffer };
+        return async (t, s) => { await t.put('blobs', row); s.blobs++; };
+      }
+      default:
+        sum.skipped++;   // an unknown kind from a newer app: not ours to interpret, not an error
+        return null;
+    }
+  }
+
+  async #putVersion(t, row, reason, sum) {
+    if (row.generation > GENERATION) sum.newer++;
+    const held = { vid: row.vid, reason, at: this.now().toISOString() };
+    if (await t.get('versions', row.vid)) { sum.duplicates++; await t.put('held', held); return; }
+    await t.put('versions', row);
+    await t.put('held', held);
+    sum.versions++;
+    // heads: a version is a head unless some stored version names it in `prev`
+    const old = await t.get('lineages', row.lid);
+    let heads = old ? old.heads.filter(h => !row.prev.includes(h)) : [];
+    const superseded = await t.count('versions', { index: 'prev', lower: row.vid, upper: row.vid });
+    if (!superseded && !heads.includes(row.vid)) heads.push(row.vid);
+    heads.sort();
+    // the name to list it by is the first head's
+    const shown = heads[0] === row.vid ? row : await t.get('versions', heads[0]);
+    await t.put('lineages', {
+      lid: row.lid, type: row.type, author: row.author, heads,
+      name: shown.name || `${row.type} ${row.lid.slice(0, 8)}`, sortName: sortName(shown.name || `${row.type} ${row.lid.slice(0, 8)}`),
+    });
+  }
+
+  // ---- reading ------------------------------------------------------------------------------------------------------------
+
+  /** A version with its body parsed, and its state: `ready`, or `held` when a newer app wrote it. */
+  async getVersion(vid) {
+    const r = await this.db.get('versions', vid);
+    return r ? { ...r, body: JSON.parse(r.text), state: r.generation > GENERATION ? 'held' : 'ready' } : null;
+  }
+
+  getLineage(lid) { return this.db.get('lineages', lid); }
+
+  async head(lid) {
+    const l = await this.getLineage(lid);
+    return l && l.heads.length ? this.getVersion(l.heads[0]) : null;
+  }
+
+  /**
+   * A window of lineages of one type, by name.  Pass the `next` of the previous window as `after` to continue.
+   * @returns {Promise<{rows: object[], next: any[]|null}>}
+   */
+  async listLineages({ type, after = null, limit = 50 }) {
+    const rows = await this.db.scan('lineages', {
+      index: 'browse', lower: after || [type], lowerOpen: !!after, upper: [type, []], limit: limit + 1,
+    });
+    const more = rows.length > limit;
+    const page = more ? rows.slice(0, limit) : rows;
+    const last = page[page.length - 1];
+    return { rows: page, next: more ? [last.type, last.sortName, last.lid] : null };
+  }
+
+  async reasonsFor(vid) { return (await this.db.scan('held', { index: 'vid', lower: vid, upper: vid })).map(h => h.reason); }
+
+  /** How much is held, for Settings > Data and versions. */
+  async counts() {
+    const c = { versions: await this.db.count('versions'), lineages: await this.db.count('lineages'), drafts: await this.db.count('drafts'),
+      records: await this.db.count('records'), blobs: await this.db.count('blobs'), lineagesByType: {}, held: await this.db.count('held') };
+    for (const type of LINEAGE_TYPES) {
+      const n = await this.db.count('lineages', { index: 'type', lower: type, upper: type });
+      if (n) c.lineagesByType[type] = n;
+    }
+    return c;
+  }
+
+  /** Delete everything held on this device (the user asked; nothing else deletes user data). */
+  async clear() {
+    await this.db.tx(DATA_STORES, 'readwrite', async t => { for (const s of DATA_STORES) await t.clear(s); });
+  }
+}

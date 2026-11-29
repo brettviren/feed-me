@@ -1,0 +1,12 @@
+Browser checks for the PWA, run by hand (they are not part of `uv run pytest`).  They drive a real headless Chromium over the
+DevTools protocol and need `chromium` and Node 20+:
+
+    export HOME=/some/scratch/dir          # Chromium keeps its profile here
+    node --experimental-websocket tests/e2e/shell.mjs    # install, offline start, an update found, offered and applied
+    node --experimental-websocket tests/e2e/static.mjs   # the exported static site served from a sub-folder, offline start
+    node --experimental-websocket tests/e2e/store.mjs    # the adapter contract on real IndexedDB, persistence, measurements
+    node --experimental-websocket tests/e2e/data.mjs     # the Data and Browse pages: load a file, browse, offline, delete
+
+`store.mjs` takes `SYNTH=n` (default 5000) for the size of the synthetic library.  `shell.mjs`, `store.mjs` and `data.mjs` start and stop
+their own `feed-me web` on port 8765 through `serve.sh`; `shell.mjs` edits and restores `css/app.css` to make a second build.
+`cdp.mjs` is the small protocol driver they share.  The fast, DOM-free tests are `tests/js/*.test.mjs`, run by `tests/test_js.py`.

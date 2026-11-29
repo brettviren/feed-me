@@ -44,3 +44,11 @@ nav.tool .g { font-size: 20px; line-height: 1.2; }
   nav.tool { grid-column: 1; grid-row: 3; flex-direction: column; border-top: 0; border-right: 1px solid var(--line); }
   nav.tool a { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 16px; min-height: 44px; font-size: 14px; flex: 0 0 auto; }
 }
+.tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); margin: 8px 0; }
+.tabs a { padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+.tabs a[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.row { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 2px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.row .main { flex: 1; min-width: 0; } .row .name { font-weight: 600; overflow-wrap: anywhere; }
+.warnbox { border: 1px solid #a4261a; border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+.filein { position: absolute; width: 1px; height: 1px; opacity: 0; }
+label.btn:focus-within { outline: 3px solid var(--accent); }
