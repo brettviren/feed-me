@@ -455,7 +455,8 @@ history would change the ID.
 Reason: so a half-considered revision doesn't reach followers.
 
 **Q4. Reconciliation scope.**  R: per user in v1.  A household sharing one kitchen would want a kitchen-level table.  Leave the
-`scope` column general so a `kitchen` scope can be added.
+`scope` column general so a `kitchen` scope can be added.  *Taken up in `kitchens.md` 8.2: kitchen-bound computations resolve through the
+kitchen's scope first and the user's second.*
 
 **Q5. External attributes and equivalence.**  R: attributes follow `lid`/`vid`/part, not equivalence.  Alternative: attributes
 on an ingredient also apply to its equivalents.

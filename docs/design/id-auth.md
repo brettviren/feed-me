@@ -3,6 +3,9 @@
 Status: **DRAFT for ratification.**  Section 13 lists the decisions I need you to confirm or change.  Section 12 lists what
 this changes in other documents.  Section 11 is the input to the protocol specification.
 
+Kitchens (a user may belong to several, each a different context for sharing) are first-class here and have their own
+document, `docs/design/kitchens.md`.  Sections 7.7, 10.1, 10.2 and 11.3 below say what it decides.
+
 Inputs: `docs/design/identity.md` (what an identifier is), `docs/design/library.md` and `sharing.py` (what the backend does
 today), `docs/initial-design.org` (Sharing, Deployment), and the prototype in `../feed-me-proto` (`api.py`, `store.py`,
 `sync.js`, `more.js`; its README and `docs/design.md`).
@@ -39,7 +42,11 @@ of stored data, content moderation, legal takedown.
    re-enrollment.  Section 5.4.
 5. **Authorization is ownership plus grants plus per-device scopes.**  A kitchen tablet can be allowed to cook and shop but
    not to mint invites or revoke devices.  Section 10.
-6. **An account may own more than one `uid`.**  Without this, a user who ran two standalone PWAs and then links both to a
+6. **Kitchens are contexts, and sharing one is a role-based membership.**  A person belongs to several kitchens (home, a friend's
+   for a week, a restaurant).  Each is a different set of people allowed to read and write its records, with owner, cook
+   and guest roles, an optional end date, and approval by an owner.  A kitchen tablet is bound to one kitchen.  Sections 7.7, 10.2 and
+   `kitchens.md`.
+7. **An account may own more than one `uid`.**  Without this, a user who ran two standalone PWAs and then links both to a
    backend cannot keep their immutable authorship.  This is a gap in `identity.md` and is the one place this design
    changes the identity model.  Section 6.3.
 
@@ -53,7 +60,7 @@ of stored data, content moderation, legal takedown.
 | device | device ID (UUIDv4, minted by the device) | one PWA install or one CLI.  Acts for exactly one account |
 | backend | backend ID (UUIDv4, minted at `init`), optionally a public key | one deployment.  Serves many URLs |
 | admin | the OS user that can open the database file | not a network principal in v1 |
-| kitchen | principal ID | a household.  Members are users.  Future (`identity.md` Q7, review 2.1) |
+| kitchen | principal ID | a context for shared work: equipment, supply and the lists and sessions bound to it.  Members are users with roles; a user is in several.  `kitchens.md` |
 | anyone | nothing | unauthenticated requests |
 
 Handles (`ann`), display names and device labels are mutable text.  They are shown to people and never used to decide access.
@@ -163,7 +170,7 @@ purpose.
 | E21 | list what is shared with me, read it, adopt it | B to backend | a live grant covers it | M3 |
 | E22 | follow updates, receive advisories | backend to B | B holds or follows the version | M3 |
 | E23 | public or link share | A to anyone | A chose to make it public | M3 for `*` (every account); M11 for anonymous readers (optional, v1.1) |
-| E24 | join a kitchen, write shared collections (shopping list, supply, cook session) | members | each writer is a member; membership was agreed in person | M9 variant with M10 and M5, never blind |
+| E24 | join a kitchen; read it; write its supply and the lists and sessions bound to it | members, kitchens | the writer is an active member with a role that allows that collection; an owner of the kitchen approved the membership | M9 variant (purpose `kitchen`) with M5 by an owner; M10 for the `owner` role; per-collection rules in 7.7 |
 | E25 | send a bundle by file, link or messaging | A to B, no backend | integrity of the bytes; authorship cannot be proved | M14 now; M12 later |
 | E26 | pair two devices of one user without any backend | my device A to my device B | the same person controls both | M2-style code over QR or file.  Not in v1, but the design must not rule it out (6.4) |
 
@@ -426,20 +433,32 @@ impersonation of 7.2, and makes "I did not agree to receive this" a state in the
 
 ### 7.7 Kitchens and shared writing (E24)
 
-A kitchen with several writers (a shared pantry, a shopping list two people tick, a cook session) is the only place where
-another user can **change** your data.  The authority is membership, and membership is a different relationship from a read
-grant:
+A person belongs to several kitchens and each is a different circle of trust (`kitchens.md` 1, 2).  A kitchen is the only place
+where another user can **change** data you can see, so its authority is a separate relationship from a read grant:
 
 | Relationship | Authority | Assurance required |
 |--------------|-----------|--------------------|
 | contact | none | an invite or scan |
 | read grant | view published versions | issuer confirms, grantee accepts (7.5) |
-| kitchen member | read and write that kitchen's class P records | issuer confirms **and** the joiner is a verified contact (M10), or the admin vouches; write is never granted by a bare bearer code |
-| kitchen owner | invite, remove | the creator.  Others ask the owner |
+| kitchen `guest` | read the kitchen and what it pins; add and tick items on lists bound to it; take part in sessions they are named in | an owner of that kitchen approves (M5); optional end date |
+| kitchen `cook` | as guest, plus write equipment, supply, list fields, the kitchen's equivalences | an owner approves |
+| kitchen `owner` | as cook, plus manage members and roles, rename, delete | an owner approves **and** the joiner is a verified contact (M10) |
 
-Write authority is per kitchen and per collection (supply, list, session), never "everything of mine".  A member's writes
-carry `(uid, device)` for audit.  A removed member's past writes stay, tombstoned items stay tombstoned.  The authorization
-model for this is the smallest piece here that is not already implemented in `sharing.py`.
+Rules:
+
+- Access is **per kitchen**.  A member of one kitchen has no access to another because they share a person.  A user in
+  several kitchens has a role in each.
+- Membership gives access to the kitchen's records and **never** to the owner's library, drafts, annotations or other kitchens
+  (`kitchens.md` principle 2).  A member reads the equipment and ingredient versions the kitchen pins, and a participant in a
+  session reads that session's recipe while it runs.
+- A role may carry an end date (`until`), evaluated when access is decided.
+- Records bound to a kitchen (lists, sessions) are visible by membership.  Their creators keep read access to them after
+  leaving and lose write.
+- Approval is by an owner of that kitchen, never by the inviter alone unless the inviter is an owner, and never by a bare bearer code.
+- A member's writes carry `(uid, device)` for audit.  A removed member's past writes stay, and tombstoned items stay tombstoned.
+- A device may be bound to one kitchen (10.2).
+
+The rules and their reasons are in `kitchens.md` 4 to 9.
 
 ### 7.8 Out-of-band sharing (E25, M14) and `*`
 
@@ -562,8 +581,10 @@ optional conveniences and nothing may require them.
 3. **Grants.**  Reading someone else's published version requires a live, accepted grant that covers it, or `*`, or the
    account's own holdings (as `Hub.visible`).  **Blobs follow the versions that reference them**; knowing a `bid` grants
    nothing.
-4. **Membership.**  Write to a kitchen's records requires membership (7.7).
-5. **Scope** of the *device*, intersected with the above.  A device never has more than the account.
+4. **Membership.**  Reading or writing a kitchen's records requires an active membership whose role allows that collection (7.7,
+   `kitchens.md` 7.2).  Creators keep read access to their own records after leaving.
+5. **Scope** of the *device*, intersected with the above, and, for a `cook` device, intersected with its kitchen.  A device
+   never has more than the account.
 6. **Capabilities** of the *account* set by the admin, orthogonal to the device scope: `publish`, `llm`, `invite_user`,
    `public_share`, `storage_quota`.
 
@@ -572,10 +593,10 @@ optional conveniences and nothing may require them.
 | Scope | Allows |
 |-------|--------|
 | `full` | everything the account may do, including invites, revoke, export, delete |
-| `cook` | read the account's library, run cook sessions, edit shopping lists and supply, add ratings and notes.  No publish, grants, invites, device or account changes, no LLM |
+| `cook` | **bound to one kitchen.**  Read the account's library; write only records bound to that kitchen (lists, sessions, supply where the account's role allows), and add ratings and notes.  No publish, grants, invites, device or account changes, no LLM.  A `cook` device with no kitchen is refused at enrollment |
 | `view` | read only |
 
-A kitchen tablet is `cook`.  A scope is fixed at enrollment and changes only by re-issuing.  The administrator can change
+A kitchen tablet is `cook` bound to its kitchen, so it cannot be used against another kitchen the account belongs to.  A scope is fixed at enrollment and changes only by re-issuing.  The administrator can change
 it at the CLI.  Scopes are small on purpose; a permission matrix per endpoint is rejected as more detail than a household
 will ever configure.
 
@@ -603,12 +624,14 @@ The protocol document should state the following.
 | `enroll` | invite code | first or additional device; carries `uid`, device ID, credential hash, public key (optional), label |
 | `enroll-status` | device ID plus the credential | poll for approval |
 | `me` | device | account, devices, scopes, notices, capabilities |
-| `invite-create` | device, scope `full`, step-up where required | purposes: `device`, `introduction`, `kitchen`, `register` |
+| `invite-create` | device, scope `full`, step-up where required | purposes: `device`, `introduction`, `kitchen` (names the kitchen, role and `until`; the issuer is an owner of it), `register` |
 | `invite-redeem` | authenticated account | introduction and kitchen codes |
 | `invite-list`, `invite-cancel` | device, `full` | the issuer sees and cancels |
 | `device-list`, `device-revoke`, `device-rename` | device, `full` | |
 | `approval-list`, `approval-decide` | device, `full` | pending devices, contacts, grants offered |
 | `contact-list`, `contact-remove`, `contact-set-petname` | device, `full` | |
+| `kitchen-list`, `kitchen-get`, `kitchen-merge` | device (`cook` bound to that kitchen, or `full`) | one subscription per kitchen (`kitchens.md` 11); `kitchen-merge` writes items with per-collection authorization |
+| `kitchen-member-set`, `kitchen-member-remove`, `kitchen-leave` | device, `full` | roles and end dates; owners only except leaving |
 | `grant-offer`, `grant-accept`, `grant-revoke`, `grant-list` | as stated in 7.5 | |
 | `recover` | recovery code | mints a device invite |
 | everything else | device | as the owning rules of 10.1 |
@@ -636,9 +659,11 @@ The protocol document should state the following.
 
 ### 11.3 Data the backend adds
 
-`account(uid, handle, primary, extra uids[], capabilities, quota)`, `device`, `invite`, `contact`, `approval`,
-`notice`, `grant` gains `state` (`offered`, `active`, `revoked`) and `accepted_by`.  All are class P records; invites and device credential
-hashes are backend-only and are excluded from `export` and from bundles.
+`account(uid, handle, primary, extra uids[], capabilities, quota)`, `device` (gains `kitchen`), `invite` (gains `role`, `until` for
+kitchen invites), `contact`, `approval`, `notice`.  A `share_grant` gains `accepted` (a time); *offered* is a grant with no `accepted`, *active*
+has `accepted` and no `revoked`.  `kitchen.members[]` gains `until`; `shopping_list` gains `kitchen`; `session` gains `participants` and the
+state `planned` (`kitchens.md` 6).  `contact` is the user's own data and replicates with them; the others are backend-only and are
+excluded from `export` and from bundles.
 
 ### 11.4 What the HTML views do
 
@@ -654,7 +679,8 @@ writes.  Loopback is not a boundary against the user's own browser: any page the
    fingerprint recorded at contact exchange and device enrollment as the future signature anchor.
 2. `initial-design.org`, Deployment: replace "per-device invite-code tokens" by the purposes and hardening of sections 5 and 8;
    Sharing: grants form between contacts, and are accepted by the recipient.
-3. `schema.md`: record types for `account`, `device` (backend-only), `invite` (backend-only), `contact`, `approval`, `notice`, `grant.state`.
+3. `schema.md`: record types for `account`, `device` (backend-only), `invite` (backend-only), `contact`, `approval`, `notice`, `grant.accepted`, and
+   the kitchen fields of `kitchens.md` 6.
 4. `sharing.py`: `Hub.grant` takes `actor` and a grantee that is a contact; add the `offered` and `accepted` states, per-account
    multiple `uid`s in `_author` and the author check, and tests of each rule in 10.1.  The `Hub` stays free of
    authentication (the protocol layer supplies `actor`).
@@ -690,8 +716,13 @@ Admin-issued first codes may skip approval via `require_approval = false`, becau
 **Q7. Grants are offered and accepted**, except from contacts marked trusted (7.5).  R: yes.  Cost: one more step in every first
 share.  The prototype had none.
 
-**Q8. Write authority only through kitchen membership, only for verified contacts** (7.7).  R: yes, and the kitchen design is
-a separate item when the PWA needs it.
+**Q8. Write authority only through kitchen membership** (7.7).  R: yes.  *Revised after you ratified it in the original form
+("only for verified contacts"): the kitchen design (`kitchens.md` K2) keeps verification for the `owner` role and uses an owner's
+approval for `cook` and `guest`, because a restaurant's staff cannot all be verified in person.*
+
+**Q14. Kitchens are first-class** (`kitchens.md`): a context bound per object and not a mode, owner/cook/guest roles with approval by an
+owner, end dates, per-kitchen sync, kitchen-scope equivalence, and `cook` devices bound to one kitchen.  R: yes; the decisions
+K1 to K11 are in `kitchens.md` section 14.
 
 **Q9. Recovery** by admin CLI plus an optional recovery code (M7).  Passkeys optional and per-deployment (M6).  R: yes.
 
@@ -728,7 +759,7 @@ it as part of this work (Q13).  It is small and does not touch the protocol.  I 
 - End-to-end encryption.
 - Federation and cross-backend contacts.
 - Web Push details.
-- Kitchen schema and roles beyond 7.7.
+- Per-member permissions finer than the three kitchen roles, money, and what `kitchens.md` 15 lists.
 - Whether `cook` should also allow publishing nothing and sharing nothing but reading a kitchen's list: the scope names are
   provisional.
 - Terms of use and abuse handling for a backend with public registration.

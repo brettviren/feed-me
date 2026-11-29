@@ -340,7 +340,7 @@ string from the sync layer, used by the merge), `deleted?` (tombstone).  Items i
 ```
 user      := id=uid, handle: text, display_name?: text, avatar?: bid, units?: metric|us, locale?: text, retired?: true
 
-kitchen   := name, members: [{uid, role: word}],                      role in: owner, cook, guest
+kitchen   := name, members: [{uid, role: word, until?: ts}],          role in: owner, cook, guest; `until`: the membership ends then (kitchens.md 7)
              cooks?: int                                              concurrent active cooks. Default: count of owner/cook members, min 1
              equipment: [item{eid, equipment: pin, count?: int, capacity?: int, note?}]
              supply:    [item{eid, ingredient: pin, qty: qty, where?: eid, acquired?: ts, note?}]     where = an equipment item (fridge)
@@ -351,19 +351,20 @@ catalog   := name, items: [item{eid, kind: folder|entry, parent?: eid, name?: te
 
 store     := name, address?: text, aisles: [word], labels?: {word: text}      ordered front to back; unlisted aisles last
 
-shopping_list := name, store?: id, sources: [item{eid, target: pin, scale?: dec}],
+shopping_list := name, kitchen?: id, store?: id, sources: [item{eid, target: pin, scale?: dec}],
              items: [item{eid, ingredient: pin, qty: qty, from?: [eid], manual?: true, note?: text, checked?: {by: uid, at: ts}}],
              applied_at?: ts
              # items are derived from sources minus kitchen supply and then edited.  Two shoppers tick check state per item.
+             # `kitchen` absent: not tied to a kitchen, no supply is subtracted, visible to the owner only (kitchens.md 5)
 
-session   := of: pin, kitchen: id, scale?: dec, state: active|finished|abandoned,
+session   := of: pin, kitchen: id, scale?: dec, state: planned|active|finished|abandoned, participants?: [uid],
              plan?: [{step: pkey|"mkey.pkey", start: dur, duration: dur}],        solved timeline snapshot; replanning replaces it
              events: [item{eid, step, kind: start|done|skip, at: ts, by: uid, note?: text}],       append-only: merges as a union
              notes?: [item{eid, text, media?: [media], at: ts, by: uid}]
              result?: pin                                             the dish/meal made at finish
 
-share_grant := grantor (= owner), grantee: uid | "*", selector, follow_new?: true, revoked?: ts,
-               state: offered|active|revoked, accepted?: ts                  grantee is a contact; a grant is offered, then accepted (id-auth 7.5)
+share_grant := grantor (= owner), grantee: uid | "*", selector, follow_new?: true, accepted?: ts, revoked?: ts
+               # grantee is a contact; offered = no `accepted`; active = `accepted` and no `revoked` (id-auth 7.5)
                selector := {lineage: lid} | {folder: eid} | {catalog: id} | {kinds_of: selector, types: [ingredient|equipment]}
 publication := vid, lid, at: ts, withdrawn?: ts                            owner marks a version visible to grants (identity 5.7)
 
@@ -389,14 +390,15 @@ data and replicates with them.
 ```
 account   := id=primary uid, uids: [uid], capabilities: {word: bool|int}, quota?: {word: int}, registered: ts      the backend's record of a user
              # capabilities: publish, llm, invite_user, public_share.  `user` (above) stays the profile; `account` is authentication and policy
-device    := id (minted by the device), account: uid, label, scope: full|cook|view, cred_hash, key?: text (public key), created,
+device    := id (minted by the device), account: uid, label, scope: full|cook|view, kitchen?: id (required for cook), cred_hash, key?: text (public key), created,
              last_seen, expires?: ts, state: pending|active|revoked
-invite    := id, purpose: device|introduction|kitchen|register, issuer: uid, code_hash (keyed), kind: typed|long, scope?, selector?,
-             kitchen?: id, created, expires, state: open|pending|used|cancelled, redeemed_by?: device | uid
+invite    := id, purpose: device|introduction|kitchen|register, issuer?: uid (absent: the admin), code_hash (keyed), kind: typed|long, scope?,
+             selector?, kitchen?: id, role?: owner|cook|guest, until?: ts, handle?: text (the proposed handle),
+             created, expires, state: open|pending|used|cancelled, redeemed_by?: device | uid
 approval  := id, subject: device|contact|grant|uid, requester, issuer: uid, check: text (the short string both screens show),
              state: pending|approved|denied, decided?: ts
 notice    := id, to: uid, kind: word (device-added, device-approved, device-revoked, invite-minted, invite-redeemed, contact-formed,
-             grant-offered, grant-accepted, grant-revoked, advisory, ...), subject?: id, at: ts, read?: ts
+             grant-offered, grant-accepted, grant-revoked, member-added, member-removed, access-ended, advisory, ...), subject?: id, at: ts, read?: ts
 contact   := owner (= this side's uid), other: uid, handle: text, display_name?: text, petname?: text, how: code|scan, verified?: true,
              trusted?: true, formed: ts, removed?: ts                         one record per side; conveys no access (id-auth 7.2)
 ```
