@@ -32,7 +32,10 @@
   {% if h.snippet %}<tr><td colspan="3" class="muted">&hellip; {% for text, hit in h.snippet %}{% if hit %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %} &hellip;</td></tr>{% endif %}
 {% endfor %}
 </table>
-{% else %}<p class="muted">Nothing matches.</p>{% endif %}
+{% else %}<p class="muted">Nothing matches.</p>
+{% if p.relaxed %}<p class="muted">What each part of the query finds:</p>
+<ul>{% for part, alone, rest in p.relaxed %}<li><code>{{ part }}</code>: {{ alone }} on its own; the rest of the query without it finds {{ rest }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
 {% else %}
 <p class="muted">Keywords match names, descriptions and instructions, and also the names of ingredients and equipment a recipe uses.  Constraints: <code>tag:</code> <code>course:</code> <code>culture:</code> <code>ingredient:</code> <code>-ingredient:</code> <code>equipment:</code> <code>time&lt;45m</code> <code>diet:vegetarian</code> <code>allergen:milk</code> <code>in:Catalog</code> <code>type:ingredient</code>.</p>
 {% endif %}

@@ -4,8 +4,9 @@ The module only routes and renders: what each page contains is decided in :mod:`
 """
 
 import json
+import threading
 
-from flask import Flask, abort, redirect, render_template, request, url_for
+from flask import Flask, abort, g, redirect, render_template, request, url_for
 
 from .. import pages
 from ..library import Library
@@ -14,6 +15,19 @@ from ..library import Library
 def create_app(lib: Library) -> Flask:
     app = Flask(__name__)
     app.jinja_env.filters["tojson_pretty"] = lambda o: json.dumps(o, indent=2, sort_keys=True, ensure_ascii=False)
+
+    # The server answers on several threads but the library has one connection: one request at a time.
+    gate = threading.Lock()
+
+    @app.before_request
+    def enter():
+        gate.acquire()
+        g.gated = True
+
+    @app.teardown_request
+    def leave(_exc):
+        if g.pop("gated", False):
+            gate.release()
 
     @app.context_processor
     def common():

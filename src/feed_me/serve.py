@@ -19,7 +19,7 @@ def open_library(db: Path | None = None, jsonl: Iterable[Path] = (), user: str |
     The library is one user's view: ``user`` is a handle (or user ID).  It may be left out when the store has just one user."""
     if db is not None and jsonl:
         raise OpenError("give a database or JSONL files, not both")
-    store = Store(db) if db is not None else Store()
+    store = Store(db, shared=True) if db is not None else Store(shared=True)
     for path in jsonl:
         with open(path, encoding="utf-8") as f:
             store.import_lines(read_lines(f))

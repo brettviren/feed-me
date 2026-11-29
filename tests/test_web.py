@@ -275,3 +275,41 @@ def test_a_database_file_can_be_browsed(tmp_path):
 def test_the_web_command_is_documented():
     r = CliRunner().invoke(cli, ["web", "--help"])
     assert r.exit_code == 0 and "--port" in r.output and "--jsonl" in r.output and "--user" in r.output
+
+
+def test_a_server_answers_from_its_own_threads(ann):
+    """The library is opened in one thread and a real server answers in others (the test client alone never showed this)."""
+    import threading
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    from werkzeug.serving import make_server
+
+    server = make_server("127.0.0.1", 0, create_app(ann), threaded=True)
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        paths = ["/", "/search?q=apple", "/recipe/apple-pie", "/search?q=pie+course:dessert"] * 4
+        with ThreadPoolExecutor(4) as pool:
+            codes = list(pool.map(lambda p: urllib.request.urlopen(base + p).status, paths))
+        assert codes == [200] * len(paths)
+    finally:
+        server.shutdown()
+        t.join()
+
+
+def test_search_arguments_need_no_quoting_but_angle_brackets():
+    args = ["search", "--jsonl", str(DATA / "ann.jsonl"), "apple", "course:dessert", "-ingredient:cinnamon", "time<2h"]
+    r = CliRunner().invoke(cli, args)
+    assert r.exit_code == 0 and "Apple pie" in r.output and "does not use: cinnamon" in r.output
+
+
+def test_a_search_that_finds_nothing_says_which_part_to_blame(ann):
+    r = CliRunner().invoke(cli, ["search", "--jsonl", str(DATA / "ann.jsonl"), "apple", "tag:dessert", "-ingredient:butter"])
+    assert r.exit_code == 0 and "0 result(s)" in r.output
+    assert "'dessert' is a course, not a tag: try course:dessert" in r.output
+    assert "tag:dessert: 0 alone" in r.output and "apple: 1 alone" in r.output
+    page = client(ann).get("/search?q=apple+tag:dessert+-ingredient:butter")
+    assert "0 on its own" in text(page) and "is a course, not a tag" in text(page)
+    assert pages.search_page(ann, {"q": "apple course:dessert"})["relaxed"] == []

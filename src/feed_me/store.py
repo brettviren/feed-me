@@ -73,11 +73,12 @@ class Store:
     :class:`StoreTooNew`.  ``last_backup`` is the copy made by this open, if any.
     """
 
-    def __init__(self, path: str | Path = ":memory:", registry: Registry | None = None, backup: bool = True):
+    def __init__(self, path: str | Path = ":memory:", registry: Registry | None = None, backup: bool = True,
+                 shared: bool = False):
         self.registry = registry or DEFAULT
         self.path = None if str(path) == ":memory:" else Path(path)
         self.last_backup: Path | None = None
-        self.db = sqlite3.connect(str(path))
+        self.db = sqlite3.connect(str(path), check_same_thread=not shared)
         self.db.execute("PRAGMA foreign_keys = ON")
         if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name = 'meta'").fetchone():
             self.db.executescript(self.registry.baseline_sql)

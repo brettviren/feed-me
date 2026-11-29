@@ -20,7 +20,7 @@ constraint is applied to what the query says exactly, so there is one place (thi
 
 import re
 from collections import defaultdict
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 
 from .facts import DIETS, Facts, KindReader, facts_of
 from .reconcile import normalize_name
@@ -78,6 +78,23 @@ class Query:
         if self.where:
             parts.append(f"in:{q(self.where)}")
         return " ".join(parts)
+
+    def parts(self) -> list[tuple[str, "Query"]]:
+        """Each separate demand of this query, as ``(its one-line form, the query without it)``."""
+        out = []
+        base = Query(types=self.types)
+        if self.text:
+            out.append((self.text, replace(self, text="")))
+        for f in fields(self):
+            v = getattr(self, f.name)
+            if f.name in ("text", "types") or v in (None, ()):
+                continue
+            if isinstance(v, tuple):
+                for x in v:
+                    out.append((replace(base, **{f.name: (x,)}).to_text(), replace(self, **{f.name: tuple(y for y in v if y != x)})))
+            else:
+                out.append((replace(base, **{f.name: v}).to_text(), replace(self, **{f.name: None})))
+        return out
 
     def describe(self) -> list[str]:
         """What the query asks, one plain sentence each (shown with the results so the reading is never a secret)."""
@@ -197,6 +214,7 @@ class Result:
     hits: list[Hit]
     total: int  # matches before the limit
     warnings: list[str] = field(default_factory=list)
+    relaxed: list[tuple[str, int, int]] = field(default_factory=list)  # no hits: (a part, matches of it alone, matches of the rest)
 
 
 @dataclass
@@ -409,7 +427,22 @@ def search(lib, query: Query | str, *, limit: int = 50) -> Result:
     for h in hits[:limit]:
         if h.facts is None and h.type in ("recipe", "menu"):
             h.facts = facts_of(s.store.read_view(h.vid).body, s.kinds)
-    return Result(query, hits[:limit], len(hits), warnings + s.warnings)
+    result = Result(query, hits[:limit], len(hits), warnings + s.warnings)
+    if not hits:
+        result.warnings += [f"{t!r} is a course, not a tag: try course:{t}" for t in query.tags if t in COURSES]
+        if len(query.parts()) > 1:
+            result.relaxed = _relaxed(lib, query)
+    return result
+
+
+def _relaxed(lib, query: Query) -> list[tuple[str, int, int]]:
+    """For a query that found nothing: for each part, ``(part, matches with only that part, matches with every other part)``."""
+    out = []
+    for text, rest in query.parts():
+        alone = replace(Query(types=query.types), **{f.name: getattr(query, f.name) for f in fields(query)
+                                                      if getattr(query, f.name) != getattr(rest, f.name) and f.name != "types"})
+        out.append((text, search(lib, alone, limit=0).total, search(lib, rest, limit=0).total if rest.text or rest.constrained else 0))
+    return out
 
 
 def _kind_hits(s: _Searcher, q: Query) -> list[Hit]:

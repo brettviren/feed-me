@@ -302,4 +302,5 @@ def search_page(lib: Library, args: Mapping[str, str]) -> dict:
                      "diet": f.diet if f else None, "diet_known": f.diet_known if f else None})
     return {"q": q.to_text(), "query": q, "described": q.describe(), "searched": searching,
             "warnings": warnings + (result.warnings if result else []), "hits": rows, "total": result.total if result else 0,
+            "relaxed": result.relaxed if result else [],
             "form": dict(args), "courses": search.COURSES, "diets": list(DIETS), "types": search.TYPES}

@@ -189,12 +189,12 @@ def _open(db, jsonl, user):
         raise click.UsageError(str(e)) from e
 
 
-@cli.command(context_settings=CONTEXT)
+@cli.command(context_settings={**CONTEXT, "ignore_unknown_options": True})
 @_library_options
 @click.option("--limit", type=int, default=20, show_default=True, help="At most this many results.")
 @click.argument("query", nargs=-1, required=True)
 def search(db, jsonl, user, limit, query):
-    """Search a library by keywords and constraints, e.g. `search apple tag:dessert time<1h -ingredient:butter`.
+    """Search a library by keywords and constraints, e.g. `search apple course:dessert -ingredient:butter "time<1h"` (quote anything with < or >).
 
     Constraints: tag: course: culture: ingredient: -ingredient: equipment: -equipment: time<45m diet:vegetarian allergen:milk
     in:CATALOG type:ingredient.  Keywords also match the names of ingredients and equipment a recipe uses."""
@@ -209,6 +209,10 @@ def search(db, jsonl, user, limit, query):
         extra = "  ".join(x for x in (h["time"], h["diet"], "; ".join(h["why"])) if x)
         click.echo(f"{h['type']:<10} {h['name']}  [{h['lid'][:8]}]  {extra}")
     click.echo(f"{page['total']} result(s)", err=True)
+    if page["relaxed"]:
+        click.echo("what each part of the query finds:", err=True)
+        for part, alone, rest in page["relaxed"]:
+            click.echo(f"  {part}: {alone} alone; the rest without it: {rest}", err=True)
 
 
 @cli.command(context_settings=CONTEXT)
