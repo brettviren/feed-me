@@ -242,6 +242,20 @@ export class Store {
     this.revision++;
   }
 
+  /** Give versions another reason to be held (a *Load all* of something already here): they are not fetched again, and the new reason can later end. */
+  async hold(vids, reason) {
+    const at = this.now().toISOString();
+    await this.db.tx(['held', 'versions'], 'readwrite', async t => {
+      for (const vid of vids) if (await t.get('versions', vid)) await t.put('held', { vid, reason, at });
+    });
+  }
+
+  /** Which of these versions are on this device? */
+  async have(vids) {
+    const rows = await this.db.getMany('versions', vids);
+    return new Set(vids.filter((v, i) => rows[i]));
+  }
+
   async putShare(share) { await this.db.put('shares', share); this.revision++; }
   async dropShare(id) { await this.db.delete('shares', id); this.revision++; }
   listShares() { return this.db.scan('shares'); }
