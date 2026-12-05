@@ -73,3 +73,10 @@ export async function reconcile(store, vids = null) {
   }
   return written;
 }
+
+/** The canonical version of `vid` in the first of `scopes` (a kitchen's ID, then the person's) that has a row for it: itself if none does (reconcile.py `resolve_through`). */
+export async function resolveThrough(store, vid, scopes) {
+  const rows = (await store.db.scan('records', { index: 'type', lower: 'equiv', upper: 'equiv' })).filter(r => !r.deleted && r.member === vid);
+  for (const scope of scopes) { const r = rows.find(x => x.scope === scope); if (r) return r.canonical; }
+  return vid;
+}
