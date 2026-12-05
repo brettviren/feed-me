@@ -1,35 +1,136 @@
 #+title Development roadmap for feed-me
 
-Major development steps, in order:
+Major development steps, in order and by component or for future consideration.
 
-- [ ] Design and ratify identity system as description in markdown file.
+* Backend
 
-- [ ] Design and ratify initial feed-me schema as informal markdown file.
+- [X] Design and ratify identity system as description in markdown file.
+  - Claude: draft in docs/design/identity.md, awaiting ratification.  Section 14 lists decisions Q1-Q14, section 13 lists changes needed to initial-design.org.
+  - Brett: accept as written and recommended decision.
 
-- [ ] Developer JSON Schema and sqlite table schema descriptions from schema design file.
+- [X] Design and ratify initial feed-me schema as an informal markdown file.
+  - Claude: draft in docs/design/schema.md, awaiting ratification.  Section 14 lists decisions Q1-Q14, section 13 lists changes to other docs.
+  - Brett: ratified.
 
-- [ ] Design a schema evolution plan.
+- [X] Develop files for JSON Schema, SQL table schema and a schema for a human-centric text format for editing and authoring.  Include initial Python function and tests that demonstrate round-trip I/O with valid examples passing each schema and invalid examples failing.
+  - Claude: done, awaiting review.  Files in src/feed_me/schema/{json,sql,text}/; code in src/feed_me/ (canon, validate, graph, store, text, jsonl, cli); 382 tests in tests/ (=uv run pytest=).  Details the schema left loose are in docs/design/schema.md section 15.
 
-- [ ] Generate small number of catalogs with small number of small graphs to use as fodder for testing.
+- [X] Design for schema evolution, and implement code support with a contrived test.  The design should include how the eventual PWA frontend UI react to schema evolution.
+  - Claude: done, awaiting ratification.  Design in docs/design/evolution.md (decisions Q1-Q12 in section 17; the PWA behavior is section 13).  Code: src/feed_me/generations.py plus changes to validate, store, canon, text, cli; contrived generations 2 and 3 in tests/contrived.py; frozen corpus in tests/corpus/g1/.  435 tests.
+  - Brett: ratified.
 
-- [ ] Develop initial backend with identity system, schema and its evolution.  Tests for round trip between JSONL and sqlite, handling of import collisions and redundancy and identity.  Tests for derivation, finalization of graphs.
+- [X] Flesh out low-level functionality for constructing initial graphs, finalizing and deriving graphs from existing graphs.  The scope is all the functions that will be needed to support the PWA without yet working on the protocol and without yet defining the CLI.  Develop low-level functions that handle sharing of graphs, ingredients and equipment between users.  Drive this by generating a small number of catalogs with a small folder tree and small number of small graphs to use as fodder for testing.  Brevity to help humans understand the test corpus but still dense in patterns needed to exercise code paths.
+  - Claude: done, awaiting review.  Design notes and the decisions that go beyond the ratified documents: docs/design/library.md.  Code: draft, library, finalize, derive, reconcile, diff, sharing, env in src/feed_me/.  Fodder: tests/fodder.py, tests/fodder/{ann,ben}.txt and the generated tests/fodder/data/*.jsonl, described in tests/fodder/README.md.   563 tests.
 
-- [ ] Develop backend to include parser for open-recipe-archive and anymail data to produce feed-me JSONL.  Select or generate small number of examples of these two formats to included in the source as test fodder.
+- [ ] Develop a parser and interpreter to import "open-recipe-archive" and "anymail" data to produce feed-me JSONL.  These recipe sets are large to extract a small number of representative examples to use for testing fodder.  See for example ../open-recipe-archive/collections/japanese-kitchen/recipes.jsonl and ../anymeal/recipes.mm.  The test fodder should be able to produce valid JSONL and that JSONL should be able to round-trip through the database.
+  - Claude: done, awaiting review.  Design and the choices to ratify: docs/design/importers.md (section 7).  Code: src/feed_me/importers/ (=archive=, =mealmaster=, =amounts=, =lexicon=, =times=, =interpret=, =run=) and =feed-me import=.  Fodder: tests/fodder/import/ (13 archive and 11 Meal-Master recipes selected by rule from the full sets, plus the generated feed-me.jsonl) with tests/import_fodder.py; tests in tests/test_importers.py.  "anymail" is read as the AnyMeal/Meal-Master file ../anymeal/recipes.mm.  Each recipe is one honest step; amounts, equipment and times are read from the prose; the output is valid and round-trips through the store.
 
-- [ ] Prototype initial HTML views served directly by backend 
+- [ ] Add keyword and keyword+constrain search functions in the backend with tests against the fodder.  Included in this a simple direct HTML views to browse catalogs, their folders, display recipes with links to view ingredients and equipment.  Include and search inputs and results results. This stage it meant to illustrate data structures and functionality and less about UI style and usability (which we will cover in the PWA). 
+  - Claude: done, awaiting review.  Search: src/feed_me/search.py and facts.py (FTS5 keywords that also reach recipes through the ingredients and equipment they use; constraints on tag, course, culture, ingredient, equipment, time, diet, allergen, catalog scope; equivalent ingredients count as one) and =feed-me search=.  Views: =feed-me web= (src/feed_me/web/, page contents as data in pages.py): catalogs and folders, recipes with linked ingredients and equipment, ingredient and equipment pages, search form and results, raw JSON.  Design and decisions to ratify: docs/design/search-and-views.md.  Tests: tests/test_search.py and tests/test_web.py against the fodder (711 in all).
 
-- [ ] Prototype initial PDF views rendered by backend CLI via latex/tikz.
+- [X] Develop backend HTML to add browsing and searching against backend
+  catalogs provided by test fodder.
 
-- [ ] Develop keyword, constraint and vector search with tests against fodder.
+- [X] Develop keyword and constraint search with tests against fodder.
+  - Claude: keyword and constraint search came with the item above; vector search is not started.
+  - Brett: I have moved vector search as possible future development
 
-- [ ] Develop backend HTML to add browsing and searching against backend catalogs provided by test fodder.
+- [ ] Develop backend to support for defining menus of recipes and update HTML to view and create these.  Also add support for the special dish/meal food nodes and special prepare step node and their special recipe/menu graph extensions.  Allow display and edit (CRUD) from the HTML.  Add support for external attribute and their HTML view and edit.
+  - Claude: done, awaiting review.  Slugs for catalogs and folders (=/catalog/mine/dinner/mains=); menus (create, members, steps, finalize, delete), dishes and meals (the recipe or menu graph extended by the prepare step; recorded by the cook), and external attributes (tag, rating, note, link on an item, a version or a step/food; tags that are kinds of tags, which search honors) with their HTML forms.  Backend: src/feed_me/edit.py; pages: editpages.py, web/.  Design and the decisions to ratify (notably that catalog slugs amend generation 1 instead of making generation 2): docs/design/menus-and-editing.md.  Tests: tests/test_edit.py, tests/test_web_edit.py (741 in all).
+  - Decisions are good.  The limited editing in HTML is sufficient.  We will wait for the PWA to expand on editing features once the protocol is decided.
 
-- [ ] Develop backend to combine recipe graphs into menu graphs and serve presentation views.
+* PWA development
 
-- [ ] Design PWA UI elements and behavior as superset of what backend HTML provides
+This also includes further development to add PWA support in the backend.
+
+- [X] Produce a design document covering user identity and authentication and authorization (id/auth).  List the types of information exchange and actions that require id/auth and for each suggest at least one mechanism to provide the id/auth.  Consider backend-to-user, multiple PWA instances on different devices owned by one user and user-to-user for sharing.  The "invite code" mechanism that the prototype used for backend-to-user worked well from a user point of view, especially the "self serve" ability for a user to enable new devices.  It should be considered but I want to understand the security implications.  Can a similar mechanism be used for forming trust relationships for sharing data between users?  Note, the information (eg "invite code") may be transmitted in ways not yet specified.  Eg, perhaps the PWA will use QR code to form sharing relationship and/or receiving initial invite code or transmitting them between devices.  This design will inform the feed-me protocol specification.
+  - Claude: draft in docs/design/id-auth.md, awaiting ratification.  Section 4 lists every exchange needing id/auth with mechanisms; section 7 answers whether invite codes can form user-to-user trust; decisions Q1-Q13 in section 13.  Section 14 is a finding in the current HTML views (cross-origin POSTs are accepted), not yet fixed.
+  - Brett: ratified.  Make kitchens first-class (docs/design/kitchens.md) and update the backend to support the design.
+  - Claude: backend done, awaiting review.  Kitchens (several per user; owner/cook/guest roles with an end date; per-item merge under access rules; kitchen-scope equivalence; cook devices bound to one kitchen): docs/design/kitchens.md (decisions K1-K11, awaiting ratification).  Code: src/feed_me/auth.py (accounts, devices, invites, approvals, step-up, notices, rate limits), contacts.py, kitchens.py, sharing.py (grants offered then accepted, several uids per account, kitchen visibility and sync), reconcile.py, web/guard.py (the cross-origin finding is fixed), =feed-me user=.  What the code settled beyond the design: id-auth.md section 16.  Tests: test_auth.py, test_kitchens.py, test_guard.py, test_cli_user.py, test_schema_kitchens.py (853 in all).
+
+- [X] Produce an initial design for the PWA.  This document assumes the id/auth design document and extends to cover PWA data model, behavior, types of page views and editing needs.  It should include production of /timelines/ and /shopping lists/, sharing of kitchens between users.  Describe the general layout, landing page and enumerate the types of pages the PWA will have.  Describe the navigation conventions.  I will give some specifics.
+
+  - Main page should provide access to search, entries to collections, list of recent recipes and recent preparations.
+
+  - Search should apply to data in the PWA by default and optionally to search the backend.  The backend will eventually hold a large number of recipes (10k or more, eg from open-recipe-archive and anymeal) and we don't want the user to feel deluged by content.  The user must choose to be exposed to the backends full set.  Likewise, the user may elect to have search apply to content shared by other users.  These selections are not mutually exclusive.
+
+  - Catalog views likewise should be subject to selecting "user", "shared" and "available" (backend) content.
+
+  - A hierarchy of the taxonomy should be designed and breadcrumbs to allow returning to higher levels.  For example, going from a recipe page to the page for one of its ingredients should provide a "Back to recipe" link.  Likewise descending through catalogs.  The design should illustrate this taxonomy hierarchy with a simple tree diagram.  Many of the taxons have common types of attributes, internal or external (name, title, description, tags, notes, photos and other media).  Pages for these taxons should have a common treatment of these attribute sets for both viewing and modifying.
+
+  - A set of main entry pages is defined.  These are available in whole from a "hamburger" menu.  It will need some user testing but a subset, possibly configured by the user may be available in a "toolbar" that is always.  I give a list of some possible entry pages but consider if others would be beneficial or if any should be relegated to secondary status.
+
+    - "home" is the main landing page already described
+
+    - "browse" is the entry to catalogs with user/shared/available selector 
+
+    - "search" entry for searching also with user/shared/available selector 
+
+    - "recent" shows things recently viewed, edited or made as well as things not yet finalized
+
+    - "scan" entry to scan a QR code for invite or sharing, scan a barcode for ingredient or equipment and dispatch to a kitchen.  
+
+    - "new" entry to make a new recipe or menu with option to create it from whole cloth, by deriving from an existing recipe, by combining recipes in to a new menu or by importing a recipe from initial text or web-page URL.
+
+    - "kitchen" entry to select a kitchen and view/modify equipment and ingredients.
+
+    - "cook" entry to select a recipe or menu and begin preparing it.
+
+    - "settings" various configuration that govern the PWA.
+
+  The functions described in these main pages may also be reached from other locations in the taxonomy hierarchy.  For example, from a kitchen page there would be a "add ingredient" control that would ofer editing from whole cloth or scanning a barcode or QR code.  In "settings" will include the status of "sharing" while various taxon pages should show the status of sharing and have a "share" button to modify the sharing.
+
+  - Claude: first draft in docs/design/pwa.md with a clickable mockup in docs/design/pwa-mockup/index.html (static; open in a browser; =?wide=1= for the tablet layout).  Answers: no framework in the core, vendored lit-html for drawing, no build, proven by a spike against stated memory and power budgets (section 4); what runs in the PWA vs the backend and how the shared logic is tied by golden vectors (5); the user/shared/available selector (11); a taxonomy tree and Up (breadcrumb) vs Back (named chip) (8, 9); one two-layer attribute component (12); timelines and shopping lists (13); sharing and kitchens (14).  Beyond your list: an Inbox bell, a Shop candidate for the toolbar, Scan as an action, a barcode schema gap (14.4).  Decisions P1-P16 in section 21, questions for the mockup in section 22.  This is meant to iterate: tell me what to change in either.
+  - Claude: review 1 applied: toolbar entry is =New=; breadcrumb and Back chip both kept; Inbox bell without interruptions; cooking has List and Guided layouts, tracking as a switch, and timers with alarms that bring the cook to the next step (pwa.md 13.3, decisions P17, P18).  New: a =wait= session event with =until= (13.4), a proposed additive schema amendment alongside =barcode= (P13); both await your ratification before schema.md and the code change.
+
+- [ ] Specify the timeline solver and the shopping-list derivation (docs/design/derived-plans.md) with golden vectors, before either is implemented in Python and JavaScript.
+  - Claude: added by the PWA design (docs/design/pwa.md 13, 20).  Neither exists in the backend yet.
+  - Claude: drafted as docs/design/derived-plans.md (two layers: prepare reads the store, solve and derive are pure functions with golden vectors; the solver is a deterministic parallel list scheduler with chains of held equipment, cooks, state tolerance, =max_hold= checks and a justification pass for just-in-time; the list uses exact rational quantities, conversion through grams, aisle ordering, refresh with a diff, and applying to the supply).  A prototype of both was run on 800 random problems against an independent validator to find the mistakes a paper spec has.  Ratified by you with two changes (a unit of equipment has its own capacity, so a big and a small oven are both used; a load scales with the recipe and the kitchen's capacity decides parallel, spread or in series), which the spec now says.
+
+- [ ] Implement timeline solving and shopping-list derivation in Python (=feed-me plan=, =feed-me list=) with tests against the fodder.
+  - Claude: added by the PWA design, follows the spec item above.
+  - Claude: done in Python (=src/feed_me/plan.py=, =planning.py=, =shopping.py=, =shoplist.py=, =feed-me plan=, =feed-me list=; 1,151 tests) and in JavaScript with the PWA's kitchen editor, plan page (Agenda, Equipment, Cooks), saved plans in cook mode, and shopping lists (shop mode, refresh, done shopping), held together by golden vectors (tests/vectors/plan.json, list.json, prepare.json) and a browser check (tests/e2e/planning.mjs).  One additive schema amendment: =scaling.load= on a step.  Not built: the Rail view, stores, equipment substitution from the plan page.
+
+- [ ] Publish the stand-alone PWA to GitHub Pages: a workflow that runs =feed-me pwa export= (with SOURCE_DATE_EPOCH from the commit) and publishes the folder, and a bundled starter catalog so a visitor has something to try (docs/design/pwa.md 15.4, P20).
+  - Claude: added after you asked for a Pages build.  The export, the relative addresses, the =<meta>= policy and a browser check (tests/e2e/static.mjs) are in.  The workflow itself needs the GitHub repository, and this clone's =origin= is a Gitea server, so I have not written it; tell me the repository (or whether Pages is built from a mirror) and I will.
+
+- [ ] PWA spike: shell, router, service worker, IndexedDB store, core canonical form and hash against the frozen corpus, three pages, measured against the budgets in docs/design/pwa.md 4.3.  Decides the framework question (P1).
+  - Claude: added by the PWA design.
+  - Claude: started after your go-ahead, in slices.  Slice 1 (done): the shell in src/feed_me/pwa/ (vendored lit-html 3.2.1, hash router, Home and Settings, toolbar), the service worker that waits for consent, the build identity (version, build, date) shown on Home and in Settings > About, the explicit update flow (banner, Check, Update now, idle auto-apply for development), served at /app/ by =feed-me web= with a strict CSP.  Tests: tests/test_pwa.py, tests/js/ (Node, run from pytest) and a browser check tests/e2e/shell.mjs (install, offline start, update found, offered and applied).  Measured so far: shell JS+CSS 10.6 KB gzipped (budget 150 KB).  Slice 2 (done, after your go-ahead for the IndexedDB work): =core/canon.js= reproduces Python's canonical form and IDs for every golden vector, the whole frozen corpus and all the fodder; the store (js/store/: layout, IndexedDB adapter with an in-memory twin that passes the same contract, ingest that checks every ID, lineage heads, windowed listing by name, boot gate, resumable migrations); a minimal Browse and a Data and versions page (load a JSONL file, counts, delete); first measurements on desktop Chromium with fodder + 5,000 synthetic recipes (pwa.md 6).  Browser checks: tests/e2e/store.mjs, data.mjs, static.mjs, shell.mjs.  Slice 3 (done, your go-ahead for the search index then the Recipe and Search pages): the search index in IndexedDB (layout 3: posting lists, uses, tags, facts; kept consistent by every write, rebuilt by resumable migrations); the query language, facts and search engine ported to JavaScript and held to the Python engine by golden vectors (tests/vectors/search.json, pages.json: same reading, warnings, hit sets and facts for 81 queries and every fodder item; keyword RANK differs by design); the Search page, the Recipe/menu/dish/meal page, the Ingredient and Equipment pages (read-only), and the Back chip.  Measured with 5,000 synthetic recipes: load 3.5 s per 1,000, searches 5 to 770 ms (pwa.md 6, 11.2).  Not yet: phone measurements and install (needs icons), =tsc --checkJs=, grouping search by source, scaling, working copies of drafts.
+  - Claude: slice 4 (done, your "continue"): Start here (a local person); writing my own records with stamps (core/env.js); the Yours layer on every item page (tags, four-dimension ratings, notes; tag: in search sees them at once); cook mode (core/cook.js, store/sessions.js, ui/cook-*.js): sessions, List and Guided, optional tracking, the one-line timer banner, Done starting a timer as a =wait= event, an alarm from one scheduled wake-up that brings the cook to the next step, wake lock, Finish.  Everything the PWA writes is validated by the Python schema and read back by the Python library (tests/test_js_records.py), which also exercises the ratified =wait= event.  Not yet: the plan page and solver, two cooks, Web Push, notes/photos while cooking, dish/meal recording at Finish, shopping lists, kitchens beyond "Home".
+
+
+
+- [ ] Formalize the feed-me protocol between backend and frontend (ie, the PWA).  The protocol specification document patterned after ZeroMQ RFCs, for example https://rfc.zeromq.org/spec/7/
+  - Claude: drafted as docs/design/protocol.md (HTTPS and JSON, one POST per message, an immutable =ping=, idempotency keys, one =sync= message over =own=, =kitchen:<id>= and =shared= subscriptions with opaque cursors and per-item refusals, hub-level =search= and catalogs for shared and available content, blobs, requests, notices; conversations, security, extensibility, conformance by golden transcripts).  Fifteen decisions N1 to N15; ratified by you with changes (N16 a shared catalog carries the grantor's structure, N17 available is lazy with an explicit Load all held as mirrored, N18 one base_path and a 7-day idempotency window).  Nothing is implemented; the next items (the backend layer with a fake PWA, then the PWA's net/) follow from section 11 and 12.
+
+- [ ] Implement support for the protocol in the backend with tests acting as a frontend (ie, a fake PWA).
+  - Claude: done to the extent below (you close it).  src/feed_me/api/ (Flask app, errors, idempotency, CORS, gzip, ping, every identity, device, invite, approval, contact and notice message; =sync= with a trigger-fed change log for own, kitchen and shared; get, blobs, export; publish, grants, kitchens; hub-level search and catalog browsing with Load-all support); =feed-me hub --db FILE= to serve it; a fake PWA client and 38 protocol tests plus golden transcripts (tests/vectors/protocol/).  Open: JSON Schemas per message, a rate limiter, request/push/barcode (capability off), trimming the change log, blob resizing; protocol.md 16 lists what implementing it settled.
+
+- [ ] PWA net/: the protocol client, linking, sync, search and browse of available and shared content, Load all, the Inbox and Keep.
+  - Claude: built in src/feed_me/pwa/js/net/ (client, credentials, link, sync, remote, inbox), the Backend page, the status chip, Available and Shared browsing, the Inbox page with the bell badge, and Keep (store/adopt.js with the same reconciliation as the Python library).  Tested against a fake backend, the Python backend's recorded transcripts, and two real browsers against the real hub (tests/e2e/net.mjs, inbox.mjs).  The browser run found a real backend fault, fixed: the hub shared one SQLite connection between threads, so parallel requests could 500; requests are now served one at a time (protocol.md 16).  Not built: Web Push, requests, resumable Load all, images from the backend, rate limiting, JSON Schemas per message.
+
+- [ ] PWA editors: catalogs, and recipes, ingredients and equipment.
+  - Claude: catalog editor (folders, filing, moving, renaming, removing; held to the library by the same edits run in both), then the draft editor: validation, draft editing and finalize planning ported to the core and held to Python by golden vectors (tests/vectors/validate.json 1,847 cases, draft.json 12 scripts, finalize.json 169 plans), the backend's schema documents now served to the shell and run by a vendored validator (@cfworker/json-schema 4.1.1, MIT), and the editor UI (New, Edit with a checker, Finalize with its plan, Revise, Fork).  Browser checks: tests/e2e/catalogs.mjs, editor.mjs.  Then menus, dishes and meals (tests/vectors/menus.json, tests/e2e/menus.mjs): a menu of recipes with its own steps, =I cooked this= on a recipe or menu, and =Record this as a dish= after a cooking session.  Not built: allocation counts, loads and holds; step scaling; photos; *Delete*; discarding a working copy on the account's other devices (the protocol has no draft delete: a gap to decide).
+
+- [ ] Deployment, Per-device invite-code tokens, an ordered list of backend
+  URLs, CORS, proxy base-path handling, and HTTPS being needed for a service
+  worker on a phone.
+  - Claude: the tokens, invite purposes, TTLs, backend-ID check across the URL list and the CORS rule are decided in docs/design/id-auth.md (sections 5, 8, 9, 11.2).  This item is what remains: proxy base-path, TLS setup and the config keys.
+
+- [ ] Design PWA UI elements and behavior as superset of what backend HTML provides.  IndexDB schema evolution.
 
 - [ ] Initial PWA implementation.
 
 - [ ] Browse catalogs
 
-- [ ] Add RecipeClipper to PWA.
+
+* Possible Future development
+
+- [ ] Vector search
+
+- [ ] Prototype initial PDF views rendered by backend CLI via latex/tikz.
+
+- [ ] PWA-to-PWA direct sharing of data.  A "show as QR code" button on a page showing an ingredient, equipment, recipe, or list thereof would display a QR code holding the data, eg as JSONL, perhaps compressed and base64 encoded.  Another PWA can read the QR code and its data can be added to the store.
+
+
