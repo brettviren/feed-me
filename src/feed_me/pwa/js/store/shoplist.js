@@ -158,3 +158,53 @@ export async function applyList(store, shop, rec, kitchen, amounts = {}) {
   await store.putRecord({ ...rec, applied_at: now, stamp: env.stamp() });
   return k;
 }
+
+// ---- what the shopping pages do -------------------------------------------------------------------------------------------------------------
+
+/** My shopping lists, newest first. */
+export async function listLists(store) {
+  const uid = (await loadReference(store)).uid;
+  return (await store.db.scan('records', { index: 'type', lower: 'shopping_list', upper: 'shopping_list' })).filter(r => !r.deleted && r.owner === uid).sort((a, b) => (a.created < b.created ? 1 : -1));
+}
+
+/** Add a recipe or menu to a list (a pin when it is someone else's), then bring the items up to date.  Returns the record. */
+export async function addSource(store, shop, rec, target, scale, opts = {}) {
+  const env = await store.environment(), R = await loadReference(store);
+  const vid = await versionOf(store, target), row = await store.db.get('versions', vid), lin = await store.getLineage(row.lid);
+  const same = (rec.sources || []).find(s => !s.deleted && s.target.lid === row.lid && (s.scale ?? '1') === (scale || '1'));
+  if (same) return rec;
+  const src = { eid: env.uuid(), stamp: env.stamp(), target: lin.author !== R.uid ? { lid: row.lid, vid } : { lid: row.lid }, ...(scale && scale !== '1' ? { scale } : {}) };
+  await store.putRecord({ ...rec, sources: [...(rec.sources || []), src], stamp: env.stamp() });
+  await refreshList(store, shop, await store.getRecord(rec.id), { ...opts, apply: true });
+  return store.getRecord(rec.id);
+}
+
+/** Take a recipe or menu off a list (and what it alone asked for), or change its scale (`scale` null removes it). */
+export async function changeSource(store, shop, rec, eid, scale, opts = {}) {
+  const env = await store.environment();
+  const sources = (rec.sources || []).map(s => (s.eid !== eid ? s : scale === null ? { ...s, deleted: true, stamp: env.stamp() } : { ...s, ...(scale === '1' ? {} : { scale }), stamp: env.stamp() }));
+  if (scale === '1') delete sources.find(s => s.eid === eid).scale;
+  await store.putRecord({ ...rec, sources, stamp: env.stamp() });
+  await refreshList(store, shop, await store.getRecord(rec.id), { ...opts, apply: true });
+  return store.getRecord(rec.id);
+}
+
+/** An item the person adds by hand: an ingredient and an amount (manual, so a refresh leaves it alone). */
+export async function addManual(store, rec, lid, qtyText, note = null) {
+  const env = await store.environment();
+  const l = await store.getLineage(lid);
+  if (!l || !l.heads.length) throw new LibraryError('that is not on this device');
+  const { parseQty } = await import('../core/text.js');
+  let qty;
+  try { qty = parseQty(qtyText); } catch (e) { throw new LibraryError(e.message); }
+  const item = { eid: env.uuid(), stamp: env.stamp(), ingredient: { lid, vid: l.heads[l.heads.length - 1] }, qty, manual: true, ...(note ? { note } : {}) };
+  const out = { ...rec, items: [...(rec.items || []), item], stamp: env.stamp() };
+  await store.putRecord(out);
+  return out;
+}
+
+/** An empty list (no sources yet), for a kitchen. */
+export async function newList(store, shop, name, { kitchen = null } = {}) { return makeList(store, shop, name, [], { kitchen }); }
+
+/** How much of a list is ticked: {done, total} over the items still on it. */
+export function progress(rec) { const items = (rec.items || []).filter(i => !i.deleted); return { done: items.filter(i => i.checked).length, total: items.length }; }

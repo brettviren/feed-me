@@ -99,3 +99,31 @@ test('a stored list: made, edited, refreshed with its checks kept, and applied t
   assert.equal(flourSupply.qty.v, String(100 + Number(rec.items.find(i => i.ingredient.lid === flour.lid).qty.v)));
   assert.ok((await s.getRecord(rec.id)).applied_at);
 });
+
+test('lists: sources added and changed bring the items with them, manual items stay, progress counts', async () => {
+  const s = await open('ann');
+  const uid = await s.meta('uid');
+  const pie = await lidOf(s, 'recipe', 'Apple pie'), gobi = await lidOf(s, 'recipe', 'Aloo gobi');
+  let rec = await SL.newList(s, shop, 'Week', { kitchen: null });
+  assert.deepEqual(SL.progress(rec), { done: 0, total: 0 });
+  rec = await SL.addSource(s, shop, rec, pie, '1');
+  const n1 = rec.items.length;
+  assert.ok(n1 >= 4);
+  rec = await SL.addSource(s, shop, rec, pie, '1');
+  assert.equal(rec.items.length, n1, 'the same recipe at the same scale is not added twice');
+  rec = await SL.addSource(s, shop, rec, gobi, '1');
+  assert.ok(rec.items.length > n1);
+  const flour = (await s.db.scan('lineages', { index: 'type', lower: 'ingredient', upper: 'ingredient' })).find(l => l.name === 'Salt' || l.name === 'Flour');
+  rec = await SL.addManual(s, rec, flour.lid, '1 kg', 'the good one');
+  const manual = rec.items.find(i => i.manual);
+  rec = await SL.editItem(s, rec, rec.items[0].eid, { checkedBy: uid });
+  assert.deepEqual(SL.progress(rec), { done: 1, total: rec.items.length });
+  const pieSrc = rec.sources.find(x => x.target.lid === pie);
+  rec = await SL.changeSource(s, shop, rec, pieSrc.eid, '2');
+  assert.ok(rec.items.some(i => i.manual && i.eid === manual.eid), 'what was added by hand stays');
+  const before = rec.items.filter(i => !i.deleted).length;
+  rec = await SL.changeSource(s, shop, rec, rec.sources.find(x => x.target.lid === gobi).eid, null);
+  assert.ok(rec.items.filter(i => !i.deleted).length < before && rec.items.some(i => i.deleted), 'what only that recipe asked for is dropped, and stays dropped');
+  assert.equal((await SL.listLists(s)).length, 1);
+  await assert.rejects(SL.addManual(s, rec, flour.lid, 'lots'), /quantity is/);
+});

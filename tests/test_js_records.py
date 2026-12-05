@@ -129,7 +129,8 @@ def test_what_the_editor_makes_is_valid_and_the_library_agrees_it_is_final():
     for line in lines:
         assert [str(p) for p in validate_line(line)] == [], line
     versions = [l for l in lines if l["kind"] == "version"]
-    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe", "menu", "meal"} and len(versions) == 7
+    assert {v["body"]["type"] for v in versions} == {"ingredient", "equipment", "recipe", "menu", "meal"}
+    assert {l["type"] for l in lines if l["kind"] == "record"} >= {"kitchen", "shopping_list", "session"}, "a kitchen, a list and a saved plan were made too" and len(versions) == 7
     out = Path(__import__("tempfile").mkdtemp()) / "edit.jsonl"
     out.write_text("\n".join(json.dumps(l) for l in lines) + "\n")
     lib = open_library(jsonl=[out], user="cy")

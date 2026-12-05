@@ -807,6 +807,17 @@ a dish…* with the start time, who cooked, the scale and, when steps were recor
 scripts on the fodder (`tests/vectors/menus.json`: the same bodies, the same refusals in the same words), and a menu and a meal made here are accepted by the Python validator, the library and the hub.  Not yet:
 photos and *actuals* (per-step times) on a dish; applying what was cooked to a kitchen's supply.
 
+**Kitchens, plans and shopping lists** (`store/kitchens.js`, `core/plan.js`, `core/shopping.js`, `store/planning.js`, `store/shoplist.js`, `ui/kitchen-*.js`, `ui/plan-*.js`, `ui/lists-*.js`; the specification is
+`derived-plans.md`, the vectors are shared with Python): *Kitchen* in the toolbar lists my kitchens (Home is made at first) and opens one: how many cook at once, its **equipment unit by unit**
+(a kind, how many, and what one holds: a big oven that holds three sheets and a small one that holds one are two lines), and its supply.  *Plan…* on a recipe or menu solves a timeline for a kitchen, a scale,
+the cooks and a time (*start now*, *start at*, *ready by 18:30*), as late as the rest allows by default so food is fresh, or as early as possible, and shows it as an **Agenda**, the **Equipment** against time (each
+oven named by what it holds) and the **Cooks**, with what is wrong in words: a step too big for one unit of equipment is **done in series** and the plan says so and how long that takes; equipment the kitchen
+lacks, too few cooks, a food that waits too long.  *Save plan* keeps it as a planned session under *Cook*; *Start* (or *Cook now with this plan*) opens cook mode, whose steps show when the plan had them start.
+*Add to list…* on a recipe or menu puts it (at a scale) on a shopping list; a list is shop mode (aisle headers, big tick targets, a count, ticked items greyed with who ticked them, an amount you can change,
+things you add by hand), with the recipes it is for, *Refresh…* (the difference first: added, changed, no longer needed; ticks and hand edits are kept) and *Done shopping…* (a review of the ticked items, then they
+are added to the kitchen's supply).  Not yet: the Rail view, substituting equipment from the plan page, stores (aisles follow the standard order), a kitchen shared with others through the backend (the records
+merge there; the editor is local), splitting a load over equipment that is busy with something else (the units are chosen from capacity alone).
+
 **Catalogs** (`store/catalogs.js`, `ui/catalog-page.js`): *Browse > Catalogs…* lists my catalogs, opens one and its folders by their slugs (`#/catalog/mine/dessert`), and changes them: new catalog, new
 folder, rename (the slug stays, so addresses keep working), move an entry or folder, remove (never deletes a version), follow updates of a pin; on an item's page *File in…* files it under a path of folders (made
 if new) and each place it is filed has a × to take it out.  A port of the library's catalog code, held to it by the same sequence of edits run in both (`tests/test_js_records.py`).

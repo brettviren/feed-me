@@ -6,6 +6,12 @@ import { Store } from '../../src/feed_me/pwa/js/store/store.js';
 import * as D from '../../src/feed_me/pwa/js/store/drafts.js';
 import { testEnv } from '../../src/feed_me/pwa/js/core/env.js';
 import * as E from '../../src/feed_me/pwa/js/store/edit.js';
+import * as K from '../../src/feed_me/pwa/js/store/kitchens.js';
+import * as SL from '../../src/feed_me/pwa/js/store/shoplist.js';
+import { savePlan, getSession } from '../../src/feed_me/pwa/js/store/sessions.js';
+import { prepare } from '../../src/feed_me/pwa/js/store/planning.js';
+import { solve } from '../../src/feed_me/pwa/js/core/plan.js';
+import { makeShopping } from '../../src/feed_me/pwa/js/core/shopping.js';
 import { schemas } from './schemas.mjs';
 
 const s = new Store(await openMemory(SCHEMA));
@@ -34,6 +40,19 @@ const menu = await E.createMenu(s, 'Tea', [[r.lid, '2'], [copy.lid, null]], sche
 await D.finalize(s, menu, schemas);
 const meal = await E.cook(s, menu, schemas, { record: { began: '2031-02-01 16:00', duration: '1h30m', cooks: 'cy, a friend', accuracy: '4', productName: 'Tea', productQty: '6 portion', enjoyment: '5', notes: 'Fine.' } });
 await D.finalize(s, meal, schemas);
+// a kitchen with a big and a small oven and some flour, a plan for the recipe at scale 3, a saved plan, a shopping list that is ticked and applied
+const home = (await K.listKitchens(s))[0];
+await K.addEquipment(s, home.id, oven.lid, 1, 3);
+await K.addEquipment(s, home.id, oven.lid, 1, 1);
+await K.addSupply(s, home.id, flour.lid, '100 g');
+const kitchen = await K.getKitchen(s, home.id);
+const problem = await prepare(s, r.lid, { kitchen, scale: '3' });
+const solved = solve(problem);
+await savePlan(s, { lid: r.lid, vid: (await s.getLineage(r.lid)).heads[0], scale: '3', kitchen: home.id, plan: solved.plan });
+const shop = makeShopping(schemas.units);
+let list = await SL.makeList(s, shop, 'Week', [[r.lid, '3']], { kitchen });
+for (const i of list.items) list = await SL.editItem(s, await s.getRecord(list.id), i.eid, { checkedBy: (await s.users())[0].id });
+await SL.applyList(s, shop, await s.getRecord(list.id), await K.getKitchen(s, home.id));
 const lines = [];
 for (const v of (await s.db.scan('versions')).sort((a, b) => a.ord - b.ord)) lines.push({ kind: 'version', id: v.vid, body: JSON.parse(v.text), ...(v.env ? { env: v.env } : {}) });
 for (const d of await s.db.scan('drafts')) lines.push(d);

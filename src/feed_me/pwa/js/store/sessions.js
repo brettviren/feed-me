@@ -29,12 +29,23 @@ export async function ensureKitchen(store) {
 }
 
 /** Start cooking a recipe version at a scale.  Returns the session record (state `active`, no events yet). */
-export async function startSession(store, { lid, vid, scale = '1' }) {
+export async function startSession(store, { lid, vid, scale = '1', kitchen = null, plan = null, state = 'active' }) {
   const uid = await me(store), env = await store.environment();
-  const kitchen = await ensureKitchen(store);
-  const rec = { kind: 'record', type: 'session', id: env.uuid(), owner: uid, created: env.now(), stamp: env.stamp(), of: { lid, vid }, kitchen: kitchen.id, scale: String(scale), state: 'active', events: [] };
+  const k = kitchen ? { id: kitchen } : await ensureKitchen(store);
+  const rec = { kind: 'record', type: 'session', id: env.uuid(), owner: uid, created: env.now(), stamp: env.stamp(), of: { lid, vid }, kitchen: k.id, scale: String(scale), state, events: [], ...(plan ? { plan } : {}) };
   await store.putRecord(rec);
   return rec;
+}
+
+/** Save a plan for later: a session in state `planned`, with the solved timeline as its snapshot (kitchens.md 5). */
+export const savePlan = (store, { lid, vid, scale, kitchen, plan }) => startSession(store, { lid, vid, scale, kitchen, plan, state: 'planned' });
+
+/** Start cooking a planned session: it becomes `active`, keeping its plan. */
+export async function activateSession(store, id) {
+  const s = await getSession(store, id);
+  if (!s || s.state !== 'planned') return false;
+  await store.putRecord({ ...s, state: 'active', created: (await store.environment()).now(), stamp: (await store.environment()).stamp() });
+  return true;
 }
 
 export const getSession = (store, id) => store.getRecord(id).then(r => (r && r.type === 'session' ? r : null));

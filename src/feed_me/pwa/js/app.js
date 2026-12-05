@@ -18,6 +18,10 @@ import { createNetController } from './ui/net-controller.js';
 import { createKeepController } from './ui/keep-controller.js';
 import { createCatalogController } from './ui/catalog-controller.js';
 import { createEditController } from './ui/edit-controller.js';
+import { createKitchenController } from './ui/kitchen-controller.js';
+import { createPlanController, plannedSessions, activateSession } from './ui/plan-controller.js';
+import { createListsController } from './ui/lists-controller.js';
+import { defaultKitchen } from './ui/kitchen-controller.js';
 import { startSession, listSessions } from './store/sessions.js';
 import { LAYOUT, GENERATION } from './store/layout.js';
 
@@ -34,6 +38,9 @@ const cook = createCookController({ getStore: () => store, view, draw: () => dra
 const net = createNetController({ getStore: () => store, view, draw: () => draw(), client: `feed-me-pwa/${APP_VERSION}+${BUILD}` });
 const catalogCtl = createCatalogController({ getStore: () => store, view, draw: () => draw(), changed: async () => { await refreshStore(); await loadRoute(); } });
 const editCtl = createEditController({ getStore: () => store, view, draw: () => draw(), changed: async () => { await refreshStore(); } });
+const kitchenCtl = createKitchenController({ getStore: () => store, view, draw: () => draw(), changed: async () => { await refreshStore(); await loadRoute(); } });
+const planCtl = createPlanController({ getStore: () => store, view, draw: () => draw() });
+const listsCtl = createListsController({ getStore: () => store, view, draw: () => draw(), changed: async () => { await refreshStore(); const r = parse(location.hash); if (r.name === 'list') await listsCtl.load(r.args[0]); } });
 const keepCtl = createKeepController({ getStore: () => store, view, draw: () => draw(), afterKeep: async () => { await refreshStore(); await loadRoute(); } });
 
 const updater = createUpdater({
@@ -82,6 +89,9 @@ async function loadRoute() {
   if (route.name === 'shared') return net.refreshRemoteState().then(draw);
   if (route.name === 'inbox') return net.loadInbox();
   if (route.name === 'edit') return editCtl.load(route.args[0] || '');
+  if (route.name === 'kitchens' || route.name === 'kitchen') return kitchenCtl.load(route.args[0] || null);
+  if (route.name === 'plan') return planCtl.load(route.args[0] || '', route.query);
+  if (route.name === 'lists' || route.name === 'list') return listsCtl.load(route.args[0] || null, route.query.add || null);
   if (route.name === 'draft') return editCtl.loadDrafts();
   if (route.name === 'catalog') return catalogCtl.load(route.args[0] || null, route.args.slice(1));
   if (route.name === 'search') return runSearch(route);
@@ -95,6 +105,7 @@ async function loadSessions() {
   if (!store) return;
   const list = await listSessions(store, 'active');
   view.sessions = await Promise.all(list.map(async s => ({ ...s, name: ((await store.getLineage(s.of.lid)) || {}).name || 'a recipe' })));
+  view.planned = await plannedSessions(store);
   draw();
 }
 
@@ -111,7 +122,8 @@ function cookRecordOf(k) {
 
 async function startCook(page) {
   if (!store) return;
-  const s = await startSession(store, { lid: page.lid, vid: page.vid });
+  const k = await defaultKitchen(store);
+  const s = await startSession(store, { lid: page.lid, vid: page.vid, kitchen: k ? k.id : null });
   location.hash = '#/cook/' + s.id;
 }
 
@@ -229,7 +241,7 @@ function draw() {
   render(shell(route, {
     ...view, running,
     checkedAtText: checked ? clock(checked) : '',
-    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook, netActions: net, netLinked: net.linked, keepActions: keepCtl, catalogActions: catalogCtl, editActions: editCtl,
+    importFile, clearData, startHere, iAm, yours: yoursHandlers, startCook, netActions: net, netLinked: net.linked, keepActions: keepCtl, catalogActions: catalogCtl, editActions: editCtl, kitchenActions: kitchenCtl, planActions: planCtl, listsActions: listsCtl, startPlanned: async id => { await activateSession(store, id); location.hash = '#/cook/' + id; },
     cookActions: cook.actions, cookRecord: k => cookRecordOf(k), cookDerived: cook.derived, cookTracked: cook.tracked,
     searchInput, searchSubmit, homeSearch,
     check: () => updater.check(),

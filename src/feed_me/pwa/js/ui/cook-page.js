@@ -12,6 +12,8 @@ export function cookPicker(ctx) {
   return html`
     <h2>Cook</h2>
     ${list.length ? html`<h3>Active</h3>${list.map(s => html`<a class="continue" href=${href('cook', s.id)}><div class="k">Cooking now</div><b>${s.name}</b><div class="sub muted">started ${s.created.replace('T', ' ').replace('Z', ' UTC')} · ${s.events.length} things recorded</div></a>`)}` : html`<p class="muted">Nothing is cooking.</p>`}
+    ${(ctx.planned || []).length ? html`<h3>Planned</h3>${ctx.planned.map(s => html`<div class="continue"><div class="k">Planned</div><b>${s.name}</b><div class="sub muted">${s.scale !== '1' ? `× ${s.scale} · ` : ''}${s.plan ? `${Math.round(Math.max(...s.plan.map(p => p.start + p.duration)) / 60)} min` : ''}</div>
+      <div class="actions"><button class="btn pri" @click=${() => ctx.startPlanned(s.id)}>Start</button><a class="btn" href=${href('plan', s.of.lid)}>Plan again</a></div></div>`)}` : ''}
     <h3>Start something</h3>
     <p class="muted">Open a recipe and press <b>Cook</b>.  <a href=${href('search')}>Search</a> or <a href=${href('browse')}>browse</a> for one.</p>`;
 }
@@ -58,7 +60,7 @@ export function cookPage(ctx, route) {
   const allDone = d.v.length > 0 && d.v.every(s => ['done', 'skip'].includes(s.state));
   const label = s => doneAction(s).label;
 
-  const meta = s => { const x = extras.get(s.pkey) || {}; return html`<div class="chips">${chips(s)}${(x.equipment || []).map(e => html`<span class="chip">${e.name}</span>`)}</div>`; };
+  const meta = s => { const x = extras.get(s.pkey) || {}; const pl = ((k.session && k.session.plan) || []).find(p => p.step === s.pkey); return html`<div class="chips">${chips(s)}${(x.equipment || []).map(e => html`<span class="chip">${e.name}</span>`)}${pl ? html`<span class="chip planned" title="from the plan">planned +${Math.floor(pl.start / 3600) ? Math.floor(pl.start / 3600) + 'h' : ''}${Math.floor(pl.start / 60) % 60}m</span>` : ''}</div>`; };
   const state = s => (s.state === 'wait' ? html`<div class="sub">⏱ waiting · ${fmtClock(remaining(s.until, now))} left${s.until <= now ? ' (ready)' : ''}</div>`
     : s.blockedBy.length ? html`<div class="sub muted">after ${s.blockedBy.map(b => b.name || `step ${b.n}`).join(', ')}</div>` : '');
   const localTimer = s => d.timers.find(t => t.local && t.pkey === s.pkey);

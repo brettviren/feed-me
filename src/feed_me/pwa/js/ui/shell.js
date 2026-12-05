@@ -10,6 +10,9 @@ import { availablePage, sharedPage } from './available-page.js';
 import { inboxPage } from './inbox-page.js';
 import { catalogPage } from './catalog-page.js';
 import { editPage, newPage } from './edit-page.js';
+import { kitchenPage } from './kitchen-page.js';
+import { planPage } from './plan-page.js';
+import { listsPage } from './lists-page.js';
 import { bannerVisible } from './update.js';
 
 const TOOLBAR = [
@@ -30,6 +33,9 @@ function body(route, ctx) {
   if (route.name === 'catalog') return catalogPage(ctx, route);
   if (route.name === 'draft') return newPage(ctx);
   if (route.name === 'edit') return editPage(ctx, route);
+  if (route.name === 'kitchens' || route.name === 'kitchen') return kitchenPage(ctx, route);
+  if (route.name === 'plan') return planPage(ctx, route);
+  if (route.name === 'lists' || route.name === 'list') return listsPage(ctx, route);
   if (route.name === 'cook') return route.args[0] ? cookPage(ctx, route) : cookPicker(ctx);
   if (ITEM_TYPES.includes(route.name)) return itemPage(ctx, route);
   return stub(route);

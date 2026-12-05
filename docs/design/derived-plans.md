@@ -1,9 +1,9 @@
 # feed-me derived plans: the timeline solver and the shopping list
 
-Status: **DRAFT for review.**  This is the specification the roadmap asks for before either algorithm is written twice (Python in the backend and
+Status: **RATIFIED with two changes, and implemented** (Python `plan.py`, `planning.py`, `shopping.py`, `shoplist.py`, `feed-me plan`, `feed-me list`; JavaScript `core/plan.js`, `core/shopping.js`, `store/planning.js`, `store/shoplist.js`; vectors `plan.json`, `list.json`, `prepare.json`).  The changes: each unit of equipment has its own capacity (a big oven that holds three sheets and a small one that holds one are both considered, and everything in one oven shares its temperature), and a load scales with the recipe and the kitchen's capacity decides whether it is carried in parallel, spread over several units, or done in series (3.3, rule 4; schema `scaling.load`).  What was a draft is kept below as written, with those two points changed.  This is the specification the roadmap asks for before either algorithm is written twice (Python in the backend and
 JavaScript in the PWA).  It fixes the inputs, the exact algorithms and their tie rules, the diagnostics, the arithmetic, and the golden vectors that
 tie the two implementations together.  Companion documents: `schema.md` (3.4 allocations, 3.6 scaling, 7 records, 11 derived data), `kitchens.md` (5, 8),
-`pwa.md` (13), `initial-design.org` (timeline, shopping list).  Decisions to ratify are in section 7; the questions left open in section 8.
+`pwa.md` (13), `initial-design.org` (timeline, shopping list).  Section 7 lists the decisions (ratified); section 8 what is not decided.
 
 A prototype of both algorithms was written while this was drafted, to find the mistakes a paper design has: random instances (800 of them, with shared
 ovens, burners, several cooks and chains of held equipment) were scheduled and checked by an independent validator.  It found three defects (two
