@@ -215,6 +215,127 @@ def search(db, jsonl, user, limit, query):
             click.echo(f"  {part}: {alone} alone; the rest without it: {rest}", err=True)
 
 
+def _find(lib, ref, types):
+    """A lineage of one of ``types`` from what a person types: its ID (or the start of one), a slug (``apple-pie`` or ``recipe:apple-pie``) or its name."""
+    from .refs import UUID
+
+    found = []
+    for li in lib.store.lineages():
+        if li["type"] not in types:
+            continue
+        name = lib.name_of(li["lid"]) or ""
+        slugs = [n for n, lid in lib.slugs().items() if lid == li["lid"]]
+        if ref == li["lid"] or (len(ref) >= 6 and li["lid"].startswith(ref) and not UUID.match(ref)) or ref in slugs or any(n.split(":", 1)[1] == ref for n in slugs) or name.lower() == ref.lower():
+            found.append(li["lid"])
+    if len(found) != 1:
+        raise click.UsageError(f"{ref!r} names {len(found)} {'/'.join(types)}; say which (a slug, a name or the start of an ID)")
+    return found[0]
+
+
+def _kitchen(lib, name):
+    """A kitchen of this library by name or ID, or ``None`` when no name is given."""
+    if not name:
+        return None
+    ks = [k for k in lib.store.list_records("kitchen") if not k.get("deleted") and name in (k["id"], k["name"]) or k["id"].startswith(name) and len(name) >= 6]
+    if len(ks) != 1:
+        raise click.UsageError(f"kitchen {name!r}: {len(ks)} match")
+    return ks[0]
+
+
+def _clock(seconds, start):
+    if start is None:
+        return f"{seconds // 3600}:{seconds % 3600 // 60:02d}"
+    t = start + seconds
+    return f"{t // 3600 % 24:02d}:{t % 3600 // 60:02d}"
+
+
+def _hhmm(text):
+    h, _, m = text.partition(":")
+    if not h.isdigit() or not (m.isdigit() or m == "") or int(h) > 23 or int(m or 0) > 59:
+        raise click.UsageError(f"a time is like 18:30, not {text!r}")
+    return int(h) * 3600 + int(m or 0) * 60
+
+
+@cli.command(context_settings=CONTEXT)
+@_library_options
+@click.option("--scale", default="1", show_default=True, help="Portions multiplier.")
+@click.option("--kitchen", help="A kitchen of this library (name or ID): its cooks and equipment limit the plan.  Without one nothing limits it.")
+@click.option("--cooks", type=int, help="How many people cook at once (default: the kitchen's).")
+@click.option("--asap", is_flag=True, help="Start everything as early as possible (default: as late as the rest allows, so food is fresh).")
+@click.option("--start", "start_at", help="Show clock times from HH:MM.")
+@click.option("--ready-by", "ready_by", help="Show clock times so that everything is done by HH:MM.")
+@click.option("--json", "as_json", is_flag=True, help="Print the problem and the plan as JSON.")
+@click.argument("recipe")
+def plan(db, jsonl, user, scale, kitchen, cooks, asap, start_at, ready_by, as_json, recipe):
+    """Plan when each step of a recipe or menu starts: `plan apple-pie --kitchen Home --scale 2 --ready-by 18:30`.
+
+    The timeline honors the cooks, the number and capacity of each oven, and how long food may wait (docs/design/derived-plans.md)."""
+    import json
+
+    from . import planning
+    from .plan import solve
+
+    lib = _open(db, jsonl, user)
+    lid = _find(lib, recipe, ("recipe", "menu"))
+    k = _kitchen(lib, kitchen)
+    try:
+        problem = planning.prepare(lib, lid, kitchen=k, scale=scale, cooks=cooks, style="asap" if asap else "just-in-time")
+    except (planning.PrepareError, ValueError) as e:
+        raise click.ClickException(str(e)) from e
+    result = solve(problem)
+    if as_json:
+        click.echo(json.dumps({"problem": problem, "result": result}, indent=1))
+        return
+    start = _hhmm(start_at) if start_at else (_hhmm(ready_by) - result["makespan"] if ready_by else None)
+    names = {t["id"]: t.get("name") or t["id"] for t in problem["tasks"]}
+    click.echo(f"{lib.name_of(lid)} ×{scale}: {result['makespan'] // 60} min with {problem['cooks']} cook(s); the longest chain alone is {result['critical_path'] // 60} min; "
+               f"cooks busy {result['efficiency'] / 10:.0f}%")
+    for s in result["plan"]:
+        gear = [f"{a}" for a, u in result["units"].items() if any(c == s["step"] or c.startswith(s["step"] + "~") for c in next(x for x in problem["allocs"] if x["id"] == a)["chain"])]
+        click.echo(f"{_clock(s['start'], start):>6}  {names[s['step']]}  ({s['duration'] // 60} min){'  [' + ', '.join(gear) + ']' if gear else ''}")
+    for d in result["diagnostics"]:
+        click.echo("note: " + ", ".join(f"{k_} {v}" for k_, v in d.items()), err=True)
+
+
+@cli.command("list", context_settings=CONTEXT)
+@_library_options
+@click.option("--kitchen", help="A kitchen of this library: what it has is not bought again.")
+@click.option("--store", "store_name", help="A store of this library: its aisles order the list.")
+@click.option("--json", "as_json", is_flag=True, help="Print the derivation as JSON.")
+@click.argument("sources", nargs=-1, required=True)
+def list_(db, jsonl, user, kitchen, store_name, as_json, sources):
+    """What to buy for recipes and menus: `list apple-pie:2 dinner --kitchen Home`.  A source is a slug or name, with `:SCALE` to cook more or less."""
+    import json
+
+    from . import shoplist
+
+    lib = _open(db, jsonl, user)
+    srcs = []
+    for text in sources:
+        ref, _, scale = text.rpartition(":") if text.rpartition(":")[2].replace(".", "").isdigit() else (text, "", "")
+        lid = _find(lib, ref, ("recipe", "menu"))
+        srcs.append({"eid": lid, "target": {"lid": lid}, "scale": scale or "1"})
+    st = next((r for r in lib.store.list_records("store") if store_name in (r["name"], r["id"])), None) if store_name else None
+    if store_name and st is None:
+        raise click.UsageError(f"no store {store_name!r}")
+    r = shoplist.derive_list(lib, srcs, _kitchen(lib, kitchen), st)
+    if as_json:
+        click.echo(json.dumps(r, indent=1))
+        return
+    aisle = None
+    for i in r["items"]:
+        if i["aisle"] != aisle:
+            aisle = i["aisle"]
+            click.echo(f"\n{aisle}")
+        click.echo(f"  {i['qty']['v']} {i['qty']['u']}  {i['name']}{'  (check you have it)' if i['staple'] else ''}")
+    for c in r["covered"]:
+        click.echo(f"  have enough: {c['name']}", err=True)
+    for sk in r["skipped"]:
+        click.echo(f"skipped {sk['source'][:8]}: {sk['reason']}", err=True)
+    for n in r["notes"]:
+        click.echo(f"note: {n['name']}: the supply is in {n['have']['u']}, which cannot be compared with {n['need_unit']}", err=True)
+
+
 @cli.command(context_settings=CONTEXT)
 @_library_options
 @click.option("--host", default="127.0.0.1", show_default=True)

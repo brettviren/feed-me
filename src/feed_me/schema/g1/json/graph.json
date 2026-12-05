@@ -73,7 +73,7 @@
             "auto": {"const": true},
             "scaling": {
               "type": "object",
-              "properties": {"active": {"$ref": "defs.json#/$defs/udec"}, "passive": {"$ref": "defs.json#/$defs/udec"}},
+              "properties": {"active": {"$ref": "defs.json#/$defs/udec"}, "passive": {"$ref": "defs.json#/$defs/udec"}, "load": {"$ref": "defs.json#/$defs/udec"}},
               "minProperties": 1,
               "additionalProperties": false
             }

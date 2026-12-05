@@ -121,7 +121,7 @@ a step's `out:` is created if no block or ingredient line declared it.  The hand
 | `cooks` | integer |
 | `with` | comma-separated allocations: `<equipment-ref> [@200C] [count=2] [load=0] [key=value ...] [#label] [^akey]`.  `@200C` means `temp_c=200` |
 | `loads` | `label=n ...`: capacity this step puts on held allocations |
-| `scaling` | `active=0.4 passive=0` |
+| `scaling` | `active=0.4 passive=0 load=1` |
 | `auto: yes` | a structural step made by tooling |
 | `text` | the instructions |
 | `seq`, `title`, `description`, `tags`, `media`, `link` | as for foods |

@@ -1,0 +1,1288 @@
+{
+ "derive": [
+  {
+   "name": "flour: grams, a cup by grams_per, tablespoons by density, less the supply",
+   "demands": [
+    {
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-flour",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "250",
+      "u": "g"
+     },
+     "source": "pie",
+     "density": "0.53",
+     "grams_per": {
+      "cup": "125"
+     }
+    },
+    {
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-flour",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "cup"
+     },
+     "source": "tart",
+     "density": "0.53",
+     "grams_per": {
+      "cup": "125"
+     }
+    },
+    {
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-flour",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "2",
+      "u": "tbsp"
+     },
+     "source": "tart",
+     "density": "0.53",
+     "grams_per": {
+      "cup": "125"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     }
+    }
+   ],
+   "aisles": [
+    "produce",
+    "baking"
+   ],
+   "result": {
+    "items": [
+     {
+      "key": "lid-flour|g",
+      "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-flour",
+      "name": "Flour",
+      "aisle": "baking",
+      "qty": {
+       "v": "290.674",
+       "u": "g"
+      },
+      "from": [
+       "pie",
+       "tart"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "the same unit adds up, and sources are listed once",
+   "demands": [
+    {
+     "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-salt",
+     "name": "Salt",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "tsp"
+     },
+     "source": "a"
+    },
+    {
+     "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-salt",
+     "name": "Salt",
+     "aisle": "baking",
+     "qty": {
+      "v": "2",
+      "u": "tsp"
+     },
+     "source": "b"
+    },
+    {
+     "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-salt",
+     "name": "Salt",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "tsp"
+     },
+     "source": "a"
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-salt|tsp",
+      "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-salt",
+      "name": "Salt",
+      "aisle": "baking",
+      "qty": {
+       "v": "4",
+       "u": "tsp"
+      },
+      "from": [
+       "a",
+       "b"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "mass converts to mass and volume to volume with no density",
+   "demands": [
+    {
+     "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-milk",
+     "name": "Milk",
+     "aisle": "dairy",
+     "qty": {
+      "v": "1",
+      "u": "l"
+     },
+     "source": "a"
+    },
+    {
+     "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-milk",
+     "name": "Milk",
+     "aisle": "dairy",
+     "qty": {
+      "v": "250",
+      "u": "ml"
+     },
+     "source": "b"
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-milk|l",
+      "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-milk",
+      "name": "Milk",
+      "aisle": "dairy",
+      "qty": {
+       "v": "1.25",
+       "u": "l"
+      },
+      "from": [
+       "a",
+       "b"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "mass and volume of something with no density are two lines",
+   "demands": [
+    {
+     "ingredient": "sha256:oil0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-oil",
+     "name": "Oil",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "cup"
+     },
+     "source": "a"
+    },
+    {
+     "ingredient": "sha256:oil0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-oil",
+     "name": "Oil",
+     "aisle": "baking",
+     "qty": {
+      "v": "50",
+      "u": "g"
+     },
+     "source": "b"
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-oil|cup",
+      "ingredient": "sha256:oil0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-oil",
+      "name": "Oil",
+      "aisle": "baking",
+      "qty": {
+       "v": "1",
+       "u": "cup"
+      },
+      "from": [
+       "a"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-oil|g",
+      "ingredient": "sha256:oil0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-oil",
+      "name": "Oil",
+      "aisle": "baking",
+      "qty": {
+       "v": "50",
+       "u": "g"
+      },
+      "from": [
+       "b"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "a count and a mass meet through grams_per",
+   "demands": [
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "2",
+      "u": "each"
+     },
+     "source": "a",
+     "grams_per": {
+      "each": "50"
+     }
+    },
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "source": "b",
+     "grams_per": {
+      "each": "50"
+     }
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-egg|each",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-egg",
+      "name": "Egg",
+      "aisle": "baking",
+      "qty": {
+       "v": "4",
+       "u": "each"
+      },
+      "from": [
+       "a",
+       "b"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "a count with no weight stays its own line",
+   "demands": [
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "2",
+      "u": "each"
+     },
+     "source": "a"
+    },
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "source": "b"
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-egg|each",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-egg",
+      "name": "Egg",
+      "aisle": "baking",
+      "qty": {
+       "v": "2",
+       "u": "each"
+      },
+      "from": [
+       "a"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-egg|g",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-egg",
+      "name": "Egg",
+      "aisle": "baking",
+      "qty": {
+       "v": "100",
+       "u": "g"
+      },
+      "from": [
+       "b"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "supply that covers",
+   "demands": [
+    {
+     "ingredient": "sha256:sugar00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-sugar",
+     "name": "Sugar",
+     "aisle": "baking",
+     "qty": {
+      "v": "200",
+      "u": "g"
+     },
+     "source": "s1"
+    }
+   ],
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:sugar00000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    }
+   ],
+   "aisles": [],
+   "result": {
+    "items": [],
+    "covered": [
+     {
+      "ingredient": "sha256:sugar00000000000000000000000000000000000000000000000000000000000",
+      "name": "Sugar"
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "name": "supply in another unit is converted when it can be",
+   "demands": [
+    {
+     "ingredient": "sha256:sugar00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-sugar",
+     "name": "Sugar",
+     "aisle": "baking",
+     "qty": {
+      "v": "2",
+      "u": "cup"
+     },
+     "source": "s1",
+     "density": "0.85"
+    }
+   ],
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:sugar00000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     }
+    }
+   ],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-sugar|cup",
+      "ingredient": "sha256:sugar00000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-sugar",
+      "name": "Sugar",
+      "aisle": "baking",
+      "qty": {
+       "v": "1.503",
+       "u": "cup"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "supply in a unit that cannot be compared is noted, not guessed",
+   "demands": [
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "6",
+      "u": "each"
+     },
+     "source": "s1"
+    }
+   ],
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-egg|each",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-egg",
+      "name": "Egg",
+      "aisle": "baking",
+      "qty": {
+       "v": "6",
+       "u": "each"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": [
+     {
+      "code": "supply-unit",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "name": "Egg",
+      "have": {
+       "v": "200",
+       "u": "g"
+      },
+      "need_unit": "each"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a leftover line is reduced by supply in its own unit",
+   "demands": [
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "6",
+      "u": "each"
+     },
+     "source": "a"
+    },
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "source": "b"
+    }
+   ],
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "2",
+      "u": "each"
+     }
+    }
+   ],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-egg|each",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-egg",
+      "name": "Egg",
+      "aisle": "baking",
+      "qty": {
+       "v": "4",
+       "u": "each"
+      },
+      "from": [
+       "a"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-egg|g",
+      "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-egg",
+      "name": "Egg",
+      "aisle": "baking",
+      "qty": {
+       "v": "100",
+       "u": "g"
+      },
+      "from": [
+       "b"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "a staple is asked for only when the kitchen has none",
+   "demands": [
+    {
+     "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-salt",
+     "name": "Salt",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "tsp"
+     },
+     "source": "s1",
+     "staple": true
+    },
+    {
+     "ingredient": "sha256:pepper0000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-pepper",
+     "name": "Pepper",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "tsp"
+     },
+     "source": "s1",
+     "staple": true
+    }
+   ],
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "1",
+      "u": "tsp"
+     }
+    }
+   ],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-pepper|tsp",
+      "ingredient": "sha256:pepper0000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-pepper",
+      "name": "Pepper",
+      "aisle": "baking",
+      "qty": {
+       "v": "1",
+       "u": "tsp"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": true
+     }
+    ],
+    "covered": [
+     {
+      "ingredient": "sha256:salt000000000000000000000000000000000000000000000000000000000000",
+      "name": "Salt"
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "name": "aisles follow the store, then the vocabulary; names ignore case and accents",
+   "demands": [
+    {
+     "ingredient": "sha256:apple00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-apple",
+     "name": "apple",
+     "aisle": "produce",
+     "qty": {
+      "v": "3",
+      "u": "each"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:eclair0000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-eclair",
+     "name": "\u00c9clair",
+     "aisle": "bakery",
+     "qty": {
+      "v": "1",
+      "u": "each"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-milk",
+     "name": "Milk",
+     "aisle": "dairy",
+     "qty": {
+      "v": "1",
+      "u": "l"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:zucchini00000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-zucchini",
+     "name": "Zucchini",
+     "aisle": "produce",
+     "qty": {
+      "v": "2",
+      "u": "each"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:nori000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-nori",
+     "name": "Nori",
+     "aisle": "international",
+     "qty": {
+      "v": "1",
+      "u": "each"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:tin0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-tin",
+     "name": "Tin",
+     "aisle": "canned",
+     "qty": {
+      "v": "1",
+      "u": "each"
+     },
+     "source": "s1"
+    }
+   ],
+   "supply": [],
+   "aisles": [
+    "dairy",
+    "produce"
+   ],
+   "result": {
+    "items": [
+     {
+      "key": "lid-milk|l",
+      "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-milk",
+      "name": "Milk",
+      "aisle": "dairy",
+      "qty": {
+       "v": "1",
+       "u": "l"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-apple|each",
+      "ingredient": "sha256:apple00000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-apple",
+      "name": "apple",
+      "aisle": "produce",
+      "qty": {
+       "v": "3",
+       "u": "each"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-zucchini|each",
+      "ingredient": "sha256:zucchini00000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-zucchini",
+      "name": "Zucchini",
+      "aisle": "produce",
+      "qty": {
+       "v": "2",
+       "u": "each"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-eclair|each",
+      "ingredient": "sha256:eclair0000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-eclair",
+      "name": "\u00c9clair",
+      "aisle": "bakery",
+      "qty": {
+       "v": "1",
+       "u": "each"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-tin|each",
+      "ingredient": "sha256:tin0000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-tin",
+      "name": "Tin",
+      "aisle": "canned",
+      "qty": {
+       "v": "1",
+       "u": "each"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     },
+     {
+      "key": "lid-nori|each",
+      "ingredient": "sha256:nori000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-nori",
+      "name": "Nori",
+      "aisle": "international",
+      "qty": {
+       "v": "1",
+       "u": "each"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "a need is rounded up at three places",
+   "demands": [
+    {
+     "ingredient": "sha256:rice000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-rice",
+     "name": "Rice",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "cup"
+     },
+     "source": "s1",
+     "density": "0.7"
+    },
+    {
+     "ingredient": "sha256:rice000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-rice",
+     "name": "Rice",
+     "aisle": "baking",
+     "qty": {
+      "v": "0.3333333333",
+      "u": "cup"
+     },
+     "source": "s1"
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-rice|cup",
+      "ingredient": "sha256:rice000000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-rice",
+      "name": "Rice",
+      "aisle": "baking",
+      "qty": {
+       "v": "1.334",
+       "u": "cup"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  },
+  {
+   "name": "a recipe's quantity with many decimals converts exactly",
+   "demands": [
+    {
+     "ingredient": "sha256:butter0000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-butter",
+     "name": "Butter",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "oz"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:butter0000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-butter",
+     "name": "Butter",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "lb"
+     },
+     "source": "s1"
+    }
+   ],
+   "supply": [],
+   "aisles": [],
+   "result": {
+    "items": [
+     {
+      "key": "lid-butter|oz",
+      "ingredient": "sha256:butter0000000000000000000000000000000000000000000000000000000000",
+      "lid": "lid-butter",
+      "name": "Butter",
+      "aisle": "baking",
+      "qty": {
+       "v": "17",
+       "u": "oz"
+      },
+      "from": [
+       "s1"
+      ],
+      "staple": false
+     }
+    ],
+    "covered": [],
+    "notes": []
+   }
+  }
+ ],
+ "refresh": [
+  {
+   "name": "new, changed, gone, unchanged, manual and removed",
+   "stored": [
+    {
+     "eid": "1",
+     "lid": "lid-a",
+     "qty": {
+      "v": "1",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    },
+    {
+     "eid": "2",
+     "lid": "lid-b",
+     "qty": {
+      "v": "5",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    },
+    {
+     "eid": "3",
+     "lid": "lid-c",
+     "qty": {
+      "v": "5",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    },
+    {
+     "eid": "4",
+     "lid": "lid-d",
+     "qty": {
+      "v": "1",
+      "u": "g"
+     },
+     "manual": true
+    },
+    {
+     "eid": "5",
+     "lid": "lid-e",
+     "qty": {
+      "v": "1",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ],
+     "deleted": true
+    },
+    {
+     "eid": "6",
+     "lid": "lid-g",
+     "qty": {
+      "v": "9",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ],
+     "manual": true
+    }
+   ],
+   "derived": [
+    {
+     "lid": "lid-a",
+     "qty": {
+      "v": "1",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    },
+    {
+     "lid": "lid-b",
+     "qty": {
+      "v": "6",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    },
+    {
+     "lid": "lid-f",
+     "qty": {
+      "v": "2",
+      "u": "g"
+     },
+     "from": [
+      "t"
+     ]
+    },
+    {
+     "lid": "lid-e",
+     "qty": {
+      "v": "1",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    },
+    {
+     "lid": "lid-g",
+     "qty": {
+      "v": "2",
+      "u": "g"
+     },
+     "from": [
+      "s"
+     ]
+    }
+   ],
+   "result": {
+    "add": [
+     {
+      "lid": "lid-f",
+      "qty": {
+       "v": "2",
+       "u": "g"
+      },
+      "from": [
+       "t"
+      ]
+     }
+    ],
+    "change": [
+     {
+      "old": {
+       "eid": "2",
+       "lid": "lid-b",
+       "qty": {
+        "v": "5",
+        "u": "g"
+       },
+       "from": [
+        "s"
+       ]
+      },
+      "new": {
+       "lid": "lid-b",
+       "qty": {
+        "v": "6",
+        "u": "g"
+       },
+       "from": [
+        "s"
+       ]
+      }
+     }
+    ],
+    "gone": [
+     {
+      "eid": "3",
+      "lid": "lid-c",
+      "qty": {
+       "v": "5",
+       "u": "g"
+      },
+      "from": [
+       "s"
+      ]
+     }
+    ],
+    "same": [
+     {
+      "eid": "1",
+      "lid": "lid-a",
+      "qty": {
+       "v": "1",
+       "u": "g"
+      },
+      "from": [
+       "s"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "apply": [
+  {
+   "name": "adds to what is there, converting, and makes new ones",
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "500",
+      "u": "g"
+     }
+    },
+    {
+     "eid": "e2",
+     "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "1",
+      "u": "l"
+     }
+    }
+   ],
+   "checked": [
+    {
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-flour",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "1",
+      "u": "cup"
+     },
+     "source": "s1",
+     "density": "0.53",
+     "grams_per": {
+      "cup": "125"
+     }
+    },
+    {
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-flour",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "source": "s1",
+     "density": "0.53",
+     "grams_per": {
+      "cup": "125"
+     }
+    },
+    {
+     "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-milk",
+     "name": "Milk",
+     "aisle": "baking",
+     "qty": {
+      "v": "250",
+      "u": "ml"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:yeast00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-yeast",
+     "name": "Yeast",
+     "aisle": "baking",
+     "qty": {
+      "v": "7",
+      "u": "g"
+     },
+     "source": "s1"
+    },
+    {
+     "ingredient": "sha256:yeast00000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-yeast",
+     "name": "Yeast",
+     "aisle": "baking",
+     "qty": {
+      "v": "3",
+      "u": "g"
+     },
+     "source": "s1"
+    }
+   ],
+   "result": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:flour00000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "725",
+      "u": "g"
+     }
+    },
+    {
+     "eid": "e2",
+     "ingredient": "sha256:milk000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "1.25",
+      "u": "l"
+     }
+    },
+    {
+     "eid": null,
+     "ingredient": "sha256:yeast00000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "10",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a unit that cannot be added becomes its own supply item",
+   "supply": [
+    {
+     "eid": "e1",
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "6",
+      "u": "each"
+     }
+    }
+   ],
+   "checked": [
+    {
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "lid": "lid-egg",
+     "name": "Egg",
+     "aisle": "baking",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "source": "s1"
+    }
+   ],
+   "result": [
+    {
+     "eid": null,
+     "ingredient": "sha256:egg0000000000000000000000000000000000000000000000000000000000000",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     }
+    }
+   ]
+  }
+ ]
+}

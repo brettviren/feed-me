@@ -164,7 +164,7 @@ step := descriptive block +
   equipment?: [alloc]        allocations acquired by this step (below)
   loads?:     {akey: int}    capacity this step's food puts on a held allocation
   auto?:      true           structural step synthesized by tooling (partition/join); presentation may elide it
-  scaling?:   {active?: dec, passive?: dec}   scaling exponents (3.6)
+  scaling?:   {active?: dec, passive?: dec, load?: dec}   scaling exponents (3.6)
 
 alloc := {akey: key, equipment: ref<equipment>, count?: int, load?: int, state?: {word: dec|word}}
 ```
@@ -215,8 +215,10 @@ produces several foods.  A join is an ordinary step.  The text format and import
 Scaling a recipe (portions multiplier) is a parameter of the thing that uses the recipe: a menu member, a shopping list source or
 a cook session.  It is never a derived edit of the recipe.  The recipe supplies how time responds: `scaling.active` and
 `scaling.passive` are exponents `e` so that time at scale `s` is `time * s^e`.  Defaults are `0.4` for active and `0` for passive,
-the prototype's values.  A step may override (chopping `"1"`, roasting `"0"`).  If scaling would exceed an allocation's capacity,
-the scheduler splits the allocation into more units.  That belongs to the solver, not the schema.
+the prototype's values.  A step may override (chopping `"1"`, roasting `"0"`).  `scaling.load` is the same for the **load** a step puts on an allocation
+(`loads`, else the allocation's `load`): the load at scale `s` is `ceil(load * s^e)`, default `e = 1` (twice the recipe, twice the trays) and `"0"` for something that
+does not multiply (a pot on a burner).  What a larger load does to the schedule is the solver's, not the schema's: it fits the kitchen's units one by one, in parallel
+in a big oven or in series in a small one (`derived-plans.md` 3.3).
 
 ### 3.7 Equipment states
 

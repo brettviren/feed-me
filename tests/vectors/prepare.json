@@ -1,0 +1,4884 @@
+[
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "1",
+  "kitchen": null,
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {},
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 1500,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 900,
+     "name": "Crust"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 600,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 600,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake"
+    }
+   ],
+   "allocs": [],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 1500
+    },
+    {
+     "step": "yv2mqgqn",
+     "start": 600,
+     "duration": 900
+    },
+    {
+     "step": "ettk2qia",
+     "start": 900,
+     "duration": 600
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 1500,
+     "duration": 3000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 600,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "ettk2qia": 900,
+    "gn3m7gys": 1500
+   },
+   "makespan": 4500,
+   "critical_path": 4500,
+   "units": {},
+   "cook_seconds": 1500,
+   "span": 1500,
+   "efficiency": 1000,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "1",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b1",
+   "name": "Small",
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "300",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 1500,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 900,
+     "name": "Crust"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 600,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 600,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 1,
+     "chain": [
+      "43o4obzu",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1
+      ],
+      "gn3m7gys": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 1500
+    },
+    {
+     "step": "yv2mqgqn",
+     "start": 600,
+     "duration": 900
+    },
+    {
+     "step": "ettk2qia",
+     "start": 900,
+     "duration": 600
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 1500,
+     "duration": 3000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 600,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "ettk2qia": 900,
+    "gn3m7gys": 1500
+   },
+   "makespan": 4500,
+   "critical_path": 4500,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0
+    ]
+   },
+   "cook_seconds": 1500,
+   "span": 1500,
+   "efficiency": 1000,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "1",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 1500,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 900,
+     "name": "Crust"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 600,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 600,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 1,
+     "chain": [
+      "43o4obzu",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1
+      ],
+      "gn3m7gys": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 1500
+    },
+    {
+     "step": "yv2mqgqn",
+     "start": 600,
+     "duration": 900
+    },
+    {
+     "step": "ettk2qia",
+     "start": 900,
+     "duration": 600
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 1500,
+     "duration": 3000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 600,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "ettk2qia": 900,
+    "gn3m7gys": 1500
+   },
+   "makespan": 4500,
+   "critical_path": 4500,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0
+    ]
+   },
+   "cook_seconds": 1500,
+   "span": 1500,
+   "efficiency": 500,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "2",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b1",
+   "name": "Small",
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "300",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 1788,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1188,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "43o4obzu~2",
+     "duration": 1788,
+     "after": [
+      "43o4obzu"
+     ],
+     "active": 1188,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 792,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 792,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu~2",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    },
+    {
+     "id": "gn3m7gys~2",
+     "duration": 3000,
+     "after": [
+      "gn3m7gys"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys",
+      "gn3m7gys~2"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       1
+      ],
+      "gn3m7gys~2": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 1,
+     "chain": [
+      "43o4obzu",
+      "43o4obzu~2",
+      "gn3m7gys",
+      "gn3m7gys~2"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1
+      ],
+      "43o4obzu~2": [
+       1
+      ],
+      "gn3m7gys": [
+       1
+      ],
+      "gn3m7gys~2": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "yv2mqgqn",
+     "start": 0,
+     "duration": 900
+    },
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 3768
+    },
+    {
+     "step": "ettk2qia",
+     "start": 1188,
+     "duration": 792
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 3768,
+     "duration": 6000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 0,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "43o4obzu~2": 1980,
+    "ettk2qia": 1188,
+    "gn3m7gys": 3768,
+    "gn3m7gys~2": 6768
+   },
+   "makespan": 9768,
+   "critical_path": 9576,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0
+    ]
+   },
+   "cook_seconds": 3168,
+   "span": 3168,
+   "efficiency": 1000,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "2",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 1788,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1188,
+     "name": "Crust"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 792,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 792,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 2,
+     "chain": [
+      "43o4obzu",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1,
+       1
+      ],
+      "gn3m7gys": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 1788
+    },
+    {
+     "step": "yv2mqgqn",
+     "start": 888,
+     "duration": 900
+    },
+    {
+     "step": "ettk2qia",
+     "start": 996,
+     "duration": 792
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 1788,
+     "duration": 3000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 888,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "ettk2qia": 996,
+    "gn3m7gys": 1788
+   },
+   "makespan": 4788,
+   "critical_path": 4788,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0,
+     1
+    ]
+   },
+   "cook_seconds": 1980,
+   "span": 1788,
+   "efficiency": 554,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "4",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 2167,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "43o4obzu~2",
+     "duration": 2167,
+     "after": [
+      "43o4obzu"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 1045,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1045,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu~2",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    },
+    {
+     "id": "gn3m7gys~2",
+     "duration": 3000,
+     "after": [
+      "gn3m7gys"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 2,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys",
+      "gn3m7gys~2"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0,
+       0
+      ],
+      "gn3m7gys": [
+       3,
+       1
+      ],
+      "gn3m7gys~2": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 2,
+     "chain": [
+      "43o4obzu",
+      "43o4obzu~2",
+      "gn3m7gys",
+      "gn3m7gys~2"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1,
+       1
+      ],
+      "43o4obzu~2": [
+       1,
+       1
+      ],
+      "gn3m7gys": [
+       1,
+       1
+      ],
+      "gn3m7gys~2": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 4334
+    },
+    {
+     "step": "ettk2qia",
+     "start": 3289,
+     "duration": 1045
+    },
+    {
+     "step": "yv2mqgqn",
+     "start": 3434,
+     "duration": 900
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 4334,
+     "duration": 6000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 3434,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "43o4obzu~2": 2167,
+    "ettk2qia": 3289,
+    "gn3m7gys": 4334,
+    "gn3m7gys~2": 7334
+   },
+   "makespan": 10334,
+   "critical_path": 10334,
+   "units": {
+    "3bobzjck": [
+     0,
+     1
+    ],
+    "3dtindte": [
+     0,
+     1
+    ]
+   },
+   "cook_seconds": 4179,
+   "span": 4334,
+   "efficiency": 482,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "4",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b1",
+   "name": "Small",
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "300",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": 2,
+  "style": "asap",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 2167,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "43o4obzu~2",
+     "duration": 2167,
+     "after": [
+      "43o4obzu"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "43o4obzu~3",
+     "duration": 2167,
+     "after": [
+      "43o4obzu~2"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "43o4obzu~4",
+     "duration": 2167,
+     "after": [
+      "43o4obzu~3"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "43o4obzu"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 1045,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1045,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu~4",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    },
+    {
+     "id": "gn3m7gys~2",
+     "duration": 3000,
+     "after": [
+      "gn3m7gys"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    },
+    {
+     "id": "gn3m7gys~3",
+     "duration": 3000,
+     "after": [
+      "gn3m7gys~2"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    },
+    {
+     "id": "gn3m7gys~4",
+     "duration": 3000,
+     "after": [
+      "gn3m7gys~3"
+     ],
+     "name": "Bake",
+     "step": "gn3m7gys"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys",
+      "gn3m7gys~2",
+      "gn3m7gys~3",
+      "gn3m7gys~4"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       1
+      ],
+      "gn3m7gys~2": [
+       1
+      ],
+      "gn3m7gys~3": [
+       1
+      ],
+      "gn3m7gys~4": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 1,
+     "chain": [
+      "43o4obzu",
+      "43o4obzu~2",
+      "43o4obzu~3",
+      "43o4obzu~4",
+      "gn3m7gys",
+      "gn3m7gys~2",
+      "gn3m7gys~3",
+      "gn3m7gys~4"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1
+      ],
+      "43o4obzu~2": [
+       1
+      ],
+      "43o4obzu~3": [
+       1
+      ],
+      "43o4obzu~4": [
+       1
+      ],
+      "gn3m7gys": [
+       1
+      ],
+      "gn3m7gys~2": [
+       1
+      ],
+      "gn3m7gys~3": [
+       1
+      ],
+      "gn3m7gys~4": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "asap",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "43o4obzu",
+     "rounds": 4,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 4,
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "load": 4,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 4,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 1
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "yv2mqgqn",
+     "start": 0,
+     "duration": 900
+    },
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 8668
+    },
+    {
+     "step": "ettk2qia",
+     "start": 0,
+     "duration": 1045
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 8668,
+     "duration": 12000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 0,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "43o4obzu~2": 2167,
+    "43o4obzu~3": 4334,
+    "43o4obzu~4": 6501,
+    "ettk2qia": 0,
+    "gn3m7gys": 8668,
+    "gn3m7gys~2": 11668,
+    "gn3m7gys~3": 14668,
+    "gn3m7gys~4": 17668
+   },
+   "makespan": 20668,
+   "critical_path": 20668,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0
+    ]
+   },
+   "cook_seconds": 7313,
+   "span": 8068,
+   "efficiency": 453,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "43o4obzu",
+     "rounds": 4,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 4,
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "load": 4,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "gn3m7gys",
+     "rounds": 4,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 1
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "scale": "1.5",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "43o4obzu",
+     "duration": 1658,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 1058,
+     "name": "Crust"
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 706,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 706,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "43o4obzu",
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       2
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 2,
+     "chain": [
+      "43o4obzu",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "43o4obzu": [
+       1,
+       1
+      ],
+      "gn3m7gys": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "43o4obzu",
+     "start": 0,
+     "duration": 1658
+    },
+    {
+     "step": "yv2mqgqn",
+     "start": 758,
+     "duration": 900
+    },
+    {
+     "step": "ettk2qia",
+     "start": 952,
+     "duration": 706
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 1658,
+     "duration": 3000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 758,
+    "7buzsbkm": 0,
+    "43o4obzu": 0,
+    "ettk2qia": 952,
+    "gn3m7gys": 1658
+   },
+   "makespan": 4658,
+   "critical_path": 4658,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0,
+     1
+    ]
+   },
+   "cook_seconds": 1764,
+   "span": 1658,
+   "efficiency": 532,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Aloo gobi"
+  },
+  "scale": "1",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "4gkzx7b6",
+     "duration": 1800,
+     "after": [],
+     "active": 600,
+     "name": "Cook"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "ctzkkoam",
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "count": 1,
+     "chain": [
+      "4gkzx7b6"
+     ],
+     "loads": {
+      "4gkzx7b6": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "4gkzx7b6",
+     "start": 0,
+     "duration": 1800
+    }
+   ],
+   "starts": {
+    "4gkzx7b6": 0
+   },
+   "makespan": 1800,
+   "critical_path": 1800,
+   "units": {
+    "ctzkkoam": [
+     0
+    ]
+   },
+   "cook_seconds": 600,
+   "span": 600,
+   "efficiency": 500,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Aloo gobi"
+  },
+  "scale": "3",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b1",
+   "name": "Small",
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "300",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {
+    "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "4gkzx7b6",
+     "duration": 2131,
+     "after": [],
+     "active": 931,
+     "name": "Cook",
+     "step": "4gkzx7b6"
+    },
+    {
+     "id": "4gkzx7b6~2",
+     "duration": 2131,
+     "after": [
+      "4gkzx7b6"
+     ],
+     "active": 931,
+     "name": "Cook",
+     "step": "4gkzx7b6"
+    },
+    {
+     "id": "4gkzx7b6~3",
+     "duration": 2131,
+     "after": [
+      "4gkzx7b6~2"
+     ],
+     "active": 931,
+     "name": "Cook",
+     "step": "4gkzx7b6"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "ctzkkoam",
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "count": 1,
+     "chain": [
+      "4gkzx7b6",
+      "4gkzx7b6~2",
+      "4gkzx7b6~3"
+     ],
+     "loads": {
+      "4gkzx7b6": [
+       1
+      ],
+      "4gkzx7b6~2": [
+       1
+      ],
+      "4gkzx7b6~3": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "4gkzx7b6",
+     "rounds": 3,
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "load": 3,
+     "capacity": 1
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "4gkzx7b6",
+     "start": 0,
+     "duration": 6393
+    }
+   ],
+   "starts": {
+    "4gkzx7b6": 0,
+    "4gkzx7b6~2": 2131,
+    "4gkzx7b6~3": 4262
+   },
+   "makespan": 6393,
+   "critical_path": 6393,
+   "units": {
+    "ctzkkoam": [
+     0
+    ]
+   },
+   "cook_seconds": 2793,
+   "span": 5193,
+   "efficiency": 538,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "4gkzx7b6",
+     "rounds": 3,
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "load": 3,
+     "capacity": 1
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "menu",
+   "name": "Dinner"
+  },
+  "scale": "1",
+  "kitchen": null,
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {},
+   "tasks": [
+    {
+     "id": "2eyjivhy.4gkzx7b6",
+     "duration": 1800,
+     "after": [],
+     "active": 600,
+     "name": "Cook"
+    },
+    {
+     "id": "eofrxsh5.yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "eofrxsh5.7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "eofrxsh5.43o4obzu",
+     "duration": 1788,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 1188,
+     "name": "Crust"
+    },
+    {
+     "id": "eofrxsh5.ettk2qia",
+     "duration": 792,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 792,
+     "name": "Filling"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.43o4obzu",
+      "eofrxsh5.ettk2qia",
+      "eofrxsh5.yv2mqgqn"
+     ],
+     "name": "Bake"
+    },
+    {
+     "id": "hcmp2kh4",
+     "duration": 300,
+     "after": [
+      "2eyjivhy.4gkzx7b6",
+      "eofrxsh5.gn3m7gys"
+     ],
+     "active": 300,
+     "name": "Serve"
+    }
+   ],
+   "allocs": [],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "eofrxsh5.yv2mqgqn",
+     "start": 0,
+     "duration": 900
+    },
+    {
+     "step": "eofrxsh5.43o4obzu",
+     "start": 0,
+     "duration": 1788
+    },
+    {
+     "step": "eofrxsh5.ettk2qia",
+     "start": 1188,
+     "duration": 792
+    },
+    {
+     "step": "2eyjivhy.4gkzx7b6",
+     "start": 1980,
+     "duration": 1800
+    },
+    {
+     "step": "eofrxsh5.gn3m7gys",
+     "start": 1980,
+     "duration": 2700
+    },
+    {
+     "step": "hcmp2kh4",
+     "start": 4680,
+     "duration": 300
+    }
+   ],
+   "starts": {
+    "2eyjivhy.4gkzx7b6": 1980,
+    "eofrxsh5.yv2mqgqn": 0,
+    "eofrxsh5.7buzsbkm": 0,
+    "eofrxsh5.43o4obzu": 0,
+    "eofrxsh5.ettk2qia": 1188,
+    "eofrxsh5.gn3m7gys": 1980,
+    "hcmp2kh4": 4680
+   },
+   "makespan": 4980,
+   "critical_path": 4788,
+   "units": {},
+   "cook_seconds": 2880,
+   "span": 4980,
+   "efficiency": 578,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "menu",
+   "name": "Dinner"
+  },
+  "scale": "1",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b1",
+   "name": "Small",
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "300",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    },
+    "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "2eyjivhy.4gkzx7b6",
+     "duration": 1800,
+     "after": [],
+     "active": 600,
+     "name": "Cook"
+    },
+    {
+     "id": "eofrxsh5.yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "eofrxsh5.7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "eofrxsh5.43o4obzu",
+     "duration": 1788,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 1188,
+     "name": "Crust",
+     "step": "eofrxsh5.43o4obzu"
+    },
+    {
+     "id": "eofrxsh5.43o4obzu~2",
+     "duration": 1788,
+     "after": [
+      "eofrxsh5.43o4obzu"
+     ],
+     "active": 1188,
+     "name": "Crust",
+     "step": "eofrxsh5.43o4obzu"
+    },
+    {
+     "id": "eofrxsh5.ettk2qia",
+     "duration": 792,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 792,
+     "name": "Filling"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.43o4obzu~2",
+      "eofrxsh5.ettk2qia",
+      "eofrxsh5.yv2mqgqn"
+     ],
+     "name": "Bake",
+     "step": "eofrxsh5.gn3m7gys"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys~2",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.gn3m7gys"
+     ],
+     "name": "Bake",
+     "step": "eofrxsh5.gn3m7gys"
+    },
+    {
+     "id": "hcmp2kh4",
+     "duration": 300,
+     "after": [
+      "2eyjivhy.4gkzx7b6",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "active": 300,
+     "name": "Serve"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "2eyjivhy.ctzkkoam",
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "count": 1,
+     "chain": [
+      "2eyjivhy.4gkzx7b6"
+     ],
+     "loads": {
+      "2eyjivhy.4gkzx7b6": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "eofrxsh5.3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "eofrxsh5.yv2mqgqn",
+      "eofrxsh5.gn3m7gys",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "loads": {
+      "eofrxsh5.yv2mqgqn": [
+       0
+      ],
+      "eofrxsh5.gn3m7gys": [
+       1
+      ],
+      "eofrxsh5.gn3m7gys~2": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "eofrxsh5.3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 1,
+     "chain": [
+      "eofrxsh5.43o4obzu",
+      "eofrxsh5.43o4obzu~2",
+      "eofrxsh5.gn3m7gys",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "loads": {
+      "eofrxsh5.43o4obzu": [
+       1
+      ],
+      "eofrxsh5.43o4obzu~2": [
+       1
+      ],
+      "eofrxsh5.gn3m7gys": [
+       1
+      ],
+      "eofrxsh5.gn3m7gys~2": [
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "eofrxsh5.yv2mqgqn",
+     "start": 0,
+     "duration": 900
+    },
+    {
+     "step": "eofrxsh5.43o4obzu",
+     "start": 0,
+     "duration": 3768
+    },
+    {
+     "step": "eofrxsh5.ettk2qia",
+     "start": 1188,
+     "duration": 792
+    },
+    {
+     "step": "2eyjivhy.4gkzx7b6",
+     "start": 3168,
+     "duration": 1800
+    },
+    {
+     "step": "eofrxsh5.gn3m7gys",
+     "start": 3768,
+     "duration": 5400
+    },
+    {
+     "step": "hcmp2kh4",
+     "start": 9168,
+     "duration": 300
+    }
+   ],
+   "starts": {
+    "2eyjivhy.4gkzx7b6": 3168,
+    "eofrxsh5.yv2mqgqn": 0,
+    "eofrxsh5.7buzsbkm": 0,
+    "eofrxsh5.43o4obzu": 0,
+    "eofrxsh5.43o4obzu~2": 1980,
+    "eofrxsh5.ettk2qia": 1188,
+    "eofrxsh5.gn3m7gys": 3768,
+    "eofrxsh5.gn3m7gys~2": 6468,
+    "hcmp2kh4": 9168
+   },
+   "makespan": 9468,
+   "critical_path": 9276,
+   "units": {
+    "2eyjivhy.ctzkkoam": [
+     0
+    ],
+    "eofrxsh5.3bobzjck": [
+     0
+    ],
+    "eofrxsh5.3dtindte": [
+     0
+    ]
+   },
+   "cook_seconds": 4068,
+   "span": 9468,
+   "efficiency": 430,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 2,
+     "capacity": 1
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "menu",
+   "name": "Dinner"
+  },
+  "scale": "2",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    },
+    "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "2eyjivhy.4gkzx7b6",
+     "duration": 1992,
+     "after": [],
+     "active": 792,
+     "name": "Cook",
+     "step": "2eyjivhy.4gkzx7b6"
+    },
+    {
+     "id": "2eyjivhy.4gkzx7b6~2",
+     "duration": 1992,
+     "after": [
+      "2eyjivhy.4gkzx7b6"
+     ],
+     "active": 792,
+     "name": "Cook",
+     "step": "2eyjivhy.4gkzx7b6"
+    },
+    {
+     "id": "eofrxsh5.yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "eofrxsh5.7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "eofrxsh5.43o4obzu",
+     "duration": 2167,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "eofrxsh5.43o4obzu"
+    },
+    {
+     "id": "eofrxsh5.43o4obzu~2",
+     "duration": 2167,
+     "after": [
+      "eofrxsh5.43o4obzu"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "eofrxsh5.43o4obzu"
+    },
+    {
+     "id": "eofrxsh5.ettk2qia",
+     "duration": 1045,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 1045,
+     "name": "Filling"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.43o4obzu~2",
+      "eofrxsh5.ettk2qia",
+      "eofrxsh5.yv2mqgqn"
+     ],
+     "name": "Bake",
+     "step": "eofrxsh5.gn3m7gys"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys~2",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.gn3m7gys"
+     ],
+     "name": "Bake",
+     "step": "eofrxsh5.gn3m7gys"
+    },
+    {
+     "id": "hcmp2kh4",
+     "duration": 396,
+     "after": [
+      "2eyjivhy.4gkzx7b6~2",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "active": 396,
+     "name": "Serve"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "2eyjivhy.ctzkkoam",
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "count": 1,
+     "chain": [
+      "2eyjivhy.4gkzx7b6",
+      "2eyjivhy.4gkzx7b6~2"
+     ],
+     "loads": {
+      "2eyjivhy.4gkzx7b6": [
+       1
+      ],
+      "2eyjivhy.4gkzx7b6~2": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "eofrxsh5.3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 2,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "eofrxsh5.yv2mqgqn",
+      "eofrxsh5.gn3m7gys",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "loads": {
+      "eofrxsh5.yv2mqgqn": [
+       0,
+       0
+      ],
+      "eofrxsh5.gn3m7gys": [
+       3,
+       1
+      ],
+      "eofrxsh5.gn3m7gys~2": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "eofrxsh5.3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 2,
+     "chain": [
+      "eofrxsh5.43o4obzu",
+      "eofrxsh5.43o4obzu~2",
+      "eofrxsh5.gn3m7gys",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "loads": {
+      "eofrxsh5.43o4obzu": [
+       1,
+       1
+      ],
+      "eofrxsh5.43o4obzu~2": [
+       1,
+       1
+      ],
+      "eofrxsh5.gn3m7gys": [
+       1,
+       1
+      ],
+      "eofrxsh5.gn3m7gys~2": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "2eyjivhy.4gkzx7b6",
+     "rounds": 2,
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "eofrxsh5.43o4obzu",
+     "start": 0,
+     "duration": 4334
+    },
+    {
+     "step": "eofrxsh5.ettk2qia",
+     "start": 3289,
+     "duration": 1045
+    },
+    {
+     "step": "eofrxsh5.yv2mqgqn",
+     "start": 3434,
+     "duration": 900
+    },
+    {
+     "step": "eofrxsh5.gn3m7gys",
+     "start": 4334,
+     "duration": 5400
+    },
+    {
+     "step": "2eyjivhy.4gkzx7b6",
+     "start": 5750,
+     "duration": 3984
+    },
+    {
+     "step": "hcmp2kh4",
+     "start": 9734,
+     "duration": 396
+    }
+   ],
+   "starts": {
+    "2eyjivhy.4gkzx7b6": 5750,
+    "2eyjivhy.4gkzx7b6~2": 7742,
+    "eofrxsh5.yv2mqgqn": 3434,
+    "eofrxsh5.7buzsbkm": 0,
+    "eofrxsh5.43o4obzu": 0,
+    "eofrxsh5.43o4obzu~2": 2167,
+    "eofrxsh5.ettk2qia": 3289,
+    "eofrxsh5.gn3m7gys": 4334,
+    "eofrxsh5.gn3m7gys~2": 7034,
+    "hcmp2kh4": 9734
+   },
+   "makespan": 10130,
+   "critical_path": 10130,
+   "units": {
+    "2eyjivhy.ctzkkoam": [
+     0
+    ],
+    "eofrxsh5.3bobzjck": [
+     0,
+     1
+    ],
+    "eofrxsh5.3dtindte": [
+     0,
+     1
+    ]
+   },
+   "cook_seconds": 6159,
+   "span": 10130,
+   "efficiency": 304,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "2eyjivhy.4gkzx7b6",
+     "rounds": 2,
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ann",
+  "of": {
+   "type": "menu",
+   "name": "Dinner"
+  },
+  "scale": "2",
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "cooks": 1,
+  "style": "asap",
+  "problem": {
+   "cooks": 1,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    },
+    "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5": {
+     "units": [
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "2eyjivhy.4gkzx7b6",
+     "duration": 1992,
+     "after": [],
+     "active": 792,
+     "name": "Cook",
+     "step": "2eyjivhy.4gkzx7b6"
+    },
+    {
+     "id": "2eyjivhy.4gkzx7b6~2",
+     "duration": 1992,
+     "after": [
+      "2eyjivhy.4gkzx7b6"
+     ],
+     "active": 792,
+     "name": "Cook",
+     "step": "2eyjivhy.4gkzx7b6"
+    },
+    {
+     "id": "eofrxsh5.yv2mqgqn",
+     "duration": 900,
+     "after": [],
+     "name": "Preheat"
+    },
+    {
+     "id": "eofrxsh5.7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "eofrxsh5.43o4obzu",
+     "duration": 2167,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "eofrxsh5.43o4obzu"
+    },
+    {
+     "id": "eofrxsh5.43o4obzu~2",
+     "duration": 2167,
+     "after": [
+      "eofrxsh5.43o4obzu"
+     ],
+     "active": 1567,
+     "name": "Crust",
+     "step": "eofrxsh5.43o4obzu"
+    },
+    {
+     "id": "eofrxsh5.ettk2qia",
+     "duration": 1045,
+     "after": [
+      "eofrxsh5.7buzsbkm"
+     ],
+     "active": 1045,
+     "name": "Filling"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.43o4obzu~2",
+      "eofrxsh5.ettk2qia",
+      "eofrxsh5.yv2mqgqn"
+     ],
+     "name": "Bake",
+     "step": "eofrxsh5.gn3m7gys"
+    },
+    {
+     "id": "eofrxsh5.gn3m7gys~2",
+     "duration": 2700,
+     "after": [
+      "eofrxsh5.gn3m7gys"
+     ],
+     "name": "Bake",
+     "step": "eofrxsh5.gn3m7gys"
+    },
+    {
+     "id": "hcmp2kh4",
+     "duration": 396,
+     "after": [
+      "2eyjivhy.4gkzx7b6~2",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "active": 396,
+     "name": "Serve"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "2eyjivhy.ctzkkoam",
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "count": 1,
+     "chain": [
+      "2eyjivhy.4gkzx7b6",
+      "2eyjivhy.4gkzx7b6~2"
+     ],
+     "loads": {
+      "2eyjivhy.4gkzx7b6": [
+       1
+      ],
+      "2eyjivhy.4gkzx7b6~2": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "eofrxsh5.3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 2,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "eofrxsh5.yv2mqgqn",
+      "eofrxsh5.gn3m7gys",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "loads": {
+      "eofrxsh5.yv2mqgqn": [
+       0,
+       0
+      ],
+      "eofrxsh5.gn3m7gys": [
+       3,
+       1
+      ],
+      "eofrxsh5.gn3m7gys~2": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "id": "eofrxsh5.3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 2,
+     "chain": [
+      "eofrxsh5.43o4obzu",
+      "eofrxsh5.43o4obzu~2",
+      "eofrxsh5.gn3m7gys",
+      "eofrxsh5.gn3m7gys~2"
+     ],
+     "loads": {
+      "eofrxsh5.43o4obzu": [
+       1,
+       1
+      ],
+      "eofrxsh5.43o4obzu~2": [
+       1,
+       1
+      ],
+      "eofrxsh5.gn3m7gys": [
+       1,
+       1
+      ],
+      "eofrxsh5.gn3m7gys~2": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "holds": [],
+   "style": "asap",
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "2eyjivhy.4gkzx7b6",
+     "rounds": 2,
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    }
+   ]
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "eofrxsh5.yv2mqgqn",
+     "start": 0,
+     "duration": 900
+    },
+    {
+     "step": "eofrxsh5.43o4obzu",
+     "start": 0,
+     "duration": 4779
+    },
+    {
+     "step": "eofrxsh5.ettk2qia",
+     "start": 1567,
+     "duration": 1045
+    },
+    {
+     "step": "2eyjivhy.4gkzx7b6",
+     "start": 4179,
+     "duration": 3984
+    },
+    {
+     "step": "eofrxsh5.gn3m7gys",
+     "start": 4779,
+     "duration": 5400
+    },
+    {
+     "step": "hcmp2kh4",
+     "start": 10179,
+     "duration": 396
+    }
+   ],
+   "starts": {
+    "2eyjivhy.4gkzx7b6": 4179,
+    "2eyjivhy.4gkzx7b6~2": 6171,
+    "eofrxsh5.yv2mqgqn": 0,
+    "eofrxsh5.7buzsbkm": 0,
+    "eofrxsh5.43o4obzu": 0,
+    "eofrxsh5.43o4obzu~2": 2612,
+    "eofrxsh5.ettk2qia": 1567,
+    "eofrxsh5.gn3m7gys": 4779,
+    "eofrxsh5.gn3m7gys~2": 7479,
+    "hcmp2kh4": 10179
+   },
+   "makespan": 10575,
+   "critical_path": 10130,
+   "units": {
+    "2eyjivhy.ctzkkoam": [
+     0
+    ],
+    "eofrxsh5.3bobzjck": [
+     0,
+     1
+    ],
+    "eofrxsh5.3dtindte": [
+     0,
+     1
+    ]
+   },
+   "cook_seconds": 6159,
+   "span": 10575,
+   "efficiency": 582,
+   "diagnostics": [
+    {
+     "code": "in-series",
+     "step": "2eyjivhy.4gkzx7b6",
+     "rounds": 2,
+     "kind": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5",
+     "load": 2,
+     "capacity": 1
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.43o4obzu",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    },
+    {
+     "code": "in-series",
+     "step": "eofrxsh5.gn3m7gys",
+     "rounds": 2,
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "load": 4,
+     "capacity": 2
+    }
+   ]
+  }
+ },
+ {
+  "kind": "plan",
+  "lib": "ben",
+  "of": {
+   "type": "recipe",
+   "name": "Dutch apple pie"
+  },
+  "scale": "1",
+  "kitchen": null,
+  "cooks": null,
+  "style": "just-in-time",
+  "problem": {
+   "cooks": 1,
+   "kinds": {},
+   "tasks": [
+    {
+     "id": "r7w55w57",
+     "duration": 3600,
+     "after": [],
+     "active": 1200,
+     "name": "Bake"
+    }
+   ],
+   "allocs": [],
+   "holds": [],
+   "style": "just-in-time",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "r7w55w57",
+     "start": 0,
+     "duration": 3600
+    }
+   ],
+   "starts": {
+    "r7w55w57": 0
+   },
+   "makespan": 3600,
+   "critical_path": 3600,
+   "units": {},
+   "cook_seconds": 1200,
+   "span": 1200,
+   "efficiency": 1000,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "replan",
+  "lib": "ann",
+  "of": {
+   "type": "recipe",
+   "name": "Apple pie"
+  },
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "done": [
+   "Crust"
+  ],
+  "running": {
+   "Preheat": 300
+  },
+  "problem": {
+   "cooks": 2,
+   "kinds": {
+    "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1": {
+     "units": [
+      {
+       "capacity": 3
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {
+      "temp_c": "10"
+     }
+    },
+    "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71": {
+     "units": [
+      {
+       "capacity": 1
+      },
+      {
+       "capacity": 1
+      }
+     ],
+     "tolerance": {}
+    }
+   },
+   "tasks": [
+    {
+     "id": "yv2mqgqn",
+     "duration": 600,
+     "after": [],
+     "name": "Preheat",
+     "pin": 0
+    },
+    {
+     "id": "7buzsbkm",
+     "duration": 0,
+     "after": [],
+     "auto": true
+    },
+    {
+     "id": "ettk2qia",
+     "duration": 600,
+     "after": [
+      "7buzsbkm"
+     ],
+     "active": 600,
+     "name": "Filling"
+    },
+    {
+     "id": "gn3m7gys",
+     "duration": 3000,
+     "after": [
+      "ettk2qia",
+      "yv2mqgqn"
+     ],
+     "name": "Bake"
+    }
+   ],
+   "allocs": [
+    {
+     "id": "3bobzjck",
+     "kind": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1",
+     "count": 1,
+     "state": {
+      "temp_c": "200"
+     },
+     "chain": [
+      "yv2mqgqn",
+      "gn3m7gys"
+     ],
+     "loads": {
+      "yv2mqgqn": [
+       0
+      ],
+      "gn3m7gys": [
+       1
+      ]
+     }
+    },
+    {
+     "id": "3dtindte",
+     "kind": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71",
+     "count": 1,
+     "chain": [
+      "gn3m7gys"
+     ],
+     "loads": {
+      "gn3m7gys": [
+       1
+      ]
+     },
+     "held": true,
+     "load_now": [
+      1
+     ]
+    }
+   ],
+   "holds": [],
+   "style": "asap",
+   "diagnostics": []
+  },
+  "result": {
+   "plan": [
+    {
+     "step": "yv2mqgqn",
+     "start": 0,
+     "duration": 600
+    },
+    {
+     "step": "ettk2qia",
+     "start": 0,
+     "duration": 600
+    },
+    {
+     "step": "gn3m7gys",
+     "start": 600,
+     "duration": 3000
+    }
+   ],
+   "starts": {
+    "yv2mqgqn": 0,
+    "7buzsbkm": 0,
+    "ettk2qia": 0,
+    "gn3m7gys": 600
+   },
+   "makespan": 3600,
+   "critical_path": 3600,
+   "units": {
+    "3bobzjck": [
+     0
+    ],
+    "3dtindte": [
+     0
+    ]
+   },
+   "cook_seconds": 600,
+   "span": 600,
+   "efficiency": 500,
+   "diagnostics": []
+  }
+ },
+ {
+  "kind": "list",
+  "lib": "ann",
+  "sources": [
+   {
+    "eid": "00000000-0000-4000-8000-000000000001",
+    "target": {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+    },
+    "scale": "1",
+    "of": {
+     "type": "recipe",
+     "name": "Apple pie"
+    }
+   }
+  ],
+  "kitchen": null,
+  "result": {
+   "items": [
+    {
+     "key": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2|each",
+     "ingredient": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "name": "Apple",
+     "aisle": "produce",
+     "qty": {
+      "v": "4",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "cd447e35-b8b6-48fe-842e-3d437204e52d|g",
+     "ingredient": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "name": "Butter",
+     "aisle": "dairy",
+     "qty": {
+      "v": "125",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "b2221a58-008a-45a6-8464-7159c324c985|g",
+     "ingredient": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "250",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931|g",
+     "ingredient": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "name": "Sugar",
+     "aisle": "baking",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    }
+   ],
+   "covered": [],
+   "notes": [],
+   "skipped": []
+  }
+ },
+ {
+  "kind": "list",
+  "lib": "ann",
+  "sources": [
+   {
+    "eid": "00000000-0000-4000-8000-000000000001",
+    "target": {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+    },
+    "scale": "2",
+    "of": {
+     "type": "recipe",
+     "name": "Apple pie"
+    }
+   }
+  ],
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b1",
+   "name": "Small",
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "300",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "result": {
+   "items": [
+    {
+     "key": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2|each",
+     "ingredient": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "name": "Apple",
+     "aisle": "produce",
+     "qty": {
+      "v": "8",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "cd447e35-b8b6-48fe-842e-3d437204e52d|g",
+     "ingredient": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "name": "Butter",
+     "aisle": "dairy",
+     "qty": {
+      "v": "250",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "b2221a58-008a-45a6-8464-7159c324c985|g",
+     "ingredient": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "200",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931|g",
+     "ingredient": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "name": "Sugar",
+     "aisle": "baking",
+     "qty": {
+      "v": "200",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    }
+   ],
+   "covered": [],
+   "notes": [],
+   "skipped": []
+  }
+ },
+ {
+  "kind": "list",
+  "lib": "ann",
+  "sources": [
+   {
+    "eid": "00000000-0000-4000-8000-000000000001",
+    "target": {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+    },
+    "scale": "2",
+    "of": {
+     "type": "recipe",
+     "name": "Apple pie"
+    }
+   },
+   {
+    "eid": "00000000-0000-4000-8000-000000000002",
+    "target": {
+     "lid": "b9d179e0-6c0f-44f5-b813-0c4237730edf"
+    },
+    "scale": "1",
+    "of": {
+     "type": "recipe",
+     "name": "Aloo gobi"
+    }
+   }
+  ],
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "result": {
+   "items": [
+    {
+     "key": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2|each",
+     "ingredient": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "name": "Apple",
+     "aisle": "produce",
+     "qty": {
+      "v": "8",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "35bf992d-c9e9-4616-a12e-7696a6cecc1b|each",
+     "ingredient": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "name": "Cauliflower",
+     "aisle": "produce",
+     "qty": {
+      "v": "1",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": false
+    },
+    {
+     "key": "78e51061-7311-48a3-82ce-6f447ed4d57b|each",
+     "ingredient": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "name": "Potato",
+     "aisle": "produce",
+     "qty": {
+      "v": "3",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": false
+    },
+    {
+     "key": "cd447e35-b8b6-48fe-842e-3d437204e52d|g",
+     "ingredient": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "name": "Butter",
+     "aisle": "dairy",
+     "qty": {
+      "v": "250",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "e4b06ce6-0741-47a8-bce4-2c8218072e8c|tbsp",
+     "ingredient": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "name": "Neutral oil",
+     "aisle": "condiments",
+     "qty": {
+      "v": "2",
+      "u": "tbsp"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": true
+    }
+   ],
+   "covered": [
+    {
+     "ingredient": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "name": "Flour"
+    },
+    {
+     "ingredient": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "name": "Sugar"
+    }
+   ],
+   "notes": [],
+   "skipped": []
+  }
+ },
+ {
+  "kind": "list",
+  "lib": "ann",
+  "sources": [
+   {
+    "eid": "00000000-0000-4000-8000-000000000001",
+    "target": {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe"
+    },
+    "scale": "1",
+    "of": {
+     "type": "menu",
+     "name": "Dinner"
+    }
+   }
+  ],
+  "kitchen": {
+   "kind": "record",
+   "type": "kitchen",
+   "owner": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+   "created": "2026-01-01T00:00:00Z",
+   "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+   "members": [
+    {
+     "eid": "00000000-0000-4000-8000-0000000000a1",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "uid": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+     "role": "owner"
+    }
+   ],
+   "id": "00000000-0000-4000-8000-0000000000b2",
+   "name": "Big",
+   "cooks": 2,
+   "equipment": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000001",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 3
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000005",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+      "vid": "sha256:8f27ad91d518f29881b2096b7ed252156306ffbe2eb9aa2320cc846efcd2d3d1"
+     },
+     "count": 1,
+     "capacity": 1
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000002",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+      "vid": "sha256:f9cbd1d56f51f0d09e401524b405f1aed273c197849c5bbc265fab5b6e832f71"
+     },
+     "count": 2
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000003",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "equipment": {
+      "lid": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+      "vid": "sha256:36aa08ea31f12dfe1a935b7fd7b61fa15cf4e4647facbf00e928490de5699fe5"
+     }
+    }
+   ],
+   "supply": [
+    {
+     "eid": "00000000-0000-4000-8000-000000000004",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+      "vid": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a"
+     },
+     "qty": {
+      "v": "1",
+      "u": "kg"
+     }
+    },
+    {
+     "eid": "00000000-0000-4000-8000-000000000006",
+     "stamp": "2026-01-01T00:00:00Z-0001-fixture",
+     "ingredient": {
+      "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+      "vid": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833"
+     },
+     "qty": {
+      "v": "200",
+      "u": "g"
+     }
+    }
+   ]
+  },
+  "result": {
+   "items": [
+    {
+     "key": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2|each",
+     "ingredient": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "name": "Apple",
+     "aisle": "produce",
+     "qty": {
+      "v": "8",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "35bf992d-c9e9-4616-a12e-7696a6cecc1b|each",
+     "ingredient": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "name": "Cauliflower",
+     "aisle": "produce",
+     "qty": {
+      "v": "1",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "78e51061-7311-48a3-82ce-6f447ed4d57b|each",
+     "ingredient": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "name": "Potato",
+     "aisle": "produce",
+     "qty": {
+      "v": "3",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "cd447e35-b8b6-48fe-842e-3d437204e52d|g",
+     "ingredient": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "name": "Butter",
+     "aisle": "dairy",
+     "qty": {
+      "v": "250",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "e4b06ce6-0741-47a8-bce4-2c8218072e8c|tbsp",
+     "ingredient": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "name": "Neutral oil",
+     "aisle": "condiments",
+     "qty": {
+      "v": "2",
+      "u": "tbsp"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": true
+    }
+   ],
+   "covered": [
+    {
+     "ingredient": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "name": "Flour"
+    },
+    {
+     "ingredient": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "name": "Sugar"
+    }
+   ],
+   "notes": [],
+   "skipped": []
+  }
+ },
+ {
+  "kind": "list",
+  "lib": "ann",
+  "sources": [
+   {
+    "eid": "00000000-0000-4000-8000-000000000001",
+    "target": {
+     "lid": "0a04ef48-521b-48a9-9ab1-c42fc52f4fbe"
+    },
+    "scale": "3",
+    "of": {
+     "type": "menu",
+     "name": "Dinner"
+    }
+   },
+   {
+    "eid": "00000000-0000-4000-8000-000000000002",
+    "target": {
+     "lid": "8c5fe8f8-dc3b-4364-ab8a-c8ce8a245e6b"
+    },
+    "scale": "0.5",
+    "of": {
+     "type": "recipe",
+     "name": "Apple pie"
+    }
+   }
+  ],
+  "kitchen": null,
+  "result": {
+   "items": [
+    {
+     "key": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2|each",
+     "ingredient": "sha256:b173e74073a8459273461c3d92eb42aabc3fbf89099546dc8d41a30c3db6193f",
+     "lid": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+     "name": "Apple",
+     "aisle": "produce",
+     "qty": {
+      "v": "26",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": false
+    },
+    {
+     "key": "35bf992d-c9e9-4616-a12e-7696a6cecc1b|each",
+     "ingredient": "sha256:cfc25e97a69fa22ec104a34aa84d16e7397486891af2f41dd0ad688b77d65d02",
+     "lid": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+     "name": "Cauliflower",
+     "aisle": "produce",
+     "qty": {
+      "v": "3",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "78e51061-7311-48a3-82ce-6f447ed4d57b|each",
+     "ingredient": "sha256:b292e77b859bfd9d53ffafbb391ffa72df1dac1de1b1b29e3791eab0b010c76d",
+     "lid": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+     "name": "Potato",
+     "aisle": "produce",
+     "qty": {
+      "v": "9",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "cd447e35-b8b6-48fe-842e-3d437204e52d|g",
+     "ingredient": "sha256:4971f17457d5557251c78b53f8a8a8431de767f726583caa6983243b15840254",
+     "lid": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+     "name": "Butter",
+     "aisle": "dairy",
+     "qty": {
+      "v": "812.5",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": false
+    },
+    {
+     "key": "b2221a58-008a-45a6-8464-7159c324c985|g",
+     "ingredient": "sha256:569d87347114610242d4b2489d53413da9b5a17f9621ed6ecc69d9c063c25f7a",
+     "lid": "b2221a58-008a-45a6-8464-7159c324c985",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "1625",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": false
+    },
+    {
+     "key": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931|g",
+     "ingredient": "sha256:323cd1b94799c56b1296558a784b8ea441089799e9fc9aecd604acaf9beb5833",
+     "lid": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+     "name": "Sugar",
+     "aisle": "baking",
+     "qty": {
+      "v": "650",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002"
+     ],
+     "staple": false
+    },
+    {
+     "key": "e4b06ce6-0741-47a8-bce4-2c8218072e8c|tbsp",
+     "ingredient": "sha256:68326281cc8b364c46efcd1d96ad8405874d6dc090549f9513378febcd195012",
+     "lid": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+     "name": "Neutral oil",
+     "aisle": "condiments",
+     "qty": {
+      "v": "6",
+      "u": "tbsp"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": true
+    }
+   ],
+   "covered": [],
+   "notes": [],
+   "skipped": []
+  }
+ },
+ {
+  "kind": "list",
+  "lib": "ben",
+  "sources": [
+   {
+    "eid": "00000000-0000-4000-8000-000000000001",
+    "target": {
+     "lid": "82523e86-feac-4eb7-9c38-f519b91751da"
+    },
+    "scale": "1",
+    "of": {
+     "type": "recipe",
+     "name": "Dutch apple pie"
+    }
+   }
+  ],
+  "kitchen": null,
+  "result": {
+   "items": [
+    {
+     "key": "cf1822ff-bc68-4778-ab49-1044d5e34124|each",
+     "ingredient": "sha256:25652a91286e2c5631745bd11fde443186dcc5082d9da785046f2d92bd7c29a5",
+     "lid": "cf1822ff-bc68-4778-ab49-1044d5e34124",
+     "name": "Apples",
+     "aisle": "produce",
+     "qty": {
+      "v": "3",
+      "u": "each"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "ffed9235-288b-4781-ae66-267594c9c950|g",
+     "ingredient": "sha256:e83a007c1c81e857900ecf1f7a48a9fd461a62742e0ca5b31037e89a2338fc01",
+     "lid": "ffed9235-288b-4781-ae66-267594c9c950",
+     "name": "Margarine",
+     "aisle": "dairy",
+     "qty": {
+      "v": "100",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    },
+    {
+     "key": "4067c358-4ee2-47f8-9a94-e3e8ab73738f|g",
+     "ingredient": "sha256:902857092e11e78a2a0e62f185ee507b10a24a465fc87ddcc0b1179b946ee1ca",
+     "lid": "4067c358-4ee2-47f8-9a94-e3e8ab73738f",
+     "name": "Flour",
+     "aisle": "baking",
+     "qty": {
+      "v": "200",
+      "u": "g"
+     },
+     "from": [
+      "00000000-0000-4000-8000-000000000001"
+     ],
+     "staple": false
+    }
+   ],
+   "covered": [],
+   "notes": [],
+   "skipped": []
+  }
+ }
+]
