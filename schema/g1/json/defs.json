@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feed-me.example/schema/1/defs.json",
+  "title": "feed-me shared definitions (schema generation 1)",
+  "description": "Value types of docs/design/schema.md section 1.1, controlled vocabularies, and the descriptive block shared by every entity and graph node.  Patterns use ECMA-262 syntax; the Python validator gives `$` its ECMA meaning (end of input only).",
+  "$defs": {
+    "dec": {
+      "type": "string",
+      "pattern": "^(?!-0$)-?(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$",
+      "description": "Normalized decimal string"
+    },
+    "udec": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]*[1-9])?$",
+      "description": "Normalized non-negative decimal string"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "posint": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "dur": {
+      "$ref": "#/$defs/count",
+      "description": "Seconds"
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "NFC text; the remaining canonical-form rules are level 2 (canon.check_text)"
+    },
+    "word": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z2-7]{8}$",
+      "description": "pkey, akey or mkey: 8 random lowercase base32 characters"
+    },
+    "node_ref": {
+      "type": "string",
+      "pattern": "^[a-z2-7]{8}(\\.[a-z2-7]{8})?$",
+      "description": "pkey, or mkey.pkey for a member node of a menu"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[45][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "Lowercase UUID, version 4 (random) or 5 (import)"
+    },
+    "vid": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "bid": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "ts": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "mime": {
+      "type": "string",
+      "pattern": "^[a-z]+/[a-z0-9.+-]+$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z]+:[a-z0-9][a-z0-9-]*$"
+    },
+    "ref_final": {
+      "$ref": "#/$defs/vid",
+      "description": "A dependency in a finalized body"
+    },
+    "unresolved": {
+      "type": "object",
+      "properties": {
+        "unresolved": {
+          "$ref": "#/$defs/text"
+        },
+        "hint": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "unresolved"
+      ],
+      "additionalProperties": false
+    },
+    "ref_draft": {
+      "description": "A dependency in a draft: a lineage, a pinned version or an unresolved reference",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "$ref": "#/$defs/vid"
+        },
+        {
+          "$ref": "#/$defs/unresolved"
+        }
+      ]
+    },
+    "qty": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "$ref": "#/$defs/udec"
+        },
+        "u": {
+          "$ref": "#/$defs/word"
+        }
+      },
+      "required": [
+        "v",
+        "u"
+      ],
+      "additionalProperties": false
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "bid": {
+          "$ref": "#/$defs/bid"
+        },
+        "mime": {
+          "$ref": "#/$defs/mime"
+        },
+        "alt": {
+          "$ref": "#/$defs/text"
+        },
+        "caption": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "bid",
+        "mime"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^ ]+$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "wikipedia",
+            "video",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "credit": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "enum": [
+            "person",
+            "source",
+            "llm",
+            "adapted_from"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^ ]+$"
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "pin": {
+      "description": "Class P reference to content.  vid absent follows the owner's own lineage head",
+      "type": "object",
+      "properties": {
+        "lid": {
+          "$ref": "#/$defs/uuid"
+        },
+        "vid": {
+          "$ref": "#/$defs/vid"
+        }
+      },
+      "required": [
+        "lid"
+      ],
+      "additionalProperties": false
+    },
+    "nutrition": {
+      "description": "Per 100 g.  Absent nutrient means unknown, never zero",
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "$ref": "#/$defs/udec"
+        },
+        "protein": {
+          "$ref": "#/$defs/udec"
+        },
+        "carb": {
+          "$ref": "#/$defs/udec"
+        },
+        "fat": {
+          "$ref": "#/$defs/udec"
+        },
+        "satfat": {
+          "$ref": "#/$defs/udec"
+        },
+        "fiber": {
+          "$ref": "#/$defs/udec"
+        },
+        "sugar": {
+          "$ref": "#/$defs/udec"
+        },
+        "sodium": {
+          "$ref": "#/$defs/udec"
+        },
+        "chol": {
+          "$ref": "#/$defs/udec"
+        },
+        "calcium": {
+          "$ref": "#/$defs/udec"
+        },
+        "iron": {
+          "$ref": "#/$defs/udec"
+        },
+        "potassium": {
+          "$ref": "#/$defs/udec"
+        },
+        "vitc": {
+          "$ref": "#/$defs/udec"
+        },
+        "vita": {
+          "$ref": "#/$defs/udec"
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "aisle": {
+      "enum": [
+        "produce",
+        "bakery",
+        "meat",
+        "seafood",
+        "dairy",
+        "refrigerated",
+        "frozen",
+        "grains",
+        "canned",
+        "baking",
+        "condiments",
+        "international",
+        "spices",
+        "snacks",
+        "beverages",
+        "other",
+        "equipment",
+        "staples"
+      ]
+    },
+    "animal": {
+      "enum": [
+        "none",
+        "honey",
+        "dairy",
+        "egg",
+        "fish",
+        "shellfish",
+        "poultry",
+        "pork",
+        "beef",
+        "lamb"
+      ]
+    },
+    "allergen": {
+      "enum": [
+        "milk",
+        "egg",
+        "fish",
+        "shellfish",
+        "tree_nut",
+        "peanut",
+        "wheat",
+        "gluten",
+        "soy",
+        "sesame"
+      ]
+    },
+    "course": {
+      "enum": [
+        "breakfast",
+        "snack",
+        "appetizer",
+        "soup",
+        "salad",
+        "side",
+        "main",
+        "dessert",
+        "drink"
+      ]
+    },
+    "descriptive": {
+      "description": "Descriptive block common to every class C type and every graph node (schema.md 2.1)",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/media"
+          },
+          "minItems": 1
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          },
+          "minItems": 1
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "slugname": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "The name part of a slug, also used on its own for catalogs and their folders (docs/design/search-and-views.md)"
+    },
+    "barcode": {
+      "description": "The code printed on a package or shelf label (EAN, UPC, Code 128, a QR payload): printable ASCII, no spaces, as scanned.",
+      "type": "string",
+      "pattern": "^[!-~]{4,64}$"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feed-me.example/schema/1/draft.json",
+  "title": "feed-me draft body",
+  "description": "A working copy: no `prev` (it is set by finalizing from the draft's base), and dependencies may be lineage IDs, version IDs or unresolved references.",
+  "$ref": "body.json",
+  "not": {"required": ["prev"]},
+  "$defs": {
+    "ref": {
+      "$dynamicAnchor": "ref",
+      "$ref": "defs.json#/$defs/ref_draft"
+    }
+  }
+}

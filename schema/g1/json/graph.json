@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feed-me.example/schema/1/graph.json",
+  "title": "feed-me graph nodes: food, step, equipment allocation",
+  "description": "Shape only.  The structural rules of schema.md 3.1 (one producer and consumer, acyclic, allocation chains) are level 2, in graph.py.",
+  "$defs": {
+    "ref": {
+      "$dynamicAnchor": "ref",
+      "$ref": "defs.json#/$defs/ref_final",
+      "description": "Default meaning of a dependency reference.  draft.json overrides this anchor to allow lineage IDs and unresolved references"
+    },
+
+    "alloc": {
+      "type": "object",
+      "properties": {
+        "akey": {"$ref": "defs.json#/$defs/key"},
+        "equipment": {"$dynamicRef": "#ref"},
+        "count": {"$ref": "defs.json#/$defs/posint"},
+        "load": {"$ref": "defs.json#/$defs/count"},
+        "state": {
+          "type": "object",
+          "propertyNames": {"$ref": "defs.json#/$defs/word"},
+          "additionalProperties": {"anyOf": [{"$ref": "defs.json#/$defs/dec"}, {"$ref": "defs.json#/$defs/word"}]},
+          "minProperties": 1
+        }
+      },
+      "required": ["akey", "equipment"],
+      "additionalProperties": false
+    },
+
+    "food": {
+      "type": "object",
+      "allOf": [
+        {"$ref": "defs.json#/$defs/descriptive"},
+        {
+          "properties": {
+            "pkey": {"$ref": "defs.json#/$defs/key"},
+            "seq": {"$ref": "defs.json#/$defs/posint"},
+            "ingredient": {"$dynamicRef": "#ref"},
+            "qty": {"$ref": "defs.json#/$defs/qty"},
+            "virtual": {"const": true},
+            "holds": {"type": "array", "items": {"$ref": "defs.json#/$defs/key"}, "minItems": 1, "uniqueItems": true},
+            "max_hold": {"$ref": "defs.json#/$defs/dur"},
+            "nutrition": {"$ref": "defs.json#/$defs/nutrition"}
+          },
+          "required": ["pkey"]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+
+    "step": {
+      "type": "object",
+      "allOf": [
+        {"$ref": "defs.json#/$defs/descriptive"},
+        {
+          "properties": {
+            "pkey": {"$ref": "defs.json#/$defs/key"},
+            "seq": {"$ref": "defs.json#/$defs/posint"},
+            "text": {"$ref": "defs.json#/$defs/text"},
+            "in": {"type": "array", "items": {"$ref": "defs.json#/$defs/node_ref"}, "minItems": 1, "uniqueItems": true},
+            "out": {"type": "array", "items": {"$ref": "defs.json#/$defs/node_ref"}, "minItems": 1, "uniqueItems": true},
+            "duration": {"$ref": "defs.json#/$defs/dur"},
+            "active": {"$ref": "defs.json#/$defs/dur"},
+            "cooks": {"$ref": "defs.json#/$defs/posint"},
+            "equipment": {"type": "array", "items": {"$ref": "#/$defs/alloc"}, "minItems": 1},
+            "loads": {
+              "type": "object",
+              "propertyNames": {"$ref": "defs.json#/$defs/key"},
+              "additionalProperties": {"$ref": "defs.json#/$defs/count"},
+              "minProperties": 1
+            },
+            "auto": {"const": true},
+            "scaling": {
+              "type": "object",
+              "properties": {"active": {"$ref": "defs.json#/$defs/udec"}, "passive": {"$ref": "defs.json#/$defs/udec"}, "load": {"$ref": "defs.json#/$defs/udec"}},
+              "minProperties": 1,
+              "additionalProperties": false
+            }
+          },
+          "required": ["pkey", "duration"]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

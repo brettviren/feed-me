@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feed-me.example/schema/1/final.json",
+  "title": "feed-me finalized body",
+  "description": "A body as hashed into a version ID: dependencies are version IDs and `prev` is present (empty for the first version of a lineage).",
+  "$ref": "body.json",
+  "required": ["prev"]
+}
